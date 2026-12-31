@@ -1,0 +1,13 @@
+# made by 100x verify mutate
+# command: verify/check.sh server promise_tests::repeats
+# defect: crates/core/src/automation.rs:404 edit: the same request is done each time
+# exit: 1
+# digest: 95538a6d993cdf56
+FAIL  repeat-once. a planted defect made the check fail at crates/core/src/automation.rs:404: edit: the same request is done each time (exit 1)
+thread 'api::v1::promise_tests::repeats::many_at_once_and_one_that_hangs_up_make_one_record' (1669323) panicked at crates/server/src/api/v1/promise_tests.rs:387:9:
+  left: 12
+ right: 1
+thread 'api::v1::promise_tests::repeats::a_question_and_a_refusal_do_not_use_up_the_repeat_key' (1669321) panicked at crates/server/src/api/v1/promise_tests.rs:456:13:
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 247 filtered out; finished in 2.81s
+error: test failed, to rerun pass `-p libreconta-server --lib`
+FAIL server promise_tests::repeats

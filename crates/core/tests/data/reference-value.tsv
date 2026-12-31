@@ -1,0 +1,16 @@
+# A global-value warehouse CHIOSC (371.4, 378.4, 4428.4, 607.4, 707.4, 21%) in March 2026. Produced by the reference program. Do not change.
+# purchase: number, date, price without VAT, sale price with VAT
+purchase	GV1	2026-03-13	1000	1815
+purchase	GV2	2026-03-14	100000	181500
+# sale: date, price without VAT
+sale	2026-03-20	600
+sale	2026-03-21	60001
+# note: the entries of GV1: debit, credit, amount, explanation
+note	371.4	401.00001	1000.00	Intrare FURNIZOR
+note	4426	401.00001	210.00	TVA 21 FURNIZOR
+note	371.4	4428.4	315.00	TVA neex. FURNIZOR
+note	371.4	378.4	500.00	Adaos FURNIZOR
+# entry: the discharge at the end of the month: debit, credit, amount, explanation
+entry	607.4	371.4	40400.69	Descărcare mărfuri Martie 2026 CHIOSC
+entry	378.4	371.4	20200.31	Adaos aferent Martie 2026 CHIOSC
+entry	4428.4	371.4	12726.21	TVA neexigibilă Martie 2026 CHIOSC

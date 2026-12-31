@@ -1,0 +1,14 @@
+[
+ {
+  "file": "crates/server/src/api/window.rs",
+  "find": "        match File::create_new(&path) {",
+  "replace": "        match File::create(&path) {",
+  "why": "a second file is written over the first"
+ },
+ {
+  "file": "crates/server/src/api/window.rs",
+  "find": "        window if near && einvoice::octets(&headers) => window,",
+  "replace": "        window if einvoice::octets(&headers) => window,",
+  "why": "another computer writes files here"
+ }
+]

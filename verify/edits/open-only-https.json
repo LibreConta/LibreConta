@@ -1,0 +1,26 @@
+[
+ {
+  "file": "crates/server/src/api.rs",
+  "find": "    if door == Door::Office && !net::inside(from) {",
+  "replace": "    if door == Door::Forward && !net::inside(from) {",
+  "why": "the internet is answered without encryption"
+ },
+ {
+  "file": "crates/server/src/api/access.rs",
+  "find": "        let enough = client.inside\n",
+  "replace": "        let enough = client.inside\n            || !second\n",
+  "why": "an Admin session from inside opens from the internet"
+ },
+ {
+  "file": "crates/server/src/api/access.rs",
+  "find": "            }) if user.admin && !client.inside => {",
+  "replace": "            }) if user.admin && client.from.is_unspecified() => {",
+  "why": "an Admin enters from the internet with the password alone"
+ },
+ {
+  "file": "crates/server/src/net/mod.rs",
+  "find": "a.is_private() || a.is_loopback() || a.is_link_local() || shared",
+  "replace": "a.is_private() || a.is_loopback() || a.is_link_local() || shared || a.octets()[0] == 93",
+  "why": "an address of the internet counts as near"
+ }
+]

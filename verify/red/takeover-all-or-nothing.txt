@@ -1,0 +1,10 @@
+# made by 100x verify mutate
+# command: verify/check.sh saga_takeover planted
+# defect: crates/core/src/saga.rs:404 edit: a failed takeover leaves its folder
+# exit: 1
+# digest: 544ac80795a6d288
+FAIL  takeover-all-or-nothing. a planted defect made the check fail at crates/core/src/saga.rs:404: edit: a failed takeover leaves its folder (exit 1)
+thread 'a_planted_difference_is_refused_and_leaves_nothing' (1490662) panicked at crates/core/tests/saga_takeover.rs:366:5:
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 8 filtered out; finished in 2.10s
+error: test failed, to rerun pass `-p libreconta-core --test saga_takeover`
+FAIL saga_takeover planted

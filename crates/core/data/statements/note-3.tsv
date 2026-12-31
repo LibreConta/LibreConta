@@ -1,0 +1,8 @@
+# Nota 3, „Repartizarea profitului”. „@” este o sumă pe care programul o citește din articolele anului.
+# „-” este un titlu de capitol. Coloane: cod rând, număr rând, coloanele rândului, formulă, denumire.
+001	1	1	@profit	Profit net de repartizat
+002	2	1	@legal	- rezerva legală (articole 129 = 1061)
+003	3	1	@losses	- acoperirea pierderii contabile (articole 129 = 117)
+004	4	1	@dividends	- dividende repartizate în cursul exercițiului (ct. 463)
+005	5	1	@reserves	- alte rezerve (articole 129 = 1063, 1068)
+006	6	1	r001 - r002 - r003 - r004 - r005	Profit nerepartizat (rd. 1 - 2 - 3 - 4 - 5)

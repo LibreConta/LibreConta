@@ -1,0 +1,5 @@
+# `Impozit pe profit` for a loss in the reference program, seen on 27.12.2026 (quarters of 2026): the
+# screen shows a negative tax and books nothing beyond what was booked before.
+# income	expenses	gross_profit	tax_shown
+1000	1458.32	-458.32	-73.33
+1000	1208.33	-208.33	-33.33

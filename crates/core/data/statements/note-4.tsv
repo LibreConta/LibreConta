@@ -1,0 +1,12 @@
+# Nota 4, „Analiza rezultatului din exploatare”. Împărțirea cheltuielilor pe funcții o face contabilul: planul de conturi le ține după natură.
+# „-” este un titlu de capitol. Coloane: cod rând, număr rând, coloanele rândului, formulă, denumire.
+001	1	12	@turnover	1. Cifra de afaceri netă
+002	2	12	r003 + r004 + r005	2. Costul bunurilor vândute și al serviciilor prestate (rd. 3 + 4 + 5)
+003	3	12		3. Cheltuielile activității de bază
+004	4	12		4. Cheltuielile activităților auxiliare
+005	5	12		5. Cheltuielile indirecte de producție
+006	6	12	r001 - r002	6. Rezultatul brut aferent cifrei de afaceri nete (rd. 1 - 2)
+007	7	12		7. Cheltuielile de desfacere
+008	8	12		8. Cheltuielile generale de administrație
+009	9	12	@other	9. Alte venituri din exploatare
+010	10	12	r006 - r007 - r008 + r009	10. Rezultatul din exploatare (rd. 6 - 7 - 8 + 9)

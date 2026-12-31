@@ -1,0 +1,42 @@
+# Corelațiile dintre formulare, din structura XML ANAF pentru S1002/S1003/S1005 (structura_SC_1225_270126.pdf, consultată
+# 28.12.2026): „Formule de calcul suplimentare între formulare” și regulile „>=” și „<=” din rândurile F10, F20 și F30.
+# Totalurile din interiorul unui formular nu sunt aici: programul le ia din formulele standard ale rândurilor.
+# Rândurile F20 45, 47 și 56 („din care”) nu sunt în lista ANAF, dar rezultă din denumirea lor.
+# Coloane: mărimea entității (M micro, S mică, L mijlocie sau mare), regula. „F30.004.1” este rândul 004, coloana 1. Fără
+# coloană, regula se verifică pentru început și pentru sfârșit (în F40: soldul inițial și soldul final).
+MS	F10.049 = F10.004 + F10.009 + F10.010 - F10.013 - F10.016 - F10.017 - F10.018
+L	F10.103 = F10.025 + F10.041 + F10.042 - F10.053 - F10.064 - F10.068 - F10.079
+MS	F10.029 + F10.037 >= 0
+L	F10.085 + F10.091 >= 0
+M	F10.043 = F20.008
+M	F10.044 = F20.009
+S	F10.043 = F20.069
+S	F10.044 = F20.070
+L	F10.097 = F20.069
+L	F10.098 = F20.070
+MS	F10.001 = F40.007 - F40.026 - F40.040
+MS	F10.002 = F40.018 - F40.034 - F40.051
+MS	F10.003 = F40.019 - F40.052
+L	F10.007 = F40.007 - F40.026 - F40.040
+L	F10.017 = F40.018 - F40.034 - F40.051
+L	F10.024 = F40.019 - F40.052
+MS	F10.013.2 + F10.016.2 >= F30.004.1
+L	F10.053.2 + F10.064.2 >= F30.004.1
+MSL	F20.301 <= F20.001
+SL	F20.045 >= F20.046
+SL	F20.047 >= F20.048
+SL	F20.056 >= F20.057
+M	F20.001 = F30.167
+M	F30.325 <= F20.001
+M	F20.004 = F30.188
+M	F20.007 = F30.232 + F30.328 + F30.341 + F30.234
+M	F20.304 = F30.329
+M	F20.008 = F30.235
+M	F20.009 = F30.236
+SL	F30.071 >= F30.072 + F30.073 + F30.074
+M	F30.069 >= F30.070 + F30.071 + F30.072
+SL	F30.078 >= F30.079 + F30.080 + F30.081 + F30.082 + F30.320
+M	F30.076 >= F30.077 + F30.078 + F30.079 + F30.080 + F30.320
+SL	F30.122 >= F30.123 + F30.124 + F30.125 + F30.126 + F30.127
+M	F30.118 >= F30.119 + F30.120 + F30.121 + F30.122 + F30.123
+M	F30.126 >= F30.127 + F30.128 + F30.129 + F30.130

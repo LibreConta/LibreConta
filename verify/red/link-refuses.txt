@@ -1,0 +1,11 @@
+# made by 100x verify mutate
+# command: verify/check.sh saga_link_cut refuses
+# defect: crates/core/src/saga/link.rs:1655 edit: what SAGA wrote after the last look is overwritten
+# exit: 1
+# digest: ad16e82d183cbc3e
+FAIL  link-refuses. a planted defect made the check fail at crates/core/src/saga/link.rs:1655: edit: what SAGA wrote after the last look is overwritten (exit 1)
+thread 'refuses::what_saga_writes_during_the_synchronization_stays' (2157030) panicked at crates/core/tests/saga_link_cut.rs:1086:61:
+called `Result::unwrap_err()` on an `Ok` value: SagaSync { to_saga: [Moved { what: "Articolul contabil N1 din 20.03.2026, ALTE CHELT. CU SERVICIILE EXECUTATE DE TERTI", how: "nou" }], to_saga_count: 1, from_saga: [], from_saga_count: 0, conflicts: [], blocked: [], only_here: [], notes: [], done: tru
+test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 16 filtered out; finished in 67.57s
+error: test failed, to rerun pass `-p libreconta-core --test saga_link_cut`
+FAIL saga_link_cut refuses

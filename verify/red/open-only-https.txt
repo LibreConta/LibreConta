@@ -1,0 +1,19 @@
+# made by 100x verify mutate
+# command: verify/check.sh server doors_tests
+# defect: crates/server/src/api.rs:816 edit: the internet is answered without encryption
+# exit: 1
+# digest: 7a0d54f74638e5ba
+FAIL  open-only-https. a planted defect made the check fail at crates/server/src/api.rs:816: edit: the internet is answered without encryption (exit 1)
+thread 'api::doors_tests::no_address_answers_the_internet_without_encryption' (2178843) panicked at crates/server/src/api/doors_tests.rs:521:17:
+assertion `left == right` failed: 93.184.216.34 conta.firma.ro:7340 GET /
+  left: 200
+ right: 403
+thread 'api::doors_tests::the_internet_gets_in_only_with_https_and_by_a_name_of_ours' (2178850) panicked at crates/server/src/api/doors_tests.rs:202:5:
+  left: 200
+ right: 403
+thread 'api::doors_tests::rules::what_a_browser_says_of_its_origin_counts_only_through_the_proxy' (2178849) panicked at crates/server/src/api/doors_tests/rules.rs:106:5:
+  left: 200
+ right: 403
+test result: FAILED. 9 passed; 3 failed; 0 ignored; 0 measured; 266 filtered out; finished in 1.05s
+error: test failed, to rerun pass `-p libreconta-server --lib`
+FAIL server doors_tests

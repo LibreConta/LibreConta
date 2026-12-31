@@ -1,0 +1,24 @@
+# Tipurile de articole predefinite, așa cum le arată programul de referință
+# cod, denumire, cont articol, diferențe, TVA neexigibilă, cheltuieli, venituri, atribute
+# A=aprovizionabil C=consumabil V=vandabil P=produs N=nestocat
+01	Mărfuri	371	378	4428	607	707	AV
+02	Materii prime	301	308		601		AC
+03	Materiale auxiliare	3021			6021		AC
+04	Produse finite	345	348		711	7015	VP
+05	Ambalaje	381	388		608	708	AV
+06	Obiecte de inventar	303			603		A
+07	Produse reziduale	346	348		711	703	VP
+08	Semifabricate	341	348		711	702	CVP
+09	Amenajări provizorii	323			603		A
+10	Mat. spre prelucrare	8032			999		A
+11	Mat. în păstrare/consig.	8033			999		A
+12	Discount financiar intrări	767					AN
+13	Discount financiar ieșiri	667				667	VN
+14	Combustibili	3022			6022		AC
+15	Piese de schimb	3024			6024		AC
+16	Alte mat. consumabile	3028			6028		AC
+17	Servicii vândute	704				704	VN
+18	Discount comercial intrări	609					AN
+19	Discount comercial ieșiri	709				709	VN
+GR	Ambalaje SGR	461.SGR				461.SGR	AVN
+TV	Taxa verde	447				447	VN

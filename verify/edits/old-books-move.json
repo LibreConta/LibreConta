@@ -1,0 +1,14 @@
+[
+ {
+  "file": "crates/server/src/start.rs",
+  "find": "    if new.exists() && fs::remove_dir(new).is_err() {\n        return Ok(false);\n    }\n",
+  "replace": "    if new.exists() {\n        fs::remove_dir_all(new)?;\n    }\n",
+  "why": "books that are there already under the new name are lost"
+ },
+ {
+  "file": "crates/server/src/start.rs",
+  "find": "    if lock(old)?.is_none() {",
+  "replace": "    if lock(old)?.is_none() && !old.is_dir() {",
+  "why": "the folder moves while the old program works in it"
+ }
+]

@@ -1,0 +1,8 @@
+# made by 100x verify mutate
+# command: verify/check.sh browser
+# defect: crates/server/ui/ui.js:21 edit: an amount typed as 1.000 is read as one
+# exit: 1
+# digest: a6d3f265c2f75050
+FAIL  screens-lead-to-books. a planted defect made the check fail at crates/server/ui/ui.js:21: edit: an amount typed as 1.000 is read as one (exit 1)
+name: 'TimeoutError'
+FAIL browser

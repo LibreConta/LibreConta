@@ -1,0 +1,586 @@
+# Planul de conturi general, OMFP 1802/2014 cap. 14 pct. 594, forma consolidată la 13.10.2026
+# simbol, funcțiune (A, P, B), denumire. Conturile adăugate și funcțiunile deduse sunt în docs/chart-of-accounts.md
+101	P	Capital
+1011	P	Capital subscris nevărsat
+1012	P	Capital subscris vărsat
+1015	P	Patrimoniul regiei
+1016	P	Patrimoniul public
+1017	P	Patrimoniul privat
+1018	P	Patrimoniul institutelor naționale de cercetare-dezvoltare
+103	B	Alte elemente de capitaluri proprii
+1031	P	Beneficii acordate angajaților sub forma instrumentelor de capitaluri proprii
+1033	B	Diferențe de curs valutar în relație cu investiția netă într-o entitate străină
+1038	B	Diferențe din modificarea valorii juste a activelor financiare disponibile în vederea vânzării și alte elemente de capitaluri proprii
+104	P	Prime de capital
+1041	P	Prime de emisiune
+1042	P	Prime de fuziune/divizare
+1043	P	Prime de aport
+1044	P	Prime de conversie a obligațiunilor în acțiuni
+105	P	Rezerve din reevaluare
+106	P	Rezerve
+1061	P	Rezerve legale
+1063	P	Rezerve statutare sau contractuale
+1068	P	Alte rezerve
+107	B	Diferențe de curs valutar din conversie
+108	B	Interese care nu controlează
+1081	B	Interese care nu controlează - rezultatul exercițiului financiar
+1082	B	Interese care nu controlează - alte capitaluri proprii
+109	A	Acțiuni proprii
+1091	A	Acțiuni proprii deținute pe termen scurt
+1092	A	Acțiuni proprii deținute pe termen lung
+1095	A	Acțiuni proprii reprezentând titluri deținute de societatea absorbită la societatea absorbantă
+117	B	Rezultatul reportat
+1171	B	Rezultatul reportat reprezentând profitul nerepartizat sau pierderea neacoperită
+1172	B	Rezultatul reportat provenit din adoptarea pentru prima dată a IAS, mai puțin IAS 29
+1173	B	Rezultatul reportat provenit din modificările politicilor contabile
+1174	B	Rezultatul reportat provenit din corectarea erorilor contabile
+1175	P	Rezultatul reportat reprezentând surplusul realizat din rezerve din reevaluare
+1176	B	Rezultatul reportat provenit din trecerea la aplicarea reglementărilor contabile conforme cu directivele europene
+121	B	Profit sau pierdere
+129	A	Repartizarea profitului
+141	P	Câștiguri legate de vânzarea sau anularea instrumentelor de capitaluri proprii
+1411	P	Câștiguri legate de vânzarea instrumentelor de capitaluri proprii
+1412	P	Câștiguri legate de anularea instrumentelor de capitaluri proprii
+149	A	Pierderi legate de emiterea, răscumpărarea, vânzarea, cedarea cu titlu gratuit sau anularea instrumentelor de capitaluri proprii
+1491	A	Pierderi rezultate din vânzarea instrumentelor de capitaluri proprii
+1495	A	Pierderi rezultate din reorganizări, care sunt determinate de anularea titlurilor deținute
+1496	A	Pierderi rezultate din reorganizări de societăți, corespunzătoare activului net negativ al societății absorbite
+1498	A	Alte pierderi legate de instrumentele de capitaluri proprii
+151	P	Provizioane
+1511	P	Provizioane pentru litigii
+1512	P	Provizioane pentru garanții acordate clienților
+1513	P	Provizioane pentru dezafectare imobilizări corporale și alte acțiuni similare legate de acestea
+1514	P	Provizioane pentru restructurare
+1515	P	Provizioane pentru pensii și obligații similare
+1516	P	Provizioane pentru impozite
+1517	P	Provizioane pentru terminarea contractului de muncă
+1518	P	Alte provizioane
+161	P	Împrumuturi din emisiuni de obligațiuni
+1614	P	Împrumuturi externe din emisiuni de obligațiuni garantate de stat
+1615	P	Împrumuturi externe din emisiuni de obligațiuni garantate de bănci
+1617	P	Împrumuturi interne din emisiuni de obligațiuni garantate de stat
+1618	P	Alte împrumuturi din emisiuni de obligațiuni
+162	P	Credite bancare pe termen lung
+1621	P	Credite bancare pe termen lung
+1622	P	Credite bancare pe termen lung nerambursate la scadență
+1623	P	Credite externe guvernamentale
+1624	P	Credite bancare externe garantate de stat
+1625	P	Credite bancare externe garantate de bănci
+1626	P	Credite de la trezoreria statului
+1627	P	Credite bancare interne garantate de stat
+166	P	Datorii care privesc imobilizările financiare
+1661	P	Datorii față de entitățile afiliate
+1663	P	Datorii față de entitățile asociate și entitățile controlate în comun
+167	P	Alte împrumuturi și datorii asimilate
+168	P	Dobânzi aferente împrumuturilor și datoriilor asimilate
+1681	P	Dobânzi aferente împrumuturilor din emisiuni de obligațiuni
+1682	P	Dobânzi aferente creditelor bancare pe termen lung
+1685	P	Dobânzi aferente datoriilor față de entitățile afiliate
+1686	P	Dobânzi aferente datoriilor față de entitățile asociate și entitățile controlate în comun
+1687	P	Dobânzi aferente altor împrumuturi și datorii asimilate
+169	A	Prime privind rambursarea obligațiunilor și a altor datorii
+1691	A	Prime privind rambursarea obligațiunilor
+1692	A	Prime privind rambursarea altor datorii
+201	A	Cheltuieli de constituire
+203	A	Cheltuieli de dezvoltare
+205	A	Concesiuni, brevete, licențe, mărci comerciale, drepturi și active similare
+206	A	Active necorporale de explorare și evaluare a resurselor minerale
+207	B	Fond comercial
+2071	A	Fond comercial pozitiv
+2075	P	Fond comercial negativ
+208	A	Alte imobilizări necorporale
+211	A	Terenuri și amenajări de terenuri
+2111	A	Terenuri
+2112	A	Amenajări de terenuri
+212	A	Construcții
+213	A	Instalații tehnice și mijloace de transport
+2131	A	Echipamente tehnologice (mașini, utilaje și instalații de lucru)
+2132	A	Aparate și instalații de măsurare, control și reglare
+2133	A	Mijloace de transport
+214	A	Mobilier, aparatură birotică, echipamente de protecție a valorilor umane și materiale și alte active corporale
+215	A	Investiții imobiliare
+216	A	Active corporale de explorare și evaluare a resurselor minerale
+217	A	Active biologice productive
+223	A	Instalații tehnice și mijloace de transport în curs de aprovizionare
+224	A	Mobilier, aparatură birotică, echipamente de protecție a valorilor umane și materiale și alte active corporale în curs de aprovizionare
+227	A	Active biologice productive în curs de aprovizionare
+231	A	Imobilizări corporale în curs de execuție
+235	A	Investiții imobiliare în curs de execuție
+261	A	Acțiuni deținute la entitățile afiliate
+262	A	Acțiuni deținute la entități asociate
+263	A	Acțiuni deținute la entități controlate în comun
+264	A	Titluri puse în echivalență
+265	A	Alte titluri imobilizate
+266	A	Certificate verzi amânate
+267	A	Creanțe imobilizate
+2671	A	Sume de încasat de la entitățile afiliate
+2672	A	Dobânda aferentă sumelor de încasat de la entitățile afiliate
+2673	A	Creanțe față de entitățile asociate și entitățile controlate în comun
+2674	A	Dobânda aferentă creanțelor față de entitățile asociate și entitățile controlate în comun
+2675	A	Împrumuturi acordate pe termen lung
+2676	A	Dobânda aferentă împrumuturilor acordate pe termen lung
+2677	A	Obligațiuni achiziționate cu ocazia emisiunilor efectuate de terți
+2678	A	Alte creanțe imobilizate
+2679	A	Dobânzi aferente altor creanțe imobilizate
+269	P	Vărsăminte de efectuat pentru imobilizări financiare
+2691	P	Vărsăminte de efectuat privind acțiunile deținute la entitățile afiliate
+2692	P	Vărsăminte de efectuat privind acțiunile deținute la entități asociate
+2693	P	Vărsăminte de efectuat privind acțiunile deținute la entități controlate în comun
+2695	P	Vărsăminte de efectuat pentru alte imobilizări financiare
+280	P	Amortizări privind imobilizările necorporale
+2801	P	Amortizarea cheltuielilor de constituire
+2803	P	Amortizarea cheltuielilor de dezvoltare
+2805	P	Amortizarea concesiunilor, brevetelor, licențelor, mărcilor comerciale, drepturilor și activelor similare
+2806	P	Amortizarea activelor necorporale de explorare și evaluare a resurselor minerale
+2807	P	Amortizarea fondului comercial
+2808	P	Amortizarea altor imobilizări necorporale
+281	P	Amortizări privind imobilizările corporale
+2811	P	Amortizarea amenajărilor de terenuri
+2812	P	Amortizarea construcțiilor
+2813	P	Amortizarea instalațiilor și mijloacelor de transport
+2814	P	Amortizarea altor imobilizări corporale
+2815	P	Amortizarea investițiilor imobiliare
+2816	P	Amortizarea activelor corporale de explorare și evaluare a resurselor minerale
+2817	P	Amortizarea activelor biologice productive
+290	P	Ajustări pentru deprecierea imobilizărilor necorporale
+2903	P	Ajustări pentru deprecierea cheltuielilor de dezvoltare
+2905	P	Ajustări pentru deprecierea concesiunilor, brevetelor, licențelor, mărcilor comerciale, drepturilor și activelor similare
+2906	P	Ajustări pentru deprecierea activelor necorporale de explorare și evaluare a resurselor minerale
+2908	P	Ajustări pentru deprecierea altor imobilizări necorporale
+291	P	Ajustări pentru deprecierea imobilizărilor corporale
+2911	P	Ajustări pentru deprecierea terenurilor și amenajărilor de terenuri
+2912	P	Ajustări pentru deprecierea construcțiilor
+2913	P	Ajustări pentru deprecierea instalațiilor și mijloacelor de transport
+2914	P	Ajustări pentru deprecierea altor imobilizări corporale
+2915	P	Ajustări pentru deprecierea investițiilor imobiliare
+2916	P	Ajustări pentru deprecierea activelor corporale de explorare și evaluare a resurselor minerale
+2917	P	Ajustări pentru deprecierea activelor biologice productive
+293	P	Ajustări pentru deprecierea imobilizărilor în curs de execuție
+2931	P	Ajustări pentru deprecierea imobilizărilor corporale în curs de execuție
+2935	P	Ajustări pentru deprecierea investițiilor imobiliare în curs de execuție
+296	P	Ajustări pentru pierderea de valoare a imobilizărilor financiare
+2961	P	Ajustări pentru pierderea de valoare a acțiunilor deținute la entitățile afiliate
+2962	P	Ajustări pentru pierderea de valoare a acțiunilor deținute la entități asociate și entități controlate în comun
+2963	P	Ajustări pentru pierderea de valoare a altor titluri imobilizate
+2964	P	Ajustări pentru pierderea de valoare a sumelor de încasat de la entitățile afiliate
+2965	P	Ajustări pentru pierderea de valoare a creanțelor față de entitățile asociate și entitățile controlate în comun
+2966	P	Ajustări pentru pierderea de valoare a împrumuturilor acordate pe termen lung
+2968	P	Ajustări pentru pierderea de valoare a altor creanțe imobilizate
+301	A	Materii prime
+302	A	Materiale consumabile
+3021	A	Materiale auxiliare
+3022	A	Combustibili
+3023	A	Materiale pentru ambalat
+3024	A	Piese de schimb
+3025	A	Semințe și materiale de plantat
+3026	A	Furaje
+3028	A	Alte materiale consumabile
+303	A	Materiale de natura obiectelor de inventar
+308	B	Diferențe de preț la materii prime și materiale
+321	A	Materii prime în curs de aprovizionare
+322	A	Materiale consumabile în curs de aprovizionare
+323	A	Materiale de natura obiectelor de inventar în curs de aprovizionare
+326	A	Active biologice de natura stocurilor în curs de aprovizionare
+327	A	Mărfuri în curs de aprovizionare
+328	A	Ambalaje în curs de aprovizionare
+331	A	Produse în curs de execuție
+332	A	Servicii în curs de execuție
+341	A	Semifabricate
+345	A	Produse finite
+346	A	Produse reziduale
+347	A	Produse agricole
+348	B	Diferențe de preț la produse
+351	A	Materii și materiale aflate la terți
+354	A	Produse aflate la terți
+356	A	Active biologice de natura stocurilor aflate la terți
+357	A	Mărfuri aflate la terți
+358	A	Ambalaje aflate la terți
+361	A	Active biologice de natura stocurilor
+368	B	Diferențe de preț la active biologice de natura stocurilor
+371	A	Mărfuri
+378	B	Diferențe de preț la mărfuri
+381	A	Ambalaje
+388	B	Diferențe de preț la ambalaje
+391	P	Ajustări pentru deprecierea materiilor prime
+392	P	Ajustări pentru deprecierea materialelor
+3921	P	Ajustări pentru deprecierea materialelor consumabile
+3922	P	Ajustări pentru deprecierea materialelor de natura obiectelor de inventar
+393	P	Ajustări pentru deprecierea producției în curs de execuție
+394	P	Ajustări pentru deprecierea produselor
+3941	P	Ajustări pentru deprecierea semifabricatelor
+3945	P	Ajustări pentru deprecierea produselor finite
+3946	P	Ajustări pentru deprecierea produselor reziduale
+3947	P	Ajustări pentru deprecierea produselor agricole
+395	P	Ajustări pentru deprecierea stocurilor aflate la terți
+3951	P	Ajustări pentru deprecierea materiilor și materialelor aflate la terți
+3952	P	Ajustări pentru deprecierea semifabricatelor aflate la terți
+3953	P	Ajustări pentru deprecierea produselor finite aflate la terți
+3954	P	Ajustări pentru deprecierea produselor reziduale aflate la terți
+3955	P	Ajustări pentru deprecierea produselor agricole aflate la terți
+3956	P	Ajustări pentru deprecierea activelor biologice de natura stocurilor aflate la terți
+3957	P	Ajustări pentru deprecierea mărfurilor aflate la terți
+3958	P	Ajustări pentru deprecierea ambalajelor aflate la terți
+396	P	Ajustări pentru deprecierea activelor biologice de natura stocurilor
+397	P	Ajustări pentru deprecierea mărfurilor
+398	P	Ajustări pentru deprecierea ambalajelor
+401	P	Furnizori
+403	P	Efecte de plătit
+404	P	Furnizori de imobilizări
+405	P	Efecte de plătit pentru imobilizări
+408	P	Furnizori - facturi nesosite
+409	A	Furnizori - debitori
+4091	A	Furnizori - debitori pentru cumpărări de bunuri de natura stocurilor
+4092	A	Furnizori - debitori pentru prestări de servicii
+4093	A	Avansuri acordate pentru imobilizări corporale
+4094	A	Avansuri acordate pentru imobilizări necorporale
+411	A	Clienți
+4111	A	Clienți
+4118	A	Clienți incerți sau în litigiu
+413	A	Efecte de primit de la clienți
+418	A	Clienți - facturi de întocmit
+419	P	Clienți - creditori
+421	P	Personal - salarii datorate
+423	P	Personal - ajutoare materiale datorate
+424	P	Prime reprezentând participarea personalului la profit
+425	A	Avansuri acordate personalului
+426	P	Drepturi de personal neridicate
+427	P	Rețineri din salarii datorate terților
+428	B	Alte datorii și creanțe în legătură cu personalul
+4281	P	Alte datorii în legătură cu personalul
+4282	A	Alte creanțe în legătură cu personalul
+431	P	Asigurări sociale
+4311	P	Contribuția unității la asigurările sociale
+4312	P	Contribuția personalului la asigurările sociale
+4313	P	Contribuția angajatorului pentru asigurările sociale de sănătate
+4314	P	Contribuția angajaților pentru asigurările sociale de sănătate
+4315	P	Contribuția de asigurări sociale
+4316	P	Contribuția de asigurări sociale de sănătate
+4318	P	Alte contribuții pentru asigurările sociale de sănătate
+436	P	Contribuția asiguratorie pentru muncă
+437	P	Ajutor de șomaj
+4371	P	Contribuția unității la fondul de șomaj
+4372	P	Contribuția personalului la fondul de șomaj
+438	B	Alte datorii și creanțe sociale
+4381	P	Alte datorii sociale
+4382	A	Alte creanțe sociale
+441	B	Impozitul pe profit și alte impozite
+4411	P	Impozitul pe profit
+4415	P	Impozitul specific unor activități
+4417	P	Impozitul pe profit la nivelul impozitului minim pe cifra de afaceri
+4418	P	Impozitul pe venit
+442	B	Taxa pe valoarea adăugată
+4423	P	TVA de plată
+4424	A	TVA de recuperat
+4426	A	TVA deductibilă
+4427	P	TVA colectată
+4428	B	TVA neexigibilă
+4428.M	B	TVA neexigibilă - mărfuri
+4428.TI	B	TVA neexigibilă - încasare
+4428.TP	B	TVA neexigibilă - plată
+444	P	Impozitul pe venituri de natura salariilor
+445	A	Subvenții
+4451	A	Subvenții guvernamentale
+4452	A	Împrumuturi nerambursabile cu caracter de subvenții
+4458	A	Alte sume primite cu caracter de subvenții
+446	P	Alte impozite, taxe și vărsăminte asimilate
+447	P	Fonduri speciale - taxe și vărsăminte asimilate
+448	B	Alte datorii și creanțe cu bugetul statului
+4481	P	Alte datorii față de bugetul statului
+4482	A	Alte creanțe privind bugetul statului
+451	B	Decontări între entitățile afiliate
+4511	B	Decontări între entitățile afiliate
+4518	B	Dobânzi aferente decontărilor între entitățile afiliate
+453	B	Decontări cu entitățile asociate și entitățile controlate în comun
+4531	B	Decontări cu entitățile asociate și entitățile controlate
+4538	B	Dobânzi aferente decontărilor cu entitățile asociate și entitățile controlate în comun
+455	P	Sume datorate acționarilor/asociaților
+4551	P	Acționari/Asociați - conturi curente
+4558	P	Acționari/Asociați - dobânzi la conturi curente
+456	B	Decontări cu acționarii/asociații privind capitalul
+457	P	Dividende de plată
+458	B	Decontări din operațiuni în participație
+4581	P	Decontări din operațiuni în participație - pasiv
+4582	A	Decontări din operațiuni în participație - activ
+461	A	Debitori diverși
+461.SGR	A	Ambalaje SGR
+462	P	Creditori diverși
+463	A	Creanțe reprezentând dividende repartizate în cursul exercițiului financiar
+466	B	Decontări din operațiuni de fiducie
+4661	P	Datorii din operațiuni de fiducie
+4662	A	Creanțe din operațiuni de fiducie
+467	P	Datorii aferente distribuirilor interimare de dividende
+471	A	Cheltuieli înregistrate în avans
+472	P	Venituri înregistrate în avans
+473	B	Decontări din operațiuni în curs de clarificare
+475	P	Subvenții pentru investiții
+4751	P	Subvenții guvernamentale pentru investiții
+4752	P	Împrumuturi nerambursabile cu caracter de subvenții pentru investiții
+4753	P	Donații pentru investiții
+4754	P	Plusuri de inventar de natura imobilizărilor
+4758	P	Alte sume primite cu caracter de subvenții pentru investiții
+478	P	Venituri în avans aferente activelor primite prin transfer de la clienți
+481	B	Decontări între unitate și subunități
+482	B	Decontări între subunități
+490	P	Ajustări pentru deprecierea creanțelor reprezentând avansuri acordate furnizorilor
+4901	P	Ajustări pentru deprecierea creanțelor aferente cumpărărilor de bunuri de natura stocurilor
+4902	P	Ajustări pentru deprecierea creanțelor aferente prestărilor de servicii
+4903	P	Ajustări pentru deprecierea creanțelor aferente imobilizărilor corporale
+4904	P	Ajustări pentru deprecierea creanțelor aferente imobilizărilor necorporale
+491	P	Ajustări pentru deprecierea creanțelor - clienți
+495	P	Ajustări pentru deprecierea creanțelor - decontări în cadrul grupului și cu acționarii/asociații
+496	P	Ajustări pentru deprecierea creanțelor - debitori diverși
+501	A	Acțiuni deținute la entitățile afiliate
+505	A	Obligațiuni emise și răscumpărate
+506	A	Obligațiuni
+507	A	Certificate verzi primite
+508	A	Alte investiții pe termen scurt și creanțe asimilate
+5081	A	Alte titluri de plasament
+5088	A	Dobânzi la obligațiuni și titluri de plasament
+509	P	Vărsăminte de efectuat pentru investițiile pe termen scurt
+5091	P	Vărsăminte de efectuat pentru acțiunile deținute la entitățile afiliate
+5092	P	Vărsăminte de efectuat pentru alte investiții pe termen scurt
+511	A	Valori de încasat
+5112	A	Cecuri de încasat
+5113	A	Efecte de încasat
+5114	A	Efecte remise spre scontare
+512	B	Conturi curente la bănci
+5121	B	Conturi la bănci în lei
+5124	B	Conturi la bănci în valută
+5125	A	Sume în curs de decontare
+5126	B	Conturi la bănci în lei - TVA defalcat
+5127	B	Conturi la bănci în valută - TVA defalcat
+518	B	Dobânzi
+5186	P	Dobânzi de plătit
+5187	A	Dobânzi de încasat
+519	P	Credite bancare pe termen scurt
+5191	P	Credite bancare pe termen scurt
+5192	P	Credite bancare pe termen scurt nerambursate la scadență
+5193	P	Credite externe guvernamentale
+5194	P	Credite externe garantate de stat
+5195	P	Credite externe garantate de bănci
+5196	P	Credite de la Trezoreria Statului
+5197	P	Credite interne garantate de stat
+5198	P	Dobânzi aferente creditelor bancare pe termen scurt
+531	A	Casa
+5311	A	Casa în lei
+5314	A	Casa în valută
+532	A	Alte valori
+5321	A	Timbre fiscale și poștale
+5322	A	Bilete de tratament și odihnă
+5323	A	Tichete și bilete de călătorie
+5328	A	Alte valori
+541	A	Acreditive
+5411	A	Acreditive în lei
+5414	A	Acreditive în valută
+542	A	Avansuri de trezorerie
+581	B	Viramente interne
+591	P	Ajustări pentru pierderea de valoare a acțiunilor deținute la entitățile afiliate
+595	P	Ajustări pentru pierderea de valoare a obligațiunilor emise și răscumpărate
+596	P	Ajustări pentru pierderea de valoare a obligațiunilor
+598	P	Ajustări pentru pierderea de valoare a altor investiții pe termen scurt și creanțe asimilate
+601	A	Cheltuieli cu materiile prime
+602	A	Cheltuieli cu materialele consumabile
+6021	A	Cheltuieli cu materialele auxiliare
+6022	A	Cheltuieli privind combustibilii
+6023	A	Cheltuieli privind materialele pentru ambalat
+6024	A	Cheltuieli privind piesele de schimb
+6025	A	Cheltuieli privind semințele și materialele de plantat
+6026	A	Cheltuieli privind furajele
+6028	A	Cheltuieli privind alte materiale consumabile
+603	A	Cheltuieli privind materialele de natura obiectelor de inventar
+604	A	Cheltuieli privind materialele nestocate
+605	A	Cheltuieli privind utilitățile
+6051	A	Cheltuieli privind consumul de energie
+6052	A	Cheltuieli privind consumul de apă
+6053	A	Cheltuieli privind consumul de gaze naturale
+6058	A	Cheltuieli cu alte utilități
+606	A	Cheltuieli privind activele biologice de natura stocurilor
+607	A	Cheltuieli privind mărfurile
+608	A	Cheltuieli privind ambalajele
+609	P	Reduceri comerciale primite
+611	A	Cheltuieli cu întreținerea și reparațiile
+612	A	Cheltuieli cu redevențele, locațiile de gestiune și chiriile
+6121	A	Cheltuieli cu redevențele
+6122	A	Cheltuieli cu locațiile de gestiune
+6123	A	Cheltuieli cu chiriile
+613	A	Cheltuieli cu primele de asigurare
+614	A	Cheltuieli cu studiile și cercetările
+615	A	Cheltuieli cu pregătirea personalului
+616	A	Cheltuieli aferente drepturilor de proprietate intelectuală
+617	A	Cheltuieli de management
+618	A	Cheltuieli de consultanță
+621	A	Cheltuieli cu colaboratorii
+622	A	Cheltuieli privind comisioanele și onorariile
+623	A	Cheltuieli de protocol, reclamă și publicitate
+6231	A	Cheltuieli de protocol
+6232	A	Cheltuieli de reclamă și publicitate
+624	A	Cheltuieli cu transportul de bunuri și personal
+625	A	Cheltuieli cu deplasări, detașări și transferări
+626	A	Cheltuieli poștale și taxe de telecomunicații
+627	A	Cheltuieli cu serviciile bancare și asimilate
+628	A	Alte cheltuieli cu serviciile executate de terți
+635	A	Cheltuieli cu alte impozite, taxe și vărsăminte asimilate
+6351	A	Cheltuieli cu impozitul suplimentar pentru sectoarele de activitate specifice
+641	A	Cheltuieli cu salariile personalului
+642	A	Cheltuieli cu avantajele în natură și tichetele acordate salariaților
+6421	A	Cheltuieli cu avantajele în natură acordate salariaților
+6422	A	Cheltuieli cu tichetele acordate salariaților
+643	A	Cheltuieli cu remunerarea în instrumente de capitaluri proprii
+644	A	Cheltuieli cu primele reprezentând participarea personalului la profit
+645	A	Cheltuieli privind asigurările și protecția socială
+6451	A	Cheltuieli privind contribuția unității la asigurările sociale
+6452	A	Cheltuieli privind contribuția unității pentru ajutorul de șomaj
+6453	A	Cheltuieli privind contribuția angajatorului pentru asigurările sociale de sănătate
+6455	A	Cheltuieli privind contribuția unității la asigurările de viață
+6456	A	Cheltuieli privind contribuția unității la fondurile de pensii facultative
+6457	A	Cheltuieli privind contribuția unității la primele de asigurare voluntară de sănătate
+6458	A	Alte cheltuieli privind asigurările și protecția socială
+646	A	Cheltuieli privind contribuția asiguratorie pentru muncă
+6461	A	Cheltuieli privind contribuția asiguratorie pentru muncă corespunzătoare salariaților
+6462	A	Cheltuieli privind contribuția asiguratorie pentru muncă corespunzătoare altor persoane, decât salariații
+651	A	Cheltuieli din operațiuni de fiducie
+6511	A	Cheltuieli ocazionate de constituirea fiduciei
+6512	A	Cheltuieli din derularea operațiunilor de fiducie
+6513	A	Cheltuieli din lichidarea operațiunilor de fiducie
+652	A	Cheltuieli cu protecția mediului înconjurător
+654	A	Pierderi din creanțe și debitori diverși
+655	A	Cheltuieli din reevaluarea imobilizărilor corporale
+658	A	Alte cheltuieli de exploatare
+6581	A	Despăgubiri, amenzi și penalități
+6582	A	Donații acordate
+6583	A	Cheltuieli privind activele cedate și alte operațiuni de capital
+6584	A	Cheltuieli cu sumele sau bunurile acordate ca sponsorizări
+6586	A	Cheltuieli reprezentând transferuri și contribuții datorate în baza unor acte normative speciale
+6587	A	Cheltuieli privind calamitățile și alte evenimente similare
+6588	A	Alte cheltuieli de exploatare
+663	A	Pierderi din creanțe legate de participații
+664	A	Cheltuieli privind investițiile financiare cedate
+6641	A	Cheltuieli privind imobilizările financiare cedate
+6642	A	Pierderi din investițiile pe termen scurt cedate
+665	A	Cheltuieli din diferențe de curs valutar monetare exprimate în valută
+6651	A	Diferențe nefavorabile de curs valutar legate de elementele monetare exprimate în valută
+6652	A	Diferențe nefavorabile de curs valutar din evaluarea elementelor monetare care fac parte din investiția netă într-o entitate străină
+666	A	Cheltuieli privind dobânzile
+667	A	Cheltuieli privind sconturile acordate
+668	A	Alte cheltuieli financiare
+681	A	Cheltuieli de exploatare privind amortizările, provizioanele și ajustările pentru depreciere
+6811	A	Cheltuieli de exploatare privind amortizarea imobilizărilor
+6812	A	Cheltuieli de exploatare privind provizioanele
+6813	A	Cheltuieli de exploatare privind ajustările pentru deprecierea imobilizărilor
+6814	A	Cheltuieli de exploatare privind ajustările pentru deprecierea activelor circulante
+6817	A	Cheltuieli de exploatare privind ajustările pentru deprecierea fondului comercial
+6818	A	Cheltuieli de exploatare privind ajustările pentru deprecierea creanțelor reprezentând avansuri acordate furnizorilor
+686	A	Cheltuieli financiare privind amortizările, provizioanele și ajustările pentru pierdere de valoare
+6861	A	Cheltuieli privind actualizarea provizioanelor
+6863	A	Cheltuieli financiare privind ajustările pentru pierderea de valoare a imobilizărilor financiare
+6864	A	Cheltuieli financiare privind ajustările pentru pierderea de valoare a activelor circulante
+6865	A	Cheltuieli financiare privind amortizarea diferențelor aferente titlurilor de stat
+6868	A	Cheltuieli financiare privind amortizarea primelor de rambursare a obligațiunilor și a altor datorii
+691	A	Cheltuieli cu impozitul pe profit
+694	A	Cheltuieli cu impozitul pe profit, respectiv impozitul pe profit la nivelul impozitului minim pe cifra de afaceri, rezultat din decontările în cadrul grupului fiscal în domeniul impozitului pe profit
+695	A	Cheltuieli cu impozitul specific unor activități
+697	A	Cheltuieli cu impozitul pe profit la nivelul impozitului minim pe cifra de afaceri
+698	A	Cheltuieli cu impozitul pe venit și cu alte impozite care nu apar în elementele de mai sus
+701	P	Venituri din vânzarea produselor finite, produselor agricole și a activelor biologice de natura stocurilor
+7015	P	Venituri din vânzarea produselor finite
+7017	P	Venituri din vânzarea produselor agricole
+7018	P	Venituri din vânzarea activelor biologice de natura stocurilor
+702	P	Venituri din vânzarea semifabricatelor
+703	P	Venituri din vânzarea produselor reziduale
+704	P	Venituri din servicii prestate
+705	P	Venituri din studii și cercetări
+706	P	Venituri din redevențe, locații de gestiune și chirii
+707	P	Venituri din vânzarea mărfurilor
+708	P	Venituri din activități diverse
+709	A	Reduceri comerciale acordate
+711	B	Venituri aferente costurilor stocurilor de produse
+712	P	Venituri aferente costurilor serviciilor în curs de execuție
+721	P	Venituri din producția de imobilizări necorporale
+722	P	Venituri din producția de imobilizări corporale
+725	P	Venituri din producția de investiții imobiliare
+741	P	Venituri din subvenții de exploatare
+7411	P	Venituri din subvenții de exploatare aferente cifrei de afaceri
+7412	P	Venituri din subvenții de exploatare pentru materii prime și materiale
+7413	P	Venituri din subvenții de exploatare pentru alte cheltuieli externe
+7414	P	Venituri din subvenții de exploatare pentru plata personalului
+7415	P	Venituri din subvenții de exploatare pentru asigurări și protecție socială
+7416	P	Venituri din subvenții de exploatare pentru alte cheltuieli de exploatare
+7417	P	Venituri din subvenții de exploatare în caz de calamități și alte evenimente similare
+7418	P	Venituri din subvenții de exploatare pentru dobânda datorată
+7419	P	Venituri din subvenții de exploatare aferente altor venituri
+751	P	Venituri din operațiuni de fiducie
+7511	P	Venituri ocazionate de constituirea fiduciei
+7512	P	Venituri din derularea operațiunilor de fiducie
+7513	P	Venituri din lichidarea operațiunilor de fiducie
+754	P	Venituri din creanțe reactivate și debitori diverși
+755	P	Venituri din reevaluarea imobilizărilor corporale
+758	P	Alte venituri din exploatare
+7581	P	Venituri din despăgubiri, amenzi și penalități
+7582	P	Venituri din donații primite
+7583	P	Venituri din vânzarea activelor și alte operațiuni de capital
+7584	P	Venituri din subvenții pentru investiții
+7586	P	Venituri reprezentând transferuri cuvenite în baza unor acte normative speciale
+7588	P	Alte venituri din exploatare
+761	P	Venituri din imobilizări financiare
+7611	P	Venituri din acțiuni deținute la entitățile afiliate
+7612	P	Venituri din acțiuni deținute la entități asociate
+7613	P	Venituri din acțiuni deținute la entități controlate în comun
+7615	P	Venituri din alte imobilizări financiare
+762	P	Venituri din investiții financiare pe termen scurt
+764	P	Venituri din investiții financiare cedate
+7641	P	Venituri din imobilizări financiare cedate
+7642	P	Câștiguri din investiții pe termen scurt cedate
+765	P	Venituri din diferențe de curs valutar
+7651	P	Diferențe favorabile de curs valutar legate de elementele monetare exprimate în valută
+7652	P	Diferențe favorabile de curs valutar din evaluarea elementelor monetare care fac parte din investiția netă într-o entitate străină
+766	P	Venituri din dobânzi
+767	P	Venituri din sconturi obținute
+768	P	Alte venituri financiare
+781	P	Venituri din provizioane și ajustări pentru depreciere privind activitatea de exploatare
+7812	P	Venituri din provizioane
+7813	P	Venituri din ajustări pentru deprecierea imobilizărilor
+7814	P	Venituri din ajustări pentru deprecierea activelor circulante
+7815	P	Venituri din fondul comercial negativ
+7818	P	Venituri din ajustări pentru deprecierea creanțelor reprezentând avansuri acordate furnizorilor
+786	P	Venituri financiare din amortizări și ajustări pentru pierdere de valoare
+7863	P	Venituri financiare din ajustări pentru pierderea de valoare a imobilizărilor financiare
+7864	P	Venituri financiare din ajustări pentru pierderea de valoare a activelor circulante
+7865	P	Venituri financiare din amortizarea diferențelor aferente titlurilor de stat
+794	P	Venituri din impozitul pe profit, respectiv impozitul pe profit la nivelul impozitului minim pe cifra de afaceri, rezultat din decontările în cadrul grupului fiscal în domeniul impozitului pe profit
+801	B	Angajamente acordate
+8011	B	Giruri și garanții acordate
+8018	B	Alte angajamente acordate
+802	B	Angajamente primite
+8021	B	Giruri și garanții primite
+8028	B	Alte angajamente primite
+803	B	Alte conturi în afara bilanțului
+8031	B	Imobilizări corporale primite cu chirie sau în baza altor contracte similare
+8032	B	Valori materiale primite spre prelucrare sau reparare
+8033	B	Valori materiale primite în păstrare sau custodie
+8034	B	Debitori scoși din activ, urmăriți în continuare
+8035	B	Stocuri de natura obiectelor de inventar date în folosință
+8036	B	Redevențe, locații de gestiune, chirii și alte datorii asimilate
+8037	B	Efecte scontate neajunse la scadență
+8038	B	Bunuri primite în administrare, concesiune, cu chirie și alte bunuri similare
+8039	B	Alte valori în afara bilanțului
+804	B	Certificate verzi
+805	B	Dobânzi aferente contractelor de leasing și altor contracte asimilate, neajunse la scadență
+8051	B	Dobânzi de plătit
+8052	B	Dobânzi de încasat
+806	B	Certificate de emisii de gaze cu efect de seră
+807	B	Active contingente
+808	B	Datorii contingente
+809	B	Creanțe preluate prin cesionare
+891	A	Bilanț de deschidere
+892	A	Bilanț de închidere
+901	B	Decontări interne privind cheltuielile
+902	B	Decontări interne privind producția obținută
+903	A	Decontări interne privind diferențele de preț
+921	A	Cheltuielile activității de bază
+922	A	Cheltuielile activităților auxiliare
+923	A	Cheltuieli indirecte de producție
+924	A	Cheltuieli generale de administrație
+925	A	Cheltuieli de desfacere
+931	A	Costul producției obținute
+933	A	Costul producției în curs de execuție
+999	B	Corespondent pentru conturile din afara bilanțului

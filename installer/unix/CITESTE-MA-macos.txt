@@ -1,0 +1,76 @@
+LibreConta @VERSIUNE@ pentru macOS
+(English below)
+
+STARE
+Previzualizare. Niciun contabil nu a verificat programul și nu a rulat cu
+datele unei firme reale. Versiunea de macOS este construită pe Linux și nimeni
+nu a încercat-o încă pe un Mac adevărat. Dacă o încercați, scrieți-ne cum a
+mers: https://gitlab.com/LibreConta/libreconta/-/issues
+
+PORNIRE
+Același fișier este pentru Mac cu procesor Apple și cu procesor Intel, cu
+macOS 11 sau mai nou. Programul nu este semnat la Apple, așa că macOS nu îl
+lasă să pornească după ce l-ați descărcat. Într-un Terminal, în acest dosar,
+îi dați voie o singură dată:
+
+    xattr -d com.apple.quarantine libreconta-server
+
+„No such xattr” înseamnă că nu era oprit. Apoi, de fiecare dată:
+
+    ./libreconta-server --open --data ~/LibreConta
+
+Se deschide browserul. Dacă nu se deschide, copiați în el adresa scrisă în
+Terminal. La prima pornire alegeți parola utilizatorului ADMIN. Lăsați
+fereastra Terminal deschisă cât lucrați; Ctrl+C oprește programul. Cu
+--window în loc de --open, ecranele au fereastra lor, dacă aveți Chrome sau
+Edge. Celelalte opțiuni: ./libreconta-server --help
+Pe macOS programul nu știe să pornească singur odată cu calculatorul.
+
+DATELE
+Stau în dosarul scris după --data, aici LibreConta din dosarul personal. Fără
+--data, programul face un dosar „data” acolo unde îl porniți. Versiunea nouă
+a programului folosește același dosar.
+
+LICENȚĂ
+AGPL-3.0-or-later (LICENSE). Sursa și versiunile noi:
+https://gitlab.com/LibreConta/libreconta
+Bibliotecile și licențele lor sunt în LICENTE-BIBLIOTECI.txt.
+
+------------------------------------------------------------------------------
+
+LibreConta @VERSIUNE@ for macOS
+
+STATE
+A preview. No accountant has checked the program, and it has not run with the
+data of a real company. The version for macOS is built on Linux, and nobody has
+tried it on a real Mac yet. If you try it, tell us how it went:
+https://gitlab.com/LibreConta/libreconta/-/issues
+The screens are in Romanian.
+
+START
+The same file is for a Mac with an Apple processor and with an Intel one, with
+macOS 11 or later. The program is not signed with Apple, so macOS does not let
+it start after a download. In a Terminal, in this folder, allow it once:
+
+    xattr -d com.apple.quarantine libreconta-server
+
+"No such xattr" means that it was not stopped. Then, each time:
+
+    ./libreconta-server --open --data ~/LibreConta
+
+The browser opens. If it does not, copy the address from the Terminal into it.
+At the first start you choose the password of the user ADMIN. Leave the
+Terminal window open while you work; Ctrl+C stops the program. With --window
+in place of --open the screens have a window of their own, if you have Chrome
+or Edge. The other options: ./libreconta-server --help
+On macOS the program cannot start by itself with the computer.
+
+THE DATA
+They are in the folder after --data, here LibreConta in your home folder.
+Without --data the program makes a folder "data" where you start it. A new
+version of the program uses the same folder.
+
+LICENCE
+AGPL-3.0-or-later (LICENSE). The source and new versions:
+https://gitlab.com/LibreConta/libreconta
+The libraries and their licences are in LICENTE-BIBLIOTECI.txt.

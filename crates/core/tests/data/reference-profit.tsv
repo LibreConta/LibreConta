@@ -1,0 +1,20 @@
+# Profit tax of the first quarter of 2026. Produced by the reference program. Do not change.
+# turnover: account, amount, not deductible (typed; the program knows 6582 and protocol by itself)
+turnover	6022	221	110.50
+turnover	6028	100	0
+turnover	607	1315	0
+turnover	609	-50	0
+turnover	628	550	0
+turnover	6651	8	0
+turnover	601	60	0
+turnover	6582	1000	-
+turnover	6231	500	-
+turnover	707	2335.50	0
+turnover	7651	3	0
+turnover	767	10	0
+turnover	704	10000	0
+turnover	711	60	0
+# result: loss typed, reserve typed, protocol limit, gross profit, taxable profit, tax, sponsorship taken off, to book
+result	0	0	184.09	10130.91	10130.91	1620.95	92.52	1528.00
+result	3000	0	184.09	10130.91	7130.91	1140.95	92.52	1048.00
+result	3000	500	184.09	10130.91	6630.91	1060.95	92.52	968.00

@@ -1,0 +1,14 @@
+# `Rețineri` in the reference program, seen on 27.12.2026: February 2026, salary 4 050 lei with 253
+# of overtime (10 hours at 100%), retention POPRIRE of 10% of `Salariu bază` (405 lei) for
+# the month, account 427. The line has no tax-free amount: `Actualizare date` had taken it
+# away, because 4 303 is over the ceiling. Whole lei.
+# total_before: the reference program did not put the total back to 4 303 when `Reținut din` was changed
+# after `Total salariu`, so the last rows were seen on a total that was already lowered
+# (the test makes it with a first retention from the total salary). `-` was not noted.
+# `Nu se reține` showed no retention and no other change.
+# source	total_before	total	cas	cass	net_income	deduction	base	tax	salary_net	retained	rest
+taxable	4303	4303	1076	430	2797	689	1703	170	2627	405	2222
+worked	4303	3898	975	390	2533	810	1723	172	2361	0	2361
+gross	4303	3898	975	390	2533	810	1723	172	2361	0	2361
+net	3898	3898	-	-	-	-	-	-	-	405	1956
+base_only	3898	3898	-	-	-	-	1318	132	2401	0	2401

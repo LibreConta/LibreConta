@@ -1,0 +1,13 @@
+# CAS individuală `Deosebită`, the reference program, seen on 28.12.2026: the February 2026 payroll
+# of the recorded medical leave (POPESCU 4 050 lei with 5 days of leave, IONESCU 2 025 lei for
+# 4 hours a day), with POPESCU in hard conditions. Head: `CAS angajator` 127, which is 4% of
+# his CAS base of 3 184 (3 484 less the 300 free of tax). The note, in the order of the reference program:
+# debit	credit	amount
+641	421	5509.00
+421	444	177.00
+421	4315	1302.00
+421	4316	521.00
+6458	4315	432.00
+6458	4316	172.00
+6461	436	117.00
+6451	4311	127.00

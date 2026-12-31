@@ -1,0 +1,26 @@
+[
+ {
+  "file": "crates/server/src/api/v1.rs",
+  "find": "                .extend(closed.filter(|code| !Self::open_to(key, code)));",
+  "replace": "                .extend(closed.filter(|_| false));",
+  "why": "a key reads another company through a takeover"
+ },
+ {
+  "file": "crates/server/src/api/v1.rs",
+  "find": "key.until.is_some_and(|last| last < today)",
+  "replace": "key.until.is_some_and(|last| last > today && last < today)",
+  "why": "a key works after its last day"
+ },
+ {
+  "file": "crates/server/src/api/v1.rs",
+  "find": "key.companies.is_empty() || key.companies.iter().any(|c| c == company)",
+  "replace": "key.companies.is_empty() || !company.is_empty()",
+  "why": "a key opens every company"
+ },
+ {
+  "file": "crates/server/src/api/v1.rs",
+  "find": "    account.rights = both(account.rights, key.rights);\n",
+  "replace": "",
+  "why": "a key has all rights of its user"
+ }
+]

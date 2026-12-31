@@ -1,0 +1,9 @@
+ca-certificates
+gcc
+gcc-mingw-w64-x86-64-win32
+imagemagick
+libc6-dev
+librsvg2-bin
+nsis
+python3
+zip

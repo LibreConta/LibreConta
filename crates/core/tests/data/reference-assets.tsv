@@ -1,0 +1,24 @@
+# Operations with a fixed asset. Produced by the reference program. Do not change.
+# LAPTOP, class 2.2.9., 6000.00 from 10.01.2026, 24 months, linear, accounts 2132, 2813 and 6811.
+# Depreciation of February and March is booked (500.00). Each operation starts from this state.
+# operation: number, kind, date, document, typed value
+# entry: number, debit, credit, amount, explanation
+operation	1	Casare	2026-04-05	PV1	0
+entry	1	2813	2132	750.00	Casare imob. LAPTOP
+entry	1	6583	2132	5250.00	Casare imob. LAPTOP
+operation	2	Vanzare	2026-04-05	FV1	7000
+entry	2	2813	2132	750.00	Vanzare imob. LAPTOP
+entry	2	6583	2132	5250.00	Vanzare imob. LAPTOP
+operation	3	Reevaluare brut	2026-03-31	RV1	8000
+entry	3	2132	105	2000.00	Reevaluare imob. LAPTOP
+entry	3	105	2813	166.67	Reevaluare amort. imob. LAPTOP
+operation	4	Reevaluare net	2026-03-31	RV2	8000
+entry	4	2813	2132	500.00	Reevaluare imob. LAPTOP
+entry	4	2132	105	2500.00	Reevaluare amort. imob. LAPTOP
+# A decrease: the reference program books 6813 where LibreConta books 655 on purpose (OMFP 1802/2014).
+operation	5	Reevaluare net	2026-03-31	RV3	3000
+entry	5	2813	2132	500.00	Reevaluare imob. LAPTOP
+entry	5	6813	2132	2500.00	Nedeductibil reevaluare LAPTOP
+# plan: MASINA, 12000.00 from 10.02.2026, 60 months, accelerated: first month, number of months, amount of each
+plan	2026-03	12	500.00
+plan	2027-03	48	125.00

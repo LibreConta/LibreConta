@@ -1,0 +1,18 @@
+# Foreign currency in March 2026, company 0001. Produced by the reference program. Do not change.
+# Supplier 00002 LIEFERANT GMBH, DE123456789, country DE, no payment term.
+# EU1, 12.03.2026, EUR, rate 5.0000, type T (set by the program), one free line MARFA UE, BUC, 10 x 10.0000 EUR, 21%, account 371.
+# Payment OPV1, 16.03.2026, 5124, 60.00 EUR at 5.1000. Revaluation of 31.03.2026 at 5.0500.
+# line: document, value in EUR, unit price in lei, value in lei, VAT, total
+line	EU1	100.00	50.0000	500.00	105.00	605.00
+# entry: document, date, debit, credit, amount, currency, rate, amount in currency, explanation, type (- means empty or not read)
+entry	EU1	2026-03-12	371	401.00002	500.00	EUR	5.0000	100.00	Intrare LIEFERANT GMBH	Intrări
+entry	EU1	2026-03-12	4426	4427	105.00	-	-	-	TVA 21 LIEFERANT GMBH	Intrări
+entry	OPV1	2026-03-16	401.00002	5124	300.00	EUR	5.0000	60.00	Achit. LIEFERANT GMBH nr.: EU1	Banca - valută
+entry	OPV1	2026-03-16	6651	5124	6.00	-	-	-	Dif. curs LIEFERANT GMBH	Banca - valută
+entry	-	2026-03-31	6651	401.00002	2.00	-	-	-	Reevaluare EUR - LIEFERANT GMBH	-
+entry	-	2026-03-31	5124	7651	3.00	-	-	-	Reevaluare EUR - <name of account 5124>	-
+# unpaid: document, before and after the payment, in EUR
+unpaid	EU1	100.00	40.00
+# revaluation: account, currency, balance in currency, balance in lei, recomputed, difference
+revaluation	401.00002	EUR	40.00	200.00	202.00	2.00
+revaluation	5124	EUR	-60.00	-306.00	-303.00	-3.00

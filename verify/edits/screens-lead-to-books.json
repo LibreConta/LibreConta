@@ -1,0 +1,8 @@
+[
+ {
+  "file": "crates/server/ui/ui.js",
+  "find": "  return (grouped ? compact.replaceAll(\".\", \"\") : compact).replace(\",\", \".\") || \"0\";",
+  "replace": "  return compact.replace(\",\", \".\") || \"0\";",
+  "why": "an amount typed as 1.000 is read as one"
+ }
+]

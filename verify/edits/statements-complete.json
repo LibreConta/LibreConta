@@ -1,0 +1,14 @@
+[
+ {
+  "file": "crates/core/data/statements/2025-f30-micro.tsv",
+  "find": "r199 + r200 + r201",
+  "replace": "r199 + r201",
+  "why": "a total of form 30 that misses a row"
+ },
+ {
+  "file": "crates/core/src/statements/rules.rs",
+  "find": "(FormCode::F40, 1) => 4,",
+  "replace": "(FormCode::F40, 1) => 3,",
+  "why": "the final balance of depreciation read from the wrong column"
+ }
+]

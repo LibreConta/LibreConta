@@ -1,0 +1,18 @@
+# Payroll of February 2026, company 0002, as in reference-payroll-part-time.tsv, plus a sick leave of employee 000001:
+# 16.02.2026 to 20.02.2026 (5 working days), code 01, paid by the employer (FS), first day not paid, 55%,
+# base typed by hand: 120 days, 24,300 lei. Produced by the reference program. Do not change. Whole lei.
+# leave: working days, base days, base income, daily average, percent, daily benefit (exact 111.375), benefit of the month
+leave	5	120	24300	202.50	55.00	111.375	446
+# pay: employee, hours worked, pay for the hours, sick pay of the employer, gross, cas, cass, net income, deduction, taxable base, tax, net pay
+pay	000001	120	3038	446	3484	796	318	2370	810	1260	126	2244
+pay	000002	80	2025	0	2025	506	203	1316	810	506	51	1265
+# total: gross, cas, cass, tax, cam, cas difference, cass difference
+total	5509	1302	521	177	117	432	172
+# entry: date, document, debit, credit, amount, explanation
+entry	2026-02-28	1	641	421	5509.00	Cheltuieli cu salariile
+entry	2026-02-28	1	421	444	177.00	Impozit - salarii
+entry	2026-02-28	1	421	4315	1302.00	CAS individuală - salariați
+entry	2026-02-28	1	421	4316	521.00	CASS individuală - salariați
+entry	2026-02-28	1	6458	4315	432.00	Diferență CAS
+entry	2026-02-28	1	6458	4316	172.00	Diferență CASS
+entry	2026-02-28	1	6461	436	117.00	CAM

@@ -1,0 +1,10 @@
+# made by 100x verify mutate
+# command: verify/check.sh server start::
+# defect: crates/server/src/start.rs:114 edit: books that are there already under the new name are lost
+# exit: 1
+# digest: c3c084b60bfd5ac0
+FAIL  old-books-move. a planted defect made the check fail at crates/server/src/start.rs:114: edit: books that are there already under the new name are lost (exit 1)
+thread 'start::tests::the_books_of_the_old_name_move_over_whole_and_only_once' (1460940) panicked at crates/server/src/start.rs:298:9:
+test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 155 filtered out; finished in 0.09s
+error: test failed, to rerun pass `-p libreconta-server --lib`
+FAIL server start::

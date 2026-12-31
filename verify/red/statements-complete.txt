@@ -1,0 +1,10 @@
+# made by 100x verify mutate
+# command: verify/check.sh statement_xml every_account
+# defect: crates/core/data/statements/2025-f30-micro.tsv:239 edit: a total of form 30 that misses a row
+# exit: 1
+# digest: bd6be1f646e97d90
+FAIL  statements-complete. a planted defect made the check fail at crates/core/data/statements/2025-f30-micro.tsv:239: edit: a total of form 30 that misses a row (exit 1)
+thread 'every_account_of_the_chart_reaches_the_forms' (1497237) panicked at crates/core/tests/statement_xml.rs:254:13:
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.87s
+error: test failed, to rerun pass `-p libreconta-core --test statement_xml`
+FAIL statement_xml every_account

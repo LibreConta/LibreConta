@@ -1,0 +1,14 @@
+# made by 100x verify mutate
+# command: verify/check.sh recorded
+# defect: crates/core/src/fx_treasury.rs:287 edit: a loss of exchange is booked as a gain
+# exit: 123
+# digest: bd60f1adab701f26
+FAIL  recorded-in-reference. a planted defect made the check fail at crates/core/src/fx_treasury.rs:287: edit: a loss of exchange is booked as a gain (exit 123)
+an_import_and_a_sale_in_currency_are_booked_as_in_the_reference --- FAILED
+thread 'an_import_and_a_sale_in_currency_are_booked_as_in_the_reference' (2022988) panicked at crates/core/tests/abroad_replica.rs:136:5:
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.50s
+the_currency_cycle_gives_the_recorded_figures --- FAILED
+thread 'the_currency_cycle_gives_the_recorded_figures' (2022837) panicked at crates/core/tests/currency_replica.rs:133:9:
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.46s
+68 passed, 2 failed in 26 programs
+FAIL recorded

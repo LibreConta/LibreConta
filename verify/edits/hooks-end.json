@@ -1,0 +1,20 @@
+[
+ {
+  "file": "crates/server/src/hooks.rs",
+  "find": "        faults = faults.and(told);",
+  "replace": "        told?;\n        faults = faults.and(Ok(()));",
+  "why": "damaged books of one company stop the messages of all"
+ },
+ {
+  "file": "crates/core/src/automation.rs",
+  "find": "                     OR d.next > strftime('%Y-%m-%dT%H:%M:%SZ', 'now', ?2))",
+  "replace": "                     OR ?2 IS NULL)",
+  "why": "a message whose time was written with a wrong clock waits for years"
+ },
+ {
+  "file": "crates/core/src/automation.rs",
+  "find": "            (false, None) => \"failed\",",
+  "replace": "            (false, None) => \"waiting\",",
+  "why": "a message is never marked as failed"
+ }
+]

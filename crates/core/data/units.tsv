@@ -1,0 +1,59 @@
+# Units of the program, their UN/ECE Recommendation 20/21 codes, as CIUS-RO (BR-CL-23) and SAF-T need
+# them, and their names. One without a name is another way to write a unit of the list; one with "-"
+# has no code in the lists of ANAF.
+# Sources: the code list of the CIUS-RO 1.0.9 Schematron, mfinante.gov.ro, 27 Dec 2026, and the sheet
+# "Unitati_masura" of the SAF-T definitions of 16 Feb 2026, anaf.ro.
+BUC	H87	bucată
+KG	KGM	kilogram
+KM	KMT	kilometru
+KWH	KWH	kilowatt oră
+LITRI	LTR	litru
+L	LTR	
+LUNI	MON	lună
+LUNA	MON	
+M	MTR	metru
+MC	MTQ	metru cub
+MP	MTK	metru pătrat
+MS	-	metru ster
+ORE	HUR	oră
+ORA	HUR	
+SET	SET	set
+T	TNE	tonă
+TONE	TNE	tonă
+TONA	TNE	
+TN	TNE	tonă
+G	GRM	
+GRAME	GRM	gram
+ML	MLT	mililitru
+MM	MMT	milimetru
+CM	CMT	centimetru
+CMP	CMK	centimetru pătrat
+MIIMC	R9	mii de metri cubi
+MWH	MWH	megawatt oră
+ZI	DAY	
+ZILE	DAY	zi
+AN	ANN	
+ANI	ANN	an
+MIN	MIN	minut
+TRIM	QAN	trimestru
+PERECHE	PR	
+PER	PR	pereche
+CUTIE	XBX	
+CUTII	XBX	cutie
+PAC	XPK	pachet
+PACHET	XPK	
+PUNGI	XBG	pungă
+SAC	XSA	sac
+SACI	XSA	sac
+LADA	XCR	ladă
+PALET	XPX	palet
+ROLA	XRO	rolă
+TAMB	XDR	tambur
+FOAIE	XST	foaie
+DOZE	XCX	doză
+DT	DTN	decitonă
+SERV	E48	serviciu
+PROC	P1	procent
+1000B	MIL	mia de bucăți
+UNIT	C62	unitate
+HA	-	hectar

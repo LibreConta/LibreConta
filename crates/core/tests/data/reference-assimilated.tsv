@@ -1,0 +1,13 @@
+# Persons on the payroll without an employment contract, and an association with a company: February 2026,
+# 160 hours, first a part-time employee of 2 025 lei. Produced by the reference program. Do not change.
+# pay: contract	gross	cas	cass	deduction	tax	net	cam
+pay	assimilated	5000	1250	500	0	325	2925	113
+pay	administrator	5000	1250	500	0	325	2925	113
+pay	collaborator	5000	1250	500	0	325	2925	0
+# entry: debit	credit	amount	explanation, of the 5 000 lei
+entry	621	401	5000	Ch. - alte categorii asimilate salariilor
+entry	401	444	325	Impozit - alte categorii asim. salariilor
+entry	401	4315	1250	CAS individuala - alte categorii asim. salariilor
+entry	401	4316	500	CASS individuala - alte categorii asim. salariilor
+# cam: the entry that only a contract with CAM has
+cam	6462	436	113	CAM - alte categorii

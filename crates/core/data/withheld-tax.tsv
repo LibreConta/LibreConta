@@ -1,0 +1,20 @@
+# Impozitul reținut unui furnizor persoană fizică, după „Tip impozit”. Codul fiscal citit la 28.12.2026
+# (static.anaf.ro, text actualizat cu L204/2026):
+#   waste_metal: art. 114 (2) m^2) și 115 (1) a). waste: neimpozabil, art. 62 f).
+#   lease: art. 84 (7) și (8), se declară în D112 (art. 132 (2)). prize: art. 110 (1) și (4) a).
+#   dividend: art. 97 (7), cota după dată în dividend-tax.tsv. rent: art. 84^1 (3) și (5).
+#   tips: OUG 28/1999 art. 2^3 (10), cu art. 115. other10, other16: art. 115 (1) a) și b).
+# Fondul pentru mediu: OUG 196/2005 art. 9 (1) a), citit la 29.12.2026 (consolidat la 26.12.2026): 2% din veniturile din
+# vânzarea deșeurilor, persoană fizică sau juridică, reținute de operatorii care colectează sau valorifică deșeuri.
+# Analiticele sunt cele din SAGA C 3.0.607.
+# Coloane: tip, din luna, cota %, cheltuieli forfetare %, neimpozabil lei, cont, venit D205, obligație D100,
+#   fond mediu %, denumire. Un tip poate avea mai multe rânduri, câte unul la fiecare schimbare.
+waste_metal	2025-01	10	0	0	446.PF	16	690	2	din predarea deșeurilor de metal
+waste	2025-01	0	0	0				2	din predarea deșeurilor
+lease	2025-01	10	20	0	446.ARENDA			0	din arendă
+prize	2025-01	10	0	600	446.PREMII	12	608	0	din premii
+dividend	2025-01		0	0	446.DIV	08	604	0	din dividende
+tips	2025-01	10	0	0	446.BCS	28	690	0	din bacșiș
+rent	2025-01	10	20	0	446.CHIRII	29	628	0	din chirii
+other10	2025-01	10	0	0	446.CV	16	690	0	din alte surse
+other16	2025-01	16	0	0	446.AS	16	690	0	din alte surse

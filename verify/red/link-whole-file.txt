@@ -1,0 +1,11 @@
+# made by 100x verify mutate
+# command: verify/check.sh saga_link_cut whole_file
+# defect: crates/core/src/saga/link.rs:1603 edit: the database is replaced although its archive could not be made
+# exit: 1
+# digest: 80f71c52ea0967d9
+FAIL  link-whole-file. a planted defect made the check fail at crates/core/src/saga/link.rs:1603: edit: the database is replaced although its archive could not be made (exit 1)
+thread 'whole_file::the_database_of_before_is_kept_once_a_day_and_first' (2131781) panicked at crates/core/tests/saga_link_cut.rs:724:28:
+called `Result::unwrap_err()` on an `Ok` value: SagaSync { to_saga: [Moved { what: "Articolul contabil N1 din 20.03.2026, ALTE CHELT. CU SERVICIILE EXECUTATE DE TERTI", how: "nou" }], to_saga_count: 1, from_saga: [], from_saga_count: 0, conflicts: [], blocked: [], only_here: [], notes: [], done: tru
+test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 14 filtered out; finished in 95.39s
+error: test failed, to rerun pass `-p libreconta-core --test saga_link_cut`
+FAIL saga_link_cut whole_file

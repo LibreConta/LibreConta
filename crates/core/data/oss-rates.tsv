@@ -1,0 +1,32 @@
+# Standard VAT rates of the member states, from the structure of D398 v1.0.10 of ANAF (04.09.2024).
+# https://static.anaf.ro/static/10/Anaf/Declaratii_R/AplicatiiDec/d398_v1.0.10_structuraXML_04092024.pdf
+# Columns: state, first year, first month, rate. A higher rate in a sale is a standard one too.
+AT	2021	1	20
+BE	2021	1	21
+BG	2021	1	20
+CY	2021	1	19
+CZ	2021	1	21
+DE	2021	1	19
+DK	2021	1	25
+EE	2021	1	20
+EL	2021	1	24
+ES	2021	1	21
+FI	2021	1	24
+FI	2024	9	25.5
+FR	2021	1	20
+HR	2021	1	25
+HU	2021	1	27
+IE	2021	1	23
+IT	2021	1	22
+LT	2021	1	21
+LU	2021	1	17
+LV	2021	1	21
+MT	2021	1	18
+NL	2021	1	21
+PL	2021	1	23
+PT	2021	1	23
+RO	2021	1	19
+SE	2021	1	25
+SI	2021	1	22
+SK	2021	1	20
+XI	2021	1	20

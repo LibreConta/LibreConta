@@ -1,0 +1,112 @@
+# Nomenclatorul obligațiilor din declarația 100 / 710, cum îl publică ANAF:
+#   static.anaf.ro, Declaratii_R/AplicatiiDec/structura_D100-D710_0126_140926.pdf (14.09.2026, OPANAF 57/2026,
+#   488/2026, 602/2026 și 1075/2026), citit la 28.12.2026. Fiecare rând a trecut de validatorul D100 din 14.09.2026.
+# Au rămas afară: cele care nu se mai declară (107, 130, 161), pozițiile fără denumire, 626 (numai pentru
+#   un singur plătitor), 131, 132 și 718 (validatorul nu le acceptă nicio scadență).
+# <cod> <poziția din ordin> <cod bugetar> <din luna> <până în luna> <luni> <scadența> <model> <denumire>
+#   luni: all, quarter (sfârșit de trimestru), december, first (ianuarie - martie), may, eleven (fără decembrie,
+#     pentru care validatorul cere luna 13)
+#   scadența: vezi `Kind::dues` din d100.rs; model: vezi `Model` din d100.rs
+102	1	5503			quarter	advance	1	Plăți anticipate în contul impozitului pe profit anual, instituții de credit
+103	2	5503			quarter	advance	1	Impozit pe profit / plăți anticipate, persoane juridice române
+105	3	5503			quarter	advance	1	Impozit pe profit / plăți anticipate, persoane juridice străine
+150	4	5503			all	next	1	Impozit pe dividende distribuite persoanelor juridice
+121	5	5503			quarter	next	9	Impozit pe veniturile microîntreprinderilor
+604	6	5503			all	next	1	Impozit pe veniturile din dividende distribuite persoanelor fizice
+605	7	5503			all	next	1	Impozit pe veniturile din dobânzi
+606	8	5503			all	next	1	Impozit pe veniturile din lichidarea unei persoane juridice
+608	9	5503			all	next	1	Impozit pe veniturile din premii
+621	10	5503			all	next	1	Impozit pe veniturile din jocuri de noroc
+620	11	20A031800			all	next	1	Impozit pe veniturile din transferul proprietăților imobiliare din patrimoniul personal
+690	12	5503			all	next	1	Impozit pe veniturile din alte surse
+631	13	5503			all	next	1	Impozit pe dividendele obținute din România de nerezidenți
+632	14	5503			all	next	1	Impozit pe dobânzile obținute din România de nerezidenți
+633	15	5503			all	next	1	Impozit pe redevențele obținute din România de nerezidenți
+634	16	5503			all	next	1	Impozit pe comisioanele obținute din România de nerezidenți
+635	17	5503			all	next	1	Impozit pe veniturile nerezidenților din activități sportive și de divertisment
+640	18	5503			all	next	1	Impozit pe remunerațiile nerezidenților ca administratori, fondatori sau membri ai consiliului de administrație
+636	19	5503			all	next	1	Impozit pe veniturile din servicii prestate de nerezidenți
+637	20	5503			all	next	1	Impozit pe premiile persoanelor fizice nerezidente la concursuri organizate în România
+639	22	5503			all	next	1	Impozit pe veniturile nerezidenților din lichidarea unei persoane juridice române
+641	23	5503			all	next	1	Impozit pe veniturile din transferul masei patrimoniale fiduciare către beneficiarul nerezident
+810	24	5503			all	next	1	Vărsăminte de la persoane juridice pentru persoanele cu handicap neîncadrate
+750	25	20A160400			all	mining	1	Taxa pe activitatea de prospecțiune, explorare și exploatare a resurselor minerale
+755	26	20A300501			quarter	next	1	Redevențe miniere
+756	27	20A300502			quarter	next	1	Redevențe petroliere
+780	28	5503			all	july	1	Vărsăminte din profitul net al regiilor autonome
+781	29	20A300804			all	july	1	Dividende de virat la bugetul de stat de autoritățile publice centrale
+211	30	20A140205			all	excise	5	Accize pentru bere
+216	31	20A140208			all	excise	5	Accize pentru vinuri liniștite
+212	32	20A140203			all	excise	5	Accize pentru vinuri spumoase
+217	33	20A140207			all	excise	5	Accize pentru băuturi fermentate liniștite, altele decât bere și vinuri
+213	34	20A140204			all	excise	5	Accize pentru băuturi fermentate spumoase, altele decât bere și vinuri
+214	35	20A140202			all	excise	5	Accize pentru produse intermediare
+215	36	20A140201			all	excise	5	Accize pentru alcool etilic
+221	37	20A140301			all	excise	5	Accize pentru țigarete
+222	38	20A140302			all	excise	5	Accize pentru țigări și țigări de foi
+224	39	20A140303			all	excise	5	Accize pentru tutun de fumat fin tăiat, destinat rulării în țigarete
+225	40	20A140304			all	excise	5	Accize pentru alte tutunuri de fumat
+231	41	20A140101			all	excise	5	Accize pentru benzină cu plumb
+232	42	20A140102			all	excise	5	Accize pentru benzină fără plumb
+233	43	20A140103			all	excise	5	Accize pentru motorină
+238	44	20A140108			all	excise	5	Accize pentru kerosen
+235	45	20A140105			all	excise	5	Accize pentru gaz petrolier lichefiat
+236	46	20A140106			all	excise	5	Accize pentru gaz natural
+234	47	20A140104			all	excise	5	Accize pentru păcură
+237	48	20A140107			all	excise	5	Accize pentru cărbune și cocs
+270	49	20A140600			all	excise	5	Accize pentru energie electrică
+226	50	20A140306			all	excise	5	Accize pentru produse care conțin tutun, destinate inhalării fără ardere
+227	51	20A140307			all	excise	5	Accize pentru lichide cu sau fără nicotină, destinate inhalării fără ardere
+450	57	26A120900			quarter	second	7	Contribuție trimestrială pentru medicamentele suportate din FNUASS și din bugetul Ministerului Sănătății
+455	58	26A121400			quarter	volume	7	Contribuție trimestrială pentru contractele cost-volum și cost-volum-rezultat
+456	59	26A121500			quarter	second	7	Contribuție pentru volumele de medicamente consumate peste cele din contracte
+758	60	20A300505			quarter	next	1	Redevențe din concesiunea, arenda și exploatarea terenurilor agricole
+713	61	20A121300			all	next	1	Impozit pe monopolul natural din sectorul energiei electrice și al gazului natural
+712	62	20A121200			all	next	1	Impozit pe veniturile din exploatarea resurselor naturale, altele decât gazele naturale
+711	63	20A121100			all	next	1	Impozit asupra veniturilor suplimentare din dereglementarea prețurilor gazelor naturale
+504	65	20A160103			all	next	6	Taxa anuală de autorizare a jocurilor de noroc, regularizată în funcție de realizări
+536	66	20A160107			all	free	1	Taxa pentru licența de organizare a jocurilor de noroc
+534	67	20A160108			all	free	1	Taxa autorizației de exploatare a jocurilor de noroc cu plată lunară
+535	68	20A160104			all	next	1	Taxa de acces pentru jocurile de noroc
+825	69	20A215000			all	next	1	Contribuție individuală la bugetul de stat (pensii militare)
+539	70	20A160110			all	vice	1	Taxa de viciu
+538	71	20A160109			all	free	1	Taxa pentru videoloterie
+128	74	5507			all	next	1	Impozit asupra veniturilor suplimentare ale titularilor de acorduri petroliere
+754	75	20A332600			eleven	march31	1	Compensații aferente dreptului de trecere (Legea 256/2018)
+759	76	20A332600			all	next	1	Despăgubiri pentru pagubele din exercitarea dreptului de trecere (Legea 256/2018)
+541	77	20A160113			all	next	1	Taxa lunară pe taxele de participare încasate, jocuri de noroc online
+766	81	20A300501			all	next	1	Redevență din concesionarea exploatării resurselor la suprafață și a apelor minerale
+767	82	20A300505			all	next	1	Redevență din concesionarea exploatării terenurilor agricole ale statului
+108	83	20A020800			quarter	next	1	Impozit pe profit datorat potrivit art. 40^3 din Codul fiscal
+551	84	5505			all	free	1	Taxă datorată Comitetului Olimpic și Sportiv Român
+552	85	5506			all	free	1	Taxă datorată Comitetului Național Paralimpic
+553	86	20A160114			all	end	1	Taxa de promovare a activităților de jocuri de noroc
+708	87	5508			all	next	1	Contribuție la Fondul de Tranziție Energetică
+709	88	5509			december	sixth	1	Contribuția de solidaritate (OUG 186/2022)
+162	89	20A121800			all	next	1	Impozit pe veniturile din vânzarea terenurilor agricole din extravilan
+642	90	5503			all	next	1	Impozit pe veniturile din transferul titlurilor de valoare și din instrumente financiare derivate
+115	91	20A010100			december	profit	1	Diferență de impozit pe profit redirecționată în plus
+125	92	20A020600			december	micro	1	Diferență de impozit pe veniturile microîntreprinderilor redirecționată în plus
+537	93	20A160108			all	free	1	Taxa autorizației de exploatare a jocurilor de noroc cu plată anuală
+117	94	5503			quarter	bank	7	Impozit specific pe cifra de afaceri datorat de instituțiile de credit
+116	95	5503			quarter	oil	7	Impozit specific pe cifra de afaceri, sectoarele petrol și gaze naturale
+707	96	20A363300			quarter	next	1	Plăți anticipate în contul taxei speciale anuale (Legea 296/2023 art. XLIV)
+706	97	20A363300			december	june30	1	Taxa specială anuală regularizată (Legea 296/2023 art. XLIV)
+228	98	20A140307			all	excise	5	Accize pentru produse destinate inhalării fără ardere, cu înlocuitori de tutun
+245	99	20A141000			all	excise	5	Accize pentru băuturi nealcoolice cu zahăr adăugat, 5 g - 8 g / 100 ml
+246	100	20A141000			all	excise	5	Accize pentru băuturi nealcoolice cu zahăr adăugat, peste 8 g / 100 ml
+628	101	5503			all	next	1	Impozit pe veniturile din cedarea folosinței bunurilor, plătite de entități cu contabilitate
+229	102	20A140309			all	excise	5	Accize pentru produse cu nicotină fără tutun, destinate consumului oral
+714	103	20A300506			first	march30	1	Redevența pentru perimetrul eolian offshore concesionat
+715	104	20A165000			first	march30	1	Taxa pentru perimetrul eolian offshore și cabluri, în afara mării teritoriale
+716	105	20A165000			first	march30	1	Taxa pentru perimetrul eolian offshore, bunuri administrate de „Apele Române”
+717	106	20A332600			eleven	next	1	Compensații pentru limitările dreptului de proprietate (Legea 121/2024)
+719	108	20A161200			first	march30	1	Taxa pentru exploatarea perimetrului eolian offshore
+629	111	20A031800			all	next	1	Impozit pe veniturile din transferul dezmembrămintelor dreptului de proprietate
+701	112	20A070400			may	buildings	1	Impozit pe construcții
+702	113	20A333400	2026-01		all	next	1	Taxa logistică pentru gestionarea fluxurilor de bunuri extracomunitare
+247	114	20A140310	2025-12		all	excise	5	Accize pentru tutunuri pentru mestecat și pentru uz nazal
+494	115	26A120900	2026-03	2026-12	quarter	second	7	Contribuție trimestrială temporară de solidaritate (medicamente)
+703	116	20A122000	2026-04	2027-03	all	next	1	Contribuție de solidaritate (OUG 24/2026)
+704	117	20A122000	2026-08		all	next	1	Contribuție pe venituri excepționale (Legea 162/2026)
+127	0	XXXXXXXXXX			quarter	next	2	Impozit pe veniturile microîntreprinderilor scutit (cooperative agricole)

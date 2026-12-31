@@ -1,0 +1,68 @@
+# OMF nr. 2036 din 23.12.2025 (M.Of. 41/20.01.2026), situații financiare anuale pentru 2025.
+# Rânduri: structura XML ANAF pentru S1002/S1003/S1005 (structura_SC_1225_270126.pdf), consultată 28.12.2026.
+# https://static.anaf.ro/static/10/Anaf/legislatie/OMF_2036_2025.pdf
+# Formula: G valori brute, A amortizări, I ajustări, T total de rânduri. Coloana 4 (dezmembrări și casări) are X în ordin
+# la rândurile 1-7, 16, 17 și 19, iar structura nu are celula rândului 8.
+# „-” este un titlu de capitol. Coloane: cod rând, număr rând, coloanele rândului, formulă, denumire.
+-	SITUAȚIA ACTIVELOR IMOBILIZATE (valori brute)
+-	I. Imobilizări necorporale
+001	1	1235	G 201	1. Cheltuieli de constituire (ct. 201)
+002	2	1235	G 203	2. Cheltuieli de dezvoltare (ct. 203)
+003	3	1235	G 205 + 208	3. Concesiuni, brevete, licențe, mărci comerciale, drepturi și active similare și alte imobilizări necorporale (ct. 205 + 208)
+004	4	1235	G 2071	4. Fond comercial (ct. 2071)
+005	5	1235	G 206	5. Active necorporale de explorare și evaluare a resurselor minerale (ct. 206)
+006	6	1235	G 4094	6. Avansuri acordate pentru imobilizări necorporale (ct. 4094)
+007	7	1235	T r001 + r002 + r003 + r004 + r005 + r006	TOTAL (rd. 01 la 06)
+-	II. Imobilizări corporale
+008	8	1235	G 211	1. Terenuri și amenajări de terenuri (ct. 211)
+009	9	12345	G 212	2. Construcții (ct. 212)
+010	10	12345	G 213 + 223	3. Instalații tehnice și mașini (ct. 213 + 223)
+011	11	12345	G 214 + 224	4. Alte instalații, utilaje și mobilier (ct. 214 + 224)
+012	12	12345	G 215	5. Investiții imobiliare (ct. 215)
+013	13	12345	G 231	6. Imobilizări corporale în curs de execuție (ct. 231)
+014	14	12345	G 235	7. Investiții imobiliare în curs de execuție (ct. 235)
+015	15	12345	G 216	8. Active corporale de explorare și evaluare a resurselor minerale (ct. 216)
+016	16	1235	G 217 + 227	9. Active biologice productive (ct. 217 + 227)
+017	17	1235	G 4093	10. Avansuri acordate pentru imobilizări corporale (ct. 4093)
+018	18	12345	T r008 + r009 + r010 + r011 + r012 + r013 + r014 + r015 + r016 + r017	TOTAL (rd. 08 la 17)
+019	19	1235	G 261 + 262 + 263 + 265 + 266 + 267	III. Imobilizări financiare (ct. 261 + 262 + 263 + 265 + 266 + 267)
+020	20	12345	T r007 + r018 + r019	ACTIVE IMOBILIZATE - TOTAL (rd. 07 + 18 + 19)
+-	SITUAȚIA AMORTIZĂRII ACTIVELOR IMOBILIZATE
+-	I. Imobilizări necorporale
+021	21	1235	A 2801	1. Cheltuieli de constituire (ct. 2801)
+022	22	1235	A 2803	2. Cheltuieli de dezvoltare (ct. 2803)
+023	23	1235	A 2805 + 2808	3. Concesiuni, brevete, licențe, mărci comerciale, drepturi și active similare și alte imobilizări necorporale (ct. 2805 + 2808)
+024	24	1235	A 2807	4. Fond comercial (ct. 2807)
+025	25	1235	A 2806	5. Active necorporale de explorare și evaluare a resurselor minerale (ct. 2806)
+026	26	1235	T r021 + r022 + r023 + r024 + r025	TOTAL (rd. 21 la 25)
+-	II. Imobilizări corporale
+027	27	1235	A 2811	1. Amenajări de terenuri (ct. 2811)
+028	28	1235	A 2812	2. Construcții (ct. 2812)
+029	29	1235	A 2813	3. Instalații tehnice și mașini (ct. 2813)
+030	30	1235	A 2814	4. Alte instalații, utilaje și mobilier (ct. 2814)
+031	31	1235	A 2815	5. Investiții imobiliare (ct. 2815)
+032	32	1235	A 2816	6. Active corporale de explorare și evaluare a resurselor minerale (ct. 2816)
+033	33	1235	A 2817	7. Active biologice productive (ct. 2817)
+034	34	1235	T r027 + r028 + r029 + r030 + r031 + r032 + r033	TOTAL (rd. 27 la 33)
+035	35	1235	T r026 + r034	AMORTIZĂRI - TOTAL (rd. 26 + 34)
+-	SITUAȚIA AJUSTĂRILOR PENTRU DEPRECIERE
+-	I. Imobilizări necorporale
+036	36	1235	I 2903	1. Cheltuieli de dezvoltare (ct. 2903)
+037	37	1235	I 2905 + 2908	2. Concesiuni, brevete, licențe, mărci comerciale, drepturi și active similare și alte imobilizări necorporale (ct. 2905 + 2908)
+038	38	1235	I 2906	3. Active necorporale de explorare și evaluare a resurselor minerale (ct. 2906)
+039	39	1235	I 4904	4. Avansuri acordate pentru imobilizări necorporale (ct. 4904)
+040	40	1235	T r036 + r037 + r038 + r039	TOTAL (rd. 36 la 39)
+-	II. Imobilizări corporale
+041	41	1235	I 2911	1. Terenuri și amenajări de terenuri (ct. 2911)
+042	42	1235	I 2912	2. Construcții (ct. 2912)
+043	43	1235	I 2913	3. Instalații tehnice și mașini (ct. 2913)
+044	44	1235	I 2914	4. Alte instalații, utilaje și mobilier (ct. 2914)
+045	45	1235	I 2915	5. Investiții imobiliare (ct. 2915)
+046	46	1235	I 2931	6. Imobilizări corporale în curs de execuție (ct. 2931)
+047	47	1235	I 2935	7. Investiții imobiliare în curs de execuție (ct. 2935)
+048	48	1235	I 2916	8. Active corporale de explorare și evaluare a resurselor minerale (ct. 2916)
+049	49	1235	I 2917	9. Active biologice productive (ct. 2917)
+050	50	1235	I 4903	10. Avansuri acordate pentru imobilizări corporale (ct. 4903)
+051	51	1235	T r041 + r042 + r043 + r044 + r045 + r046 + r047 + r048 + r049 + r050	TOTAL (rd. 41 la 50)
+052	52	1235	I 296	III. Imobilizări financiare (ct. 296)
+053	53	1235	T r040 + r051 + r052	AJUSTĂRI PENTRU DEPRECIERE - TOTAL (rd. 40 + 51 + 52)

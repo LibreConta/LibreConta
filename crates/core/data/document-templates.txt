@@ -1,0 +1,299 @@
+# Texte proprii LibreConta pentru adeverințe, decizii și cereri. Se pot modifica în program.
+# Un text începe cu "== <cheie> | <titlu>". Câmpurile {{...}} se completează din evidență.
+# Elementele contractului individual de muncă: Codul muncii art. 17 (3); suspendare: art. 49-54;
+# încetare: art. 55 și 76; demisie: art. 81.
+== employment | Adeverință de salariat
+{{societate}}, CUI {{cui}}, cu sediul în {{adresa_societate}}.
+
+Nr. ______ din {{data}}
+
+ADEVERINȚĂ
+
+Adeverim că {{nume}} {{prenume}}, CNP {{cnp}}, cu domiciliul în {{adresa}}, este angajat(ă) al/a societății noastre din data de {{data_angajarii}}, în funcția de {{functie}} (cod COR {{cor}}), cu contract individual de muncă nr. {{contract_nr}} din {{contract_data}}, cu norma de {{norma}} ore pe zi.
+
+Salariul de bază brut lunar este de {{salariu}} lei.
+
+Eliberăm prezenta adeverință la cererea persoanei în cauză, pentru a-i servi la {{serveste}}.
+
+Reprezentant legal,                                   Întocmit,
+== income | Adeverință de venit
+{{societate}}, CUI {{cui}}, cu sediul în {{adresa_societate}}.
+
+Nr. ______ din {{data}}
+
+ADEVERINȚĂ
+
+Adeverim că {{nume}} {{prenume}}, CNP {{cnp}}, angajat(ă) din {{data_angajarii}} în funcția de {{functie}}, a realizat următoarele venituri (lei):
+
+{{venituri}}
+
+Eliberăm prezenta adeverință la cererea persoanei în cauză, pentru a-i servi la {{serveste}}.
+
+Reprezentant legal,                                   Întocmit,
+== seniority | Adeverință de vechime
+{{societate}}, CUI {{cui}}, cu sediul în {{adresa_societate}}.
+
+Nr. ______ din {{data}}
+
+ADEVERINȚĂ DE VECHIME
+
+{{nume}} {{prenume}}, CNP {{cnp}}, este/a fost angajat(ă) al/a societății noastre în baza contractului individual de muncă nr. {{contract_nr}} din {{contract_data}}, din data de {{data_angajarii}}{{ultima_zi_text}}.
+
+Vechimea în muncă la {{data}}: {{vechime_totala}}, din care la societatea noastră {{vechime_societate}}.
+
+Evoluția contractului:
+{{evolutie}}
+
+Perioade de suspendare sau concediu fără plată:
+{{suspendari}}
+
+Reprezentant legal,                                   Întocmit,
+== contract | Contract individual de muncă
+CONTRACT INDIVIDUAL DE MUNCĂ
+Nr. {{contract_nr}} din {{contract_data}}
+
+A. Părțile contractului
+Angajator: {{societate}}, CUI {{cui}}, cu sediul în {{adresa_societate}}, reprezentat prin ______________.
+Salariat: {{nume}} {{prenume}}, CNP {{cnp}}, domiciliat(ă) în {{adresa}}.
+
+B. Obiectul contractului: prestarea muncii în funcția de {{functie}}, cod COR {{cor}}.
+
+C. Durata contractului: {{durata}}, cu începere de la {{data_angajarii}}.
+
+D. Locul de muncă: {{loc_munca}}.
+
+E. Atribuțiile postului: conform fișei postului anexate.
+
+F. Criteriile de evaluare a activității profesionale: conform regulamentului intern.
+
+G. Riscurile specifice postului: ______________.
+
+H. Durata muncii: {{norma}} ore pe zi. Repartizarea programului: ______________.
+
+I. Concediul de odihnă anual: {{zile_co}} zile lucrătoare.
+
+J. Salariul de bază lunar brut: {{salariu}} lei. Alte elemente constitutive: ______________. Data plății salariului: ______________. Modalitatea de plată: ______________.
+
+K. Drepturi și obligații ale părților privind sănătatea și securitatea în muncă: ______________.
+
+L. Perioada de probă: ______________.
+
+M. Durata preavizului: în cazul concedierii ______ zile lucrătoare; în cazul demisiei ______ zile lucrătoare.
+
+N. Formare profesională: ______________.
+
+O. Contractul colectiv de muncă aplicabil: ______________.
+
+P. Dispoziții finale: prevederile prezentului contract se completează cu dispozițiile Codului muncii și ale contractului colectiv de muncă aplicabil.
+
+Angajator,                                            Salariat,
+== addendum | Act adițional
+ACT ADIȚIONAL nr. ______ din {{data}}
+la contractul individual de muncă nr. {{contract_nr}} din {{contract_data}}
+
+Încheiat între {{societate}}, CUI {{cui}}, cu sediul în {{adresa_societate}}, în calitate de angajator, și {{nume}} {{prenume}}, CNP {{cnp}}, în calitate de salariat.
+
+Art. 1. Începând cu data de {{data_modificare}}, contractul se modifică după cum urmează:
+{{modificare}}
+
+Art. 2. Celelalte clauze ale contractului rămân neschimbate.
+
+Angajator,                                            Salariat,
+== termination | Decizie de încetare a contractului individual de muncă
+{{societate}}, CUI {{cui}}
+
+DECIZIA nr. ______ din {{data}}
+
+Având în vedere ______________,
+în temeiul art. ______ din Codul muncii, republicat ({{temei}}),
+
+DECIDE:
+
+Art. 1. Contractul individual de muncă nr. {{contract_nr}} din {{contract_data}} al domnului/doamnei {{nume}} {{prenume}}, CNP {{cnp}}, funcția {{functie}}, încetează la data de {{data_incetare}}.
+
+Art. 2. Prezenta decizie poate fi contestată în termen de 45 de zile calendaristice de la comunicare, la tribunalul competent (Codul muncii art. 268).
+
+Reprezentant legal,                                   Am primit un exemplar,
+== resignation | Cerere de demisie
+Către {{societate}}
+
+Subsemnatul(a) {{nume}} {{prenume}}, angajat(ă) în funcția de {{functie}} cu contractul individual de muncă nr. {{contract_nr}} din {{contract_data}}, vă notific demisia mea, în temeiul art. 81 din Codul muncii.
+
+Termenul de preaviz prevăzut în contract curge de la data înregistrării acestei notificări.
+
+Data: {{data}}                                        Semnătura:
+== annual_leave | Cerere de concediu de odihnă
+Către {{societate}}
+
+Subsemnatul(a) {{nume}} {{prenume}}, angajat(ă) în funcția de {{functie}}, vă rog să îmi aprobați concediul de odihnă în perioada {{perioada}}, în număr de {{zile}} zile lucrătoare.
+
+Data: {{data}}                                        Semnătura:
+
+Se aprobă,
+== unpaid_leave | Cerere de concediu fără plată
+Către {{societate}}
+
+Subsemnatul(a) {{nume}} {{prenume}}, angajat(ă) în funcția de {{functie}}, vă rog să îmi aprobați un concediu fără plată în perioada {{perioada}}, în număr de {{zile}} zile lucrătoare, din următorul motiv: {{motiv}}.
+
+Data: {{data}}                                        Semnătura:
+
+Se aprobă,
+== suspension | Decizie de suspendare a contractului individual de muncă
+{{societate}}, CUI {{cui}}
+
+DECIZIA nr. ______ din {{data}}
+
+Având în vedere ______________,
+în temeiul art. ______ din Codul muncii, republicat,
+
+DECIDE:
+
+Art. 1. Contractul individual de muncă nr. {{contract_nr}} din {{contract_data}} al domnului/doamnei {{nume}} {{prenume}}, funcția {{functie}}, se suspendă în perioada {{perioada}}.
+
+Reprezentant legal,                                   Am primit un exemplar,
+== reges_decision | Decizie de nominalizare pentru registrul de evidență a salariaților
+{{societate}}, CUI {{cui}}
+
+DECIZIA nr. ______ din {{data}}
+
+În temeiul Codului muncii art. 34 și al reglementărilor privind registrul general de evidență a salariaților,
+
+DECIDE:
+
+Art. 1. Domnul/doamna ______________, având funcția de ______________, completează și transmite datele în registrul general de evidență a salariaților.
+
+Art. 2. Persoana numită răspunde de păstrarea confidențialității datelor cu caracter personal din registru.
+
+Reprezentant legal,                                   Am luat la cunoștință,
+== child_care_leave | Cerere de concediu pentru creșterea copilului
+Către {{societate}}
+
+Subsemnatul(a) {{nume}} {{prenume}}, angajat(ă) în funcția de {{functie}}, vă rog să îmi aprobați concediul pentru creșterea copilului în perioada {{perioada}} și suspendarea contractului individual de muncă nr. {{contract_nr}} din {{contract_data}} pe această durată, în temeiul art. 51 alin. (1) lit. a) din Codul muncii.
+
+Anexez certificatul de naștere al copilului.
+
+Data: {{data}}                                        Semnătura:
+
+Se aprobă,
+== parental_leave | Cerere de zile libere pentru supravegherea copilului
+Către {{societate}}
+
+Subsemnatul(a) {{nume}} {{prenume}}, angajat(ă) în funcția de {{functie}}, vă rog să îmi acordați zile libere pentru supravegherea copilului, potrivit Legii nr. 19/2020, în perioada {{perioada}} ({{zile}} zile lucrătoare).
+
+Declar pe propria răspundere că celălalt părinte nu solicită aceleași zile.
+
+Data: {{data}}                                        Semnătura:
+
+Se aprobă,
+== reduced_time | Decizie de reducere a timpului de muncă
+{{societate}}, CUI {{cui}}
+
+DECIZIA nr. ______ din {{data}}
+
+Având în vedere ______________,
+în temeiul art. ______ din ______________,
+
+DECIDE:
+
+Art. 1. În perioada {{perioada}}, timpul de muncă al domnului/doamnei {{nume}} {{prenume}}, funcția {{functie}}, contract individual de muncă nr. {{contract_nr}} din {{contract_data}}, se reduce cu {{reducere}} din durata normală.
+
+Art. 2. Salariul se plătește pentru timpul lucrat.
+
+Reprezentant legal,                                   Am primit un exemplar,
+== parental_declaration | Declarație pe propria răspundere pentru zile libere
+Către {{societate}}
+
+Subsemnatul(a) {{nume}} {{prenume}}, angajat(ă) în funcția de {{functie}}, declar pe propria răspundere că celălalt părinte al copilului nu solicită zile libere pentru supravegherea copilului în perioada {{perioada}} și nu beneficiază de ele, potrivit Legii nr. 19/2020.
+
+Data: {{data}}                                        Semnătura:
+== health | Adeverință pentru asigurările de sănătate
+{{societate}}, CUI {{cui}}, cu sediul în {{adresa_societate}}.
+
+Nr. ______ din {{data}}
+
+ADEVERINȚĂ
+
+Adeverim că {{nume}} {{prenume}}, CNP {{cnp}}, cu domiciliul în {{adresa}}, are contractul individual de muncă nr. {{contract_nr}} din {{contract_data}} cu societatea noastră, din data de {{data_angajarii}}{{ultima_zi_text}}. Din salariul său se reține și se declară contribuția de asigurări sociale de sănătate, iar societatea datorează contribuția asiguratorie pentru muncă.
+
+În ultimele 12 luni a avut {{zile_cm}} zile calendaristice de concediu medical.
+
+Eliberăm prezenta adeverință pentru a-i servi la {{serveste}}.
+
+Reprezentant legal,                                   Întocmit,
+== sick_base | Adeverință cu baza de calcul a concediului medical
+{{societate}}, CUI {{cui}}, cu sediul în {{adresa_societate}}.
+
+Nr. ______ din {{data}}
+
+ADEVERINȚĂ
+
+Adeverim că {{nume}} {{prenume}}, CNP {{cnp}}, angajat(ă) din data de {{data_angajarii}}{{ultima_zi_text}}, are în ultimele luni următoarele zile de stagiu și venituri pentru baza de calcul a indemnizației de concediu medical (lei):
+
+{{baza_cm}}
+
+Zile de concediu medical în ultimele 12 luni: {{zile_cm}}.
+
+Eliberăm prezenta adeverință pentru a-i servi la {{serveste}}.
+
+Reprezentant legal,                                   Întocmit,
+== childcare_income | Adeverință pentru indemnizația de creștere a copilului
+{{societate}}, CUI {{cui}}, cu sediul în {{adresa_societate}}.
+
+Nr. ______ din {{data}}
+
+ADEVERINȚĂ
+
+Adeverim că {{nume}} {{prenume}}, CNP {{cnp}}, angajat(ă) din data de {{data_angajarii}} în funcția de {{functie}}, a realizat următoarele venituri (lei):
+
+{{venituri}}
+
+Perioade de suspendare sau concediu fără plată:
+{{suspendari}}
+
+Eliberăm prezenta adeverință pentru stabilirea indemnizației de creștere a copilului (OUG nr. 111/2010).
+
+Reprezentant legal,                                   Întocmit,
+== unemployment | Adeverință pentru indemnizația de șomaj
+{{societate}}, CUI {{cui}}, cu sediul în {{adresa_societate}}.
+
+Nr. ______ din {{data}}
+
+ADEVERINȚĂ
+
+Adeverim că {{nume}} {{prenume}}, CNP {{cnp}}, a fost angajat(ă) al/a societății noastre în baza contractului individual de muncă nr. {{contract_nr}} din {{contract_data}}, din data de {{data_angajarii}}{{ultima_zi_text}}, în funcția de {{functie}}. Vechimea la societatea noastră: {{vechime_societate}}.
+
+Contractul a încetat în temeiul art. ______ din Codul muncii.
+
+Venituri realizate (lei):
+
+{{venituri}}
+
+Societatea a datorat contribuția asiguratorie pentru muncă pentru aceste venituri.
+
+Eliberăm prezenta adeverință pentru stabilirea indemnizației de șomaj (Legea nr. 76/2002).
+
+Reprezentant legal,                                   Întocmit,
+== other_income | Declarație de venituri din alte contracte peste salariul minim
+Către {{societate}}
+
+Subsemnatul(a) {{nume}} {{prenume}}, CNP {{cnp}}, angajat(ă) în funcția de {{functie}}, declar pe propria răspundere că din contractele mele individuale de muncă realizez în aceeași lună venituri a căror bază cumulată este cel puțin egală cu salariul minim brut pe țară. Nu se aplică de aceea baza minimă a contribuțiilor (Codul fiscal art. 146 alin. (5^7) lit. e) și art. 168 alin. (6^1)).
+
+Ceilalți angajatori: ______________.
+
+Mă oblig să anunț orice schimbare.
+
+Data: {{data}}                                        Semnătura:
+== fnuass_refund | Cerere de restituire a indemnizațiilor de concediu medical
+{{societate}}, CUI {{cui}}, cu sediul în {{adresa_societate}}.
+
+Nr. ______ din {{data}}
+
+Către Casa de Asigurări de Sănătate ______________
+
+Solicităm restituirea sumelor plătite asiguraților ca indemnizații de concediu medical și suportate din Fondul național unic de asigurări sociale de sănătate, potrivit OUG nr. 158/2005. Sumele din statele noastre de salarii (lei):
+
+{{cm_fnuass}}
+
+Vă rugăm să le virați în contul IBAN ______________, deschis la ______________.
+
+Reprezentant legal,                                   Întocmit,

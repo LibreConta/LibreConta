@@ -1,0 +1,14 @@
+[
+ {
+  "file": "crates/core/src/document.rs",
+  "find": "                group.vat += line.vat;\n",
+  "replace": "",
+  "why": "the VAT of the second line of a rate is lost in the journal"
+ },
+ {
+  "file": "crates/core/src/vat.rs",
+  "find": "                    vat: group.vat - done.1,",
+  "replace": "                    vat: group.vat,",
+  "why": "the VAT still to be paid does not go down with the payments"
+ }
+]

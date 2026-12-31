@@ -1,0 +1,84 @@
+# February 2026 of the test company, after January in reference-balances.tsv (month 2026-01 closed, with
+# 401=609 50 and 628=401 50). All figures were produced by the reference program. Do not change them.
+#
+# Supplier 00001 FURNIZOR UNU RO1235, 30 days. Customer 00001 CLIENT UNU RO1243, no term.
+# entry: document, date, debit, credit, amount, explanation, type
+# purchase: reference, date, document, vat rate, total, base, vat, paid total, paid base, paid vat (one row per VAT rate and deductibility)
+# sale: the same columns
+# return: row of form 300, base, vat (whole lei; - means the cell does not exist or is empty)
+# unpaid: direction, document, unpaid amount
+# balance: account, type, then debit and credit of: initial, opening, prior, current, year, total, final (analytic balance)
+entry	FF10	2026-02-05	6022	401.00001	200.00	Intrare FURNIZOR UNU	Intrări
+entry	FF10	2026-02-05	628	401.00001	100.00	Intrare FURNIZOR UNU	Intrări
+entry	FF10	2026-02-05	4426	401.00001	42.00	TVA 21 FURNIZOR UNU	Intrări
+entry	FF10	2026-02-05	4426	401.00001	21.00	TVA 21 FURNIZOR UNU	Intrări
+entry	FF10	2026-02-05	6022	4426	21.00	TVA nedeductibil 50% FURNIZOR UNU	Intrări
+entry	OP1	2026-02-10	401.00001	5121	100.00	Achit. FURNIZOR UNU nr.: FF10	Banca
+entry	FT1	2026-02-11	371	401.00001	100.00	Intrare FURNIZOR UNU	Intrări
+entry	FT1	2026-02-11	4426	4427	21.00	TVA 21 FURNIZOR UNU	Intrări
+entry	1	2026-02-12	4111.00001	707	255.50	Ieșire CLIENT UNU	Ieșiri
+entry	1	2026-02-12	4111.00001	4427	53.66	TVA 21 CLIENT UNU	Ieșiri
+entry	1	2026-02-12	5311	4111.00001	309.16	Încas. CLIENT UNU nr.: 1	Casa
+entry	AV1	2026-02-12	371	408.00001	100.00	Intrare FURNIZOR UNU	Intrări
+entry	AV1	2026-02-12	4428	408.00001	21.00	TVA 21 FURNIZOR UNU	Intrări
+entry	BC1	2026-02-13	6028	401.00001	100.00	Intrare FURNIZOR UNU	Intrări
+entry	BC1	2026-02-13	4426	401.00001	21.00	TVA 21 FURNIZOR UNU	Intrări
+entry	NI1	2026-02-14	628	401.00001	100.00	Intrare FURNIZOR UNU	Intrări
+entry	NI1	2026-02-14	4426	401.00001	21.00	TVA 21 FURNIZOR UNU	Intrări
+entry	NP1	2026-02-15	628	401.00001	100.00	Intrare FURNIZOR UNU	Intrări
+entry	NP1	2026-02-15	4426	401.00001	21.00	TVA 21 FURNIZOR UNU	Intrări
+entry	TI1	2026-02-16	628	401.00001	100.00	Intrare FURNIZOR UNU	Intrări
+entry	TI1	2026-02-16	4428.TP	401.00001	21.00	TVA 21 FURNIZOR UNU	Intrări
+entry	TI1	2026-02-20	401.00001	5121	60.50	Achit. FURNIZOR UNU nr.: TI1	Banca
+entry	TI1	2026-02-20	4426	4428.TP	10.50	TVA deductibilă la plată FURNIZOR UNU nr.: TI1	TVA - plată
+purchase	2-3	2026-02-05	FF10	21	242.00	200.00	42.00	-	-	-
+purchase	2-3	2026-02-05	FF10	21	121.00	100.00	21.00	-	-	-
+purchase	37-38	2026-02-11	FT1	21	121.00	100.00	21.00	-	-	-
+purchase	2-3	2026-02-13	BC1	21	121.00	100.00	21.00	-	-	-
+purchase	2-3	2026-02-14	NI1	21	121.00	100.00	21.00	-	-	-
+purchase	2-3	2026-02-15	NP1	21	121.00	100.00	21.00	-	-	-
+purchase	33-34	2026-02-16	TI1	21	121.00	100.00	21.00	60.50	50.00	10.50
+sale	10	2026-02-11	FT1	21	100.00	100.00	0.00	-	-	-
+sale	2-3	2026-02-12	1	21	309.16	255.50	53.66	-	-	-
+return	9	256	54
+return	12	100	21
+return	12.1	100	21
+return	19	356	75
+return	24	650	137
+return	26	100	21
+return	26.1	100	21
+return	30	750	158
+return	31	-	137
+return	35	-	137
+return	36	-	62
+return	45	-	62
+unpaid	in	FF10	263.00
+unpaid	in	FT1	100.00
+unpaid	in	AV1	0.00
+unpaid	in	BC1	121.00
+unpaid	in	NI1	121.00
+unpaid	in	NP1	121.00
+unpaid	in	TI1	60.50
+unpaid	out	1	0.00
+balance	1012	P	0.00	1500.50	0.00	1500.50	0.00	1500.50	0.00	0.00	0.00	0.00	0.00	1500.50	0.00	1500.50
+balance	121	B	0.00	0.00	0.00	500.00	1050.00	1550.00	0.00	0.00	1050.00	1550.00	1050.00	1550.00	0.00	500.00
+balance	371	A	0.00	0.00	0.00	0.00	1000.00	1000.00	200.00	0.00	1200.00	1000.00	1200.00	1000.00	200.00	0.00
+balance	401	P	0.00	0.00	0.00	1210.00	50.00	1260.00	160.50	947.00	210.50	2207.00	210.50	2207.00	0.00	1996.50
+balance	401.00001	P	0.00	0.00	0.00	0.00	0.00	0.00	160.50	947.00	160.50	947.00	160.50	947.00	0.00	786.50
+balance	408	P	0.00	0.00	0.00	0.00	0.00	0.00	0.00	121.00	0.00	121.00	0.00	121.00	0.00	121.00
+balance	408.00001	P	0.00	0.00	0.00	0.00	0.00	0.00	0.00	121.00	0.00	121.00	0.00	121.00	0.00	121.00
+balance	4111	A	0.00	0.00	1815.00	0.00	1815.00	0.00	309.16	309.16	2124.16	309.16	2124.16	309.16	1815.00	0.00
+balance	4111.00001	A	0.00	0.00	0.00	0.00	0.00	0.00	309.16	309.16	309.16	309.16	309.16	309.16	0.00	0.00
+balance	4423	P	0.00	0.00	0.00	105.00	0.00	105.00	0.00	0.00	0.00	105.00	0.00	105.00	0.00	105.00
+balance	4426	A	0.00	0.00	0.00	0.00	210.00	210.00	157.50	21.00	367.50	231.00	367.50	231.00	136.50	0.00
+balance	4427	P	0.00	0.00	0.00	0.00	315.00	315.00	0.00	74.66	315.00	389.66	315.00	389.66	0.00	74.66
+balance	4428	B	0.00	0.00	0.00	0.00	0.00	0.00	42.00	10.50	42.00	10.50	42.00	10.50	31.50	0.00
+balance	4428.TP	B	0.00	0.00	0.00	0.00	0.00	0.00	21.00	10.50	21.00	10.50	21.00	10.50	10.50	0.00
+balance	5121	B	1500.50	0.00	1500.50	0.00	1500.50	0.00	0.00	160.50	0.00	160.50	1500.50	160.50	1340.00	0.00
+balance	5311	A	0.00	0.00	0.00	0.00	0.00	0.00	309.16	0.00	309.16	0.00	309.16	0.00	309.16	0.00
+balance	6022	A	0.00	0.00	0.00	0.00	0.00	0.00	221.00	0.00	221.00	0.00	221.00	0.00	221.00	0.00
+balance	6028	A	0.00	0.00	0.00	0.00	0.00	0.00	100.00	0.00	100.00	0.00	100.00	0.00	100.00	0.00
+balance	607	A	0.00	0.00	0.00	0.00	1000.00	1000.00	0.00	0.00	1000.00	1000.00	1000.00	1000.00	0.00	0.00
+balance	609	P	0.00	0.00	0.00	0.00	50.00	50.00	0.00	0.00	50.00	50.00	50.00	50.00	0.00	0.00
+balance	628	A	0.00	0.00	0.00	0.00	50.00	50.00	400.00	0.00	450.00	50.00	450.00	50.00	400.00	0.00
+balance	707	P	0.00	0.00	0.00	0.00	1500.00	1500.00	0.00	255.50	1500.00	1755.50	1500.00	1755.50	0.00	255.50

@@ -1,0 +1,14 @@
+[
+ {
+  "file": "crates/server/ui/style.css",
+  "find": "--ink: #e3edee; --muted: #9db3b8;",
+  "replace": "--ink: #e3edee; --muted: #50666b;",
+  "why": "notes in the dark theme are too dark"
+ },
+ {
+  "file": "crates/server/ui/style.css",
+  "find": ":root, .paper, .label, body > .sheet {",
+  "replace": ":root, .label {",
+  "why": "paper takes the dark colours"
+ }
+]

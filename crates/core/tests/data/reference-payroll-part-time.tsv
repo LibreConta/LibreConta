@@ -1,0 +1,16 @@
+# Payroll of February 2026, company 0002, with two employees after "Actualizare date". Produced by the reference program.
+# Do not change. Whole lei. 000001 as in reference-payroll.tsv but paid 4,050; the program added the pay item
+# "Venituri fara contributii" of 300 by itself. 000002 IONESCU ANA, CNP 2900202410018, 4 hours a day, 80 hours, hired 01.02.2026.
+# pay: employee, gross, cas, cass, net income, deduction, taxable base, tax, net pay
+pay	000001	4050	938	375	2737	810	1627	163	2574
+pay	000002	2025	506	203	1316	810	506	51	1265
+# total: gross, cas, cass, tax, cam, cas difference, cass difference
+total	6075	1444	578	214	130	432	172
+# entry: date, document, debit, credit, amount, explanation. The 421 = % entry is one compound entry.
+entry	2026-02-28	1	641	421	6075.00	Cheltuieli cu salariile
+entry	2026-02-28	1	421	444	214.00	Impozit - salarii
+entry	2026-02-28	1	421	4315	1444.00	CAS individuală - salariați
+entry	2026-02-28	1	421	4316	578.00	CASS individuală - salariați
+entry	2026-02-28	1	6458	4315	432.00	Diferență CAS
+entry	2026-02-28	1	6458	4316	172.00	Diferență CASS
+entry	2026-02-28	1	6461	436	130.00	CAM

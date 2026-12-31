@@ -1,0 +1,20 @@
+[
+ {
+  "file": "crates/server/src/api/v1.rs",
+  "find": "            call.key.kind == KeyKind::Assistant && call.approved.is_none() && !call.trial;",
+  "replace": "            call.key.kind == KeyKind::Assistant && call.approved.is_none() && call.trial;",
+  "why": "an assistant books what no list names"
+ },
+ {
+  "file": "crates/core/src/guard.rs",
+  "find": "            refuse(table, event, \"\");",
+  "replace": "            refuse(table, event, \"WHEN 0\");",
+  "why": "the books take entries of an assistant at once"
+ },
+ {
+  "file": "crates/server/src/api/v1.rs",
+  "find": "                if reply.status.is_success() || said.is_none_or(|s| !s.contains(&counts)) {",
+  "replace": "                if reply.status.is_success() || said.is_none_or(|s| s.contains(&counts)) {",
+  "why": "what the books refuse an assistant does not reach a person"
+ }
+]

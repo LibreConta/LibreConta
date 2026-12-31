@@ -1,0 +1,10 @@
+# made by 100x verify mutate
+# command: verify/check.sh saga_link_cut three_ways
+# defect: crates/core/src/saga/link.rs:971 edit: a write that waited is finished also after the link was closed or only reads
+# exit: 1
+# digest: d82dc86932eaec20
+FAIL  link-three-ways. a planted defect made the check fail at crates/core/src/saga/link.rs:971: edit: a write that waited is finished also after the link was closed or only reads (exit 1)
+thread 'three_ways::a_write_that_waits_is_not_finished_once_the_link_may_not_write' (2117132) panicked at crates/core/tests/saga_link_cut.rs:705:9:
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 22 filtered out; finished in 14.05s
+error: test failed, to rerun pass `-p libreconta-core --test saga_link_cut`
+FAIL saga_link_cut three_ways

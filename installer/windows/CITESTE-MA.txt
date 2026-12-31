@@ -1,0 +1,135 @@
+LibreConta: program de contabilitate cu sursă deschisă
+
+STARE
+Previzualizare. Niciun contabil nu a verificat-o încă, nu a rulat cu datele
+unei firme reale, iar pe un Windows adevărat a fost doar pornită. Lucrați o
+vreme în ea alături de programul de acum și comparați, înainte de a-i
+încredința contabilitatea reală. Ce este făcut și ce nu: meniul Ajutor,
+Despre, și lista docs/parity/parity.csv din arhiva cu sursa.
+
+CE NU MERGE
+Casele de marcat prin KFprint (Datecs, Activa), FprWin și ServerTremol
+(Activa, Tremol) și QFiscal (Samsung): formatul fișierelor lor nu este
+public. Merg FiscalNet, FiscalWire, DxPrint, SuccesM7DRV și Fisco, dar
+niciuna nu a fost încercată cu un aparat. Nu se citesc fișierele PDF Uber,
+Bolt și Lime și fișierul RVS din Revisal. Dacă aveți un astfel de fișier, un
+exemplu ajută la adăugarea lui.
+
+INSTALARE
+Instalatorul nu are semnătură digitală, așa că Windows avertizează: „Mai
+multe informații”, „Rulați oricum”. Nu cere drepturi de administrator.
+
+PORNIRE
+Meniul Start, LibreConta. Programul are fereastra lui. Ecranele din ea sunt
+desenate de Microsoft Edge WebView2, o componentă pe care Windows 11 și
+aproape orice Windows 10 o au deja. Dacă lipsește, programul spune de unde
+se instalează (este gratuită) și vă lasă să lucrați până atunci în browser.
+Tema luminoasă sau întunecată se schimbă din butonul din dreapta sus.
+Tipăriturile sunt la fel în amândouă. Fișierele făcute de program
+(declarații, Excel, arhive) ajung în dosarul Descărcări.
+La prima pornire alegeți parola utilizatorului ADMIN, apoi programul
+întreabă dacă ați lucrat în SAGA C.
+Dacă fereastra nu se deschide, folosiți „LibreConta în browser” din același
+meniu.
+
+PRELUARE DIN SAGA C
+Închideți SAGA C. În LibreConta: Administrare, Preluare din SAGA C.
+Programul găsește singur dosarul (de obicei C:\SAGA C.3.0) și arată
+societățile. Bifați-le și apăsați „Preiau societățile bifate”. Fișierele
+SAGA C sunt numai citite. La sfârșit programul compară fiecare cont, în
+fiecare lună, cu SAGA C; dacă ceva diferă, nu preia nimic. Se preiau bazele
+de date SAGA C 3.0 (Firebird 3) și arhivele ZIP făcute de SAGA C. La o
+arhivă, programul cere denumirea societății. Parolele utilizatorilor și
+declarațiile salvate nu se preiau: păstrați fișierele depuse. Puteți face
+preluarea din nou, cu datele mai noi: societatea se înlocuiește, după o
+arhivă.
+
+LEGĂTURA CU SAGA C
+O societate preluată poate rămâne și în SAGA C: „Numai citire” sau „Citire și
+scriere”, în fereastra „Preluare din SAGA C”. Închideți SAGA C înainte de a
+sincroniza. La „Citire și scriere”, programul scrie numai în versiunea
+3.0.607, cu motorul Firebird care se instalează cu SAGA C. Ce lucrați numai
+în LibreConta în salarii, mijloace fixe și alte părți nu ajunge în SAGA C.
+Citiți întâi docs/punte-saga.md din arhiva cu sursa.
+
+MAI MULTE CALCULATOARE
+Programul se instalează pe un singur calculator. ADMIN deschide
+Administrare, Întreținere BD, pagina Client-Server, alege „Rețeaua firmei”
+și apasă „Salvez”. Windows întreabă dacă permite accesul: alegeți rețelele
+private. Cât este permisă rețeaua, programul merge mai departe și după ce
+închideți fereastra lui. Nu trebuie pornit din nou.
+Celelalte calculatoare deschid în browser adresa scrisă în acea pagină,
+fiecare cu utilizatorul lui. Datele trec necriptate prin rețea: numai în
+rețeaua firmei. Din internet programul răspunde numai cu HTTPS (legătură
+criptată). Pașii sunt în docs/server.md din arhiva cu sursa. În aceeași
+pagină, „Pornește cu calculatorul” face programul să meargă și când nimeni
+nu a intrat în cont.
+
+CONECTAREA LA ANAF
+Pentru e-Factura și e-Transport: meniul Diverse, Altele, e-Facturi, pagina
+Configurare. Un Admin urmează patru pași: contul la ANAF, o aplicație proprie
+a biroului, două coduri și certificatul digital. Fără conectare, programul
+scrie fișierele și le încărcați dumneavoastră în SPV. Conectarea nu a fost
+încă încercată cu un certificat real.
+
+ALTE PROGRAME ȘI ASISTENȚI AI
+Un magazin online sau un asistent ca Claude sau Codex poate lucra cu
+LibreConta, cu o cheie făcută de un Admin: Administrare, Acces API sau
+Asistenți AI. Un asistent numai citește, la început. Vedeți docs/api.md din
+arhiva cu sursa.
+
+DECLARAȚII
+„Generare XML” face fișierul. Ca să fie și verificat, și ca să meargă
+„Generare PDF”, instalați DUKIntegrator, programul gratuit al ANAF (are
+nevoie de Java), și alegeți dosarul lui în Administrare, Întreținere BD,
+pagina General. Semnarea se face în fereastra DUKIntegrator, depunerea din
+SPV.
+
+OPRIRE
+Fișiere, Ieșire, sau închideți fereastra. Ce ați salvat rămâne salvat. Când
+programul este folosit și de alte calculatoare, el rămâne pornit. Atunci îl
+opriți din Administrare, Întreținere BD, Client-Server, „Opresc programul”.
+
+UNDE SUNT DATELE
+Meniul Start, LibreConta, Dosarul cu date (%LOCALAPPDATA%\LibreConta).
+Faceți copii din program: Administrare, Întreținere BD. O astfel de copie are
+contabilitatea unei societăți, nu și utilizatorii. Nu puneți dosarul în
+OneDrive, Dropbox sau altă sincronizare: două calculatoare care scriu în el
+pot strica datele. O copie făcută de mână păstrează pornită transmiterea
+automată e-Factura și mesajele către alte programe. Opriți-le înainte de
+copiere.
+
+PAROLA UITATĂ
+Închideți programul. În Command Prompt scrieți aceste două rânduri, apăsând
+Enter după fiecare:
+cd /d "%LOCALAPPDATA%\Programs\LibreConta"
+libreconta-server.exe --data "%LOCALAPPDATA%\LibreConta" --parola-noua
+Programul cere o parolă nouă pentru ADMIN și oprește pasul al doilea al lui.
+Cine poate face asta pe calculator poate citi și datele.
+
+VERSIUNE NOUĂ
+Programul nu caută singur versiuni noi: le luați de unde aveți acest
+instalator. Cotele, salariul minim și formularele sunt cele de la data scrisă
+în Ajutor, Despre. Închideți programul și porniți noul instalator. Dacă
+programul rămâne pornit pentru alte calculatoare, opriți-l întâi din pagina
+Client-Server. Dacă pornește cu calculatorul, instalatorul îl oprește și îl
+pornește la loc, cu acordul unui administrator. Datele rămân. Până la
+versiunea 0.1.0 programul se numea
+TheOSAGA: instalatorul scoate programul vechi și dă dosarului cu date numele
+nou, cu tot ce este în el. Numai lățimile coloanelor și locul ferestrelor pot
+reveni la cele de la început. Societățile făcute cu o versiune mai veche se
+trec singure la cea nouă când le deschideți, după o arhivă. Înapoi, la o
+versiune mai veche, nu se mai deschid: pentru aceasta păstrați arhiva.
+
+DEZINSTALARE
+Setări Windows, Aplicații, LibreConta. Dacă programul pornește cu
+calculatorul, se scoate întâi serviciul lui, cu acordul unui administrator.
+Datele nu se șterg.
+
+LICENȚĂ
+AGPL-3.0-or-later (LICENSE.txt). Sursa completă a acestei versiuni este în
+arhiva libreconta-*-sursa.zip, dată împreună cu instalatorul. Dacă dați
+programul mai departe, dați și sursa. Bibliotecile folosite și licențele lor
+sunt în LICENTE-BIBLIOTECI.txt.
+
+LibreConta nu este făcut, aprobat sau susținut de SAGA Software SRL.

@@ -1,0 +1,28 @@
+# made by 100x verify mutate
+# command: verify/check.sh rights
+# defect: crates/server/src/api/access.rs:2396 edit: a request without the right for it is answered
+# exit: 123
+# digest: 85b3f9806d5ecaa5
+FAIL  rights-on-the-server. a planted defect made the check fail at crates/server/src/api/access.rs:2396: edit: a request without the right for it is answered (exit 123)
+api::limits_tests::a_draft_is_not_exported_either --- FAILED
+api::limits_tests::an_agent_does_not_add_a_bank_account_of_the_company --- FAILED
+api::limits_tests::a_closed_bank_account_is_not_read_or_changed_by_other_routes --- FAILED
+api::limits_tests::a_closed_warehouse_is_not_read_or_changed_by_other_routes --- FAILED
+api::limits_tests::an_issued_e_invoice_does_not_set_a_sale_price --- FAILED
+api::limits_tests::mail_tests::only_the_admin_sets_the_server_and_no_answer_holds_the_password --- FAILED
+api::limits_tests::mail_tests::an_invoice_follows_the_rights_of_printing --- FAILED
+api::limits_tests::mail_tests::a_payslip_goes_to_its_employee_alone --- FAILED
+api::limits_tests::mail_tests::each_partner_gets_its_own_message_and_those_without_address_are_listed --- FAILED
+api::limits_tests::online::who_keeps_prices_fetches_no_shop_orders --- FAILED
+api::limits_tests::reading_is_not_enough_to_call_anaf --- FAILED
+api::limits_tests::online::a_closed_place_is_not_reached_through_a_shop_or_a_courier --- FAILED
+api::limits_tests::mail_tests::a_report_goes_to_the_typed_addresses_and_nothing_adds_a_header --- FAILED
+api::limits_tests::online::an_agent_and_a_reader_reach_no_online_service --- FAILED
+api::limits_tests::safeguard_tests::a_hover_note_gives_no_balance_to_who_sees_no_documents --- FAILED
+api::limits_tests::safeguard_tests::a_salesman_only_makes_receipts --- FAILED
+api::limits_tests::safeguard_tests::a_user_without_the_right_sends_no_mail --- FAILED
+api::limits_tests::safeguard_tests::made_orders_belong_to_the_screen_of_their_declaration --- FAILED
+api::limits_tests::safeguard_tests::no_invoice_is_added_to_goods_in_a_closed_warehouse --- FAILED
+api::limits_tests::safeguard_tests::a_right_that_is_taken_away_stops_the_running_sending --- FAILED
+101 passed, 47 failed in 2 programs
+FAIL rights

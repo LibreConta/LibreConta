@@ -1,0 +1,27 @@
+# made by 100x verify mutate
+# command: verify/check.sh core
+# defect: crates/core/src/words.rs:148 edit: the amount in words with the wrong form
+# exit: 123
+# digest: 939ececf3eb401e2
+FAIL  functions-tested. a planted defect made the check fail at crates/core/src/words.rs:148: edit: the amount in words with the wrong form (exit 123)
+declaration_710_and_the_payment_orders --- FAILED
+thread 'declaration_710_and_the_payment_orders' (2937727) panicked at crates/core/tests/people.rs:485:5:
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 12.45s
+an_expense_with_no_advance_is_owed_to_the_holder --- FAILED
+an_expense_report_counts_advances_papers_and_money_given_back --- FAILED
+the_printed_invoice_knows_its_collections_receipts_and_balance --- FAILED
+thread 'an_expense_with_no_advance_is_owed_to_the_holder' (2919694) panicked at crates/core/tests/prints.rs:64:5:
+thread 'an_expense_report_counts_advances_papers_and_money_given_back' (2919693) panicked at crates/core/tests/prints.rs:51:5:
+thread 'the_printed_invoice_knows_its_collections_receipts_and_balance' (2919695) panicked at crates/core/tests/prints.rs:117:5:
+test result: FAILED. 1 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.17s
+statement_reports_and_the_correction_of_unpaid_amounts --- FAILED
+thread 'statement_reports_and_the_correction_of_unpaid_amounts' (2926434) panicked at crates/core/tests/sales.rs:581:5:
+test result: FAILED. 17 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 15.82s
+made_orders_are_listed_numbered_changed_and_deleted --- FAILED
+thread 'made_orders_are_listed_numbered_changed_and_deleted' (2918617) panicked at crates/core/tests/tax_orders.rs:111:5:
+test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.05s
+words::tests::writes_romanian_numbers_with_their_agreement --- FAILED
+thread 'words::tests::writes_romanian_numbers_with_their_agreement' (2918363) panicked at crates/core/src/words.rs:190:13:
+test result: FAILED. 92 passed; 1 failed; 2 ignored; 0 measured; 0 filtered out; finished in 7.18s
+1037 passed, 7 failed in 115 programs
+FAIL core

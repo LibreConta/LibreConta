@@ -1,0 +1,10 @@
+# made by 100x verify mutate
+# command: verify/check.sh server window
+# defect: crates/server/src/api/window.rs:111 edit: a second file is written over the first
+# exit: 1
+# digest: 989604fe43d82542
+FAIL  window-keeps-files. a planted defect made the check fail at crates/server/src/api/window.rs:111: edit: a second file is written over the first (exit 1)
+thread 'api::window::tests::a_file_is_kept_whole_and_never_over_another_one' (1467661) panicked at crates/server/src/api/window.rs:207:9:
+test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 149 filtered out; finished in 0.88s
+error: test failed, to rerun pass `-p libreconta-server --lib`
+FAIL server window

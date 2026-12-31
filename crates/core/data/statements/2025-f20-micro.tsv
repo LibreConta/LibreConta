@@ -1,0 +1,19 @@
+# OMF nr. 2036 din 23.12.2025 (M.Of. 41/20.01.2026), situații financiare anuale pentru 2025.
+# Rânduri: structura XML ANAF pentru S1002/S1003/S1005 (structura_SC_1225_270126.pdf), consultată 28.12.2026.
+# https://static.anaf.ro/static/10/Anaf/legislatie/OMF_2036_2025.pdf
+# Rândul 1b (cifra de afaceri de pe teritoriul național) nu mai este în ordin, iar structura cere să fie gol.
+# „-” este un titlu de capitol. Coloane: cod rând, număr rând, coloanele rândului, formulă, denumire.
+001	1	12	701,v + 702,v + 703,v + 704,v + 705,v + 706,v + 708,v + 707,v + 7411,v - 709,ch	1. Cifra de afaceri netă (ct. 701 + 702 + 703 + 704 + 705 + 706 + 708 + 707 + 7411 - 709)
+301	1a	12		- din care, cifra de afaceri netă corespunzătoare activității preponderente efectiv desfășurate
+002	2	12	711,v + 712,v + 721,v + 722,v + 725,v + 7412,v + 7413,v + 7414,v + 7415,v + 7416,v + 7417,v + 7418,v + 7419,v + 751,v + 755,v + 758,v + 761,v + 762,v + 764,v + 765,v + 766,v + 767,v + 768,v + 7815,v	2. Alte venituri (ct. 711 + 712 + 721 + 722 + 725 + 7412 + 7413 + 7414 + 7415 + 7416 + 7417 + 7418 + 7419 + 751 + 755 + 758 + 761 + 762 + 764 + 765 + 766 + 767 + 768 + 7815)
+003	3	12	601,ch + 602,ch - 609,v	3. Costul materiilor prime și al consumabilelor (ct. 601 + 602 - 609)
+004	4	12	641,ch + 642,ch + 643,ch + 644,ch + 645,ch + 646,ch	4. Cheltuieli cu personalul (ct. 641 + 642 + 643 + 644 + 645 + 646)
+005	5	12	654,ch + 681,ch + 686,ch - 754,v - 7812,v - 7813,v - 7814,v - 7818,v - 786,v	5. Ajustări de valoare (ct. 654 + 681 + 686 - 754 - 7812 - 7813 - 7814 - 7818 - 786)
+006	6	12	603,ch + 604,ch + 605,ch + 606,ch + 607,ch + 608,ch + 611,ch + 612,ch + 613,ch + 614,ch + 615,ch + 616,ch + 617,ch + 618,ch + 621,ch + 622,ch + 623,ch + 624,ch + 625,ch + 626,ch + 627,ch + 628,ch + 635,ch + 651,ch + 652,ch + 655,ch + 658,ch + 663,ch + 664,ch + 665,ch + 666,ch + 667,ch + 668,ch	6. Alte cheltuieli (ct. 603 + 604 + 605 + 606 + 607 + 608 + 611 + 612 + 613 + 614 + 615 + 616 + 617 + 618 + 621 + 622 + 623 + 624 + 625 + 626 + 627 + 628 + 635 + 651 + 652 + 655 + 658 + 663 + 664 + 665 + 666 + 667 + 668)
+302	6a	12	6051,ch	- din care, cheltuieli privind consumul de energie (ct. 6051)
+303	6b	12	6053,ch	- din care, cheltuieli privind consumul de gaze naturale (ct. 6053)
+007	7	12	691,ch + 694,ch + 697,ch + 698,ch	7. Impozite (ct. 691 + 694 + 697 + 698)
+304	7a	12	794,v	8. Venituri din impozitul pe profit, respectiv impozitul pe profit la nivelul impozitului minim pe cifra de afaceri, rezultat din decontările în cadrul grupului fiscal (ct. 794)
+-	PROFITUL SAU PIERDEREA NET(Ă) A EXERCIȚIULUI FINANCIAR
+008	8	12	max0 r001 + r002 - r003 - r004 - r005 - r006 - r007 + r304	- Profit (rd. 01 + 02 - 03 - 04 - 05 - 06 - 07 + 07a)
+009	9	12	max0 r003 + r004 + r005 + r006 + r007 - r001 - r002 - r304	- Pierdere (rd. 03 + 04 + 05 + 06 + 07 - 01 - 02 - 07a)

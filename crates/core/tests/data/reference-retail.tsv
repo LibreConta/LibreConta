@@ -1,0 +1,24 @@
+# A warehouse at sale price (RAFT) next to a plain one (DEPOZIT), March 2026, average cost, one item at 21%.
+# Produced by the reference program. Do not change.
+# purchase: date, number, warehouse, quantity, price; the sale price with VAT of the item is 24.2000
+purchase	2026-03-12	R1	RAFT	10	10
+# sale: date, number, warehouse, quantity, price without VAT, markup shown
+sale	2026-03-13	5	RAFT	4	20	40.00
+# price: date, number, stock, old price, new price, difference
+price	2026-03-14	1	6.000	24.2000	36.3000	72.60
+# transfer: date, number, from, to, quantity, value
+transfer	2026-03-15	2	DEPOZIT	RAFT	2	24.67
+# note: the entries of the purchase: debit, credit, amount, explanation. 371 = % is one compound entry of 142.00.
+note	371	401	100.00	Intrare
+note	4426	401	21.00	TVA 21
+note	371	4428	42.00	TVA neex.
+note	371	378	100.00	Adaos
+# entry: the stock step: date, document, debit, credit, amount, explanation
+entry	2026-03-14	1	371	378	60.00	Adaos sch. pret PRODUS STOC
+entry	2026-03-14	1	371	4428	12.60	TVA neex. sch. pret PRODUS STOC
+entry	2026-03-13	5	378	371	40.00	Descarcare adaos
+entry	2026-03-13	5	4428	371	16.80	Descarcare TVA neexigibila
+entry	2026-03-13	5	607	371	40.00	Iesire - CLIENT UNU
+entry	2026-03-15	2	371	371	24.67	Transfer articole (00000001)
+entry	2026-03-15	2	371	378	35.33	Adaos
+entry	2026-03-15	2	371	4428	12.60	TVA neexigibila

@@ -1,0 +1,67 @@
+# Concedii medicale (OUG 158/2005). Surse consultate la 27.12.2026:
+#   L141/2025 (cotele 55/65/75, de la 01.08.2025): https://legislatie.just.ro/public/DetaliiDocument/300022
+#   OUG 91/2025 (diminuarea cu o zi, angajator din ziua 2 până în ziua 6, certificate 01.02.2026-31.12.2027):
+#     https://legislatie.just.ro/Public/DetaliiDocumentAfis/306237
+#   L64/2026: o singură zi pe episod, de la 18.05.2026; fără diminuare la codurile 08, 15, 17, la programele naționale de
+#     sănătate și la spitalizare, de la 01.06.2026 (OUG 91/2025 art. II alin. (1^1), (4), (5) și art. VI alin. (4), consolidat).
+#     Codurile 12 și 14 sunt din programele naționale și fără bifă: răspunsul CNAS către CCF, iulie 2026 (nr. HRM 4993),
+#     https://www.ccfiscali.ro/wp-content/uploads/CorespondentaMF/2026/august/R%c4%83spuns%20CNAS_.pdf
+#   Coduri, plătitor, plafon, medie zilnică și excepții: structura D112 ANAF, 14.08.2026,
+#     https://static.anaf.ro/static/10/Anaf/Declaratii_R/AplicatiiDec/structura_D112_0726_140826.pdf
+#   CASS numai pentru codurile 01, 07, 10 (CF art. 155 (1) i); neimpozabile (CF art. 62 c)):
+#     https://static.anaf.ro/static/10/Anaf/legislatie/Cod_fiscal_norme_2023.htm
+#   Norme, cu exemplu de calcul: Ordinul 521/27.02.2026, https://legislatie.just.ro/Public/DetaliiDocumentAfis/307943
+#
+# Procentele codurilor 02, 03, 04 și 92, verificate la 29.12.2026:
+#   Cu avizul casei de pensii sau al direcției de sănătate publică (Suportat din FAAMBP), Legea 346/2002,
+#     https://legislatie.just.ro/Public/DetaliiDocument/113304: 80% (art. 33 alin. (1)), 100% numai la urgențe
+#     medico-chirurgicale (alin. (3), se scrie pe certificat); primele 3 zile de la angajator (art. 34). Diminuarea cu o zi
+#     este numai pentru indemnizațiile OUG 158/2005.
+#   Fără aviz: calculul bolii obișnuite, normele OUG 158/2005 (Ordinul 15/2018) art. 67 alin. (1),
+#     https://static.anaf.ro/static/10/Anaf/legislatie/OMS_15_2018.pdf. The reference program propune 100%.
+#   92: OUG 158/2005 art. 26 alin. (1^4) și art. 30 alin. (2), introduse de Legea 73/2022
+#     (în vigoare din 03.04.2022): 100%, https://legislatie.just.ro/public/DetaliiDocument/66305
+#     Neimpozabil: CF art. 62 lit. c) scutește indemnizația de îngrijire a copilului bolnav.
+#   Un tip separat „Îngrijire copil bolnav până la 18 ani (L73)” cu 85% nu există: nomenclatorul 9
+#     din structura D112 (14.08.2026) are pentru copil numai codurile 09, 91 și 92, iar temeiul
+#     L73/2022 este codul 92, cu 100%.
+#
+# Reguli: rule <nume> <de la data eliberării> <până la> <valoare>
+rule	employer_days	2005-01-01	2026-01-31	1-5
+rule	employer_days	2026-02-01	2027-12-31	2-6
+rule	employer_days	2028-01-01	2099-12-31	1-5
+rule	first_day_cut	2026-02-01	2027-12-31	1
+rule	cut_once_per_episode	2026-05-18	2027-12-31	1
+rule	cut_exemptions	2026-06-01	2027-12-31	1
+rule	accident_employer_days	2005-01-01	2099-12-31	1-3
+rule	accident_percent	2005-01-01	2099-12-31	80
+#
+# Coduri: code <cod> <de la> <procent> <plătitor E=angajator apoi FNUASS, F=numai FNUASS> <impozit> <CASS> <denumire>
+# Procent "55/65/75" = după zilele episodului (până la 7, 8-14, de la 15). "-" = se completează din certificat.
+# "R" și "T" = codurile 10 și 11, fără procent.
+code	01	2005-01-01	75	E	1	1	Boală obișnuită
+code	01	2025-08-01	55/65/75	E	1	1	Boală obișnuită
+code	02	2005-01-01	75	E	1	0	Accident în timpul deplasării
+code	02	2025-08-01	55/65/75	E	1	0	Accident în timpul deplasării
+code	03	2005-01-01	75	E	1	0	Accident de muncă
+code	03	2025-08-01	55/65/75	E	1	0	Accident de muncă
+code	04	2005-01-01	75	E	1	0	Boală profesională
+code	04	2025-08-01	55/65/75	E	1	0	Boală profesională
+code	05	2005-01-01	100	E	1	0	Boală infectocontagioasă din grupa A
+code	06	2005-01-01	100	E	1	0	Urgență medico-chirurgicală
+code	07	2005-01-01	100	F	1	1	Carantină
+code	08	2005-01-01	85	F	0	0	Sarcină și lehuzie
+code	09	2005-01-01	85	F	0	0	Îngrijire copil bolnav
+# 10: OUG 158/2005 art. 19 (3) și Legea 346/2002 art. 40. 11: Legea 346/2002 art. 39, numai
+# FAAMBP. Indemnizația este diferența față de venitul realizat, cel mult 25% din bază.
+code	10	2005-01-01	R	F	1	1	Reducerea timpului de muncă cu o pătrime
+code	11	2005-01-01	T	F	1	0	Trecerea temporară în alt loc de muncă
+code	12	2005-01-01	100	E	1	0	Tuberculoză
+code	13	2005-01-01	75	E	1	0	Boală cardiovasculară
+code	14	2005-01-01	100	E	1	0	Neoplazii, SIDA
+code	15	2005-01-01	75	F	0	0	Risc maternal
+code	16	2005-01-01	100	E	1	0	Arsuri
+code	17	2005-01-01	85	F	0	0	Îngrijire pacient oncologic
+code	51	2005-01-01	100	F	1	0	Boală infectocontagioasă cu izolare
+code	91	2005-01-01	85	F	0	0	Îngrijire copil cu afecțiuni grave
+code	92	2022-04-03	100	F	0	0	Supraveghere copil în carantină sau izolare

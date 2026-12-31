@@ -1,0 +1,52 @@
+# Codurile declarației Intrastat. Sursa: Institutul Național de Statistică, Manual pentru furnizorii
+# de informații statistice, partea I, 2022, anexele 3, 4 și 5 (intrastat.ro, consultat la 29.12.2026).
+# XXX nu este în manual; îl au aplicația Intrastat și programul de referință pentru alte condiții de livrare.
+# listă<TAB>cod<TAB>denumire
+nature_a	1	Tranzacții cu schimb efectiv de proprietate și compensație financiară
+nature_a	2	Returnări și înlocuiri de bunuri în mod gratuit
+nature_a	3	Tranzacții cu intenția unui schimb de proprietate sau fără compensație financiară
+nature_a	4	Tranzacții în vederea prelucrării sub contract (lohn)
+nature_a	5	Tranzacții în urma prelucrării sub contract (lohn)
+nature_a	6	Tranzacții particulare înregistrate pentru scopuri naționale
+nature_a	7	Tranzacții în vederea sau ca urmare a vămuirii
+nature_a	8	Materiale și echipamente într-un contract general de construcții
+nature_a	9	Alte tranzacții
+nature_b	1.1	Achiziție / vânzare definitivă, fără consumatori privați
+nature_b	1.2	Comerț direct cu consumatori privați
+nature_b	2.1	Returnări de bunuri
+nature_b	2.2	Înlocuiri de bunuri returnate
+nature_b	2.3	Înlocuiri de bunuri care nu au fost returnate
+nature_b	3.1	Mișcări către sau de la un antrepozit
+nature_b	3.2	Vânzare la vedere sau cu testare, stocuri la dispoziția clientului
+nature_b	3.3	Leasing financiar
+nature_b	3.4	Transfer de proprietate fără compensație financiară
+nature_b	4.1	Bunuri care se reîntorc în statul de export inițial
+nature_b	4.2	Bunuri care nu se reîntorc în statul de export inițial
+nature_b	4.3	Bunuri pentru prelucrare, asimilate fiscal livrărilor intracomunitare
+nature_b	5.1	Bunuri reîntoarse în statul de export inițial
+nature_b	5.2	Bunuri care nu sunt reîntoarse în statul de export inițial
+nature_b	5.3	Bunuri prelucrate, declarate înainte cu codul 4.3
+nature_b	7.1	Liberă circulație într-un stat membru, urmată de export în altul
+nature_b	7.2	Transport în alt stat membru pentru regim de export
+nature_b	9.1	Închirieri, împrumuturi, leasing operațional peste 24 de luni
+nature_b	9.9	Altele
+terms	EXW	Franco fabrică
+terms	FCA	Franco transportator
+terms	FAS	Franco de-a lungul vasului
+terms	FOB	Franco la bord
+terms	CFR	Cost și navlu
+terms	CIF	Cost, asigurare și navlu
+terms	CPT	Transport plătit până la
+terms	CIP	Transport și asigurare plătite până la
+terms	DAP	Livrat la locul convenit
+terms	DPU	Livrat la locul de descărcare
+terms	DDP	Livrat cu taxele vamale plătite
+terms	XXX	Alte condiții de livrare
+mode	1	Transport maritim
+mode	2	Transport feroviar
+mode	3	Transport rutier
+mode	4	Transport aerian
+mode	5	Expediere prin poștă
+mode	7	Transport prin instalații de transport fixe
+mode	8	Transport naval pe căi navigabile interioare
+mode	9	Propulsie proprie

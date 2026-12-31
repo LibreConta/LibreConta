@@ -1,0 +1,10 @@
+# made by 100x verify mutate
+# command: verify/check.sh vat_random vat_journals
+# defect: crates/core/src/document.rs:415 edit: the VAT of the second line of a rate is lost in the journal
+# exit: 1
+# digest: 88c1eb7d13e2f4c4
+FAIL  vat-books-agree. a planted defect made the check fail at crates/core/src/document.rs:415: edit: the VAT of the second line of a rate is lost in the journal (exit 1)
+thread 'vat_journals_return_and_books_agree' (1572306) panicked at crates/core/tests/vat_random.rs:392:9:
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.60s
+error: test failed, to rerun pass `-p libreconta-core --test vat_random`
+FAIL vat_random vat_journals

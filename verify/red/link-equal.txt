@@ -1,0 +1,13 @@
+# made by 100x verify mutate
+# command: verify/check.sh saga_link_cut equal
+# defect: crates/core/src/saga/link.rs:1496 edit: a copy with other sums than here is accepted
+# exit: 1
+# digest: c1d3b4d0475a984d
+FAIL  link-equal. a planted defect made the check fail at crates/core/src/saga/link.rs:1496: edit: a copy with other sums than here is accepted (exit 1)
+thread 'equal::an_engine_that_fails_or_lies_leaves_everything_as_it_was' (2194657) panicked at crates/core/tests/saga_link_cut.rs:1369:13:
+an engine that says that it wrote and did not: Ok(SagaSync { to_saga: [Moved { what: "Articolul contabil N1 din 20.03.2026, ALTE CHELT. CU SERVICIILE EXECUTATE DE TERTI", how: "nou" }], to_saga_count: 1, from_saga: [Moved { what: "Articolul contabil S1 din 21.03.2026, ALTE CHELT. CU SERVICIILE EXECU
+thread 'equal::a_sent_account_with_another_opening_stops_the_write' (2194656) panicked at crates/core/tests/saga_link_cut.rs:1463:34:
+called `Result::unwrap_err()` on an `Ok` value: SagaSync { to_saga: [Moved { what: "Contul 1012 CAPITAL SUBSCRIS LA ZI", how: "schimbat" }], to_saga_count: 1, from_saga: [], from_saga_count: 0, conflicts: [], blocked: [], only_here: [], notes: [], done: true, seconds: 1.600837456 }
+test result: FAILED. 2 passed; 2 failed; 0 ignored; 0 measured; 20 filtered out; finished in 16.11s
+error: test failed, to rerun pass `-p libreconta-core --test saga_link_cut`
+FAIL saga_link_cut equal

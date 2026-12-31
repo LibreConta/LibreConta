@@ -1,0 +1,7 @@
+# Cota impozitului pe dividende după data distribuirii (hotărârii), în sutimi de procent.
+# 8%: OG 16/2022, dividende distribuite din 01.01.2023. 10%: OUG 156/2024, din 01.01.2025.
+# 16%: Legea 141/2025 art. II pct. 5 și art. VII, din 01.01.2026. Consultate 27.12.2026.
+# Coloane: valabil de la, cota.
+2023-01-01	800
+2025-01-01	1000
+2026-01-01	1600

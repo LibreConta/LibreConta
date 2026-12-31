@@ -1,0 +1,19 @@
+# An import and a sale in currency, March 2026. Produced by the reference program. Do not change.
+# IMP1, 13.03.2026: supplier SWISS AG, CHE123456788, country CH, no type, EUR at 5.0000, one free line on 371, 10 x 20.0000 EUR, 21%,
+#   duty 50, commission 10, excise 30, no accounts typed in the head.
+# Sale 1, 14.03.2026: CLIENT UNU, RO1243, no type, EUR at 5.0000, one free line on 704, 1 x 100 EUR, 21%.
+#   Collected into 5124: 60.50 EUR on 16.03 at 5.1000, 60.50 EUR on 18.03 at 4.9000.
+# journal: of the import: reference, total, base, VAT
+journal	2-3	1318.90	1090.00	228.90
+# entry: date, document, debit, credit, amount, explanation
+entry	2026-03-13	IMP1	371	401.00001	1000.00	Intrare SWISS AG
+entry	2026-03-13	IMP1	371	446	50.00	Taxă vamă SWISS AG
+entry	2026-03-13	IMP1	371	446	10.00	Comision vamă SWISS AG
+entry	2026-03-13	IMP1	371	446	30.00	Accize SWISS AG
+entry	2026-03-13	IMP1	4426	462	228.90	TVA 21 SWISS AG
+entry	2026-03-14	1	4111.00001	704	500.00	Ieșire CLIENT UNU
+entry	2026-03-14	1	4111.00001	4427	105.00	TVA 21 CLIENT UNU
+entry	2026-03-16	1	5124	4111.00001	302.50	Încas. CLIENT UNU nr.: 1
+entry	2026-03-16	1	5124	7651	6.05	Dif. curs CLIENT UNU
+entry	2026-03-18	1	5124	4111.00001	302.50	Încas. CLIENT UNU nr.: 1
+entry	2026-03-18	1	6651	5124	6.05	Dif. curs CLIENT UNU

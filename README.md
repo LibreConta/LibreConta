@@ -223,8 +223,18 @@ trimiterea la ANAF așteaptă hotărârea unei persoane. Nicio cheie nu deschide
 | Situații financiare anuale pe 2025 | S1002, S1003 și S1005, cu notele lor explicative |
 
 Programul scrie fișierele. Declarațiile nu le semnează și nu le depune: o persoană le semnează în DUKIntegrator, programul
-gratuit al ANAF, și le depune. Dacă DUKIntegrator este instalat (are nevoie de Java), alegeți dosarul lui în Administrare,
-„Întreținere BD”, pagina „General”. Programul verifică atunci fiecare fișier cu el și face PDF-ul oficial.
+gratuit al ANAF, și le depune.
+
+**DUKIntegrator se pregătește dintr-un buton** (în versiunile de după 0.6.0), la prima „Generare XML” sau în Administrare, „Întreținere BD”, pagina „General”.
+LibreConta îl aduce atunci de la ANAF, împreună cu un Java numai pentru el, cam 80 MB. Nu aveți nimic de instalat. De atunci:
+
+- „Generare XML” verifică declarația și, dacă nu are erori sau atenționări, deschide fereastra de semnare cu ea și dosarul în care
+  apare PDF-ul semnat;
+- „Generare PDF” face formularul oficial;
+- cel mult o dată pe zi, la o verificare, se caută versiuni noi la ANAF. Fără internet se folosesc cele descărcate.
+
+Fereastra de semnare se deschide numai pe calculatorul programului și nu când el rulează ca serviciu. În celelalte cazuri descărcați
+fișierul și semnați-l pe calculatorul dumneavoastră. Dacă aveți deja DUKIntegrator și Java, puteți alege dosarul lui.
 
 Cotele, salariile minime și formularele sunt cele din ziua în care a fost construit programul, scrisă în Ajutor, „Despre”.
 
@@ -249,6 +259,7 @@ Totul este într-un singur dosar: `%LOCALAPPDATA%\LibreConta` pe Windows, sau ce
 | `sterse/` | societățile șterse; nimic nu dispare pe loc |
 | `automatizari.db` | cheile pentru programe și asistenți (numai amprenta lor), mesajele către alte programe și lista „De aprobat” |
 | `retea.json`, `certificat/` | setările de rețea și certificatul HTTPS |
+| `programe/` | DUKIntegrator al ANAF și Java pentru el, dacă le-ați pregătit; se pot descărca din nou oricând |
 | `0001/punte.db`, `0001/punte/` | legătura cu SAGA C, copiile bazei de date de acolo și arhivele făcute pentru SAGA C |
 
 - **Copii de siguranță.** Faceți arhivele din program. O arhivă are contabilitatea unei societăți, nu și utilizatorii sau cheile.
@@ -278,6 +289,7 @@ Nimic, până când nu o cere cineva. Serviciile din listă le pornește un admi
 | euPlătesc, Netopia | numărul, suma și clientul unei facturi, pentru linkul ei de plată |
 | DPD | cererea listei de borderouri |
 | BNR sau Banca Centrală Europeană | numai cererea cursurilor |
+| ANAF, pentru DUKIntegrator, și GitHub, pentru Java (Eclipse Temurin) | numai cererea fișierelor; declarațiile nu pleacă |
 | Let's Encrypt | numele serverului și, dacă îl scrieți, un e-mail |
 | Adresele puse de un Admin pentru mesaje | ce s-a întâmplat: documente, plăți, răspunsuri ANAF, închideri de lună |
 | Un asistent AI legat de un Admin | ce citește el; ajunge la firma care îl face |
@@ -417,7 +429,7 @@ articolele contabile, jurnalele de TVA, decontul 300, sumele neachitate, adaosul
     cd e2e && npm ci && npx playwright-core install chromium && cd ..
     LIBRECONTA_URL=http://127.0.0.1:7340 node e2e/ui.mjs
 
-`PARTS=sales,theme` rulează numai aceste părți din cele 53, iar `SHOTS=<dosar>` salvează imagini.
+`PARTS=sales,theme` rulează numai aceste părți din cele 54, iar `SHOTS=<dosar>` salvează imagini.
 
 **Proprietăți.** `verify/ledger.tsv` are 25 de afirmații care trebuie să fie adevărate mereu, de exemplu „după o preluare, fiecare cont
 are același sold ca în datele vechi”, fiecare cu codul pe care îl acoperă.

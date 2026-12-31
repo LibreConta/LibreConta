@@ -1088,6 +1088,7 @@ const ADMIN_ROUTES: &[(&str, &str, &str)] = &[
     ("POST", "/api/maintenance/backup", r#"{"code":"0001"}"#),
     ("GET", "/api/maintenance/anaf-tool", ""),
     ("PUT", "/api/maintenance/anaf-tool", r#"{"folder":""}"#),
+    ("POST", "/api/maintenance/anaf-tool/prepare", "{}"),
     ("GET", "/api/maintenance/network", ""),
     ("PUT", "/api/maintenance/network", r#"{"on":false}"#),
     ("POST", "/api/maintenance/stop", "{}"),

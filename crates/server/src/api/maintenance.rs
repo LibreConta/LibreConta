@@ -1,6 +1,7 @@
 //! Routes of "Întreținere BD". All are outside `/api/companies`, so only an Admin may
 //! use them (see `access`).
 
+use std::collections::BTreeMap;
 use std::fs;
 use std::path::{Path as FilePath, PathBuf};
 use std::sync::{Arc, PoisonError};
@@ -91,6 +92,10 @@ pub fn routes(auth: Arc<Auth>) -> Router<Shared> {
         .route(
             "/api/maintenance/anaf-tool",
             get(anaf_tool).put(choose_anaf_tool),
+        )
+        .route(
+            "/api/maintenance/anaf-tool/prepare",
+            post(prepare_anaf_tool),
         )
         .route("/api/maintenance/{code}/archives", get(archives))
         .route("/api/maintenance/{code}/folder", post(archive_folder))
@@ -313,7 +318,37 @@ struct ToolChoice {
 }
 
 fn tool_state(tool: &AnafTool) -> Answer {
-    ok(json!({ "folder": tool.folder(), "found": usual_places() }))
+    let own = tool.own();
+    ok(json!({
+        "folder": tool.folder(),
+        "found": usual_places(),
+        "own": own,
+        "progress": tool.kit.progress(),
+        "validators": if own { tool.kit.kinds() } else { BTreeMap::new() },
+        "looked": tool.kit.looked(),
+    }))
+}
+
+#[derive(Deserialize)]
+struct Preparation {
+    /// The declaration that waits for it.
+    #[serde(default)]
+    kind: Option<String>,
+}
+
+/// Any Admin may ask for it, also from another computer: what comes, and from where, is fixed.
+async fn prepare_anaf_tool(
+    Extension(tool): Extension<AnafTool>,
+    Extension(auth): Extension<Arc<Auth>>,
+    User(user): User,
+    Input(asked): Input<Preparation>,
+) -> Response {
+    blocking(move || {
+        auth.record(&user.name, "pregătire DUKIntegrator", "");
+        tool.prepare(asked.kind);
+        tool_state(&tool)
+    })
+    .await
 }
 
 async fn anaf_tool(Extension(tool): Extension<AnafTool>) -> Response {

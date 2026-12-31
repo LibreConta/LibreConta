@@ -95,8 +95,9 @@ const pages = [
   ]],
   ["anaf", "Declarații: verificare, PDF, semnare", ["vat", "declarations", "saft", "statements"], [
     "„Generare XML” face fișierul declarației. Cu DUKIntegrator, programul gratuit al ANAF, fișierul se și verifică, iar „Generare PDF” face formularul oficial.",
-    "Alegeți o singură dată dosarul DUKIntegrator în Administrare, Întreținere BD, pagina General. Programul are nevoie de Java.",
-    "„Semnare în DUKIntegrator” deschide fereastra lui cu fișierul ales. Depunerea se face din SPV.",
+    "„Pregătesc DUKIntegrator” apare la prima „Generare XML” și în Administrare, Întreținere BD, pagina General. Programul îl aduce de la ANAF, cu Java pentru el, cam 80 MB, o singură dată.",
+    "O declarație fără erori și atenționări se deschide singură în fereastra DUKIntegrator, pentru semnare: scrieți PIN-ul tokenului și apăsați „Validare + creare PDF semnat”. PDF-ul apare în dosarul care se deschide odată cu ea. Puteți opri deschiderea în pagina General. Depunerea se face din SPV.",
+    "Fereastra se deschide numai pe calculatorul programului, nu și când el rulează ca serviciu. Altfel descărcați fișierul și semnați-l pe calculatorul dvs.",
     "Bilanț: butonul „...” al unui rând arată formula lui, de exemplu (5121, d) + (531, d) - r9. O formulă modificată rămâne la societate; „Actualizare formule” le readuce pe cele standard și șterge sumele scrise de mână.",
     "Bilanțul are nevoie de o arhivă ZIP cu documentele scanate: alegeți-o înainte de „Generare PDF”.",
   ]],

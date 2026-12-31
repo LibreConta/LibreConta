@@ -4,6 +4,7 @@ import { fileField } from "./file-field.js";
 import { preferences, savePreferences } from "./general.js";
 import { rateSourceBar } from "./online.js";
 import { mailPane } from "./mail.js";
+import { followTool } from "./files.js";
 import { reportOf } from "./saga.js";
 import { serverPane } from "./server.js";
 import { forgetWidths } from "./widths.js";
@@ -188,6 +189,7 @@ const panes = {
       check("Afișez societățile pe ecranul principal, pentru selecție rapidă", "links", p.links),
       check("Societățile în ordine alfabetică", "sorted", p.sorted),
       check("Propun salvarea datelor și la ieșirea din cont", "backup_on_exit", p.backup_on_exit),
+      check("După „Generare XML” se deschide DUKIntegrator pentru semnare, când declarația nu are erori sau atenționări", "sign_after", p.sign_after),
       choice("Mărimea literei", "size", [["", "Implicită (12)"], ["11", "11"], ["13", "13"], ["14", "14"], ["15", "15"], ["16", "16"], ["18", "18"]], p.size),
       choice("Fontul", "font", [["", "Implicit"], ["serif", "Cu serife"], ["monospace", "Cu lățime fixă"]], p.font));
     form.append(el("div", { class: "bar" }, button("Salvez preferințele", async () => {
@@ -197,18 +199,40 @@ const panes = {
     }, { class: "main" }),
     button("Refac dimensiunile ferestrelor și ale coloanelor", () => { forgetPlaces(); forgetWidths(); say("Ferestrele se deschid din nou cu dimensiunile inițiale"); })));
     const tool = await api("GET", "/api/maintenance/anaf-tool");
+    const bar = el("progress", { hidden: true });
+    const names = Object.keys(tool.validators);
+    const line = el("p", { class: `note${tool.progress.error ? " bad" : ""}`, role: "status" }, tool.progress.error
+      || (tool.own ? `Este pregătit: ${names.length} declarații. Versiunile au fost căutate la ANAF pe ${tool.looked}.` : tool.folder ? "Se folosește cel din dosarul de mai jos." : "Nu este pregătit încă."));
+    const follow = async () => {
+      ready.disabled = true;
+      bar.hidden = false;
+      line.classList.remove("bad");
+      const state = await followTool(bar, line);
+      if (state) await open("maintenance");
+      if (state && !state.progress.error) say("DUKIntegrator este pregătit. Declarațiile se verifică de acum la „Generare XML”");
+    };
+    const ready = button(tool.own ? "Caut versiuni noi" : "Pregătesc DUKIntegrator", async () => {
+      await api("POST", "/api/maintenance/anaf-tool/prepare", {});
+      await follow();
+    }, { class: "main" });
+    // It goes on when this page is left, and is shown again here.
+    if (tool.progress.running) setTimeout(() => follow().catch((error) => say(error.message, true)));
     const places = el("datalist", { id: "duk-places" }, ...tool.found.map((folder) => el("option", { value: folder })));
-    const toolForm = el("form", { class: "form" }, field("Dosarul DUKIntegrator", "folder", tool.folder ?? tool.found[0] ?? "", { list: "duk-places" }), places);
+    const toolForm = el("form", { class: "form" }, field("Dosarul DUKIntegrator instalat de dvs.", "folder", tool.own ? "" : tool.folder ?? tool.found[0] ?? "", { list: "duk-places" }), places);
     toolForm.append(el("div", { class: "bar" }, button("Salvez dosarul", async () => {
-      const kept = await api("PUT", "/api/maintenance/anaf-tool", values(toolForm));
+      const wanted = values(toolForm);
+      if (tool.own && !wanted.folder.trim() && !(await ask("Dosarul este gol. Renunțați la DUKIntegrator? Fișierele lui se șterg și declarațiile nu se mai verifică."))) return;
+      const kept = await api("PUT", "/api/maintenance/anaf-tool", wanted);
       delete toolForm.dataset.dirty;
       await open("maintenance");
       say(kept.folder ? "Declarațiile se verifică de acum cu DUKIntegrator" : "Declarațiile nu se mai verifică cu DUKIntegrator");
-    }, { class: "main" })));
+    })));
     const rates = await rateSourceBar(() => open("maintenance"));
     return [el("p", { class: "note" }, "Aceste preferințe se rețin pe acest calculator."), form,
       el("h2", {}, "Verificarea declarațiilor și fișierele PDF (pentru toate societățile)"),
-      el("p", { class: "note" }, "DUKIntegrator este programul gratuit al ANAF și are nevoie de Java. Descărcați-l de pe site-ul ANAF, dezarhivați-l și alegeți dosarul lui. „Generare XML” verifică atunci declarația, iar „Generare PDF” face fișierul pentru depunere. Verificarea nu trimite nimic; fereastra lui, folosită la semnare, caută versiuni noi la ANAF."), toolForm,
+      el("p", { class: "note" }, "DUKIntegrator este programul gratuit al ANAF. LibreConta îl aduce de la ANAF, împreună cu un Java numai pentru el, cam 80 MB. Atunci „Generare XML” verifică declarația și deschide fereastra de semnare, iar „Generare PDF” face formularul oficial. La o verificare, cel mult o dată pe zi, se caută versiuni noi la ANAF. Declarațiile nu pleacă de pe calculator."),
+      line, bar, el("form", { class: "form" }, el("div", { class: "bar" }, ready)),
+      el("p", { class: "note" }, "Dacă l-ați instalat dvs. și aveți Java, puteți alege dosarul lui:"), toolForm,
       el("h2", {}, "Preluare curs valutar (pentru societatea curentă)"), rates.nodes];
   },
 

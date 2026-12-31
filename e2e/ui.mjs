@@ -9,6 +9,8 @@ const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT ?? "p
 const shots = process.env.SHOTS;
 const browser = await chromium.launch();
 const page = await (await browser.newContext({ viewport: { width: 1280, height: 800 }, locale: "ro-RO" })).newPage();
+// The offer to get DUKIntegrator from ANAF has a part of its own; elsewhere it is declined.
+await page.addLocatorHandler(page.locator("dialog.offer"), (offer) => offer.getByRole("button", { name: "Nu acum" }).click());
 const problems = [];
 page.on("pageerror", (e) => problems.push(`${e.message} ${e.stack?.split("\n").slice(1, 3).join(" ").trim()}`));
 // A row can be deleted while its attached files are asked for.

@@ -54,3 +54,13 @@ The names of banks, couriers, online shops and programs in the file formats are 
 Instalatorul și arhivele de Linux și macOS au textele licențelor în `LICENTE-BIBLIOTECI.txt`
 (`installer/windows/licences.py`).
 The installer and the archives for Linux and macOS have the licence texts in `LICENTE-BIBLIOTECI.txt`.
+
+## Aduse la cerere, nu livrate / Fetched on request, not shipped
+
+LibreConta nu conține aceste programe. Le descarcă la cererea unui Admin, de la cei care le fac, și le pornește separat.
+LibreConta does not contain these programs. It downloads them when an Admin asks, from their makers, and runs them apart.
+
+| Ce / What | De unde / From where | Termeni / Terms |
+|---|---|---|
+| DUKIntegrator și validatoarele lui / and its validators | static.anaf.ro, după lista de versiuni a ANAF / by ANAF's list of versions | Program gratuit al ANAF. Nu numește o licență, de aceea nu este livrat. / Free program of ANAF. It names no licence, so it is not shipped. |
+| Java 8 (Eclipse Temurin); Java 17 pe Mac cu procesor Apple / on Macs with an Apple processor | github.com/adoptium, cu o sumă SHA-256 fixă / with a fixed SHA-256 sum | GPL-2.0 with Classpath Exception |

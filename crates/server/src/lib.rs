@@ -1,6 +1,7 @@
 //! The program: its screens, what they ask from the books, and the two ways to start it. The
 //! window of Windows and the console program are the same program with another face.
 
+mod anaf_kit;
 mod anaf_tool;
 mod api;
 mod browser_window;

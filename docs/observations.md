@@ -534,3 +534,7 @@ Coloanele și butoanele a 60 de ecrane au fost scrise la 27 decembrie 2026.
      de TVA, când acestea sunt alese în „Setări de tipărire”.
 136. La o persoană juridică fără scop patrimonial cu activitate economică se pune o întrebare despre cheltuielile care nu au un cont de
      rezultat al lor, înainte de a fi închise în 1211 (OMFP 3103/2017 pct. 334).
+137. DUKIntegrator: programul de referință îl are în dosarul lui, cu cinci declarații (112, 205, 390, 394 și 406), și cere un Java
+     instalat pe calculator; fără Java nu spune nimic. LibreConta îl aduce de la ANAF la cerere, cu toate declarațiile pe care le scrie,
+     cu un Java numai pentru el, și caută versiuni noi cel mult o dată pe zi. Ordinea este aceeași: verificarea, mesajul, apoi, când nu
+     sunt erori sau atenționări, dosarul și fereastra cu declarația aleasă. Deschiderea se poate opri din Întreținere BD, General.

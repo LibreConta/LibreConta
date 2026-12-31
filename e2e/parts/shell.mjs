@@ -15,7 +15,11 @@ export default async ({ page }) => {
   assert.deepEqual((await told()).filter((text) => text !== "ready"), ["light"], "the frame gets the theme of the page");
 
   await own.locator("dialog.choose tbody tr").first().click();
+  // The company is open when the program asks about the last backup; until then it still takes
+  // the messages of before away.
+  const open = own.waitForResponse(/\/due\?/);
   await own.locator("dialog.choose").getByRole("button", { name: "Accept" }).click();
+  await open;
   await own.locator("dialog.choose").waitFor({ state: "detached" });
   await own.locator("#theme").click();
   await own.locator("#theme").click();

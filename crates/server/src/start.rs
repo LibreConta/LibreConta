@@ -198,7 +198,8 @@ const ADDRESS: &str = "adresa";
 /// Any free port of this computer.
 const ANY: SocketAddr = SocketAddr::new(std::net::IpAddr::V4(Ipv4Addr::LOCALHOST), 0);
 
-fn place_of(address: &str) -> Option<SocketAddr> {
+/// Such an address, when it is one of this computer.
+pub(crate) fn place_of(address: &str) -> Option<SocketAddr> {
     let place: SocketAddr = address.trim().strip_prefix("http://")?.parse().ok()?;
     place.ip().is_loopback().then_some(place)
 }

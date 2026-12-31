@@ -154,6 +154,7 @@ pub mod shop;
 mod shopify_file;
 pub mod sick;
 pub mod spv;
+pub mod stand;
 pub mod statement;
 pub mod statement_documents;
 pub mod statement_online;

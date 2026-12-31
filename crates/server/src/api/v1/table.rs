@@ -5,9 +5,12 @@ use std::collections::HashMap;
 use std::sync::LazyLock;
 
 use axum::http::{Method, StatusCode};
+use chrono::NaiveDate;
+use libreconta_core::stand::Stand;
 use serde_json::{Map, Value, json};
 
 use super::Reply;
+use super::answers::plain;
 use super::shapes::Shapes;
 
 const FILE: &str = include_str!("operations.tsv");
@@ -25,10 +28,14 @@ pub(crate) struct Operation {
     /// It does something beyond the books: a letter, a request to ANAF.
     pub(super) outside: bool,
     pub(super) personal: bool,
+    /// A decision for the whole company or for money, which has no draft.
+    pub(super) decides: bool,
     pub(super) ro: &'static str,
     pub(super) en: &'static str,
     /// The kind of its records in the history, for "changed since".
     pub(super) record: Option<&'static str>,
+    /// What it changes, as the head of the file says.
+    pub(super) changes: &'static str,
 }
 
 pub(super) struct Table(pub(super) Vec<Operation>);
@@ -92,6 +99,44 @@ impl Operation {
                 Some((name.to_owned(), value.to_owned()))
             })
             .collect()
+    }
+
+    /// The records that a request is about, as the books keep them.
+    pub(super) fn stands(&self, path: &str, body: &Value) -> Vec<Stand> {
+        let path = path.split('?').next().unwrap_or_default();
+        let parameters = self.parameters(path);
+        let mut stands = Vec::new();
+        for place in self.changes.split(' ').filter(|p| p.len() > 1) {
+            let (table, rest) = place.split_once('.').unwrap_or((place, ""));
+            let (column, from) = rest.split_once('=').unwrap_or_default();
+            let mut keys = Vec::new();
+            if let Some(name) = from.strip_prefix('{').and_then(|f| f.strip_suffix('}')) {
+                keys.extend(parameters.get(name).cloned());
+            } else if let Some(fixed) = from.strip_prefix('\'') {
+                keys.push(fixed.trim_end_matches('\'').to_owned());
+            } else if from.is_empty() {
+                keys.push(String::new());
+            } else {
+                named_in(body, from, &mut keys);
+            }
+            stands.extend(keys.into_iter().map(|key| Stand {
+                table,
+                column,
+                key: one_way(column, &key),
+            }));
+        }
+        stands
+    }
+
+    /// The one record that an address names with its last part, and that a body replaces.
+    pub(super) fn replaces(&self, path: &str) -> Option<Stand> {
+        let (_, from) = self.changes.split_once('=')?;
+        let own = self.method == Method::PUT && self.path.ends_with(&format!("/{from}"));
+        own.then(|| self.stands(path, &Value::Null))
+            .and_then(|all| {
+                let [one] = <[Stand; 1]>::try_from(all).ok()?;
+                Some(one)
+            })
     }
 
     pub(super) fn booked(&self) -> bool {
@@ -160,12 +205,14 @@ impl Table {
                         read: marks.contains(&"read"),
                         outside: marks.contains(&"outside"),
                         personal: marks.contains(&"personal"),
+                        decides: marks.contains(&"decides"),
                         record: RECORDS
                             .iter()
                             .find(|(list, _)| *list == path)
                             .map(|(_, what)| *what),
                         ro: parts.next()?,
                         en: parts.next()?,
+                        changes: parts.next().unwrap_or("-"),
                         method,
                         path,
                         group,
@@ -203,27 +250,64 @@ impl Table {
     }
 }
 
-/// The record that an address speaks of, with what stands under it: `/documents/7`. The other
-/// currency has addresses of its own for the same documents.
-pub(super) fn record_at(path: &str) -> Option<(String, i64)> {
-    let path = path.split('?').next().unwrap_or_default();
-    let path = path.strip_prefix("/fx").unwrap_or(path);
-    let (mut list, mut parts) = (String::new(), path.split('/').skip(1));
-    parts
-        .find_map(|part| {
-            let id = part.parse().ok();
-            if id.is_none() {
-                list = format!("{list}/{part}");
+/// The values that a body has under this name, however deep.
+fn named_in(body: &Value, name: &str, keys: &mut Vec<String>) {
+    let mut keep = |value: &Value| match value {
+        Value::String(text) => keys.push(text.clone()),
+        Value::Number(number) => keys.push(number.to_string()),
+        _ => {}
+    };
+    match body {
+        Value::Object(fields) => {
+            match fields.get(name) {
+                Some(Value::Array(list)) => list.iter().for_each(&mut keep),
+                Some(value) => keep(value),
+                None => {}
             }
-            id
-        })
-        .map(|id| (list, id))
+            fields.values().for_each(|v| named_in(v, name, keys));
+        }
+        Value::Array(list) => list.iter().for_each(|v| named_in(v, name, keys)),
+        _ => {}
+    }
 }
 
-/// The kind of the records of a list in the history.
-pub(super) fn kind_of(list: &str) -> Option<&'static str> {
-    let found = RECORDS.iter().find(|(known, _)| *known == list);
-    found.map(|(_, what)| *what)
+/// A number or a day can be written in more than one way, and all of them mean the same record.
+fn one_way(column: &str, key: &str) -> String {
+    let key = key.trim();
+    match column {
+        "id" | "record" => key.parse::<i64>().map(|id| id.to_string()).ok(),
+        "date" => key.parse::<NaiveDate>().map(|day| day.to_string()).ok(),
+        _ => None,
+    }
+    .unwrap_or_else(|| key.to_owned())
+}
+
+/// Can this be a number, a code or a name in an address?
+pub(super) fn is_part(text: &str) -> bool {
+    text.chars()
+        .all(|c| c.is_alphanumeric() || matches!(c, '.' | '-' | '_' | ' '))
+}
+
+/// An address with each of its parts read once, so that what is checked and what is done speak
+/// of the same record. Nothing when a part has a sign that no number and no code has.
+pub(super) fn read_once(path: &str) -> Option<String> {
+    let parts: Vec<String> = path
+        .split('/')
+        .map(|part| plain(&part.replace('+', "%2B")))
+        .collect();
+    parts.iter().all(|p| is_part(p)).then(|| parts.join("/"))
+}
+
+/// Only letters, figures and a few signs go into an address; the rest is written as `%XX`.
+pub(super) fn coded(text: &str) -> String {
+    text.bytes().fold(String::new(), |mut out, b| {
+        if b.is_ascii_alphanumeric() || matches!(b, b'-' | b'.' | b'_' | b'~') {
+            out.push(char::from(b));
+        } else {
+            out.push_str(&format!("%{b:02X}"));
+        }
+        out
+    })
 }
 
 fn parameter(name: &str, place: &str, schema: &Value, about: &str) -> Value {
@@ -375,6 +459,9 @@ pub(super) fn openapi() -> Value {
         }
         if operation.personal {
             described["x-personal-data"] = json!(true);
+        }
+        if operation.decides {
+            described["x-decides"] = json!(true);
         }
         let place = format!("/companies/{{company}}{}", operation.path);
         let methods = paths.entry(place).or_insert_with(|| json!({}));

@@ -2,13 +2,13 @@
 
 [English below](#libreconta-api-and-mcp-server)
 
-API-ul este interfața prin care alte programe lucrează cu LibreConta: un magazin online, un ERP (programul de gestiune al firmei)
-sau un script. MCP este un standard prin care un asistent AI, ca Claude sau Codex, folosește funcțiile unui program.
+API-ul este interfața prin care alte programe lucrează cu LibreConta: un magazin online, un ERP (programul de gestiune al
+firmei) sau un script. MCP este un standard prin care un asistent AI, ca Claude sau Codex, folosește funcțiile unui program.
 
 - Prin API faceți ce face un utilizator pe ecrane, cu aceleași reguli, drepturi și întrebări.
 - Ce ține de Configurare (utilizatori, chei, rețea, restaurare, ANAF, setări) nu se deschide cu nicio cheie.
 - Lista completă a operațiilor este în program: `http://127.0.0.1:7340/api/v1/docs`. Aceeași listă în format OpenAPI (formatul
-  obișnuit de descriere a unui API) este la `/api/v1/openapi.json`. Acum sunt 796 de operații.
+  obișnuit de descriere a unui API) este la `/api/v1/openapi.json`. Acum sunt 795 de operații.
 
 ## Primul apel în trei pași
 
@@ -70,12 +70,15 @@ O factură se face în trei cereri: `POST …/documents` (cu `direction`, `numbe
 ## Ce poate o cheie
 
 - Niciodată mai mult decât utilizatorul în numele căruia lucrează.
-- Cheia unui Admin lucrează ca un utilizator obișnuit, nu ca Admin. Are numai drepturile bifate la cheie. Nu deschide Configurare
-  și nu lucrează în lunile închise.
-- Fără dreptul la date personale, ecranele cu salariați, salarii și asociați nu se deschid. Registrele contabile se citesc și
-  fără el: acolo stau totalurile salariilor, iar în explicațiile diurnelor și ale plăților pot fi nume de salariați.
+- Cheia unui Admin lucrează ca un utilizator obișnuit, nu ca Admin. Are numai drepturile bifate la cheie. Nu deschide
+  Configurare și nu lucrează în lunile închise.
+- Fără dreptul la date personale, ecranele cu salariați, salarii și asociați nu se deschid. În celelalte răspunsuri, CNP,
+  IBAN și actul de identitate apar ca `[ascuns]`, iar un fișier care nu este text nu se dă. Registrele contabile se citesc
+  și fără el: acolo stau totalurile salariilor, iar în explicațiile diurnelor și ale plăților pot fi nume de salariați.
+- `[ascuns]` nu se trimite înapoi: cererea este refuzată. Un câmp ascuns pe care îl lăsați afară dintr-o modificare rămâne
+  cum este.
 - „Jurnal operare” arată ce a făcut: utilizatorul, apoi „prin” și numele cheii.
-- Cheia se oprește sau se șterge din „Acces API”.
+- Cheia se oprește sau se șterge din „Acces API”. Ce aștepta aprobare de la ea se încheie atunci.
 
 ## De pe alt calculator
 
@@ -119,18 +122,19 @@ Ca să răspundeți „da”, trimiteți din nou aceeași cerere cu antetul `Con
 
 ## Fără dubluri
 
-Trimiteți `Idempotency-Key` (cel mult 200 de caractere) la orice cerere care schimbă ceva. Dacă trimiteți aceeași cerere încă o
-dată cu același text, programul o face o singură dată. Al doilea răspuns este cel dintâi, cu antetul `idempotent-replayed: true`.
+Trimiteți `Idempotency-Key` (cel mult 200 de caractere) la orice cerere care schimbă ceva. Dacă trimiteți aceeași cerere
+încă o dată cu același text, programul o face o singură dată. Al doilea răspuns este cel dintâi, cu antetul
+`idempotent-replayed: true`.
 
 - Același text cu altă cerere primește 422, `other_request`.
 - O cerere refuzată nu a schimbat nimic. O puteți corecta și trimite cu același text.
 - Dacă o cerere s-a întrerupt, repetarea primește 409, `in_progress`. Căutați întâi înregistrarea.
-- Programul ține minte textele 7 zile.
+- Programul ține minte textele cel puțin 7 zile.
 
 ## Verificare fără salvare
 
-Cu antetul `Check-Only: true` se fac toate verificările și nu se salvează nimic. Operațiile care trimit ceva în afara programului,
-de exemplu la ANAF sau prin e-mail, nu se pot verifica așa.
+Cu antetul `Check-Only: true` se fac toate verificările și nu se salvează nimic. Altă valoare decât `true` sau `false` este
+refuzată. Operațiile care trimit ceva în afara programului, de exemplu la ANAF sau prin e-mail, nu se pot verifica așa.
 
 ## Liste și ce s-a schimbat
 
@@ -146,8 +150,9 @@ O listă vine pe pagini: `{"data":[…],"total":123,"next_offset":200}`.
 
 `changed_since` merge la documente, articole contabile, furnizori, clienți, articole și documente de stoc.
 
-Pentru tot ce s-a schimbat într-o societate, cu tot cu ștergerile, cereți `/companies/0001/changes?after=0`. Fiecare rând are un
-`id`, ce s-a schimbat (`what`, `record`) și cum (`change`: `add`, `modify`, `delete`). Data viitoare cereți `after=` cu ultimul `id`.
+Pentru tot ce s-a schimbat într-o societate, cu tot cu ștergerile, cereți `/companies/0001/changes?after=0`. Fiecare rând
+are un `id`, ce s-a schimbat (`what`, `record`) și cum (`change`: `add`, `modify`, `delete`). Data viitoare cereți `after=`
+cu ultimul `id`.
 
 ## Mesaje trimise de program (webhooks)
 
@@ -176,9 +181,9 @@ Mesajul este un `POST` cu JSON:
    "total":"121.00","partner":{"id":8,"code":"00005","name":"Partener Nou SRL","tax_code":"RO1235"}}}}
 ```
 
-Răspundeți cu o stare 2xx în cel mult 20 de secunde. Altfel programul încearcă din nou, după 1, 5 și 30 de minute, apoi după 2, 5,
-10, 14 și 24 de ore. După ultima încercare mesajul apare ca „nu a ajuns”. Îl puteți trimite din nou din „Mesaje trimise”.
-Același mesaj poate sosi de două ori, cu același `webhook-id`. Programul nu urmează redirecționări.
+Răspundeți cu o stare 2xx în cel mult 20 de secunde. Altfel programul încearcă din nou, după 1, 5 și 30 de minute, apoi după
+2, 5, 10, 14 și 24 de ore. După ultima încercare mesajul apare ca „nu a ajuns”. Îl puteți trimite din nou din „Mesaje
+trimise”. Același mesaj poate sosi de două ori, cu același `webhook-id`. Programul nu urmează redirecționări.
 
 **Semnătura** respectă [Standard Webhooks](https://www.standardwebhooks.com). Secretul, care începe cu `whsec_`, apare o
 singură dată, când adăugați adresa. Dacă s-a pierdut, ștergeți adresa și adăugați-o din nou. Verificați fiecare mesaj:
@@ -204,23 +209,27 @@ Un Admin deschide Administrare, „Asistenți AI”, și apasă „Adaug un asis
 citește. Bifați ce mai poate cere.
 
 - Ce adaugă asistentul rămâne nevalidat.
-- Validarea, ștergerea, articolele contabile și alte operații care contează imediat, plățile, e-mailul și trimiterea la ANAF nu se
-  fac direct. Așteaptă în „De aprobat” hotărârea unei persoane. Asistentul le poate cere numai dacă dreptul este bifat la cheie și
-  îl are și utilizatorul cheii.
-- O cerere pe care nu o hotărăște nimeni expiră după 7 zile. Cât așteaptă, asistentul nu mai poate modifica înregistrarea. Dacă o
-  schimbă altcineva după ce ați deschis lista, aprobarea este refuzată și deschideți lista din nou.
+- Validarea, ștergerea, articolele contabile și alte operații care contează imediat, plățile, e-mailul și trimiterea la ANAF
+  nu se fac direct. La fel hotărârile pentru toată firma sau despre bani: setările de impozite și TVA, conturile, cursurile,
+  prețurile de vânzare, plajele de numere, setările de salarizare, datele de deschidere, un IBAN sau un salariu schimbat.
+  Așteaptă în „De aprobat” hotărârea unei persoane. Asistentul le poate cere numai dacă dreptul este bifat la cheie și îl
+  are și utilizatorul cheii.
+- O cerere pe care nu o hotărăște nimeni expiră după 7 zile. Cât așteaptă, asistentul nu mai poate modifica înregistrarea.
+  Dacă o schimbă altcineva după ce ați deschis lista, aprobarea este refuzată și deschideți lista din nou.
 - Fără bifa de date personale, CNP, IBAN și sumele salariilor apar ca `[ascuns]`.
+- Când cheia este oprită sau expiră, cererile ei se încheie.
 - Ce citește asistentul ajunge la firma care îl face.
 - Textele scrise de alții, de exemplu pe o factură primită, sunt marcate ca date, nu ca instrucțiuni.
 
-Sunt 19 unelte directe: societăți, parteneri, articole, documente, cine nu a plătit, balanța, fișa contului, stocul, decontul 300
-și altele. Celelalte funcții asistentul le caută cu `search_functions` și le cheamă cu `call_function`.
+Sunt 19 unelte directe: societăți, parteneri, articole, documente, cine nu a plătit, balanța, fișa contului, stocul,
+decontul 300 și altele. Celelalte funcții asistentul le caută cu `search_functions` și le cheamă cu `call_function`.
 
 Pagina „Asistenți AI” dă rândurile de mai jos gata scrise, cu căile și cheia dumneavoastră.
 
 ### Asistentul pe același calculator
 
-Programul `libreconta-server --mcp` leagă asistentul de LibreConta. LibreConta trebuie să fie pornit. În exemple schimbați căile.
+Programul `libreconta-server --mcp` leagă asistentul de LibreConta. LibreConta trebuie să fie pornit. În exemple schimbați
+căile.
 
 Claude Code:
 
@@ -242,8 +251,8 @@ args = ["--mcp", "--data", "/var/lib/libreconta"]
 env = { LIBRECONTA_KEY = "lc_…" }
 ```
 
-Programul `--mcp` află adresa din dosarul cu date. Dacă nu poate citi dosarul, de exemplu când LibreConta este un serviciu cu alt
-utilizator, puneți și variabila `LIBRECONTA_URL=http://127.0.0.1:7340`.
+Programul `--mcp` află adresa din dosarul cu date. Dacă nu poate citi dosarul, de exemplu când LibreConta este un serviciu
+cu alt utilizator, puneți și variabila `LIBRECONTA_URL=http://127.0.0.1:7340`.
 
 ### Asistentul pe alt calculator
 
@@ -273,7 +282,7 @@ assistant, such as Claude or Codex, calls the functions of a program.
 - Through the API you do what a user does on the screens, with the same rules, rights and questions.
 - No key opens the settings of the program: users, keys, network, restore, the ANAF connection.
 - The complete list of operations is in the program: `http://127.0.0.1:7340/api/v1/docs`, and in OpenAPI form at
-  `/api/v1/openapi.json`. There are 796 operations now.
+  `/api/v1/openapi.json`. There are 795 operations now.
 
 The words of the screens, the messages and the answers of the program are in Romanian.
 
@@ -312,11 +321,12 @@ An invoice takes three requests: `POST …/documents` (`direction`, `number`, `d
 ## What a key can do
 
 - Never more than the user in whose name it works.
-- The key of an Admin works as an ordinary user, not as an Admin. It has only the rights ticked on the key. It opens no settings and
-  does not work in closed months.
-- Without the right to personal data, the screens of employees, salaries and shareholders stay closed. The accounting registers
-  are read without it too: the totals of salaries stand there, and names of employees can stand in the explanations of per diems
-  and payments.
+- The key of an Admin works as an ordinary user, not as an Admin. It has only the rights ticked on the key. It opens no
+  settings and does not work in closed months.
+- Without the right to personal data, the screens of employees, salaries and shareholders stay closed. In the other answers,
+  personal numeric codes, IBANs and identity cards appear as `[ascuns]`, and a file that is not text is not given. The
+  accounting registers are read without it too: the totals of salaries stand there, and names of employees can stand in the
+  explanations of per diems and payments.
 - The operation log names the user, then "prin" and the name of the key.
 - A key is stopped or deleted in "Acces API".
 
@@ -334,29 +344,29 @@ The API (`/api/v1`) and the MCP server (`/mcp`) answer where the colleagues come
 - **Amounts** are texts with a dot, `"1210.00"`. **Dates** are `YYYY-MM-DD`.
 - **Files** go with `Content-Type: application/octet-stream` and come with their name in `Content-Disposition`. A request is at
   most 64 MB.
-- **Questions.** Where the screen asks "Continuați?", the answer is 409 with `question` and `key`. Send the same request again with
-  `Confirmed: <key>` to say yes.
+- **Questions.** Where the screen asks "Continuați?", the answer is 409 with `question` and `key`. Send the same request
+  again with `Confirmed: <key>` to say yes.
 - **Mistakes** carry `error`, `code` and, when known, `fields`, each with `field` and `error`.
-- **Statuses:** 401 bad key; 403 no right; 404 or 405 not in the API; 409 a question, or the same request is still running; 413 too
-  large; 422 a mistake in the request; 429 too many requests (see `Retry-After`).
+- **Statuses:** 401 bad key; 403 no right; 404 or 405 not in the API; 409 a question, or the same request is still running;
+  413 too large; 422 a mistake in the request; 429 too many requests (see `Retry-After`).
 
 ## No doubles
 
-Send `Idempotency-Key` (at most 200 characters) with every request that changes something. The same request sent again with the
-same text is done once; the second answer carries `idempotent-replayed: true`. The same text with another request gets 422. A
-refused request changed nothing and may be sent again. A request that was cut off gets 409 `in_progress`: look for the record first.
-The texts are remembered for 7 days.
+Send `Idempotency-Key` (at most 200 characters) with every request that changes something. The same request sent again with
+the same text is done once; the second answer carries `idempotent-replayed: true`. The same text with another request gets
+422. A refused request changed nothing and may be sent again. A request that was cut off gets 409 `in_progress`: look for
+the record first. The texts are remembered for at least 7 days.
 
 ## Check without saving
 
-With `Check-Only: true` every check runs and nothing is kept. Operations that send something outside, such as to ANAF or by e-mail,
-cannot be checked like that.
+With `Check-Only: true` every check runs and nothing is kept. A value other than `true` or `false` is refused. Operations
+that send something outside, such as to ANAF or by e-mail, cannot be checked like that.
 
 ## Lists and changes
 
-A list comes in pages: `{"data":[…],"total":123,"next_offset":200}`. Use `limit` (200, at most 1000), `offset`, `sort` (`-date` for
-descending), `where[field]=value` and `changed_since` (UTC). `changed_since` works for documents, entries, suppliers, customers,
-items and stock documents. For everything that changed in a company, deletions included, ask
+A list comes in pages: `{"data":[…],"total":123,"next_offset":200}`. Use `limit` (200, at most 1000), `offset`, `sort`
+(`-date` for descending), `where[field]=value` and `changed_since` (UTC). `changed_since` works for documents, entries,
+suppliers, customers, items and stock documents. For everything that changed in a company, deletions included, ask
 `/companies/0001/changes?after=0`, then `after=` the last `id` that you got.
 
 ## Webhooks
@@ -368,9 +378,9 @@ An address in the network of the firm or on the computer of the program is refus
 When the other program is there, an Admin first ticks "Mesajele către alte programe pot pleca și în rețeaua firmei sau la acest
 calculator" in Administrare, "Întreținere BD", page "Client-Server". There `http://` works too.
 
-A message is a `POST` with JSON (`type`, `timestamp`, `company`, `data`). Answer with a 2xx status within 20 seconds. Else the
-program tries again after 1, 5 and 30 minutes, then after 2, 5, 10, 14 and 24 hours. The same message can arrive twice with the same
-`webhook-id`. Redirects are not followed.
+A message is a `POST` with JSON (`type`, `timestamp`, `company`, `data`). Answer with a 2xx status within 20 seconds. Else
+the program tries again after 1, 5 and 30 minutes, then after 2, 5, 10, 14 and 24 hours. The same message can arrive twice
+with the same `webhook-id`. Redirects are not followed.
 
 The signature follows [Standard Webhooks](https://www.standardwebhooks.com). The secret (`whsec_…`) is shown once, when
 the address is added. When it is lost, remove the address and add it again.
@@ -381,20 +391,24 @@ The Python function above checks a message.
 An Admin opens Administrare, "Asistenți AI", "Adaug un asistent". Each assistant has its own key. At first it only reads.
 
 - What an assistant adds stays a draft that is not validated.
-- Validating, deleting, entries that count at once, payments, e-mail and sending to ANAF wait in "De aprobat" for a person. The
+- Validating, deleting, entries that count at once, payments, e-mail and sending to ANAF wait in "De aprobat" for a person. So
+  do decisions for the whole company or about money: tax and VAT settings, accounts, exchange rates, sale prices, number
+  ranges, payroll settings, opening data, a changed IBAN or salary. The
   assistant can ask for them only when its key has that right and the user of the key has it too.
 - A request that nobody decides ends after 7 days. While it waits, the assistant cannot change the record. When somebody else
   changes it after you opened the list, the approval is refused and you open the list again.
-- Without the right to personal data, personal numeric codes, IBANs and salary amounts appear as `[ascuns]`.
+- Without the right to personal data, personal numeric codes, IBANs and salary amounts appear as `[ascuns]`. A request that
+  sends `[ascuns]` back is refused. A covered field that is left out of a change stays as it is.
+- When a key is stopped or ends, what it asked for ends too.
 - What the assistant reads goes to the company that makes it.
 - Texts written by others are marked as data, not instructions.
 
 There are 19 direct tools; the other functions are found with `search_functions` and called with `call_function`. The page
 "Asistenți AI" gives the lines to copy, with your paths and your key.
 
-On the same computer the assistant starts `libreconta-server --mcp`, and LibreConta must be running. The settings for Claude Code,
-Claude Desktop and Codex are the ones above. If that program cannot read the data folder, set `LIBRECONTA_URL=http://127.0.0.1:7340`.
-From another computer use `/mcp`: see "From another computer" above.
+On the same computer the assistant starts `libreconta-server --mcp`, and LibreConta must be running. The settings for Claude
+Code, Claude Desktop and Codex are the ones above. If that program cannot read the data folder, set
+`LIBRECONTA_URL=http://127.0.0.1:7340`. From another computer use `/mcp`: see "From another computer" above.
 
 The MCP server was tried with the official client libraries, not with Claude or Codex themselves. The trial is
 [e2e/mcp-clients.mjs](../e2e/mcp-clients.mjs); the comment at its top says what it needs and how to run it.

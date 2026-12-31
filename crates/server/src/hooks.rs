@@ -224,11 +224,14 @@ pub(crate) fn round(
     let mut companies: Vec<&str> = active.iter().map(|w| w.company.as_str()).collect();
     companies.sort_unstable();
     companies.dedup();
+    let mut faults = Ok(());
     for company in companies {
         let of: Vec<&Webhook> = active.iter().filter(|w| w.company == company).collect();
         // A company that was deleted or is in repair does not stop the others.
         let Ok(books) = ledger(company) else { continue };
-        lock(&mut |store| read(company, &of, store, &books))?;
+        // Nor does one whose books are damaged. It is told at the end.
+        let told = lock(&mut |store| read(company, &of, store, &books));
+        faults = faults.and(told);
     }
     let mut due = Vec::new();
     lock(&mut |store| {
@@ -258,7 +261,7 @@ pub(crate) fn round(
         };
         lock(&mut |store| store.answered(delivery.id, good, &text))?;
     }
-    Ok(())
+    faults
 }
 
 #[cfg(test)]

@@ -1,124 +1,130 @@
-# Every operation of the public API: method, address, group, marks, title in Romanian, title in English.
+# Every operation of the public API: method, address, group, marks, title in Romanian, title in English,
+# and for those that change something or go outside: what they change. A person who approves such a request
+# saw it as it was, so it must still be the same. table.column={id}: the record with this part of the address.
+# table.column=field: those that the body names in this field, however deep. table.column='x': those with this
+# value. table: a small table as a whole. +: it only adds. -: it changes nothing that is already in the books.
 # read: changes nothing. outside: does something beyond the books, so it cannot be only tried.
 # personal: salaries or personal codes. A test holds this list against the routes of the program.
+# decides: a decision for the whole company or for money. It has no draft, so from an assistant it always waits
+# for a person. A test holds a reason for every change without this mark.
 GET	/account-note	contabilitate	read	Citește denumirea și soldul de azi al unui cont	Read the name and today's balance of an account
 GET	/account-sheet	contabilitate	read	Citește fișa unui cont pe o perioadă	Read the account ledger of an account for a period
 GET	/accounts	contabilitate	read	Listează conturile din planul de conturi	List the accounts of the chart of accounts
-POST	/accounts	contabilitate	-	Adaugă un cont în planul de conturi	Add an account to the chart of accounts
-PUT	/accounts	contabilitate	-	Modifică un cont din planul de conturi	Change an account of the chart of accounts
-POST	/accounts/chart	contabilitate	-	Actualizează planul de conturi la cel standard, cu confirmare	Update the chart of accounts to the standard, after confirmation
-DELETE	/accounts/{symbol}	contabilitate	-	Șterge un cont din planul de conturi	Delete an account from the chart of accounts
+POST	/accounts	contabilitate	decides	Adaugă un cont în planul de conturi	Add an account to the chart of accounts	+
+PUT	/accounts	contabilitate	decides	Modifică un cont din planul de conturi	Change an account of the chart of accounts	account.symbol=symbol account.symbol=was
+POST	/accounts/chart	contabilitate	decides	Actualizează planul de conturi la cel standard, cu confirmare	Update the chart of accounts to the standard, after confirmation	account
+DELETE	/accounts/{symbol}	contabilitate	-	Șterge un cont din planul de conturi	Delete an account from the chart of accounts	account.symbol={symbol}
 GET	/activity-journal	contabilitate	read	Citește registrul jurnal al unei activități	Read the journal register of one activity
 GET	/agents	parteneri	read	Listează agenții de vânzări	List the sales agents
-POST	/agents	parteneri	-	Adaugă un agent de vânzări	Add a new sales agent
-DELETE	/agents/{id}	parteneri	-	Șterge un agent de vânzări	Delete a sales agent
-PUT	/agents/{id}	parteneri	-	Modifică un agent de vânzări	Change a sales agent
+POST	/agents	parteneri	-	Adaugă un agent de vânzări	Add a new sales agent	+
+DELETE	/agents/{id}	parteneri	-	Șterge un agent de vânzări	Delete a sales agent	agent.id={id}
+PUT	/agents/{id}	parteneri	-	Modifică un agent de vânzări	Change a sales agent	agent.id={id}
 GET	/alerts	liste	read	Listează alertele de scadențe, declarații, loturi și acte de mașini	List alerts on due dates, tax returns, lots and vehicle papers
-PUT	/alerts/{id}/done	liste	-	Marchează rezolvată alerta de scadență a unei facturi	Dismiss the due date alert of an invoice
+PUT	/alerts/{id}/done	liste	-	Marchează rezolvată alerta de scadență a unei facturi	Dismiss the due date alert of an invoice	document.id={id}
 GET	/asset-classes	contabilitate	read	Listează clasele de mijloace fixe din catalog	List the fixed asset classes of the catalogue
-PUT	/asset-classes	contabilitate	-	Adaugă sau modifică o clasă de mijloace fixe	Add or change a fixed asset class
-DELETE	/asset-classes/{code}	contabilitate	-	Șterge o clasă de mijloace fixe	Delete a fixed asset class
+PUT	/asset-classes	contabilitate	decides	Adaugă sau modifică o clasă de mijloace fixe	Add or change a fixed asset class	asset_class.code=code
+DELETE	/asset-classes/{code}	contabilitate	-	Șterge o clasă de mijloace fixe	Delete a fixed asset class	asset_class.code={code}
 GET	/asset-classes/{code}	contabilitate	read	Citește durata și conturile unei clase de mijloace fixe	Read the useful life and accounts of a fixed asset class
 GET	/asset-number	contabilitate	read	Propune numărul de inventar al unui mijloc fix nou	Propose the inventory number of a new fixed asset
 GET	/asset-purchases	contabilitate	read	Listează intrările ce pot fi alese la modernizare	List the purchases that a fixed asset upgrade can name
 GET	/asset-register	contabilitate	read	Citește registrul imobilizărilor la o dată	Read the fixed asset register at a date
 GET	/assets	contabilitate	read	Listează mijloacele fixe cu starea lor	List the fixed assets with their state
-POST	/assets	contabilitate	-	Adaugă un mijloc fix	Add a new fixed asset
-POST	/assets/import	contabilitate	-	Importă mijloace fixe dintr-un fișier text	Import fixed assets from a text file
-POST	/assets/import-xls	contabilitate	-	Importă mijloace fixe dintr-un fișier Excel XLS	Import fixed assets from an Excel XLS file
-DELETE	/assets/{id}	contabilitate	-	Șterge un mijloc fix	Delete a fixed asset
-PUT	/assets/{id}	contabilitate	-	Modifică un mijloc fix	Change a fixed asset
+POST	/assets	contabilitate	-	Adaugă un mijloc fix	Add a new fixed asset	+
+POST	/assets/import	contabilitate	-	Importă mijloace fixe dintr-un fișier text	Import fixed assets from a text file	+
+POST	/assets/import-xls	contabilitate	-	Importă mijloace fixe dintr-un fișier Excel XLS	Import fixed assets from an Excel XLS file	+
+DELETE	/assets/{id}	contabilitate	-	Șterge un mijloc fix	Delete a fixed asset	asset.id={id}
+PUT	/assets/{id}	contabilitate	-	Modifică un mijloc fix	Change a fixed asset	asset.id={id}
 GET	/assets/{id}/events	contabilitate	read	Listează operațiile unui mijloc fix	List the operations of a fixed asset
-POST	/assets/{id}/events	contabilitate	-	Adaugă o modernizare, vânzare sau casare de mijloc fix	Add an upgrade, sale or scrapping of a fixed asset
-DELETE	/assets/{id}/events/{event}	contabilitate	-	Șterge o operație nevalidată a unui mijloc fix	Delete an unvalidated operation of a fixed asset
-POST	/assets/{id}/events/{event}/entries	contabilitate	-	Înregistrează scoaterea din evidență a unui mijloc fix	Book the disposal of a sold or scrapped fixed asset
-DELETE	/assets/{id}/events/{event}/validation	contabilitate	-	Devalidează o operație a unui mijloc fix	Devalidate an operation of a fixed asset
-POST	/assets/{id}/events/{event}/validation	contabilitate	-	Validează o operație a unui mijloc fix	Validate an operation of a fixed asset
+POST	/assets/{id}/events	contabilitate	-	Adaugă o modernizare, vânzare sau casare de mijloc fix	Add an upgrade, sale or scrapping of a fixed asset	asset.id={id}
+DELETE	/assets/{id}/events/{event}	contabilitate	-	Șterge o operație nevalidată a unui mijloc fix	Delete an unvalidated operation of a fixed asset	asset.id={id}
+POST	/assets/{id}/events/{event}/entries	contabilitate	-	Înregistrează scoaterea din evidență a unui mijloc fix	Book the disposal of a sold or scrapped fixed asset	asset.id={id}
+DELETE	/assets/{id}/events/{event}/validation	contabilitate	-	Devalidează o operație a unui mijloc fix	Devalidate an operation of a fixed asset	asset.id={id}
+POST	/assets/{id}/events/{event}/validation	contabilitate	-	Validează o operație a unui mijloc fix	Validate an operation of a fixed asset	asset.id={id}
 GET	/assets/{id}/plan	contabilitate	read	Citește planul de amortizare al unui mijloc fix	Read the depreciation plan of a fixed asset
 GET	/attachments/{what}/{id}	liste	read	Listează fișierele atașate unei înregistrări	List the files attached to a record
-POST	/attachments/{what}/{id}	liste	-	Atașează un fișier la o înregistrare	Attach a file to a record
-DELETE	/attachments/{what}/{id}/{file}	liste	-	Șterge un fișier atașat unei înregistrări, cu confirmare	Delete a file attached to a record after confirmation
+POST	/attachments/{what}/{id}	liste	-	Atașează un fișier la o înregistrare	Attach a file to a record	attachment.record={id}
+DELETE	/attachments/{what}/{id}/{file}	liste	-	Șterge un fișier atașat unei înregistrări, cu confirmare	Delete a file attached to a record after confirmation	attachment.id={file}
 GET	/attachments/{what}/{id}/{file}	liste	read	Descarcă un fișier atașat unei înregistrări	Download a file attached to a record
 GET	/available-serials	articole	read	Listează numerele de serie aflate în stoc ale unui articol	List the serial numbers of an item that are in stock
 GET	/average-wages	salarii	personal,read	Listează valorile salariului mediu brut	List the average gross wage values
-PUT	/average-wages	salarii	personal	Adaugă sau modifică salariul mediu brut de la o lună	Add or change the average gross wage from a month
+PUT	/average-wages	salarii	decides,personal	Adaugă sau modifică salariul mediu brut de la o lună	Add or change the average gross wage from a month	average_wage
 GET	/award-kinds	salarii	personal,read	Listează tipurile de prime și alte drepturi salariale	List the kinds of awards and other pay entitlements
-POST	/award-kinds	salarii	personal	Adaugă un tip de primă sau alt drept salarial	Add a kind of award or other pay entitlement
-DELETE	/award-kinds/{id}	salarii	personal	Șterge un tip de primă sau alt drept salarial	Delete a kind of award or other pay entitlement
-PUT	/award-kinds/{id}	salarii	personal	Modifică un tip de primă sau alt drept salarial	Change a kind of award or other pay entitlement
+POST	/award-kinds	salarii	decides,personal	Adaugă un tip de primă sau alt drept salarial	Add a kind of award or other pay entitlement	+
+DELETE	/award-kinds/{id}	salarii	personal	Șterge un tip de primă sau alt drept salarial	Delete a kind of award or other pay entitlement	award_kind.id={id}
+PUT	/award-kinds/{id}	salarii	decides,personal	Modifică un tip de primă sau alt drept salarial	Change a kind of award or other pay entitlement	award_kind.id={id}
 GET	/awards	salarii	personal,read	Listează primele și alte drepturi ale salariaților pe luni	List the monthly awards and entitlements of employees
-POST	/awards	salarii	personal	Adaugă o primă sau alt drept pentru un salariat	Add an award or other entitlement for an employee
-DELETE	/awards/{id}	salarii	personal	Șterge o primă sau alt drept al unui salariat	Delete an award or other entitlement of an employee
-PUT	/awards/{id}	salarii	personal	Modifică o primă sau alt drept al unui salariat	Change an award or other entitlement of an employee
-POST	/bank-import	trezorerie	-	Înregistrează liniile verificate ale unui extras de cont	Post the checked lines of a bank statement
+POST	/awards	salarii	decides,personal	Adaugă o primă sau alt drept pentru un salariat	Add an award or other entitlement for an employee	+
+DELETE	/awards/{id}	salarii	personal	Șterge o primă sau alt drept al unui salariat	Delete an award or other entitlement of an employee	award.id={id}
+PUT	/awards/{id}	salarii	decides,personal	Modifică o primă sau alt drept al unui salariat	Change an award or other entitlement of an employee	award.id={id}
+POST	/bank-import	trezorerie	-	Înregistrează liniile verificate ale unui extras de cont	Post the checked lines of a bank statement	+
 POST	/bank-import/preview	trezorerie	read	Previzualizează un extras de cont fără să îl înregistreze	Preview a bank statement without posting it
 GET	/barcode	articole	read	Generează un cod de bare EAN-13 din codul articolului	Make an EAN-13 barcode from an item code
 GET	/beneficial-declaration	salarii	personal,read	Citește datele declarației privind beneficiarii reali	Read the data of the beneficial owner declaration
-PUT	/beneficial-declaration	salarii	personal	Modifică datele declarației privind beneficiarii reali	Change the data of the beneficial owner declaration
+PUT	/beneficial-declaration	salarii	personal	Modifică datele declarației privind beneficiarii reali	Change the data of the beneficial owner declaration	beneficial_owner setting
 GET	/beneficial-owners	salarii	personal,read	Listează beneficiarii reali ai societății	List the beneficial owners of the company
 GET	/bonus-rules	salarii	personal,read	Listează regulile de calcul ale sporurilor permanente	List the calculation rules of permanent bonuses
-PUT	/bonus-rules	salarii	personal	Modifică regula de calcul a unui spor permanent	Change the calculation rule of a permanent bonus
+PUT	/bonus-rules	salarii	decides,personal	Modifică regula de calcul a unui spor permanent	Change the calculation rule of a permanent bonus	bonus_rule bonus_base
 GET	/bonus-types	salarii	read	Listează tipurile de sporuri din nomenclatorul REGES	List the bonus types of the REGES code list
 GET	/bonuses	salarii	personal,read	Listează sporurile salariale permanente	List the permanent salary bonuses
-POST	/bonuses	salarii	personal	Adaugă un spor salarial permanent	Add a permanent salary bonus
-DELETE	/bonuses/{id}	salarii	personal	Șterge un spor salarial permanent	Delete a permanent salary bonus
-PUT	/bonuses/{id}	salarii	personal	Modifică un spor salarial permanent	Change a permanent salary bonus
+POST	/bonuses	salarii	decides,personal	Adaugă un spor salarial permanent	Add a permanent salary bonus	+
+DELETE	/bonuses/{id}	salarii	personal	Șterge un spor salarial permanent	Delete a permanent salary bonus	bonus.id={id}
+PUT	/bonuses/{id}	salarii	decides,personal	Modifică un spor salarial permanent	Change a permanent salary bonus	bonus.id={id}
 GET	/book-currencies	contabilitate	read	Listează valutele cu sume în contabilitate	List the currencies that the books hold amounts in
 GET	/branches	liste	read	Listează filialele (sediile secundare) ale firmei	List the branches (secondary offices) of the company
-POST	/branches	liste	-	Adaugă o filială (sediu secundar) a firmei	Add a branch (secondary office) of the company
-DELETE	/branches/{id}	liste	-	Șterge o filială (sediu secundar) a firmei	Delete a branch (secondary office) of the company
-PUT	/branches/{id}	liste	-	Modifică o filială (sediu secundar) a firmei	Change a branch (secondary office) of the company
+POST	/branches	liste	-	Adaugă o filială (sediu secundar) a firmei	Add a branch (secondary office) of the company	+
+DELETE	/branches/{id}	liste	-	Șterge o filială (sediu secundar) a firmei	Delete a branch (secondary office) of the company	branch.id={id}
+PUT	/branches/{id}	liste	-	Modifică o filială (sediu secundar) a firmei	Change a branch (secondary office) of the company	branch.id={id}
 GET	/changes	liste	read	Listează înregistrările adăugate, modificate sau șterse după un număr	List the records added, changed or deleted after a given number
 GET	/closed-month	contabilitate	read	Citește pașii de închidere ai unei luni închise	Read the closing steps of a closed month
 GET	/closing-turnover	contabilitate	read	Citește cifra de afaceri de la 1 ianuarie în lei și euro	Read the turnover since 1 January in lei and euro
 GET	/closing/discharge/calculation	contabilitate	read	Calculează coeficientul K pentru descărcarea de gestiune	Calculate the K coefficient of the stock discharge
-DELETE	/closing/{step}	contabilitate	-	Anulează un pas al închiderii de lună	Undo a step of the month-end closing
+DELETE	/closing/{step}	contabilitate	-	Anulează un pas al închiderii de lună	Undo a step of the month-end closing	closing_step
 GET	/closing/{step}	contabilitate	read	Listează notele contabile ale unui pas de închidere de lună	List the journal entries of a month-end closing step
-POST	/closing/{step}	contabilitate	-	Execută un pas al închiderii de lună	Run a step of the month-end closing
+POST	/closing/{step}	contabilitate	-	Execută un pas al închiderii de lună	Run a step of the month-end closing	closing_step
 GET	/company-options	liste	read	Citește opțiunile societății și conturile automate	Read the company options and the automatic accounts
-POST	/compounds	documente	-	Adaugă un articol contabil compus (un cont față de mai multe)	Add a compound journal entry (one account against several)
+POST	/compounds	documente	-	Adaugă un articol contabil compus (un cont față de mai multe)	Add a compound journal entry (one account against several)	+
 GET	/contract-types	comenzi-contracte	read	Listează tipurile de contracte de facturat periodic	List the types of recurring billing contracts
-POST	/contract-types	comenzi-contracte	-	Adaugă un tip de contract de facturat periodic	Add a type of recurring billing contract
-DELETE	/contract-types/{id}	comenzi-contracte	-	Șterge un tip de contract care nu are contracte	Delete a contract type that has no contracts
-PUT	/contract-types/{id}	comenzi-contracte	-	Modifică un tip de contract de facturat periodic	Change a type of recurring billing contract
+POST	/contract-types	comenzi-contracte	decides	Adaugă un tip de contract de facturat periodic	Add a type of recurring billing contract	+
+DELETE	/contract-types/{id}	comenzi-contracte	-	Șterge un tip de contract care nu are contracte	Delete a contract type that has no contracts	contract_type.id={id}
+PUT	/contract-types/{id}	comenzi-contracte	decides	Modifică un tip de contract de facturat periodic	Change a type of recurring billing contract	contract_type.id={id}
 GET	/contracts	comenzi-contracte	read	Listează contractele cu clienții facturate periodic	List the customer contracts that are invoiced periodically
-POST	/contracts	comenzi-contracte	-	Adaugă un contract cu un client și planifică ratele	Add a customer contract and plan its instalments
-DELETE	/contracts/{id}	comenzi-contracte	-	Șterge un contract cu un client	Delete a customer contract
-PUT	/contracts/{id}	comenzi-contracte	-	Modifică un contract cu un client și replanifică ratele	Change a customer contract and plan its instalments again
+POST	/contracts	comenzi-contracte	-	Adaugă un contract cu un client și planifică ratele	Add a customer contract and plan its instalments	+
+DELETE	/contracts/{id}	comenzi-contracte	-	Șterge un contract cu un client	Delete a customer contract	contract.id={id}
+PUT	/contracts/{id}	comenzi-contracte	-	Modifică un contract cu un client și replanifică ratele	Change a customer contract and plan its instalments again	contract.id={id}
 GET	/contracts/{id}/installments	comenzi-contracte	read	Listează ratele unui contract cu facturile și întârzierile	List the instalments of a contract with invoices and delays
 GET	/counties	liste	read	Listează județele din România	List the counties of Romania
 GET	/currency-advances	contabilitate	read	Listează conturile 542 de avansuri ținute în valută	List the 542 cash advance accounts kept in currency
 GET	/currency-sheet	contabilitate	read	Citește fișa unui cont în valută	Read the account ledger in a foreign currency
 GET	/customers	parteneri	read	Listează clienții firmei	List the customers of the company
-POST	/customers	parteneri	-	Adaugă un client în nomenclator	Add a customer to the company records
-DELETE	/customers/{id}	parteneri	-	Șterge un client din nomenclator	Delete a customer from the company records
-PUT	/customers/{id}	parteneri	-	Modifică datele unui client	Change the data of a customer
+POST	/customers	parteneri	-	Adaugă un client în nomenclator	Add a customer to the company records	+
+DELETE	/customers/{id}	parteneri	-	Șterge un client din nomenclator	Delete a customer from the company records	partner.id={id}
+PUT	/customers/{id}	parteneri	-	Modifică datele unui client	Change the data of a customer	partner.id={id}
 GET	/d100	declaratii	read	Citește declarația D100 a unei luni	Read the D100 tax return of a month
-PUT	/d100	declaratii	-	Salvează sumele tastate în declarația D100	Save the typed amounts of the D100 tax return
-POST	/d100/refresh	declaratii	-	Actualizează declarația D100 din contabilitate	Refresh the D100 tax return from the books
+PUT	/d100	declaratii	decides	Salvează sumele tastate în declarația D100	Save the typed amounts of the D100 tax return	setting
+POST	/d100/refresh	declaratii	decides	Actualizează declarația D100 din contabilitate	Refresh the D100 tax return from the books	setting
 POST	/d100/xml	declaratii	read	Generează fișierul XML al declarației D100	Generate the XML file of the D100 tax return
 GET	/d101	declaratii	read	Citește declarația D101 privind impozitul pe profit	Read the D101 profit tax return
-PUT	/d101	declaratii	-	Salvează valorile tastate în declarația D101	Save the typed values of the D101 tax return
-PUT	/d101/formula	declaratii	-	Modifică formula unui rând din declarația D101	Change the formula of a D101 return row
-POST	/d101/formulas/reset	declaratii	-	Revine la formulele standard din declarația D101	Restore the standard formulas of the D101 return
-PUT	/d101/payer	declaratii	-	Alege categoria de plătitor de impozit pe profit (D101)	Choose the profit tax payer category for D101
+PUT	/d101	declaratii	decides	Salvează valorile tastate în declarația D101	Save the typed values of the D101 tax return	setting
+PUT	/d101/formula	declaratii	decides	Modifică formula unui rând din declarația D101	Change the formula of a D101 return row	setting
+POST	/d101/formulas/reset	declaratii	decides	Revine la formulele standard din declarația D101	Restore the standard formulas of the D101 return	setting
+PUT	/d101/payer	declaratii	decides	Alege categoria de plătitor de impozit pe profit (D101)	Choose the profit tax payer category for D101	setting
 POST	/d101/xml	declaratii	read	Generează fișierul XML al declarației D101	Generate the XML file of the D101 tax return
 GET	/d107	salarii	personal,read	Citește datele declarației D107 privind sponsorizările	Read the data of tax return D107 on sponsorships
-PUT	/d107	salarii	personal	Modifică beneficiarii sponsorizărilor din declarația D107	Change the sponsorship beneficiaries of tax return D107
+PUT	/d107	salarii	personal	Modifică beneficiarii sponsorizărilor din declarația D107	Change the sponsorship beneficiaries of tax return D107	setting
 POST	/d107/xml	salarii	personal,read	Generează fișierul XML al declarației D107 pentru sponsorizări	Generate the XML file of tax return D107 on sponsorships
 GET	/d177	salarii	personal,read	Citește datele cererii D177 de redirecționare a impozitului	Read the data of form D177 to redirect company tax
-PUT	/d177	salarii	personal	Modifică beneficiarii din cererea D177 de redirecționare	Change the beneficiaries of form D177 for tax redirection
+PUT	/d177	salarii	personal	Modifică beneficiarii din cererea D177 de redirecționare	Change the beneficiaries of form D177 for tax redirection	setting
 POST	/d177/xml	salarii	personal,read	Generează fișierul XML al cererii D177 de redirecționare	Generate the XML file of form D177 for tax redirection
 GET	/d205	salarii	personal,read	Listează pozițiile declarației D205 pe un an	List the lines of tax return D205 for a year
-POST	/d205	salarii	personal	Adaugă o poziție în declarația D205	Add a line to tax return D205
-POST	/d205/refresh	salarii	personal	Reface declarația D205 și renunță la modificările manuale	Rebuild tax return D205, dropping the manual changes
+POST	/d205	salarii	personal	Adaugă o poziție în declarația D205	Add a line to tax return D205	+
+POST	/d205/refresh	salarii	personal	Reface declarația D205 și renunță la modificările manuale	Rebuild tax return D205, dropping the manual changes	d205_row
 POST	/d205/xml	salarii	personal,read	Generează fișierul XML al declarației D205	Generate the XML file of tax return D205
-DELETE	/d205/{id}	salarii	personal	Șterge o poziție din declarația D205	Delete a line of tax return D205
-PUT	/d205/{id}	salarii	personal	Modifică o poziție din declarația D205	Change a line of tax return D205
+DELETE	/d205/{id}	salarii	personal	Șterge o poziție din declarația D205	Delete a line of tax return D205	d205_row.id={id}
+PUT	/d205/{id}	salarii	personal	Modifică o poziție din declarația D205	Change a line of tax return D205	d205_row.id={id}
 GET	/d300/{month}	declaratii	read	Citește decontul de TVA D300 al unei luni	Read the D300 VAT return of a month
 GET	/d300/{month}/information	declaratii	read	Citește datele informative din decontul de TVA D300	Read the informative values of the D300 VAT return
-DELETE	/d300/{month}/saved	declaratii	-	Șterge decontul de TVA D300 salvat al unei luni	Delete the saved D300 VAT return of a month
-POST	/d300/{month}/saved	declaratii	-	Salvează decontul de TVA D300 pentru soldurile următoare	Save the D300 VAT return to carry balances forward
+DELETE	/d300/{month}/saved	declaratii	-	Șterge decontul de TVA D300 salvat al unei luni	Delete the saved D300 VAT return of a month	d300_saved.period={month}
+POST	/d300/{month}/saved	declaratii	decides	Salvează decontul de TVA D300 pentru soldurile următoare	Save the D300 VAT return to carry balances forward	d300_saved.period={month}
 GET	/d300/{month}/xml	declaratii	read	Generează fișierul XML al decontului de TVA D300	Generate the XML file of the D300 VAT return
 GET	/d301/{month}	declaratii	read	Citește decontul special de TVA D301 al unei luni	Read the D301 special VAT return of a month
 GET	/d301/{month}/xml	declaratii	read	Generează fișierul XML al decontului special D301	Generate the XML file of the D301 special VAT return
@@ -130,151 +136,151 @@ GET	/d398/{month}	declaratii	read	Citește declarația OSS D398 de TVA în UE	Re
 GET	/d398/{month}/xml	declaratii	read	Generează fișierul XML al declarației OSS D398	Generate the XML file of the D398 One Stop Shop return
 POST	/d710/xml	declaratii	read	Generează XML D710, rectificativa declarației D100	Generate the D710 XML that corrects a D100 return
 GET	/declarant	declaratii	read	Citește persoana care semnează declarațiile	Read the person who signs the tax returns
-PUT	/declarant	declaratii	-	Modifică persoana care semnează declarațiile	Change the person who signs the tax returns
-POST	/declaration-check	declaratii	outside,read	Verifică o declarație XML cu DUKIntegrator, cu PDF opțional	Check a tax return XML with DUKIntegrator, PDF optional
-POST	/declaration-sign	declaratii	outside	Deschide DUKIntegrator pentru semnarea unei declarații	Open DUKIntegrator to sign a tax return
+PUT	/declarant	declaratii	decides	Modifică persoana care semnează declarațiile	Change the person who signs the tax returns	setting
+POST	/declaration-check	declaratii	outside,read	Verifică o declarație XML cu DUKIntegrator, cu PDF opțional	Check a tax return XML with DUKIntegrator, PDF optional	-
+POST	/declaration-sign	declaratii	outside	Deschide DUKIntegrator pentru semnarea unei declarații	Open DUKIntegrator to sign a tax return	-
 GET	/declarations/{form}/{period}	declaratii	personal,read	Citește câmpurile completate manual într-o declarație	Read the hand-filled fields of a tax return
-PUT	/declarations/{form}/{period}	declaratii	personal	Salvează câmpurile completate manual într-o declarație	Save the hand-filled fields of a tax return
+PUT	/declarations/{form}/{period}	declaratii	personal	Salvează câmpurile completate manual într-o declarație	Save the hand-filled fields of a tax return	declaration_field
 GET	/deduction-table	salarii	personal,read	Afișează tabelul deducerii personale pentru o lună	Show the personal deduction table of a month
-DELETE	/deferral-closing	contabilitate	-	Anulează nota lunară a cheltuielilor și veniturilor în avans	Undo the monthly booking of prepayments and deferred income
+DELETE	/deferral-closing	contabilitate	-	Anulează nota lunară a cheltuielilor și veniturilor în avans	Undo the monthly booking of prepayments and deferred income	trade_step
 GET	/deferral-closing	contabilitate	read	Verifică dacă luna are cheltuieli în avans de repartizat	Check whether the month has deferrals left to book
-POST	/deferral-closing	contabilitate	-	Înregistrează cota lunară de cheltuieli și venituri în avans	Book the monthly share of prepayments and deferred income
+POST	/deferral-closing	contabilitate	-	Înregistrează cota lunară de cheltuieli și venituri în avans	Book the monthly share of prepayments and deferred income	trade_step
 GET	/deferral-closing/entries	contabilitate	read	Listează notele contabile ale repartizării cheltuielilor în avans	List the journal entries of the monthly deferrals
 GET	/deferrals	contabilitate	read	Listează scadențarele de cheltuieli și venituri în avans	List the schedules of prepayments and deferred income
-POST	/deferrals	contabilitate	-	Adaugă un scadențar de cheltuieli sau venituri în avans	Add a schedule of prepaid expenses or deferred income
-DELETE	/deferrals/{id}	contabilitate	-	Șterge un scadențar de cheltuieli sau venituri în avans	Delete a schedule of prepaid expenses or deferred income
-PUT	/deferrals/{id}	contabilitate	-	Modifică un scadențar de cheltuieli sau venituri în avans	Change a schedule of prepaid expenses or deferred income
+POST	/deferrals	contabilitate	-	Adaugă un scadențar de cheltuieli sau venituri în avans	Add a schedule of prepaid expenses or deferred income	+
+DELETE	/deferrals/{id}	contabilitate	-	Șterge un scadențar de cheltuieli sau venituri în avans	Delete a schedule of prepaid expenses or deferred income	deferral.id={id}
+PUT	/deferrals/{id}	contabilitate	-	Modifică un scadențar de cheltuieli sau venituri în avans	Change a schedule of prepaid expenses or deferred income	deferral.id={id}
 GET	/depreciation-plan	contabilitate	read	Citește planul de amortizare al tuturor mijloacelor fixe	Read the depreciation plan of all fixed assets
 GET	/distributed-costs	articole	read	Listează cheltuielile repartizate pe marfa fiecărei intrări	List the costs shared onto the goods of each purchase
 GET	/dividends	salarii	personal,read	Listează dividendele repartizate asociaților	List the dividends distributed to shareholders
-POST	/dividends	salarii	personal	Repartizează dividende și înregistrează notele contabile	Distribute dividends and book their journal entries
-POST	/dividends/split	salarii	personal	Calculează împărțirea dividendelor, fără înregistrare	Calculate the dividend split by shareholder without booking
-DELETE	/dividends/{id}	salarii	personal	Șterge o repartizare de dividende și notele ei, cu confirmare	Delete a dividend distribution and its entries, once confirmed
+POST	/dividends	salarii	personal	Repartizează dividende și înregistrează notele contabile	Distribute dividends and book their journal entries	+
+POST	/dividends/split	salarii	personal	Calculează împărțirea dividendelor, fără înregistrare	Calculate the dividend split by shareholder without booking	-
+DELETE	/dividends/{id}	salarii	personal	Șterge o repartizare de dividende și notele ei, cu confirmare	Delete a dividend distribution and its entries, once confirmed	dividend.id={id}
 GET	/document-marks	documente	read	Listează marcajele de bon fiscal și e-mail ale facturilor	List the fiscal receipt and email marks of invoices
 GET	/document-source/{id}	contabilitate	read	Află ecranul în care este operat un document	Find the screen where a document is operated
 GET	/documents	documente	read	Listează facturile de intrare sau de ieșire în lei	List purchase or sales invoices in lei
-POST	/documents	documente	-	Adaugă o factură de intrare sau de ieșire	Add a purchase or sales invoice
-POST	/documents/devalidation	documente	-	Devalidează facturile de intrare sau de ieșire alese	Devalidate the chosen purchase or sales invoices
-POST	/documents/validation	documente	-	Validează facturile de intrare sau de ieșire alese	Validate the chosen purchase or sales invoices
-DELETE	/documents/{id}	documente	-	Șterge o factură de intrare sau de ieșire	Delete a purchase or sales invoice
+POST	/documents	documente	-	Adaugă o factură de intrare sau de ieșire	Add a purchase or sales invoice	+
+POST	/documents/devalidation	documente	-	Devalidează facturile de intrare sau de ieșire alese	Devalidate the chosen purchase or sales invoices	document.id=ids
+POST	/documents/validation	documente	-	Validează facturile de intrare sau de ieșire alese	Validate the chosen purchase or sales invoices	document.id=ids
+DELETE	/documents/{id}	documente	-	Șterge o factură de intrare sau de ieșire	Delete a purchase or sales invoice	document.id={id}
 GET	/documents/{id}	documente	read	Citește o factură de intrare sau ieșire, cu linii și plăți	Read a purchase or sales invoice with its lines and payments
-PUT	/documents/{id}	documente	-	Modifică antetul unei facturi de intrare sau de ieșire	Change the header of a purchase or sales invoice
+PUT	/documents/{id}	documente	-	Modifică antetul unei facturi de intrare sau de ieșire	Change the header of a purchase or sales invoice	document.id={id}
 GET	/documents/{id}/asset-suggestions	documente	read	Propune mijloacele fixe de adăugat dintr-o intrare validată	Suggest fixed assets to add from a validated purchase
 GET	/documents/{id}/associated	documente	read	Listează facturile de transport asociate din interiorul unei intrări	List the associated transport invoices inside a purchase
-POST	/documents/{id}/associated	documente	-	Adaugă o factură de transport asociată într-o intrare	Add an associated transport invoice inside a purchase
-DELETE	/documents/{id}/associated/{at}	documente	-	Șterge o factură de transport asociată dintr-o intrare	Delete an associated transport invoice from a purchase
-PUT	/documents/{id}/associated/{at}	documente	-	Modifică o factură de transport asociată unei intrări	Change an associated transport invoice of a purchase
+POST	/documents/{id}/associated	documente	-	Adaugă o factură de transport asociată într-o intrare	Add an associated transport invoice inside a purchase	document.id={id}
+DELETE	/documents/{id}/associated/{at}	documente	-	Șterge o factură de transport asociată dintr-o intrare	Delete an associated transport invoice from a purchase	document.id={id}
+PUT	/documents/{id}/associated/{at}	documente	-	Modifică o factură de transport asociată unei intrări	Change an associated transport invoice of a purchase	document.id={id}
 GET	/documents/{id}/cost-documents	documente	read	Listează intrările ce pot fi repartizate pe costul altei intrări	List purchases that can be shared into another purchase cost
-PUT	/documents/{id}/cost-documents	documente	-	Alege intrările repartizate pe costul mărfii unei intrări	Choose the purchases shared into the goods cost of a purchase
-POST	/documents/{id}/currency-payment	documente	-	Plătește sau încasează o factură în lei dintr-un cont în valută	Pay or collect a lei invoice from a foreign currency account
+PUT	/documents/{id}/cost-documents	documente	-	Alege intrările repartizate pe costul mărfii unei intrări	Choose the purchases shared into the goods cost of a purchase	document.id={id}
+POST	/documents/{id}/currency-payment	documente	-	Plătește sau încasează o factură în lei dintr-un cont în valută	Pay or collect a lei invoice from a foreign currency account	document.id={id}
 GET	/documents/{id}/deferral-suggestions	documente	read	Propune eșalonarea cheltuielilor și veniturilor în avans din factură	Suggest deferral schedules for prepaid and deferred invoice lines
-POST	/documents/{id}/devalidation	documente	-	Devalidează o factură de intrare sau de ieșire	Devalidate one purchase or sales invoice
-POST	/documents/{id}/discount	documente	-	Aplică o reducere pe o factură de intrare sau de ieșire	Apply a discount to a purchase or sales invoice
+POST	/documents/{id}/devalidation	documente	-	Devalidează o factură de intrare sau de ieșire	Devalidate one purchase or sales invoice	document.id={id}
+POST	/documents/{id}/discount	documente	-	Aplică o reducere pe o factură de intrare sau de ieșire	Apply a discount to a purchase or sales invoice	document.id={id}
 POST	/documents/{id}/discount-preview	documente	read	Calculează reducerea pe linii fără să o aplice	Calculate the discount per line without applying it
-POST	/documents/{id}/duplicate	documente	-	Copiază o factură într-una nouă, nevalidată, cu data de azi	Copy an invoice into a new unvalidated one dated today
+POST	/documents/{id}/duplicate	documente	-	Copiază o factură într-una nouă, nevalidată, cu data de azi	Copy an invoice into a new unvalidated one dated today	document.id={id}
 GET	/documents/{id}/entries	documente	read	Citește nota contabilă a unei facturi de intrare sau de ieșire	Read the journal entries of a purchase or sales invoice
 GET	/documents/{id}/excise	documente	read	Citește accizele unei facturi de ieșire	Read the excise of a sales invoice
-PUT	/documents/{id}/excise	documente	-	Salvează accizele unei facturi de ieșire	Save the excise of a sales invoice
+PUT	/documents/{id}/excise	documente	-	Salvează accizele unei facturi de ieșire	Save the excise of a sales invoice	document.id={id}
 GET	/documents/{id}/extra	documente	read	Citește numărul de bonuri fiscale și cursul de referință al facturii	Read the receipt count and reference rate of an invoice
-PUT	/documents/{id}/extra	documente	-	Salvează numărul de bonuri fiscale și cursul de referință al facturii	Save the receipt count and reference rate of an invoice
+PUT	/documents/{id}/extra	documente	-	Salvează numărul de bonuri fiscale și cursul de referință al facturii	Save the receipt count and reference rate of an invoice	document.id={id}
 GET	/documents/{id}/extras	documente	read	Citește datele de lângă linii: cost pentru NIR, adaos, serii	Read line details: cost for goods received note, markup, serials
 GET	/documents/{id}/free-consumption	documente	read	Listează liniile fără articol ale unei intrări, neconsumate încă	List purchase lines without an item that are not consumed yet
-POST	/documents/{id}/free-consumption	documente	-	Dă în consum liniile fără articol ale unei intrări	Book the consumption of purchase lines without an item
+POST	/documents/{id}/free-consumption	documente	-	Dă în consum liniile fără articol ale unei intrări	Book the consumption of purchase lines without an item	document.id={id}
 GET	/documents/{id}/goods	documente	read	Citește loturile alese și proiectele de pe liniile unei facturi	Read the chosen lots and the projects of invoice lines
-POST	/documents/{id}/line-import	documente	-	Importă sau previzualizează linii de factură dintr-un fișier	Import or preview invoice lines from a file
-POST	/documents/{id}/lines	documente	-	Adaugă o linie pe o factură de intrare sau de ieșire	Add a line to a purchase or sales invoice
-DELETE	/documents/{id}/lines/{line}	documente	-	Șterge o linie de pe o factură de intrare sau de ieșire	Delete a line of a purchase or sales invoice
-PUT	/documents/{id}/lines/{line}	documente	-	Modifică o linie de pe o factură de intrare sau de ieșire	Change a line of a purchase or sales invoice
-PUT	/documents/{id}/lines/{line}/activity	documente	-	Stabilește activitatea unei linii de factură	Set the activity of an invoice line
+POST	/documents/{id}/line-import	documente	-	Importă sau previzualizează linii de factură dintr-un fișier	Import or preview invoice lines from a file	document.id={id}
+POST	/documents/{id}/lines	documente	-	Adaugă o linie pe o factură de intrare sau de ieșire	Add a line to a purchase or sales invoice	document.id={id}
+DELETE	/documents/{id}/lines/{line}	documente	-	Șterge o linie de pe o factură de intrare sau de ieșire	Delete a line of a purchase or sales invoice	document.id={id}
+PUT	/documents/{id}/lines/{line}	documente	-	Modifică o linie de pe o factură de intrare sau de ieșire	Change a line of a purchase or sales invoice	document.id={id}
+PUT	/documents/{id}/lines/{line}/activity	documente	-	Stabilește activitatea unei linii de factură	Set the activity of an invoice line	document.id={id}
 GET	/documents/{id}/lines/{line}/discharge	documente	read	Citește loturile pentru descărcarea unei linii de factură	Read the lots that an invoice line can take from stock
-PUT	/documents/{id}/lines/{line}/project	documente	-	Stabilește proiectul unei linii de factură	Set the project of an invoice line
-PUT	/documents/{id}/lines/{line}/serials	documente	-	Salvează numerele de serie de pe o linie de factură	Save the serial numbers of an invoice line
-PUT	/documents/{id}/lines/{line}/stock-choice	documente	-	Alege lotul sau recepția pentru o linie de factură	Choose the lot or receipt of an invoice line
-POST	/documents/{id}/mail	documente	outside	Trimite partenerului pe e-mail înștiințarea despre o factură	Email the notice of an invoice to its partner
-POST	/documents/{id}/mark	documente	-	Marchează o factură cu bon fiscal făcut sau trimisă pe e-mail	Mark an invoice as receipt made or sent by email
+PUT	/documents/{id}/lines/{line}/project	documente	-	Stabilește proiectul unei linii de factură	Set the project of an invoice line	document.id={id}
+PUT	/documents/{id}/lines/{line}/serials	documente	-	Salvează numerele de serie de pe o linie de factură	Save the serial numbers of an invoice line	document.id={id}
+PUT	/documents/{id}/lines/{line}/stock-choice	documente	-	Alege lotul sau recepția pentru o linie de factură	Choose the lot or receipt of an invoice line	document.id={id}
+POST	/documents/{id}/mail	documente	outside	Trimite partenerului pe e-mail înștiințarea despre o factură	Email the notice of an invoice to its partner	document.id={id}
+POST	/documents/{id}/mark	documente	-	Marchează o factură cu bon fiscal făcut sau trimisă pe e-mail	Mark an invoice as receipt made or sent by email	document.id={id}
 GET	/documents/{id}/note-lines	documente	read	Listează liniile de aviz pe care le poate prelua o factură	List delivery note lines that an invoice can take
-POST	/documents/{id}/note-lines	documente	-	Preia în factură linii din avize de însoțire	Copy delivery note lines into an invoice
+POST	/documents/{id}/note-lines	documente	-	Preia în factură linii din avize de însoțire	Copy delivery note lines into an invoice	document.id={id}
 GET	/documents/{id}/open-discharges	documente	read	Listează liniile de factură care așteaptă alegerea lotului	List invoice lines that still need a lot or receipt choice
 GET	/documents/{id}/order-lines	documente	read	Listează liniile de comandă pe care le poate prelua o factură	List order lines that an invoice can take
-POST	/documents/{id}/order-lines	documente	-	Preia în factură linii din comenzile partenerului	Copy order lines of the partner into an invoice
+POST	/documents/{id}/order-lines	documente	-	Preia în factură linii din comenzile partenerului	Copy order lines of the partner into an invoice	document.id={id}
 GET	/documents/{id}/payment	documente	read	Citește valorile propuse pentru plata sau încasarea unei facturi	Read the proposed payment or receipt values of an invoice
-POST	/documents/{id}/payment	documente	-	Plătește o factură de intrare sau încasează o factură de ieșire	Pay a purchase invoice or collect a sales invoice
-DELETE	/documents/{id}/payment-link	documente	-	Șterge din evidență linkul de plată online al unei facturi	Delete the saved online payment link of an invoice
+POST	/documents/{id}/payment	documente	-	Plătește o factură de intrare sau încasează o factură de ieșire	Pay a purchase invoice or collect a sales invoice	document.id={id}
+DELETE	/documents/{id}/payment-link	documente	-	Șterge din evidență linkul de plată online al unei facturi	Delete the saved online payment link of an invoice	document.id={id}
 GET	/documents/{id}/payment-link	documente	read	Citește linkul de plată online al unei facturi	Read the online payment link of an invoice
-POST	/documents/{id}/payment-link	documente	outside	Creează la Netopia sau EuPlătesc linkul de plată al unei facturi	Create a Netopia or EuPlatesc payment link for an invoice
-PUT	/documents/{id}/print-account	documente	-	Alege contul bancar (IBAN) tipărit pe o factură de ieșire	Choose the bank account (IBAN) printed on a sales invoice
-POST	/documents/{id}/receipt	documente	outside	Trimite bonul fiscal al unei vânzări la casa de marcat	Send the fiscal receipt of a sale to the cash register
-POST	/documents/{id}/receipt-answer	documente	-	Citește răspunsul casei de marcat la ultimul bon fiscal	Read the cash register answer to the last fiscal receipt
+POST	/documents/{id}/payment-link	documente	outside	Creează la Netopia sau EuPlătesc linkul de plată al unei facturi	Create a Netopia or EuPlatesc payment link for an invoice	document.id={id}
+PUT	/documents/{id}/print-account	documente	decides	Alege contul bancar (IBAN) tipărit pe o factură de ieșire	Choose the bank account (IBAN) printed on a sales invoice	document.id={id}
+POST	/documents/{id}/receipt	documente	outside	Trimite bonul fiscal al unei vânzări la casa de marcat	Send the fiscal receipt of a sale to the cash register	document.id={id}
+POST	/documents/{id}/receipt-answer	documente	-	Citește răspunsul casei de marcat la ultimul bon fiscal	Read the cash register answer to the last fiscal receipt	document.id={id}
 GET	/documents/{id}/receipt-file	documente	read	Generează fișierul bonului fiscal fără să îl trimită la casă	Make the fiscal receipt file without sending it to the register
 GET	/documents/{id}/sale-prices	documente	read	Propune prețuri de vânzare cu adaos pentru marfa unei intrări	Propose sale prices with a markup for the goods of a purchase
-POST	/documents/{id}/settlement	documente	-	Compensează o factură în minus cu facturi ale partenerului	Offset a negative invoice against invoices of the partner
-POST	/documents/{id}/storno	documente	-	Creează factura storno, nevalidată, a unei facturi validate	Create an unvalidated reversal (storno) of a validated invoice
-PUT	/documents/{id}/storno-links	documente	-	Leagă o factură storno de facturile pe care le anulează	Link a reversal (storno) invoice to the invoices it takes back
+POST	/documents/{id}/settlement	documente	-	Compensează o factură în minus cu facturi ale partenerului	Offset a negative invoice against invoices of the partner	document.id={id}
+POST	/documents/{id}/storno	documente	-	Creează factura storno, nevalidată, a unei facturi validate	Create an unvalidated reversal (storno) of a validated invoice	document.id={id}
+PUT	/documents/{id}/storno-links	documente	-	Leagă o factură storno de facturile pe care le anulează	Link a reversal (storno) invoice to the invoices it takes back	document.id={id}
 GET	/documents/{id}/storno-targets	documente	read	Listează facturile pe care le poate anula un storno	List the invoices that a reversal (storno) can take back
-PUT	/documents/{id}/unpaid	documente	-	Corectează restul de plată al unei facturi, fără notă contabilă	Correct the unpaid amount of an invoice without a journal entry
-POST	/documents/{id}/vouchers	documente	-	Generează bonurile de consum și dare în folosință ale unei intrări	Make goods issue and put-into-use notes from a purchase
+PUT	/documents/{id}/unpaid	documente	-	Corectează restul de plată al unei facturi, fără notă contabilă	Correct the unpaid amount of an invoice without a journal entry	document.id={id}
+POST	/documents/{id}/vouchers	documente	-	Generează bonurile de consum și dare în folosință ale unei intrări	Make goods issue and put-into-use notes from a purchase	document.id={id}
 GET	/efactura/auto-reports	efactura	read	Listează rapoartele trimiterii automate în e-Factura	List the reports of the automatic e-Factura sending
 GET	/efactura/documents	efactura	read	Listează facturile de trimis în e-Factura pe o perioadă	List the invoices to send to e-Factura in a period
 GET	/efactura/documents/{id}	efactura	read	Verifică regulile e-Factura ale unei facturi, fără trimitere	Check an invoice against e-Factura rules without sending
 GET	/efactura/documents/{id}/attachments	efactura	read	Listează atașamentele e-Factura ale unei facturi	List the e-Factura attachments of an invoice
-POST	/efactura/documents/{id}/attachments	efactura	-	Atașează un fișier la e-Factura unei facturi	Attach a file to the e-Factura of an invoice
-DELETE	/efactura/documents/{id}/attachments/{attachment}	efactura	-	Șterge un atașament din e-Factura unei facturi	Delete an e-Factura attachment of an invoice
-PUT	/efactura/documents/{id}/extra	efactura	-	Salvează câmpurile suplimentare e-Factura ale unei facturi	Save the extra e-Factura fields of an invoice
-GET	/efactura/documents/{id}/pdf	efactura	outside,read	Trimite la ANAF XML-ul unei facturi emise și primește PDF-ul	Send an issued e-invoice to ANAF and get its PDF
+POST	/efactura/documents/{id}/attachments	efactura	-	Atașează un fișier la e-Factura unei facturi	Attach a file to the e-Factura of an invoice	document.id={id}
+DELETE	/efactura/documents/{id}/attachments/{attachment}	efactura	-	Șterge un atașament din e-Factura unei facturi	Delete an e-Factura attachment of an invoice	document.id={id}
+PUT	/efactura/documents/{id}/extra	efactura	-	Salvează câmpurile suplimentare e-Factura ale unei facturi	Save the extra e-Factura fields of an invoice	document.id={id}
+GET	/efactura/documents/{id}/pdf	efactura	outside,read	Trimite la ANAF XML-ul unei facturi emise și primește PDF-ul	Send an issued e-invoice to ANAF and get its PDF	document.id={id}
 GET	/efactura/files	efactura	read	Listează fișierele XML e-Factura generate și starea lor	List the generated e-Factura XML files and their state
 GET	/efactura/files/{id}	efactura	read	Descarcă un XML e-Factura și îl scoate din trimiterea automată	Download an e-invoice XML and stop its automatic sending
-PUT	/efactura/files/{id}	efactura	-	Notează starea unui XML e-Factura încărcat manual	Record the state of a hand-uploaded e-invoice XML
-POST	/efactura/generation	efactura	outside	Generează XML e-Factura al facturilor alese, fără trimitere	Generate e-invoice XML of chosen invoices without sending
+PUT	/efactura/files/{id}	efactura	-	Notează starea unui XML e-Factura încărcat manual	Record the state of a hand-uploaded e-invoice XML	efactura_file.id={id}
+POST	/efactura/generation	efactura	outside	Generează XML e-Factura al facturilor alese, fără trimitere	Generate e-invoice XML of chosen invoices without sending	document.id=ids
 GET	/efactura/history/{id}	efactura	read	Citește istoricul transmiterilor e-Factura ale unei facturi	Read the e-Factura sending history of an invoice
 GET	/efactura/issued	efactura	read	Listează facturile emise din SPV trimise de alt program	List SPV issued invoices sent by another program
-POST	/efactura/issued	efactura	-	Încarcă o factură emisă, trimisă în SPV de alt program	Upload an issued invoice sent to SPV by another program
-POST	/efactura/issued/accept	efactura	-	Preia ca ieșiri facturile emise alese din SPV	Import the chosen issued e-invoices from SPV as sales
-DELETE	/efactura/links	efactura	-	Șterge o asociere memorată de articol din e-Factura	Delete a remembered e-Factura item match
+POST	/efactura/issued	efactura	-	Încarcă o factură emisă, trimisă în SPV de alt program	Upload an issued invoice sent to SPV by another program	+
+POST	/efactura/issued/accept	efactura	-	Preia ca ieșiri facturile emise alese din SPV	Import the chosen issued e-invoices from SPV as sales	efactura_received.id=ids
+DELETE	/efactura/links	efactura	-	Șterge o asociere memorată de articol din e-Factura	Delete a remembered e-Factura item match	efactura_item_link
 GET	/efactura/links	efactura	read	Listează asocierile memorate de articole din e-Factura	List the remembered e-Factura item matches
 GET	/efactura/messages	efactura	read	Listează mesajele primite de la ANAF în SPV	List the messages received from ANAF in SPV
-PUT	/efactura/messages/{id}	efactura	-	Marchează un mesaj SPV ca citit sau necitit	Mark an SPV message as read or unread
+PUT	/efactura/messages/{id}	efactura	-	Marchează un mesaj SPV ca citit sau necitit	Mark an SPV message as read or unread	spv_message.id={id}
 GET	/efactura/messages/{id}/file	efactura	read	Descarcă arhiva unui mesaj din SPV	Download the archive of an SPV message
 GET	/efactura/partners/{id}	efactura	read	Citește identificatorul e-Factura al unui client	Read the e-Factura identifier of a customer
-PUT	/efactura/partners/{id}	efactura	-	Modifică identificatorul e-Factura al unui client	Change the e-Factura identifier of a customer
+PUT	/efactura/partners/{id}	efactura	-	Modifică identificatorul e-Factura al unui client	Change the e-Factura identifier of a customer	partner.id={id}
 GET	/efactura/received	efactura	read	Listează facturile de intrare primite prin e-Factura	List the purchase invoices received through e-Factura
-POST	/efactura/received	efactura	-	Încarcă fișierul unei facturi primite prin e-Factura	Upload the file of a received e-Factura invoice
-POST	/efactura/received/accept	efactura	-	Preia ca intrări facturile primite alese din e-Factura	Import the chosen received e-invoices as purchases
+POST	/efactura/received	efactura	-	Încarcă fișierul unei facturi primite prin e-Factura	Upload the file of a received e-Factura invoice	+
+POST	/efactura/received/accept	efactura	-	Preia ca intrări facturile primite alese din e-Factura	Import the chosen received e-invoices as purchases	efactura_received.id=ids
 GET	/efactura/received/{id}	efactura	read	Citește o factură primită prin e-Factura	Read a purchase invoice received through e-Factura
-PUT	/efactura/received/{id}	efactura	-	Ascunde sau reactivează o factură primită prin e-Factura	Dismiss or restore a received e-Factura invoice
+PUT	/efactura/received/{id}	efactura	-	Ascunde sau reactivează o factură primită prin e-Factura	Dismiss or restore a received e-Factura invoice	efactura_received.id={id}
 GET	/efactura/received/{id}/attachments/{at}	efactura	read	Descarcă un atașament al unei facturi primite	Download an attachment of a received e-invoice
-POST	/efactura/received/{id}/import	efactura	-	Creează intrarea sau ieșirea dintr-o factură descărcată din SPV	Create a purchase or sale from an invoice kept from SPV
-POST	/efactura/received/{id}/link	efactura	-	Leagă o factură din SPV de un document operat manual	Link an invoice from SPV to a hand-entered document
-POST	/efactura/received/{id}/message	efactura	outside	Trimite prin SPV un mesaj furnizorului unei facturi primite	Send an SPV message to the supplier of a received invoice
+POST	/efactura/received/{id}/import	efactura	-	Creează intrarea sau ieșirea dintr-o factură descărcată din SPV	Create a purchase or sale from an invoice kept from SPV	efactura_received.id={id}
+POST	/efactura/received/{id}/link	efactura	-	Leagă o factură din SPV de un document operat manual	Link an invoice from SPV to a hand-entered document	efactura_received.id={id}
+POST	/efactura/received/{id}/message	efactura	outside	Trimite prin SPV un mesaj furnizorului unei facturi primite	Send an SPV message to the supplier of a received invoice	efactura_received.id={id}
 GET	/efactura/received/{id}/original	efactura	read	Descarcă fișierul original al unei facturi primite	Download the original file of a received e-invoice
-GET	/efactura/received/{id}/pdf	efactura	outside,read	Trimite la ANAF XML-ul unei facturi primite și primește PDF-ul	Send a received e-invoice to ANAF and get its PDF
-POST	/efactura/refresh	efactura	outside	Preia de la ANAF răspunsurile și facturile noi din SPV	Fetch new replies and invoices from ANAF SPV
-POST	/efactura/send	efactura	outside	Trimite facturile alese în e-Factura sau dă XML de încărcat	Send chosen invoices to e-Factura or return XML to upload
+GET	/efactura/received/{id}/pdf	efactura	outside,read	Trimite la ANAF XML-ul unei facturi primite și primește PDF-ul	Send a received e-invoice to ANAF and get its PDF	efactura_received.id={id}
+POST	/efactura/refresh	efactura	outside	Preia de la ANAF răspunsurile și facturile noi din SPV	Fetch new replies and invoices from ANAF SPV	+
+POST	/efactura/send	efactura	outside	Trimite facturile alese în e-Factura sau dă XML de încărcat	Send chosen invoices to e-Factura or return XML to upload	document.id=ids
 GET	/efactura/settings	efactura	read	Citește setările e-Factura ale firmei	Read the e-Factura settings of the company
 GET	/employee-activities	salarii	personal,read	Listează activitățile pe care este repartizat fiecare salariat	List the activities each employee is allocated to
 GET	/employee-bonuses	salarii	personal,read	Listează sporurile atribuite salariaților	List the bonuses assigned to employees
 GET	/employee-branches	salarii	personal,read	Listează filiala la care lucrează fiecare salariat	List the branch where each employee works
 GET	/employee-names	salarii	personal,read	Listează numele salariaților, fără date personale	List employee names without personal data
 GET	/employees	salarii	personal,read	Listează salariații și celelalte persoane cu contract	List employees and other persons with a contract
-POST	/employees	salarii	personal	Adaugă un salariat sau o altă persoană cu contract	Add an employee or another person with a contract
-POST	/employees/import	salarii	personal	Importă salariați noi dintr-un fișier Revisal, CSV sau TXT	Import new employees from a Revisal, CSV or TXT file
-DELETE	/employees/{id}	salarii	personal	Șterge fișa unui salariat	Delete an employee record
-PUT	/employees/{id}	salarii	personal	Modifică datele unui salariat	Change the data of an employee
-PUT	/employees/{id}/bonuses	salarii	personal	Modifică sporurile atribuite unui salariat	Replace the bonuses assigned to an employee
-PUT	/employees/{id}/branch	salarii	personal	Mută un salariat la o filială sau la sediul central	Assign an employee to a branch or to the head office
+POST	/employees	salarii	personal	Adaugă un salariat sau o altă persoană cu contract	Add an employee or another person with a contract	+
+POST	/employees/import	salarii	personal	Importă salariați noi dintr-un fișier Revisal, CSV sau TXT	Import new employees from a Revisal, CSV or TXT file	+
+DELETE	/employees/{id}	salarii	personal	Șterge fișa unui salariat	Delete an employee record	employee.id={id}
+PUT	/employees/{id}	salarii	personal	Modifică datele unui salariat	Change the data of an employee	employee.id={id}
+PUT	/employees/{id}/bonuses	salarii	decides,personal	Modifică sporurile atribuite unui salariat	Replace the bonuses assigned to an employee	employee.id={id}
+PUT	/employees/{id}/branch	salarii	personal	Mută un salariat la o filială sau la sediul central	Assign an employee to a branch or to the head office	employee.id={id}
 GET	/employees/{id}/detail	salarii	personal,read	Citește IBAN-ul și vechimea anterioară ale unui salariat	Read the IBAN and previous seniority of an employee
-PUT	/employees/{id}/detail	salarii	personal	Modifică IBAN-ul și vechimea anterioară ale unui salariat	Change the IBAN and previous seniority of an employee
+PUT	/employees/{id}/detail	salarii	personal	Modifică IBAN-ul și vechimea anterioară ale unui salariat	Change the IBAN and previous seniority of an employee	employee.id={id}
 GET	/employees/{id}/document	salarii	personal,read	Generează o adeverință, decizie sau contract pentru un salariat	Generate a certificate, decision or contract for an employee
 GET	/employees/{id}/evolution	salarii	personal,read	Listează evoluția contractului de muncă al unui salariat	List the timeline of events of an employment contract
 GET	/employees/{id}/history	salarii	personal,read	Listează istoricul salarial al unui salariat	List the salary history of an employee
 GET	/employees/{id}/months	salarii	personal,read	Listează salariile unui salariat pe un interval de luni	List the payroll lines of an employee over several months
 GET	/employees/{id}/setup	salarii	personal,read	Citește scutirile, tipul de asigurat și activitățile salariatului	Read the exemption, insured type and activities of an employee
-PUT	/employees/{id}/setup	salarii	personal	Modifică scutirile, tipul de asigurat și activitățile salariatului	Change the exemption, insured type and activities of an employee
+PUT	/employees/{id}/setup	salarii	personal	Modifică scutirile, tipul de asigurat și activitățile salariatului	Change the exemption, insured type and activities of an employee	employee.id={id}
 GET	/entries	contabilitate	read	Listează articolele contabile dintr-o perioadă	List the journal entries of a period
-POST	/entries	contabilitate	-	Adaugă un articol contabil	Add a new journal entry
-DELETE	/entries/{id}	contabilitate	-	Șterge un articol contabil, cu tot articolul compus	Delete a journal entry with its whole compound entry
-PUT	/entries/{id}	contabilitate	-	Modifică un articol contabil simplu	Change a simple journal entry
-PUT	/entries/{id}/activity	contabilitate	-	Alege sau scoate activitatea unui articol contabil	Set or clear the activity of a journal entry
-POST	/entries/{id}/currency	contabilitate	-	Salvează suma în valută a unui articol contabil	Save the foreign currency amount of a journal entry
+POST	/entries	contabilitate	-	Adaugă un articol contabil	Add a new journal entry	+
+DELETE	/entries/{id}	contabilitate	-	Șterge un articol contabil, cu tot articolul compus	Delete a journal entry with its whole compound entry	entry.id={id}
+PUT	/entries/{id}	contabilitate	-	Modifică un articol contabil simplu	Change a simple journal entry	entry.id={id}
+PUT	/entries/{id}/activity	contabilitate	-	Alege sau scoate activitatea unui articol contabil	Set or clear the activity of a journal entry	entry.id={id}
+POST	/entries/{id}/currency	contabilitate	-	Salvează suma în valută a unui articol contabil	Save the foreign currency amount of a journal entry	entry.id={id}
 GET	/entry-activities	contabilitate	read	Listează activitățile alese pe articolele contabile	List the activities chosen for journal entries
 GET	/entry-currencies	contabilitate	read	Listează sumele în valută ale articolelor contabile	List the foreign currency amounts of journal entries
 GET	/entry-marks	contabilitate	read	Listează articolele contabile automate și cele modificate	List the automatic and the edited journal entries
@@ -282,33 +288,33 @@ GET	/entry-projects	contabilitate	read	Listează proiectul fiecărui articol con
 GET	/entry-source/{id}	contabilitate	read	Află operația care a generat un articol contabil	Find the operation that made a journal entry
 GET	/exports/{kind}	liste	read	Exportă în XML parteneri, articole, facturi de ieșire sau comenzi	Export partners, items, sales invoices or orders to XML
 GET	/fiscal-changes	declaratii	read	Listează modificările de vector fiscal ale firmei	List the changes of the company tax status
-POST	/fiscal-changes	declaratii	-	Adaugă o modificare de vector fiscal	Add a change of the company tax status
-DELETE	/fiscal-changes/{id}	declaratii	-	Șterge o modificare de vector fiscal	Delete a change of the company tax status
-PUT	/fiscal-changes/{id}	declaratii	-	Corectează o modificare de vector fiscal	Correct a change of the company tax status
+POST	/fiscal-changes	declaratii	decides	Adaugă o modificare de vector fiscal	Add a change of the company tax status	+
+DELETE	/fiscal-changes/{id}	declaratii	-	Șterge o modificare de vector fiscal	Delete a change of the company tax status	fiscal_change.id={id}
+PUT	/fiscal-changes/{id}	declaratii	decides	Corectează o modificare de vector fiscal	Correct a change of the company tax status	fiscal_change.id={id}
 GET	/fiscal-changes/{id}/d700	declaratii	read	Citește motivele D700 și cifra de afaceri a unei perioade	Read the D700 reasons and the VAT turnover of a period
-POST	/fiscal-changes/{id}/d700	declaratii	-	Generează XML D700 pentru o modificare de vector fiscal	Generate the D700 XML for a change of tax status
+POST	/fiscal-changes/{id}/d700	declaratii	-	Generează XML D700 pentru o modificare de vector fiscal	Generate the D700 XML for a change of tax status	fiscal_change.id={id}
 GET	/fiscal-codes	declaratii	read	Listează codurile folosite în declarații și Intrastat	List the codes used in tax returns and Intrastat
 GET	/fiscal-settings	declaratii	read	Citește setările casei de marcat fiscale	Read the settings of the fiscal cash register
 GET	/fx/documents	trezorerie	read	Listează facturile de intrare sau ieșire în valută	List purchase or sales invoices in foreign currency
-POST	/fx/documents	trezorerie	-	Adaugă o factură în valută	Add an invoice in foreign currency
+POST	/fx/documents	trezorerie	-	Adaugă o factură în valută	Add an invoice in foreign currency	+
 GET	/fx/documents/{id}	trezorerie	read	Citește o factură în valută cu linii și plăți	Read a foreign currency invoice with lines and payments
-PUT	/fx/documents/{id}	trezorerie	-	Modifică antetul unei facturi în valută	Change the header of a foreign currency invoice
-POST	/fx/documents/{id}/lines	trezorerie	-	Adaugă o linie la o factură în valută	Add a line to a foreign currency invoice
-PUT	/fx/documents/{id}/lines/{line}	trezorerie	-	Modifică o linie a unei facturi în valută	Change a line of a foreign currency invoice
-PUT	/fx/documents/{id}/lines/{line}/lei	trezorerie	-	Modifică valoarea și TVA în lei ale unei linii în valută	Override the lei value and VAT of a currency line
+PUT	/fx/documents/{id}	trezorerie	-	Modifică antetul unei facturi în valută	Change the header of a foreign currency invoice	document.id={id}
+POST	/fx/documents/{id}/lines	trezorerie	-	Adaugă o linie la o factură în valută	Add a line to a foreign currency invoice	document.id={id}
+PUT	/fx/documents/{id}/lines/{line}	trezorerie	-	Modifică o linie a unei facturi în valută	Change a line of a foreign currency invoice	document.id={id}
+PUT	/fx/documents/{id}/lines/{line}/lei	trezorerie	-	Modifică valoarea și TVA în lei ale unei linii în valută	Override the lei value and VAT of a currency line	document.id={id}
 GET	/fx/documents/{id}/payment	trezorerie	read	Propune datele plății sau încasării unei facturi în valută	Propose the payment data of a currency invoice
-POST	/fx/documents/{id}/payment	trezorerie	-	Plătește sau încasează o factură în valută	Pay or collect a foreign currency invoice
-POST	/fx/documents/{id}/tariffs	trezorerie	-	Adaugă o poziție tarifară vamală la o factură în valută	Add a customs tariff position to a currency invoice
-DELETE	/fx/documents/{id}/tariffs/{tariff}	trezorerie	-	Șterge o poziție tarifară vamală de pe o factură în valută	Delete a customs tariff position of a currency invoice
-PUT	/fx/documents/{id}/tariffs/{tariff}	trezorerie	-	Modifică o poziție tarifară vamală de pe o factură în valută	Change a customs tariff position of a currency invoice
+POST	/fx/documents/{id}/payment	trezorerie	-	Plătește sau încasează o factură în valută	Pay or collect a foreign currency invoice	document.id={id}
+POST	/fx/documents/{id}/tariffs	trezorerie	-	Adaugă o poziție tarifară vamală la o factură în valută	Add a customs tariff position to a currency invoice	document.id={id}
+DELETE	/fx/documents/{id}/tariffs/{tariff}	trezorerie	-	Șterge o poziție tarifară vamală de pe o factură în valută	Delete a customs tariff position of a currency invoice	document.id={id}
+PUT	/fx/documents/{id}/tariffs/{tariff}	trezorerie	-	Modifică o poziție tarifară vamală de pe o factură în valută	Change a customs tariff position of a currency invoice	document.id={id}
 GET	/fx/opening	trezorerie	read	Listează soldurile inițiale ale conturilor de bani în valută	List the opening balances of currency money accounts
-PUT	/fx/opening	trezorerie	-	Modifică soldul inițial al unui cont de bani în valută	Change the opening balance of a currency money account
+PUT	/fx/opening	trezorerie	decides	Modifică soldul inițial al unui cont de bani în valută	Change the opening balance of a currency money account	opening opening_fx opening_currency
 GET	/fx/register	trezorerie	read	Citește registrul de casă sau de bancă în valută	Read the cash or bank register in foreign currency
-POST	/fx/register	trezorerie	-	Adaugă o încasare sau plată în registrul în valută	Add a receipt or payment to a currency register
-PUT	/fx/register/{id}	trezorerie	-	Modifică o linie din registrul de casă sau bancă în valută	Change a line of a foreign currency register
-DELETE	/fx/revaluation	trezorerie	-	Anulează reevaluarea soldurilor în valută a lunii	Undo the monthly revaluation of currency balances
+POST	/fx/register	trezorerie	-	Adaugă o încasare sau plată în registrul în valută	Add a receipt or payment to a currency register	+
+PUT	/fx/register/{id}	trezorerie	-	Modifică o linie din registrul de casă sau bancă în valută	Change a line of a foreign currency register	entry.id={id}
+DELETE	/fx/revaluation	trezorerie	-	Anulează reevaluarea soldurilor în valută a lunii	Undo the monthly revaluation of currency balances	trade_step
 GET	/fx/revaluation	trezorerie	read	Citește starea reevaluării valutare a lunii și cursurile	Read the state and rates of the monthly revaluation
-POST	/fx/revaluation	trezorerie	-	Înregistrează reevaluarea lunară a soldurilor în valută	Book the monthly revaluation of currency balances
+POST	/fx/revaluation	trezorerie	-	Înregistrează reevaluarea lunară a soldurilor în valută	Book the monthly revaluation of currency balances	trade_step
 GET	/fx/revaluation/entries	trezorerie	read	Listează notele contabile ale reevaluării valutare	List the journal entries of the currency revaluation
 POST	/fx/revaluation/preview	trezorerie	read	Calculează reevaluarea valutară fără să o înregistreze	Calculate the currency revaluation without booking it
 GET	/fx/revaluation/validated	trezorerie	read	Citește tabelul reevaluării valutare validate a lunii	Read the validated currency revaluation of the month
@@ -318,332 +324,332 @@ GET	/goods/codes	articole	read	Caută coduri NC sau CPV după cifre ori denumire
 POST	/goods/columns	articole	read	Citește coloanele unui fișier de stocuri și propune câmpurile	Read the columns of a stock file and propose the fields
 GET	/goods/currency-price	articole	read	Calculează prețul în lei al unui articol cu preț în euro	Calculate the lei price of an item priced in euro
 GET	/goods/general-prices	articole	read	Listează prețurile generale de vânzare ale unui articol	List the general sale prices of an item
-DELETE	/goods/images/{name}	articole	-	Șterge imaginea tipărită pe etichetă, ofertă, factură sau garanție	Delete the print image of labels, offers, invoices or warranty
+DELETE	/goods/images/{name}	articole	-	Șterge imaginea tipărită pe etichetă, ofertă, factură sau garanție	Delete the print image of labels, offers, invoices or warranty	goods_image.name={name}
 GET	/goods/images/{name}	articole	read	Citește imaginea tipărită pe etichetă, ofertă, factură sau garanție	Read the print image of labels, offers, invoices or warranty
-PUT	/goods/images/{name}	articole	-	Încarcă imaginea pentru etichetă, ofertă, factură sau garanție	Upload a print image for labels, offers, invoices or warranty
+PUT	/goods/images/{name}	articole	decides	Încarcă imaginea pentru etichetă, ofertă, factură sau garanție	Upload a print image for labels, offers, invoices or warranty	goods_image.name={name}
 GET	/goods/item-flags	articole	read	Listează urmărirea pe loturi și codurile D394 ale articolelor	List the lot tracking and D394 codes of the items
-PUT	/goods/item-flags	articole	-	Salvează urmărirea pe loturi și codul D394 al unui articol	Save the lot tracking and D394 code of an item
+PUT	/goods/item-flags	articole	-	Salvează urmărirea pe loturi și codul D394 al unui articol	Save the lot tracking and D394 code of an item	item.id=item
 GET	/goods/lots	articole	read	Listează loturile și datele de expirare ale unui articol	List the lots and expiry dates of an item
-PUT	/goods/lots	articole	-	Adaugă sau modifică un lot al unui articol	Add or change a lot of an item
-DELETE	/goods/lots/{id}	articole	-	Șterge un lot nefolosit pe documente	Delete a lot that no document uses
-POST	/goods/opening-stock	articole	-	Importă stocurile inițiale dintr-un fișier	Import the opening stock from a file
-POST	/goods/opening-stock/take-over	articole	-	Preia stocurile inițiale din altă firmă	Take over the opening stock from another company
+PUT	/goods/lots	articole	-	Adaugă sau modifică un lot al unui articol	Add or change a lot of an item	item.id=item
+DELETE	/goods/lots/{id}	articole	-	Șterge un lot nefolosit pe documente	Delete a lot that no document uses	lot.id={id}
+POST	/goods/opening-stock	articole	decides	Importă stocurile inițiale dintr-un fișier	Import the opening stock from a file	stock_doc.kind='opening'
+POST	/goods/opening-stock/take-over	articole	decides	Preia stocurile inițiale din altă firmă	Take over the opening stock from another company	stock_doc.kind='opening'
 GET	/goods/opening-stock/template	articole	read	Descarcă macheta Excel pentru stocurile inițiale	Download the Excel template for the opening stock
 GET	/goods/price-changes	articole	read	Listează modificările de preț de vânzare dintr-o perioadă	List the sale price changes of an interval
 GET	/goods/price-differences	articole	read	Listează articolele vândute la alt preț decât cel din gestiune	List items sold at a price other than the warehouse price
-POST	/goods/productions	articole	-	Importă bonuri de producție dintr-o listă de produse	Import production notes from a list of products
+POST	/goods/productions	articole	-	Importă bonuri de producție dintr-o listă de produse	Import production notes from a list of products	+
 GET	/goods/recipes	articole	read	Listează toate rețetele de producție	List all production recipes
-POST	/goods/serials	articole	-	Citește numerele de serie dintr-un fișier, fără să le salveze	Read serial numbers from a file without saving them
-PUT	/goods/settings/{key}	articole	-	Salvează setările certificatului de garanție sau ale ofertelor	Save the warranty certificate or price offer print settings
+POST	/goods/serials	articole	-	Citește numerele de serie dintr-un fișier, fără să le salveze	Read serial numbers from a file without saving them	-
+PUT	/goods/settings/{key}	articole	decides	Salvează setările certificatului de garanție sau ale ofertelor	Save the warranty certificate or price offer print settings	setting
 GET	/groups/{category}	parteneri	read	Listează grupele de parteneri și articole, activități sau proiecte	List partner or item groups, activities or projects
-POST	/groups/{category}	parteneri	-	Adaugă o grupă, o activitate sau un proiect	Add a group, an activity or a project
-DELETE	/groups/{category}/{id}	parteneri	-	Șterge o grupă, o activitate sau un proiect	Delete a group, an activity or a project
-PUT	/groups/{category}/{id}	parteneri	-	Modifică o grupă, o activitate sau un proiect	Change a group, an activity or a project
+POST	/groups/{category}	parteneri	-	Adaugă o grupă, o activitate sau un proiect	Add a group, an activity or a project	+
+DELETE	/groups/{category}/{id}	parteneri	-	Șterge o grupă, o activitate sau un proiect	Delete a group, an activity or a project	grp.id={id}
+PUT	/groups/{category}/{id}	parteneri	-	Modifică o grupă, o activitate sau un proiect	Change a group, an activity or a project	grp.id={id}
 GET	/holidays	salarii	personal,read	Listează sărbătorile legale și zilele libere dintr-un an	List the public holidays and days off of a year
-PUT	/holidays	salarii	personal	Marchează o zi ca liberă sau lucrătoare în calendar	Mark a day as a day off or a working day in the calendar
-DELETE	/holidays/{date}	salarii	personal	Revine la calendarul legal pentru o zi modificată	Restore the legal calendar for a changed day
+PUT	/holidays	salarii	decides,personal	Marchează o zi ca liberă sau lucrătoare în calendar	Mark a day as a day off or a working day in the calendar	holiday
+DELETE	/holidays/{date}	salarii	personal	Revine la calendarul legal pentru o zi modificată	Restore the legal calendar for a changed day	holiday.date={date}
 GET	/hour-kinds	salarii	personal,read	Listează tipurile de ore suplimentare	List the types of overtime hours
-POST	/hour-kinds	salarii	personal	Adaugă un tip de ore suplimentare	Add a type of overtime hours
-DELETE	/hour-kinds/{id}	salarii	personal	Șterge un tip de ore suplimentare	Delete a type of overtime hours
-PUT	/hour-kinds/{id}	salarii	personal	Modifică un tip de ore suplimentare	Change a type of overtime hours
+POST	/hour-kinds	salarii	decides,personal	Adaugă un tip de ore suplimentare	Add a type of overtime hours	+
+DELETE	/hour-kinds/{id}	salarii	personal	Șterge un tip de ore suplimentare	Delete a type of overtime hours	hour_kind.id={id}
+PUT	/hour-kinds/{id}	salarii	decides,personal	Modifică un tip de ore suplimentare	Change a type of overtime hours	hour_kind.id={id}
 GET	/imports	documente	read	Listează importurile de date făcute	List the data imports that were made
-POST	/imports	documente	-	Importă date dintr-un fișier: parteneri, articole, facturi, plăți	Import a data file: partners, items, invoices, payments
+POST	/imports	documente	-	Importă date dintr-un fișier: parteneri, articole, facturi, plăți	Import a data file: partners, items, invoices, payments	+
 POST	/imports/columns	documente	read	Citește coloanele unui fișier de import și propune câmpurile	Read the columns of an import file and propose the fields
 POST	/imports/preview	documente	read	Verifică un import de date fără să scrie nimic	Try a data import without writing anything
-DELETE	/imports/{id}	documente	-	Anulează un import și șterge datele lui, cu confirmare	Undo an import and delete its data, with confirmation
-POST	/imports/{id}/validation	documente	-	Validează facturile nevalidate aduse de un import	Validate the unvalidated invoices of an import
+DELETE	/imports/{id}	documente	-	Anulează un import și șterge datele lui, cu confirmare	Undo an import and delete its data, with confirmation	import_batch.id={id}
+POST	/imports/{id}/validation	documente	-	Validează facturile nevalidate aduse de un import	Validate the unvalidated invoices of an import	import_batch.id={id}
 GET	/income-accounts/{kind}	declaratii	read	Citește conturile pentru venituri din afara salariilor	Read the booking accounts of non-salary income
-PUT	/income-accounts/{kind}	declaratii	-	Modifică conturile pentru venituri din afara salariilor	Change the booking accounts of non-salary income
+PUT	/income-accounts/{kind}	declaratii	decides	Modifică conturile pentru venituri din afara salariilor	Change the booking accounts of non-salary income	setting
 GET	/income-payrolls	salarii	personal,read	Listează statele de zilieri, drepturi de autor, arendă și sport	List statements of day labour, royalties, lease and sports
-POST	/income-payrolls	salarii	personal	Adaugă statul lunar de zilieri, drepturi de autor și arendă	Add the monthly statement of day labour, royalties and lease
-DELETE	/income-payrolls/{id}	salarii	personal	Șterge un stat de zilieri și alte venituri	Delete a statement of day labour and other income
+POST	/income-payrolls	salarii	personal	Adaugă statul lunar de zilieri, drepturi de autor și arendă	Add the monthly statement of day labour, royalties and lease	+
+DELETE	/income-payrolls/{id}	salarii	personal	Șterge un stat de zilieri și alte venituri	Delete a statement of day labour and other income	income_payroll.id={id}
 GET	/income-payrolls/{id}	salarii	personal,read	Citește un stat de zilieri și alte venituri, cu obligațiile	Read a statement of day labour and other income with dues
-POST	/income-payrolls/{id}/devalidation	salarii	personal	Devalidează un stat de zilieri și alte venituri	Reverse the validation of a statement of other income
+POST	/income-payrolls/{id}/devalidation	salarii	personal	Devalidează un stat de zilieri și alte venituri	Reverse the validation of a statement of other income	income_payroll.id={id}
 GET	/income-payrolls/{id}/entries	salarii	personal,read	Listează notele contabile ale unui stat de alte venituri	List the journal entries of a statement of other income
 GET	/income-payrolls/{id}/payment	salarii	personal,read	Citește sumele de plată dintr-un stat de alte venituri	Read the amounts due on a statement of other income
-POST	/income-payrolls/{id}/payment	salarii	personal	Înregistrează plata unui stat de zilieri și alte venituri	Record the payment of a statement of other income
-POST	/income-payrolls/{id}/refresh	salarii	personal	Actualizează datele unui stat de zilieri și alte venituri	Update a statement of day labour and other income
-POST	/income-payrolls/{id}/validation	salarii	personal	Validează și contează un stat de zilieri și alte venituri	Validate and book a statement of day labour and other income
+POST	/income-payrolls/{id}/payment	salarii	personal	Înregistrează plata unui stat de zilieri și alte venituri	Record the payment of a statement of other income	income_payroll.id={id}
+POST	/income-payrolls/{id}/refresh	salarii	personal	Actualizează datele unui stat de zilieri și alte venituri	Update a statement of day labour and other income	income_payroll.id={id}
+POST	/income-payrolls/{id}/validation	salarii	personal	Validează și contează un stat de zilieri și alte venituri	Validate and book a statement of day labour and other income	income_payroll.id={id}
 GET	/income-records	salarii	personal,read	Listează zilele zilierilor, drepturile de autor și arenda	List day labour, copyright, lease and sports income entries
-POST	/income-records	salarii	personal	Adaugă o zi de zilier sau un venit din drepturi de autor ori arendă	Add a day labour entry or a copyright or lease income
-DELETE	/income-records/{id}	salarii	personal	Șterge o zi de zilier sau un venit din drepturi de autor ori arendă	Delete a day labour entry or a copyright or lease income
-PUT	/income-records/{id}	salarii	personal	Modifică o zi de zilier sau un venit din drepturi de autor ori arendă	Change a day labour entry or a copyright or lease income
+POST	/income-records	salarii	personal	Adaugă o zi de zilier sau un venit din drepturi de autor ori arendă	Add a day labour entry or a copyright or lease income	+
+DELETE	/income-records/{id}	salarii	personal	Șterge o zi de zilier sau un venit din drepturi de autor ori arendă	Delete a day labour entry or a copyright or lease income	income_record.id={id}
+PUT	/income-records/{id}	salarii	personal	Modifică o zi de zilier sau un venit din drepturi de autor ori arendă	Change a day labour entry or a copyright or lease income	income_record.id={id}
 GET	/income-register	salarii	personal,read	Listează registrul zilierilor și altor venituri, cu netul	List the register of day labour and other income with net pay
-POST	/installments/due	documente	-	Generează și listează ratele de contract de facturat până într-o lună	Plan and list the contract instalments to invoice up to a month
-POST	/installments/invoices	documente	-	Emite facturi validate pentru ratele de contract alese	Issue validated invoices for the chosen contract instalments
-POST	/installments/printed	documente	-	Marchează facturile ratelor de contract alese ca tipărite	Mark the invoices of chosen contract instalments as printed
-DELETE	/installments/{id}	documente	-	Șterge dintr-un contract o rată nefacturată	Delete an instalment that is not invoiced from its contract
-POST	/installments/{id}/penalty	documente	-	Înregistrează în contabilitate penalitatea unei rate de contract	Book the late payment penalty of a contract instalment
+POST	/installments/due	documente	-	Generează și listează ratele de contract de facturat până într-o lună	Plan and list the contract instalments to invoice up to a month	+
+POST	/installments/invoices	documente	-	Emite facturi validate pentru ratele de contract alese	Issue validated invoices for the chosen contract instalments	installment.id=installment
+POST	/installments/printed	documente	-	Marchează facturile ratelor de contract alese ca tipărite	Mark the invoices of chosen contract instalments as printed	installment.id=ids
+DELETE	/installments/{id}	documente	-	Șterge dintr-un contract o rată nefacturată	Delete an instalment that is not invoiced from its contract	installment.id={id}
+POST	/installments/{id}/penalty	documente	-	Înregistrează în contabilitate penalitatea unei rate de contract	Book the late payment penalty of a contract instalment	installment.id={id}
 GET	/instrument-alerts	parteneri	read	Listează cecurile și biletele la ordin aproape de scadență	List cheques and promissory notes that are nearly due
 GET	/instrument-settlements	parteneri	read	Listează decontările bancare de cecuri și bilete la ordin	List the bank settlements of cheques and promissory notes
-POST	/instrument-settlements	parteneri	-	Decontează prin bancă cecuri și bilete la ordin	Settle cheques and promissory notes through the bank
+POST	/instrument-settlements	parteneri	-	Decontează prin bancă cecuri și bilete la ordin	Settle cheques and promissory notes through the bank	instrument.id=instrument entry.id=entry
 GET	/instruments	parteneri	read	Listează cecurile și biletele la ordin	List cheques and promissory notes
-POST	/instruments	parteneri	-	Adaugă un cec sau un bilet la ordin și stinge facturile alese	Add a cheque or promissory note and settle chosen invoices
-DELETE	/instruments/{id}	parteneri	-	Șterge un cec sau un bilet la ordin nedecontat	Delete a cheque or promissory note that is not settled
-PUT	/instruments/{id}	parteneri	-	Modifică scadența și explicația unui cec sau bilet la ordin	Change due date and notes of a cheque or promissory note
+POST	/instruments	parteneri	-	Adaugă un cec sau un bilet la ordin și stinge facturile alese	Add a cheque or promissory note and settle chosen invoices	+
+DELETE	/instruments/{id}	parteneri	-	Șterge un cec sau un bilet la ordin nedecontat	Delete a cheque or promissory note that is not settled	instrument.id={id}
+PUT	/instruments/{id}	parteneri	-	Modifică scadența și explicația unui cec sau bilet la ordin	Change due date and notes of a cheque or promissory note	instrument.id={id}
 GET	/intrastat/{month}/{flow}	declaratii	read	Citește declarația Intrastat de introduceri sau expedieri	Read the Intrastat return of arrivals or dispatches
 GET	/intrastat/{month}/{flow}/xml	declaratii	read	Generează fișierul XML Intrastat al unei luni	Generate the Intrastat XML file of a month
 GET	/inventory	contabilitate	read	Citește registrul-inventar al unui an	Read the inventory register of a year
-PUT	/inventory	contabilitate	-	Salvează valoarea inventariată a unui cont în registrul-inventar	Save the counted value of an account in the inventory register
+PUT	/inventory	contabilitate	decides	Salvează valoarea inventariată a unui cont în registrul-inventar	Save the counted value of an account in the inventory register	inventory_count
 GET	/item-price	documente	read	Calculează prețul de vânzare fără TVA și cu TVA	Calculate a sale price without and with VAT
 GET	/item-types	articole	read	Listează tipurile de articole	List the item types of the company
-POST	/item-types	articole	-	Adaugă un tip de articol	Add a new type of item
-DELETE	/item-types/{code}	articole	-	Șterge un tip de articol	Delete a type of item
-PUT	/item-types/{code}	articole	-	Modifică un tip de articol	Change a type of item
+POST	/item-types	articole	decides	Adaugă un tip de articol	Add a new type of item	+
+DELETE	/item-types/{code}	articole	-	Șterge un tip de articol	Delete a type of item	item_type.code={code}
+PUT	/item-types/{code}	articole	decides	Modifică un tip de articol	Change a type of item	item_type.code={code}
 GET	/items	articole	read	Listează articolele din nomenclator	List the items of the catalogue
-POST	/items	articole	-	Adaugă un articol în nomenclator	Add an item to the catalogue
-POST	/items/vat	articole	-	Schimbă cota de TVA la mai multe articole, cu confirmare	Change the VAT rate of many items, with confirmation
-DELETE	/items/{id}	articole	-	Șterge un articol din nomenclator	Delete an item from the catalogue
-PUT	/items/{id}	articole	-	Modifică un articol din nomenclator	Change an item of the catalogue
+POST	/items	articole	-	Adaugă un articol în nomenclator	Add an item to the catalogue	+
+POST	/items/vat	articole	decides	Schimbă cota de TVA la mai multe articole, cu confirmare	Change the VAT rate of many items, with confirmation	item
+DELETE	/items/{id}	articole	-	Șterge un articol din nomenclator	Delete an item from the catalogue	item.id={id}
+PUT	/items/{id}	articole	-	Modifică un articol din nomenclator	Change an item of the catalogue	item.id={id}
 GET	/items/{id}/alternatives	articole	read	Listează componentele de înlocuire din rețeta unui articol	List the substitute components of an item recipe
-PUT	/items/{id}/alternatives	articole	-	Salvează componentele de înlocuire din rețeta unui articol	Save the substitute components of an item recipe
+PUT	/items/{id}/alternatives	articole	-	Salvează componentele de înlocuire din rețeta unui articol	Save the substitute components of an item recipe	item.id={id}
 GET	/items/{id}/extras	articole	read	Citește prețurile speciale și codurile client ale unui articol	Read the special prices and customer codes of an item
-PUT	/items/{id}/extras	articole	-	Salvează prețurile speciale și codurile client ale unui articol	Save the special prices and customer codes of an item
+PUT	/items/{id}/extras	articole	decides	Salvează prețurile speciale și codurile client ale unui articol	Save the special prices and customer codes of an item	item.id={id}
 GET	/items/{id}/offer	articole	read	Citește prețul unui articol pentru un anumit client	Read the price of an item for a given customer
 GET	/items/{id}/price-panel	articole	read	Citește prețurile de vânzare și de achiziție ale unui articol	Read the sale and purchase prices of an item
-POST	/items/{id}/price-panel	articole	-	Salvează cele două prețuri de vânzare ale unui articol	Save the two sale prices of an item
+POST	/items/{id}/price-panel	articole	decides	Salvează cele două prețuri de vânzare ale unui articol	Save the two sale prices of an item	item.id={id}
 GET	/items/{id}/recipe	articole	read	Citește componentele rețetei unui produs	Read the components of a product recipe
-PUT	/items/{id}/recipe	articole	-	Înlocuiește componentele rețetei unui produs	Replace the components of a product recipe
+PUT	/items/{id}/recipe	articole	-	Înlocuiește componentele rețetei unui produs	Replace the components of a product recipe	item.id={id}
 GET	/items/{id}/recipe-card	articole	read	Citește rețeta completă a unui produs, cu gestiuni și alternative	Read a full product recipe with warehouses and alternatives
-PUT	/items/{id}/recipe-card	articole	-	Salvează rețeta completă a unui produs, cu gestiuni și alternative	Save a full product recipe with warehouses and alternatives
+PUT	/items/{id}/recipe-card	articole	-	Salvează rețeta completă a unui produs, cu gestiuni și alternative	Save a full product recipe with warehouses and alternatives	item.id={id}
 GET	/journal	contabilitate	read	Citește registrul jurnal al unei perioade	Read the journal register of a period
 GET	/last-preset-price	documente	read	Citește ultimul preț prestabilit folosit pentru un produs	Read the preset price last used for a product
 GET	/last-receipts	documente	read	Listează ultimele recepții (intrări) ale unui articol	List the latest receipts (incoming stock) of an item
 GET	/leave-days	salarii	personal,read	Calculează numărul de zile al fiecărui concediu	Calculate the number of days of each leave
 GET	/leave-status	salarii	personal,read	Calculează situația concediului de odihnă pe un an	Calculate the annual leave balance of employees for a year
 GET	/leaves	salarii	personal,read	Listează concediile și suspendările salariaților	List the leaves and suspensions of employees
-POST	/leaves	salarii	personal	Adaugă un concediu sau o suspendare	Add a leave or a suspension
-DELETE	/leaves/{id}	salarii	personal	Șterge un concediu sau o suspendare	Delete a leave or a suspension
-PUT	/leaves/{id}	salarii	personal	Modifică un concediu sau o suspendare	Change a leave or a suspension
+POST	/leaves	salarii	personal	Adaugă un concediu sau o suspendare	Add a leave or a suspension	+
+DELETE	/leaves/{id}	salarii	personal	Șterge un concediu sau o suspendare	Delete a leave or a suspension	leave.id={id}
+PUT	/leaves/{id}	salarii	personal	Modifică un concediu sau o suspendare	Change a leave or a suspension	leave.id={id}
 GET	/leaves/{id}/declaration	salarii	personal,read	Generează declarația pe propria răspundere pentru zile libere	Generate the self-declaration for parental supervision days off
 GET	/leaves/{id}/document	salarii	personal,read	Generează cererea sau decizia pentru un concediu	Generate the request or decision for a leave
 GET	/line-amounts	documente	read	Calculează valoarea, TVA și totalul unei linii de factură	Calculate the value, VAT and total of an invoice line
 GET	/line-names	documente	read	Listează denumirile scrise deja pe liniile facturilor	List the names already typed on invoice lines
 GET	/localities	liste	read	Listează localitățile unui județ	List the localities of a county
-POST	/mail-drafts/{direction}	liste	-	Pregătește ciorne de e-mail într-o arhivă ZIP, fără trimitere	Prepare e-mail drafts in a ZIP archive without sending
-DELETE	/mail/jobs/{job}	liste	outside	Oprește o trimitere de e-mailuri în curs	Stop a running e-mail sending job
+POST	/mail-drafts/{direction}	liste	-	Pregătește ciorne de e-mail într-o arhivă ZIP, fără trimitere	Prepare e-mail drafts in a ZIP archive without sending	-
+DELETE	/mail/jobs/{job}	liste	outside	Oprește o trimitere de e-mailuri în curs	Stop a running e-mail sending job	-
 GET	/mail/jobs/{job}	liste	read	Citește stadiul unei trimiteri de e-mailuri	Read the progress of an e-mail sending job
-POST	/mail/report	liste	outside	Trimite pe e-mail un raport cu fișiere atașate	Send a report by e-mail with attached files
-POST	/mail/statements/{direction}	liste	outside	Trimite pe e-mail facturile neachitate, cu confirmare	Send unpaid invoice statements by e-mail after confirmation
+POST	/mail/report	liste	outside	Trimite pe e-mail un raport cu fișiere atașate	Send a report by e-mail with attached files	-
+POST	/mail/statements/{direction}	liste	outside	Trimite pe e-mail facturile neachitate, cu confirmare	Send unpaid invoice statements by e-mail after confirmation	partner.id=partner
 GET	/management	contabilitate	read	Citește evoluția veniturilor, cheltuielilor, încasărilor și plăților	Read income, expenses, profit, receipts and payments over time
 GET	/management/activities	stocuri	read	Citește profitul pe fiecare activitate	Read the profit of each activity
 GET	/minimum-wages	salarii	personal,read	Listează valorile salariului minim brut	List the minimum gross wage values
-PUT	/minimum-wages	salarii	personal	Adaugă sau modifică salariul minim brut de la o lună	Add or change the minimum gross wage from a month
-DELETE	/minimum-wages/{month}	salarii	personal	Șterge o valoare introdusă a salariului minim	Delete a typed minimum wage value
-POST	/mobility-clause	salarii	personal	Adaugă clauza de mobilitate în lista sporurilor permanente	Add the mobility clause to the list of permanent bonuses
+PUT	/minimum-wages	salarii	decides,personal	Adaugă sau modifică salariul minim brut de la o lună	Add or change the minimum gross wage from a month	minimum_wage
+DELETE	/minimum-wages/{month}	salarii	personal	Șterge o valoare introdusă a salariului minim	Delete a typed minimum wage value	minimum_wage.month={month}
+POST	/mobility-clause	salarii	decides,personal	Adaugă clauza de mobilitate în lista sporurilor permanente	Add the mobility clause to the list of permanent bonuses	bonus bonus_rule
 GET	/nationalities	liste	read	Listează naționalitățile din nomenclator	List the nationalities of the code list
 GET	/next-code/{list}	liste	read	Propune următorul cod liber dintr-un nomenclator	Suggest the next free code of a master list
 GET	/norms	salarii	personal,read	Listează normele de lucru cu timp și preț	List the work norms with time and price
-POST	/norms	salarii	personal	Adaugă o normă de lucru cu timp și preț	Add a work norm with time and price
-DELETE	/norms/{id}	salarii	personal	Șterge o normă de lucru din listă	Delete a work norm from the list
-PUT	/norms/{id}	salarii	personal	Modifică timpul sau prețul unei norme de lucru	Change the time or price of a work norm
+POST	/norms	salarii	decides,personal	Adaugă o normă de lucru cu timp și preț	Add a work norm with time and price	+
+DELETE	/norms/{id}	salarii	personal	Șterge o normă de lucru din listă	Delete a work norm from the list	work_norm.id={id}
+PUT	/norms/{id}	salarii	decides,personal	Modifică timpul sau prețul unei norme de lucru	Change the time or price of a work norm	work_norm.id={id}
 GET	/number-kinds	liste	read	Listează tipurile de documente bifate pentru numerotare	List the document types ticked for numbering
 GET	/number-ranges	liste	read	Listează plajele de numere ale documentelor	List the number ranges of documents
-POST	/number-ranges	liste	-	Adaugă o plajă de numere pentru documente	Add a number range for documents
-POST	/number-ranges/generate	liste	-	Generează plajele de numere lipsă pentru un an	Generate the missing number ranges of a year
-DELETE	/number-ranges/{id}	liste	-	Șterge o plajă de numere de documente	Delete a document number range
-PUT	/number-ranges/{id}	liste	-	Modifică o plajă de numere de documente	Change a document number range
+POST	/number-ranges	liste	decides	Adaugă o plajă de numere pentru documente	Add a number range for documents	+
+POST	/number-ranges/generate	liste	decides	Generează plajele de numere lipsă pentru un an	Generate the missing number ranges of a year	number_range
+DELETE	/number-ranges/{id}	liste	-	Șterge o plajă de numere de documente	Delete a document number range	number_range.id={id}
+PUT	/number-ranges/{id}	liste	decides	Modifică o plajă de numere de documente	Change a document number range	number_range.id={id}
 GET	/occupations	salarii	read	Caută ocupații în nomenclatorul COR	Search occupations in the COR code list
-POST	/online/orders	liste	outside	Preia comenzile din magazinul online ca ieșiri nevalidate	Fetch online shop orders as unvalidated sales
-POST	/online/statement	liste	outside	Preia rambursurile DPD de verificat, fără înregistrare	Fetch the DPD courier payouts to check, without booking
-POST	/online/stock	liste	outside	Trimite stocul în magazinul online, cu confirmare	Send the stock to an online shop after confirmation
+POST	/online/orders	liste	outside	Preia comenzile din magazinul online ca ieșiri nevalidate	Fetch online shop orders as unvalidated sales	+
+POST	/online/statement	liste	outside	Preia rambursurile DPD de verificat, fără înregistrare	Fetch the DPD courier payouts to check, without booking	-
+POST	/online/stock	liste	outside	Trimite stocul în magazinul online, cu confirmare	Send the stock to an online shop after confirmation	-
 GET	/open-documents	documente	read	Listează facturile neachitate ale unui partener	List the unpaid invoices of a partner
 GET	/opening	contabilitate	read	Citește soldurile inițiale și rulajele precedente	Read the opening balances and prior turnover
-PUT	/opening	contabilitate	-	Modifică soldul inițial și rulajul precedent al unui cont	Change the opening balance and prior turnover of an account
+PUT	/opening	contabilitate	decides	Modifică soldul inițial și rulajul precedent al unui cont	Change the opening balance and prior turnover of an account	opening.account=account
 GET	/opening-currencies	contabilitate	read	Listează valutele pentru soldurile inițiale	List the currencies for the opening balances
 GET	/opening-currency	contabilitate	read	Citește soldurile inițiale și rulajele într-o valută	Read opening balances and prior turnover in one currency
-PUT	/opening-currency	contabilitate	-	Modifică soldul inițial și rulajul în valută al unui cont	Change the opening and prior sums of an account in currency
+PUT	/opening-currency	contabilitate	decides	Modifică soldul inițial și rulajul în valută al unui cont	Change the opening and prior sums of an account in currency	opening_currency.account=account opening_fx.account=account
 GET	/opening-stock	stocuri	read	Citește stocurile inițiale	Read the opening stock
-POST	/opening-stock/devalidation	stocuri	-	Devalidează stocurile inițiale	Devalidate the opening stock
-POST	/opening-stock/lines	stocuri	-	Adaugă un articol în stocurile inițiale	Add an item line to the opening stock
-DELETE	/opening-stock/lines/{id}	stocuri	-	Șterge o linie din stocurile inițiale	Delete a line of the opening stock
-PUT	/opening-stock/lines/{id}	stocuri	-	Modifică o linie din stocurile inițiale	Change a line of the opening stock
-PUT	/opening-stock/month	stocuri	-	Schimbă luna de început a stocurilor inițiale	Change the start month of the opening stock
-POST	/opening-stock/validation	stocuri	-	Validează stocurile inițiale	Validate the opening stock
+POST	/opening-stock/devalidation	stocuri	decides	Devalidează stocurile inițiale	Devalidate the opening stock	stock_doc.kind='opening' setting
+POST	/opening-stock/lines	stocuri	decides	Adaugă un articol în stocurile inițiale	Add an item line to the opening stock	stock_doc.kind='opening'
+DELETE	/opening-stock/lines/{id}	stocuri	-	Șterge o linie din stocurile inițiale	Delete a line of the opening stock	stock_line.id={id}
+PUT	/opening-stock/lines/{id}	stocuri	decides	Modifică o linie din stocurile inițiale	Change a line of the opening stock	stock_line.id={id}
+PUT	/opening-stock/month	stocuri	decides	Schimbă luna de început a stocurilor inițiale	Change the start month of the opening stock	stock_doc.kind='opening' setting
+POST	/opening-stock/validation	stocuri	decides	Validează stocurile inițiale	Validate the opening stock	stock_doc.kind='opening' setting
 GET	/opening/entries	contabilitate	read	Listează soldurile inițiale sub formă de articole contabile	List the opening balances as journal entries
-POST	/opening/partner-balances	contabilitate	-	Repartizează soldurile de furnizori și clienți pe analitice	Split supplier and customer balances into analytic accounts
-POST	/opening/take-over	contabilitate	-	Preia solduri și facturi neachitate din altă firmă, cu confirmare	Take over another company's balances and unpaid invoices, confirmed
+POST	/opening/partner-balances	contabilitate	decides	Repartizează soldurile de furnizori și clienți pe analitice	Split supplier and customer balances into analytic accounts	opening opening_fx opening_currency
+POST	/opening/take-over	contabilitate	decides	Preia solduri și facturi neachitate din altă firmă, cu confirmare	Take over another company's balances and unpaid invoices, confirmed	opening opening_fx opening_currency
 GET	/opening/turnover-entries	contabilitate	read	Listează rulajele precedente preluate ca articole contabile	List the prior turnover taken over as journal entries
-DELETE	/opening/validation	contabilitate	-	Devalidează soldurile inițiale	Devalidate the opening balances
-POST	/opening/validation	contabilitate	-	Validează soldurile inițiale și stabilește luna de început	Validate the opening balances and set the start month
-POST	/order-files	comenzi-contracte	-	Importă o comandă dintr-un fișier XML primit de la partener	Import an order from an XML file received from a partner
+DELETE	/opening/validation	contabilitate	-	Devalidează soldurile inițiale	Devalidate the opening balances	opening opening_fx opening_currency setting
+POST	/opening/validation	contabilitate	decides	Validează soldurile inițiale și stabilește luna de început	Validate the opening balances and set the start month	opening opening_fx opening_currency setting
+POST	/order-files	comenzi-contracte	-	Importă o comandă dintr-un fișier XML primit de la partener	Import an order from an XML file received from a partner	+
 GET	/order-status	comenzi-contracte	read	Listează situația livrării și facturării comenzilor	List the delivery and invoicing status of orders
 GET	/orders	comenzi-contracte	read	Listează comenzile de la clienți și către furnizori	List customer orders and supplier orders
-POST	/orders	comenzi-contracte	-	Adaugă o comandă de la client sau către furnizor	Add a customer order or a supplier order
-DELETE	/orders/{id}	comenzi-contracte	-	Șterge o comandă fără linii facturate	Delete an order that has no invoiced lines
+POST	/orders	comenzi-contracte	-	Adaugă o comandă de la client sau către furnizor	Add a customer order or a supplier order	+
+DELETE	/orders/{id}	comenzi-contracte	-	Șterge o comandă fără linii facturate	Delete an order that has no invoiced lines	trade_order.id={id}
 GET	/orders/{id}	comenzi-contracte	read	Citește o comandă cu liniile și consumurile ei	Read an order with its lines and consumption
-PUT	/orders/{id}	comenzi-contracte	-	Modifică antetul unei comenzi	Change the header of an order
-POST	/orders/{id}/consumptions	comenzi-contracte	-	Adaugă un consum de materiale pe o comandă	Add a material consumption to an order
-DELETE	/orders/{id}/consumptions/{line}	comenzi-contracte	-	Șterge un consum de materiale de pe o comandă	Delete a material consumption from an order
-PUT	/orders/{id}/consumptions/{line}	comenzi-contracte	-	Modifică un consum de materiale de pe o comandă	Change a material consumption of an order
-POST	/orders/{id}/invoice	comenzi-contracte	-	Generează factura de ieșire din comanda unui client	Create the sales invoice of a customer order
-POST	/orders/{id}/lines	comenzi-contracte	-	Adaugă o linie într-o comandă	Add a line to an order
-DELETE	/orders/{id}/lines/{line}	comenzi-contracte	-	Șterge o linie dintr-o comandă	Delete a line of an order
-PUT	/orders/{id}/lines/{line}	comenzi-contracte	-	Modifică o linie dintr-o comandă	Change a line of an order
+PUT	/orders/{id}	comenzi-contracte	-	Modifică antetul unei comenzi	Change the header of an order	trade_order.id={id}
+POST	/orders/{id}/consumptions	comenzi-contracte	-	Adaugă un consum de materiale pe o comandă	Add a material consumption to an order	trade_order.id={id}
+DELETE	/orders/{id}/consumptions/{line}	comenzi-contracte	-	Șterge un consum de materiale de pe o comandă	Delete a material consumption from an order	trade_order.id={id}
+PUT	/orders/{id}/consumptions/{line}	comenzi-contracte	-	Modifică un consum de materiale de pe o comandă	Change a material consumption of an order	trade_order.id={id}
+POST	/orders/{id}/invoice	comenzi-contracte	-	Generează factura de ieșire din comanda unui client	Create the sales invoice of a customer order	trade_order.id={id}
+POST	/orders/{id}/lines	comenzi-contracte	-	Adaugă o linie într-o comandă	Add a line to an order	trade_order.id={id}
+DELETE	/orders/{id}/lines/{line}	comenzi-contracte	-	Șterge o linie dintr-o comandă	Delete a line of an order	trade_order.id={id}
+PUT	/orders/{id}/lines/{line}	comenzi-contracte	-	Modifică o linie dintr-o comandă	Change a line of an order	trade_order.id={id}
 GET	/orders/{id}/xml	comenzi-contracte	read	Exportă o comandă în fișier XML pentru partener	Export an order to an XML file for the partner
 GET	/partner-checks/{kind}	parteneri	read	Listează verificările ANAF ale furnizorilor sau clienților	List the ANAF checks of suppliers or customers
-POST	/partner-checks/{kind}	parteneri	outside	Verifică la ANAF următorul lot de furnizori sau clienți	Check the next batch of suppliers or customers at ANAF
+POST	/partner-checks/{kind}	parteneri	outside	Verifică la ANAF următorul lot de furnizori sau clienți	Check the next batch of suppliers or customers at ANAF	-
 GET	/partner-defaults	parteneri	read	Citește scadența, soldul și limita de credit a unui partener	Read the due date, balance and credit limit of a partner
-POST	/partner-lookup	parteneri	outside	Caută la ANAF datele firmei după codul fiscal (CUI)	Look up the data of a company at ANAF by its tax code
+POST	/partner-lookup	parteneri	outside	Caută la ANAF datele firmei după codul fiscal (CUI)	Look up the data of a company at ANAF by its tax code	-
 GET	/partner-notes	parteneri	read	Listează CUI, soldul de azi și plata TVA ale partenerilor	List tax code, balance today and VAT status of partners
-POST	/partner-verification/{kind}/{id}	parteneri	outside	Verifică un furnizor sau client la ANAF și îi completează datele	Check a supplier or customer at ANAF and complete its data
+POST	/partner-verification/{kind}/{id}	parteneri	outside	Verifică un furnizor sau client la ANAF și îi completează datele	Check a supplier or customer at ANAF and complete its data	partner.id={id}
 GET	/partner-warning	parteneri	read	Citește avertismentul pentru un furnizor neverificat la ANAF	Read the warning for a supplier not checked at ANAF
-POST	/payment-links	documente	-	Leagă o parte dintr-o plată sau încasare de o factură	Link part of a payment or receipt to an invoice
-DELETE	/payment-links/entry/{id}	documente	-	Desface toate legăturile unei plăți cu facturile	Remove all invoice links of one payment
-DELETE	/payment-links/{id}	documente	-	Desface o legătură dintre o plată și o factură	Remove one link between a payment and an invoice
+POST	/payment-links	documente	-	Leagă o parte dintr-o plată sau încasare de o factură	Link part of a payment or receipt to an invoice	document.id=document entry.id=entry
+DELETE	/payment-links/entry/{id}	documente	-	Desface toate legăturile unei plăți cu facturile	Remove all invoice links of one payment	entry.id={id}
+DELETE	/payment-links/{id}	documente	-	Desface o legătură dintre o plată și o factură	Remove one link between a payment and an invoice	payment.id={id}
 GET	/payment-orders	trezorerie	read	Calculează ordinele de plată ale unei declarații fiscale	Calculate the payment orders of a tax return
-POST	/payment-orders/chosen	trezorerie	-	Calculează ordinele de plată pentru obligațiile bifate	Calculate payment orders for the ticked obligations
+POST	/payment-orders/chosen	trezorerie	-	Calculează ordinele de plată pentru obligațiile bifate	Calculate payment orders for the ticked obligations	-
 POST	/payment-orders/xml	trezorerie	read	Generează fișierul bancar al plăților de taxe către stat	Generate the bank file of the tax payment orders
 GET	/payroll-options	salarii	personal,read	Citește opțiunile de salarizare: program de lucru și semnatari	Read the payroll options: working hours and signers
-PUT	/payroll-options	salarii	personal	Modifică opțiunile de salarizare: program de lucru și semnatari	Change the payroll options: working hours and signers
+PUT	/payroll-options	salarii	decides,personal	Modifică opțiunile de salarizare: program de lucru și semnatari	Change the payroll options: working hours and signers	setting
 GET	/payroll-settings	salarii	personal,read	Citește configurarea salarizării: procente, conturi, tipuri	Read the payroll settings: percentages, accounts, pay types
 POST	/payroll-simulation	salarii	personal,read	Calculează un salariu de probă din brut sau din net	Simulate a salary from the gross or the net amount
 GET	/payrolls	salarii	personal,read	Listează statele de salarii	List the monthly payrolls
-POST	/payrolls	salarii	personal	Adaugă statul de salarii al unei luni	Add the payroll of a month
-DELETE	/payrolls/{id}	salarii	personal	Șterge un stat de salarii	Delete a monthly payroll
+POST	/payrolls	salarii	personal	Adaugă statul de salarii al unei luni	Add the payroll of a month	+
+DELETE	/payrolls/{id}	salarii	personal	Șterge un stat de salarii	Delete a monthly payroll	payroll.id={id}
 GET	/payrolls/{id}	salarii	personal,read	Citește un stat de salarii cu liniile salariaților	Read a payroll with its employee lines
-PUT	/payrolls/{id}	salarii	personal	Modifică data plății unui stat de salarii	Change the payment date of a payroll
-POST	/payrolls/{id}/card	salarii	personal	Generează fișierul bancar de salarii sau avans pe card	Generate the bank card file for salaries or advances
+PUT	/payrolls/{id}	salarii	personal	Modifică data plății unui stat de salarii	Change the payment date of a payroll	payroll.id={id}
+POST	/payrolls/{id}/card	salarii	personal	Generează fișierul bancar de salarii sau avans pe card	Generate the bank card file for salaries or advances	payroll.id={id}
 GET	/payrolls/{id}/d112	salarii	personal,read	Calculează declarația D112 a unui stat de salarii	Calculate tax return D112 of a payroll
-DELETE	/payrolls/{id}/d112-screen	salarii	personal	Anulează valorile scrise manual în declarația D112	Discard the manual changes of tax return D112
+DELETE	/payrolls/{id}/d112-screen	salarii	personal	Anulează valorile scrise manual în declarația D112	Discard the manual changes of tax return D112	payroll.id={id}
 GET	/payrolls/{id}/d112-screen	salarii	personal,read	Citește valorile modificabile ale declarației D112	Read the editable values of tax return D112
-PUT	/payrolls/{id}/d112-screen	salarii	personal	Modifică manual valori din declarația D112	Override values of tax return D112 by hand
-POST	/payrolls/{id}/declaration/xml	salarii	personal	Generează fișierul XML D112 al unui stat de salarii	Generate the D112 XML file of a payroll
-POST	/payrolls/{id}/devalidation	salarii	personal	Devalidează un stat de salarii	Reverse the validation of a payroll
+PUT	/payrolls/{id}/d112-screen	salarii	personal	Modifică manual valori din declarația D112	Override values of tax return D112 by hand	payroll.id={id}
+POST	/payrolls/{id}/declaration/xml	salarii	personal	Generează fișierul XML D112 al unui stat de salarii	Generate the D112 XML file of a payroll	payroll.id={id}
+POST	/payrolls/{id}/devalidation	salarii	personal	Devalidează un stat de salarii	Reverse the validation of a payroll	payroll.id={id}
 GET	/payrolls/{id}/entries	salarii	personal,read	Listează notele contabile ale unui stat de salarii	List the journal entries of a payroll
-PUT	/payrolls/{id}/lines/{employee}	salarii	personal	Modifică linia unui salariat din statul de salarii	Change the line of an employee in a payroll
+PUT	/payrolls/{id}/lines/{employee}	salarii	personal	Modifică linia unui salariat din statul de salarii	Change the line of an employee in a payroll	payroll.id={id}
 GET	/payrolls/{id}/lines/{employee}/awards	salarii	personal,read	Citește primele unui salariat dintr-un stat de salarii	Read the awards of an employee in a payroll
-PUT	/payrolls/{id}/lines/{employee}/awards	salarii	personal	Modifică primele unui salariat dintr-un stat de salarii	Replace the awards of an employee in a payroll
+PUT	/payrolls/{id}/lines/{employee}/awards	salarii	personal	Modifică primele unui salariat dintr-un stat de salarii	Replace the awards of an employee in a payroll	payroll.id={id}
 GET	/payrolls/{id}/lines/{employee}/hours	salarii	personal,read	Citește orele suplimentare ale unui salariat dintr-un stat	Read the overtime hours of an employee in a payroll
-PUT	/payrolls/{id}/lines/{employee}/hours	salarii	personal	Modifică orele suplimentare ale unui salariat dintr-un stat	Change the overtime hours of an employee in a payroll
-POST	/payrolls/{id}/lines/{employee}/item-value	salarii	personal	Calculează un drept salarial din procent, brut sau net	Calculate a pay item from a percentage, gross or net value
-POST	/payrolls/{id}/lines/{employee}/mail	salarii	personal	Pregătește ciorna e-mail cu fluturașul unui salariat, netrimisă	Prepare a payslip e-mail draft for one employee, not sent
+PUT	/payrolls/{id}/lines/{employee}/hours	salarii	personal	Modifică orele suplimentare ale unui salariat dintr-un stat	Change the overtime hours of an employee in a payroll	payroll.id={id}
+POST	/payrolls/{id}/lines/{employee}/item-value	salarii	personal	Calculează un drept salarial din procent, brut sau net	Calculate a pay item from a percentage, gross or net value	payroll.id={id}
+POST	/payrolls/{id}/lines/{employee}/mail	salarii	personal	Pregătește ciorna e-mail cu fluturașul unui salariat, netrimisă	Prepare a payslip e-mail draft for one employee, not sent	payroll.id={id}
 GET	/payrolls/{id}/lines/{employee}/override	salarii	personal,read	Citește valorile scrise manual pe linia unui salariat din stat	Read the hand-typed values of an employee payroll line
-PUT	/payrolls/{id}/lines/{employee}/override	salarii	personal	Modifică manual orele, sporurile și reținerile de pe o linie	Override hours, bonuses and retentions of a payroll line
-POST	/payrolls/{id}/lines/{employee}/send	salarii	outside,personal	Trimite pe e-mail fluturașul de salariu al unui salariat	Send an employee payslip by e-mail
+PUT	/payrolls/{id}/lines/{employee}/override	salarii	personal	Modifică manual orele, sporurile și reținerile de pe o linie	Override hours, bonuses and retentions of a payroll line	payroll.id={id}
+POST	/payrolls/{id}/lines/{employee}/send	salarii	outside,personal	Trimite pe e-mail fluturașul de salariu al unui salariat	Send an employee payslip by e-mail	payroll.id={id}
 GET	/payrolls/{id}/lines/{employee}/tickets	salarii	personal,read	Citește tichetele și avantajele unui salariat dintr-un stat	Read the vouchers and benefits of an employee in a payroll
-PUT	/payrolls/{id}/lines/{employee}/tickets	salarii	personal	Modifică tichetele și avantajele unui salariat dintr-un stat	Change the vouchers and benefits of an employee in a payroll
-POST	/payrolls/{id}/mails	salarii	personal	Pregătește ciornele e-mail cu toți fluturașii, fără trimitere	Prepare e-mail drafts of all payslips without sending them
+PUT	/payrolls/{id}/lines/{employee}/tickets	salarii	personal	Modifică tichetele și avantajele unui salariat dintr-un stat	Change the vouchers and benefits of an employee in a payroll	payroll.id={id}
+POST	/payrolls/{id}/mails	salarii	personal	Pregătește ciornele e-mail cu toți fluturașii, fără trimitere	Prepare e-mail drafts of all payslips without sending them	payroll.id={id}
 GET	/payrolls/{id}/parts	salarii	personal,read	Listează detaliile sporurilor, orelor și reținerilor unui stat	List the bonus, overtime and retention details of a payroll
 GET	/payrolls/{id}/payment	salarii	personal,read	Citește salariile și contribuțiile de plată ale unui stat	Read the salaries and contributions due on a payroll
-POST	/payrolls/{id}/payment	salarii	personal	Înregistrează plata salariilor și contribuțiilor unui stat	Record the payment of salaries and contributions of a payroll
-POST	/payrolls/{id}/refresh	salarii	personal	Recalculează statul de salarii cu datele actuale	Recalculate a payroll with the current data
+POST	/payrolls/{id}/payment	salarii	personal	Înregistrează plata salariilor și contribuțiilor unui stat	Record the payment of salaries and contributions of a payroll	payroll.id={id}
+POST	/payrolls/{id}/refresh	salarii	personal	Recalculează statul de salarii cu datele actuale	Recalculate a payroll with the current data	payroll.id={id}
 GET	/payrolls/{id}/sick	salarii	personal,read	Listează concediile medicale plătite într-un stat de salarii	List the sick leaves paid in a payroll
-POST	/payrolls/{id}/ticket-copy	salarii	personal	Copiază tichetele de masă din statul lunii precedente	Copy meal vouchers from the previous payroll
+POST	/payrolls/{id}/ticket-copy	salarii	personal	Copiază tichetele de masă din statul lunii precedente	Copy meal vouchers from the previous payroll	payroll.id={id}
 GET	/payrolls/{id}/tickets	salarii	personal,read	Listează tichetele și avantajele tuturor salariaților din stat	List the vouchers and benefits of all employees in a payroll
 GET	/payrolls/{id}/timesheet	salarii	personal,read	Citește pontajul unui stat de salarii	Read the timesheet of a payroll
-POST	/payrolls/{id}/timesheet	salarii	personal	Adaugă o persoană în pontajul unui stat de salarii	Add a person to the timesheet of a payroll
-POST	/payrolls/{id}/timesheet-refresh	salarii	personal	Reface pontajul din statul de salarii, peste modificări	Rebuild the timesheet from the payroll, over manual changes
-DELETE	/payrolls/{id}/timesheet/{row}	salarii	personal	Șterge un rând din pontaj	Delete a row of the timesheet
-PUT	/payrolls/{id}/timesheet/{row}	salarii	personal	Modifică un rând din pontaj	Change a row of the timesheet
-POST	/payrolls/{id}/validation	salarii	personal	Validează și contează un stat de salarii	Validate and book a payroll
+POST	/payrolls/{id}/timesheet	salarii	personal	Adaugă o persoană în pontajul unui stat de salarii	Add a person to the timesheet of a payroll	payroll.id={id}
+POST	/payrolls/{id}/timesheet-refresh	salarii	personal	Reface pontajul din statul de salarii, peste modificări	Rebuild the timesheet from the payroll, over manual changes	payroll.id={id}
+DELETE	/payrolls/{id}/timesheet/{row}	salarii	personal	Șterge un rând din pontaj	Delete a row of the timesheet	payroll.id={id}
+PUT	/payrolls/{id}/timesheet/{row}	salarii	personal	Modifică un rând din pontaj	Change a row of the timesheet	payroll.id={id}
+POST	/payrolls/{id}/validation	salarii	personal	Validează și contează un stat de salarii	Validate and book a payroll	payroll.id={id}
 GET	/per-diem	salarii	personal,read	Listează diurnele de deplasare dintr-o perioadă	List the travel per diems of a period
-POST	/per-diem	salarii	personal	Adaugă o diurnă pentru o deplasare	Add a per diem for a business trip
+POST	/per-diem	salarii	personal	Adaugă o diurnă pentru o deplasare	Add a per diem for a business trip	+
 POST	/per-diem/amounts	salarii	personal,read	Calculează sumele unei diurne, fără salvare	Calculate the amounts of a per diem without saving
 GET	/per-diem/rates	salarii	read	Listează diurna legală pe țări	List the legal per diem rates by country
-DELETE	/per-diem/{id}	salarii	personal	Șterge o diurnă de deplasare	Delete a travel per diem
-PUT	/per-diem/{id}	salarii	personal	Modifică o diurnă de deplasare	Change a travel per diem
-POST	/per-diem/{id}/payment	salarii	personal	Înregistrează plata diurnei unei deplasări	Record the payment of a travel per diem
-POST	/per-diem/{id}/payroll	salarii	personal	Trece diurna impozabilă în statul de salarii, cu confirmare	Move the taxable per diem to the payroll after confirmation
+DELETE	/per-diem/{id}	salarii	personal	Șterge o diurnă de deplasare	Delete a travel per diem	per_diem.id={id}
+PUT	/per-diem/{id}	salarii	personal	Modifică o diurnă de deplasare	Change a travel per diem	per_diem.id={id}
+POST	/per-diem/{id}/payment	salarii	personal	Înregistrează plata diurnei unei deplasări	Record the payment of a travel per diem	per_diem.id={id}
+POST	/per-diem/{id}/payroll	salarii	personal	Trece diurna impozabilă în statul de salarii, cu confirmare	Move the taxable per diem to the payroll after confirmation	per_diem.id={id}
 GET	/per-diem/{id}/travel	salarii	personal,read	Citește sumele pentru ordinul de deplasare al unei diurne	Read the amounts for the travel order of a per diem
 GET	/places	liste	read	Listează adresele de livrare ale unui client sau ale firmei	List the delivery addresses of a customer or of the company
-PUT	/places	liste	-	Adaugă sau modifică o adresă de livrare	Add or change a delivery address
-DELETE	/places/{id}	liste	-	Șterge o adresă de livrare	Delete a delivery address
+PUT	/places	liste	-	Adaugă sau modifică o adresă de livrare	Add or change a delivery address	delivery_place.id=id
+DELETE	/places/{id}	liste	-	Șterge o adresă de livrare	Delete a delivery address	delivery_place.id={id}
 GET	/pos/deposits	trezorerie	read	Listează garanția SGR pe bucată a articolelor cu ambalaj	List the SGR deposit per piece of packaged items
-POST	/pos/posting	trezorerie	-	Înregistrează bonurile de casă alese ca o ieșire	Book the chosen till receipts as one sale
+POST	/pos/posting	trezorerie	-	Înregistrează bonurile de casă alese ca o ieșire	Book the chosen till receipts as one sale	pos_receipt.id=ids
 GET	/pos/receipts	trezorerie	read	Listează bonurile de casă neînregistrate ca vânzare	List the till receipts not yet booked as a sale
-POST	/pos/receipts	trezorerie	-	Înregistrează un bon de casă ca vânzare sau în așteptare	Record a till receipt as a sale or keep it pending
-DELETE	/pos/receipts/{id}	trezorerie	-	Șterge un bon de casă în așteptare	Delete a pending till receipt
-PUT	/pos/receipts/{id}	trezorerie	-	Modifică plata unui bon de casă în așteptare	Change the payment of a pending till receipt
-POST	/pos/receipts/{id}/receipt	trezorerie	outside	Trimite un bon în așteptare la casa de marcat fiscală	Send a pending till receipt to the fiscal cash register
-POST	/price-change-generation	articole	-	Generează procese-verbale de schimbare a prețului cu un procent	Make price change records that change prices by a percentage
+POST	/pos/receipts	trezorerie	-	Înregistrează un bon de casă ca vânzare sau în așteptare	Record a till receipt as a sale or keep it pending	+
+DELETE	/pos/receipts/{id}	trezorerie	-	Șterge un bon de casă în așteptare	Delete a pending till receipt	pos_receipt.id={id}
+PUT	/pos/receipts/{id}	trezorerie	-	Modifică plata unui bon de casă în așteptare	Change the payment of a pending till receipt	pos_receipt.id={id}
+POST	/pos/receipts/{id}/receipt	trezorerie	outside	Trimite un bon în așteptare la casa de marcat fiscală	Send a pending till receipt to the fiscal cash register	pos_receipt.id={id}
+POST	/price-change-generation	articole	-	Generează procese-verbale de schimbare a prețului cu un procent	Make price change records that change prices by a percentage	+
 GET	/print-forms	declaratii	read	Listează formularele de tipărire a facturilor	List the invoice print forms
-PUT	/print-forms	declaratii	-	Salvează un formular de tipărire a facturilor	Save an invoice print form
+PUT	/print-forms	declaratii	decides	Salvează un formular de tipărire a facturilor	Save an invoice print form	print_form
 GET	/print/cash/{id}	declaratii	read	Tipărește chitanța sau dispoziția unei linii de registru	Print the receipt or cash order of a register line
 GET	/print/expense-report	declaratii	read	Tipărește decontul de cheltuieli al unui avans	Print the expense report of a cash advance
 GET	/print/invoice/{id}	declaratii	read	Tipărește o factură sau un aviz de ieșire	Print a sales invoice or delivery note
 GET	/print/statement/{direction}	declaratii	read	Tipărește situația facturilor și plăților pe parteneri	Print the report of invoices and payments by partner
 GET	/production-orders	stocuri	read	Listează comenzile de producție dintr-o perioadă	List the production orders of an interval
-POST	/production-orders	stocuri	-	Adaugă o comandă de producție	Add a production order
-DELETE	/production-orders/{id}	stocuri	-	Șterge o comandă de producție	Delete a production order
-PUT	/production-orders/{id}	stocuri	-	Modifică o comandă de producție	Change a production order
-DELETE	/production-orders/{id}/closing	stocuri	-	Redeschide o comandă de producție închisă	Reopen a closed production order
-POST	/production-orders/{id}/closing	stocuri	-	Închide o comandă de producție	Close a production order
-POST	/production-orders/{id}/notes	stocuri	-	Adaugă o predare (bon de producție) pe o comandă de producție	Add a hand-over (production note) to a production order
+POST	/production-orders	stocuri	-	Adaugă o comandă de producție	Add a production order	+
+DELETE	/production-orders/{id}	stocuri	-	Șterge o comandă de producție	Delete a production order	production_order.id={id}
+PUT	/production-orders/{id}	stocuri	-	Modifică o comandă de producție	Change a production order	production_order.id={id}
+DELETE	/production-orders/{id}/closing	stocuri	-	Redeschide o comandă de producție închisă	Reopen a closed production order	production_order.id={id}
+POST	/production-orders/{id}/closing	stocuri	-	Închide o comandă de producție	Close a production order	production_order.id={id}
+POST	/production-orders/{id}/notes	stocuri	-	Adaugă o predare (bon de producție) pe o comandă de producție	Add a hand-over (production note) to a production order	production_order.id={id}
 GET	/rates	trezorerie	read	Listează cursurile valutare salvate	List the stored exchange rates
-POST	/rates	trezorerie	-	Adaugă sau modifică un curs valutar	Add or change an exchange rate
-POST	/rates/bnr	trezorerie	outside	Descarcă și importă cursurile BNR de pe bnr.ro	Download and import BNR exchange rates from bnr.ro
-POST	/rates/fetch	trezorerie	outside	Preia cursurile de la sursa aleasă, BNR sau BCE	Fetch exchange rates from the chosen source, BNR or ECB
-POST	/rates/import	trezorerie	-	Importă cursurile valutare dintr-un fișier XML BNR	Import exchange rates from a BNR XML file
+POST	/rates	trezorerie	decides	Adaugă sau modifică un curs valutar	Add or change an exchange rate	exchange_rate
+POST	/rates/bnr	trezorerie	outside	Descarcă și importă cursurile BNR de pe bnr.ro	Download and import BNR exchange rates from bnr.ro	+
+POST	/rates/fetch	trezorerie	outside	Preia cursurile de la sursa aleasă, BNR sau BCE	Fetch exchange rates from the chosen source, BNR or ECB	+
+POST	/rates/import	trezorerie	decides	Importă cursurile valutare dintr-un fișier XML BNR	Import exchange rates from a BNR XML file	exchange_rate
 GET	/rates/of	trezorerie	read	Citește cursul valutar valabil pentru o operație dintr-o zi	Read the exchange rate that applies on a given day
-POST	/rates/removal	trezorerie	-	Șterge un curs valutar	Delete an exchange rate
+POST	/rates/removal	trezorerie	-	Șterge un curs valutar	Delete an exchange rate	exchange_rate
 GET	/rates/source	trezorerie	read	Citește sursa cursului valutar și preluarea automată	Read the exchange rate source and automatic download
 GET	/reges	salarii	personal,read	Listează operațiile din istoricul REGES și nomenclatoarele lor	List the operations of the REGES history and their choices
-POST	/reges	salarii	personal	Adaugă o operație în istoricul REGES al unui salariat	Add an operation to the REGES history of an employee
-POST	/reges/file	salarii	personal	Generează fișierul XML cu mesaje REGES, fără trimitere	Generate the REGES message XML file without sending
-POST	/reges/import	salarii	personal	Importă salariați și contracte din fișiere REGES, cu confirmare	Import employees and contracts from REGES files, once confirmed
+POST	/reges	salarii	personal	Adaugă o operație în istoricul REGES al unui salariat	Add an operation to the REGES history of an employee	+
+POST	/reges/file	salarii	personal	Generează fișierul XML cu mesaje REGES, fără trimitere	Generate the REGES message XML file without sending	-
+POST	/reges/import	salarii	personal	Importă salariați și contracte din fișiere REGES, cu confirmare	Import employees and contracts from REGES files, once confirmed	+
 GET	/reges/lists	salarii	read	Listează codurile din nomenclatoarele REGES	List the codes of the REGES code lists
 GET	/reges/log	salarii	personal,read	Listează răspunsurile primite de la REGES	List the answers received from REGES
-POST	/reges/messages	salarii	outside,personal	Preia de la REGES răspunsurile pentru operațiile trimise	Fetch the REGES answers for the operations sent
-POST	/reges/messages/all	salarii	outside,personal	Recitește din REGES toată coada de răspunsuri	Read the whole REGES answer queue again
-DELETE	/reges/operations/{id}	salarii	personal	Șterge din istoricul REGES o operație netransmisă	Delete an unsent operation from the REGES history
+POST	/reges/messages	salarii	outside,personal	Preia de la REGES răspunsurile pentru operațiile trimise	Fetch the REGES answers for the operations sent	-
+POST	/reges/messages/all	salarii	outside,personal	Recitește din REGES toată coada de răspunsuri	Read the whole REGES answer queue again	-
+DELETE	/reges/operations/{id}	salarii	personal	Șterge din istoricul REGES o operație netransmisă	Delete an unsent operation from the REGES history	reges_operation.id={id}
 GET	/reges/operations/{id}/document	salarii	personal,read	Generează actul adițional sau decizia pentru o operație REGES	Generate the addendum or decision for a REGES operation
-POST	/reges/push	salarii	personal	Preia în istoricul REGES modificările salariaților, netrimise	Add employee changes to the REGES history without sending
+POST	/reges/push	salarii	personal	Preia în istoricul REGES modificările salariaților, netrimise	Add employee changes to the REGES history without sending	+
 GET	/reges/records/{employee}	salarii	personal,read	Citește datele REGES ale unui salariat	Read the REGES data of an employee
-PUT	/reges/records/{employee}	salarii	personal	Modifică datele REGES ale unui salariat	Change the REGES data of an employee
-POST	/reges/send	salarii	outside,personal	Trimite operațiile alese în REGES-ONLINE	Send the chosen operations to REGES-ONLINE
-POST	/reges/suspensions	salarii	personal	Trece în istoricul REGES suspendările din concedii, netrimise	Record leave suspensions in the REGES history without sending
+PUT	/reges/records/{employee}	salarii	personal	Modifică datele REGES ale unui salariat	Change the REGES data of an employee	employee.id={employee}
+POST	/reges/send	salarii	outside,personal	Trimite operațiile alese în REGES-ONLINE	Send the chosen operations to REGES-ONLINE	reges_operation.id=ids
+POST	/reges/suspensions	salarii	personal	Trece în istoricul REGES suspendările din concedii, netrimise	Record leave suspensions in the REGES history without sending	+
 GET	/reminders	liste	read	Listează mementourile cu termenele lor	List the reminders with their due dates
-POST	/reminders	liste	-	Adaugă un memento cu termen	Add a reminder with a due date
-DELETE	/reminders/{id}	liste	-	Șterge un memento cu termen	Delete a reminder with a due date
-PUT	/reminders/{id}	liste	-	Modifică un memento sau îl marchează făcut	Change a reminder or mark it done
+POST	/reminders	liste	-	Adaugă un memento cu termen	Add a reminder with a due date	+
+DELETE	/reminders/{id}	liste	-	Șterge un memento cu termen	Delete a reminder with a due date	reminder.id={id}
+PUT	/reminders/{id}	liste	-	Modifică un memento sau îl marchează făcut	Change a reminder or mark it done	reminder.id={id}
 GET	/retentions	salarii	personal,read	Listează reținerile din salariu (popriri, rate)	List salary retentions such as garnishments and instalments
-POST	/retentions	salarii	personal	Adaugă o reținere din salariu	Add a salary retention
-DELETE	/retentions/{id}	salarii	personal	Șterge o reținere din salariu	Delete a salary retention
-PUT	/retentions/{id}	salarii	personal	Modifică o reținere din salariu	Change a salary retention
+POST	/retentions	salarii	decides,personal	Adaugă o reținere din salariu	Add a salary retention	+
+DELETE	/retentions/{id}	salarii	personal	Șterge o reținere din salariu	Delete a salary retention	retention.id={id}
+PUT	/retentions/{id}	salarii	decides,personal	Modifică o reținere din salariu	Change a salary retention	retention.id={id}
 GET	/reverse-codes	declaratii	read	Listează codurile de produs pentru taxare inversă și D394	List product codes for reverse charge and D394
 GET	/saft	declaratii	read	Verifică datele declarației D406 (SAF-T) și problemele	Preview the D406 (SAF-T) data and its problems
-PUT	/saft/account-code	declaratii	-	Alege codul de taxă implicit al unui cont pentru D406	Set the default SAF-T tax code of an account
+PUT	/saft/account-code	declaratii	decides	Alege codul de taxă implicit al unui cont pentru D406	Set the default SAF-T tax code of an account	saft_account_code
 GET	/saft/basis	declaratii	read	Citește tipul de contabilitate pentru D406 (SAF-T)	Read the accounting basis for D406 (SAF-T)
-PUT	/saft/basis	declaratii	-	Modifică tipul de contabilitate pentru D406 (SAF-T)	Change the accounting basis for D406 (SAF-T)
+PUT	/saft/basis	declaratii	decides	Modifică tipul de contabilitate pentru D406 (SAF-T)	Change the accounting basis for D406 (SAF-T)	setting
 GET	/saft/codes	declaratii	read	Listează codurile de taxă SAF-T	List the SAF-T tax codes
-DELETE	/saft/codes-chosen	declaratii	-	Șterge codurile de taxă SAF-T alese manual	Clear the hand-chosen SAF-T tax codes
-PUT	/saft/document-code	declaratii	-	Alege codul de taxă SAF-T al unui document pe cotă TVA	Set the SAF-T tax code of a document per VAT rate
-PUT	/saft/entry-code	declaratii	-	Alege codul de taxă SAF-T al unui articol contabil	Set the SAF-T tax code of a journal entry
+DELETE	/saft/codes-chosen	declaratii	-	Șterge codurile de taxă SAF-T alese manual	Clear the hand-chosen SAF-T tax codes	saft_account_code saft_document_code saft_entry_code
+PUT	/saft/document-code	declaratii	-	Alege codul de taxă SAF-T al unui document pe cotă TVA	Set the SAF-T tax code of a document per VAT rate	document.id=document
+PUT	/saft/entry-code	declaratii	-	Alege codul de taxă SAF-T al unui articol contabil	Set the SAF-T tax code of a journal entry	entry.id=entry
 GET	/saft/file	declaratii	read	Generează fișierul XML al declarației D406 (SAF-T)	Generate the D406 (SAF-T) XML file
-PUT	/saft/payment	declaratii	-	Salvează impozitul reținut la sursă al unei plăți (SAF-T)	Save the withholding tax of a payment for SAF-T
-PUT	/saft/payment-taken	declaratii	-	Marchează o plată ca preluată în declarația SAF-T	Mark a payment as taken into the SAF-T return
-DELETE	/salary-history/{id}	salarii	personal	Șterge o modificare din istoricul salarial	Delete a change from the salary history
+PUT	/saft/payment	declaratii	-	Salvează impozitul reținut la sursă al unei plăți (SAF-T)	Save the withholding tax of a payment for SAF-T	entry.id=entry
+PUT	/saft/payment-taken	declaratii	-	Marchează o plată ca preluată în declarația SAF-T	Mark a payment as taken into the SAF-T return	entry.id=entry
+DELETE	/salary-history/{id}	salarii	personal	Șterge o modificare din istoricul salarial	Delete a change from the salary history	salary_history.id={id}
 GET	/salary-raise	salarii	personal,read	Propune salariile noi pentru o majorare colectivă	Propose the new salaries of a collective raise
-POST	/salary-raise	salarii	personal	Aplică o majorare de salarii mai multor salariați	Apply a salary raise to several employees
+POST	/salary-raise	salarii	decides,personal	Aplică o majorare de salarii mai multor salariați	Apply a salary raise to several employees	employee.id=employees
 GET	/sale-number	documente	read	Propune numărul următoarei facturi de ieșire	Propose the number of the next sales invoice
-POST	/sale-prices	documente	-	Salvează prețurile de vânzare noi ale mai multor articole	Save new sale prices for a list of items
+POST	/sale-prices	documente	decides	Salvează prețurile de vânzare noi ale mai multor articole	Save new sale prices for a list of items	item.id=item
 GET	/seniority	salarii	personal,read	Calculează vechimea în muncă a salariaților la o dată	Calculate the seniority of employees at a date
 GET	/serials	articole	read	Caută toate operațiunile unui număr de serie	Find every operation of a serial number
 GET	/sgr/items	articole	read	Listează articolele cu datele garanției SGR și ambalajele lor	List the items with their deposit (SGR) and packaging data
-PUT	/sgr/items	articole	-	Salvează datele de garanție SGR sau ambalajul unui articol	Save the deposit (SGR) data or packaging of an item
+PUT	/sgr/items	articole	-	Salvează datele de garanție SGR sau ambalajul unui articol	Save the deposit (SGR) data or packaging of an item	item.id=item
 GET	/sgr/report	articole	read	Citește raportul ambalajelor cu garanție SGR primite și date	Read the report of deposit (SGR) packaging in and out
 GET	/shareholders	salarii	personal,read	Listează asociații și acționarii societății	List the shareholders of the company
-POST	/shareholders	salarii	personal	Adaugă un asociat sau un acționar	Add a shareholder of the company
-DELETE	/shareholders/{id}	salarii	personal	Șterge un asociat sau un acționar	Delete a shareholder of the company
-PUT	/shareholders/{id}	salarii	personal	Modifică un asociat sau un acționar	Change a shareholder of the company
+POST	/shareholders	salarii	decides,personal	Adaugă un asociat sau un acționar	Add a shareholder of the company	+
+DELETE	/shareholders/{id}	salarii	personal	Șterge un asociat sau un acționar	Delete a shareholder of the company	shareholder.id={id}
+PUT	/shareholders/{id}	salarii	decides,personal	Modifică un asociat sau un acționar	Change a shareholder of the company	shareholder.id={id}
 GET	/shareholders/{id}/supplier	salarii	personal,read	Verifică dacă un asociat lipsește din lista furnizorilor	Check whether a shareholder is missing from suppliers
-POST	/shareholders/{id}/supplier	salarii	personal	Adaugă un asociat persoană fizică în lista furnizorilor	Add a shareholder who is a person to the suppliers
+POST	/shareholders/{id}/supplier	salarii	decides,personal	Adaugă un asociat persoană fizică în lista furnizorilor	Add a shareholder who is a person to the suppliers	shareholder.id={id}
 GET	/sick-base	salarii	personal,read	Calculează baza unui concediu medical încă nesalvat	Preview the sick pay base before saving the certificate
 GET	/sick-codes	salarii	read	Listează codurile de indemnizație de concediu medical	List the sick leave allowance codes
 GET	/sick-leaves	salarii	personal,read	Listează concediile medicale ale salariaților	List the sick leave certificates
-POST	/sick-leaves	salarii	personal	Adaugă un concediu medical	Add a sick leave certificate
-DELETE	/sick-leaves/{id}	salarii	personal	Șterge un concediu medical	Delete a sick leave certificate
-PUT	/sick-leaves/{id}	salarii	personal	Modifică un concediu medical	Change a sick leave certificate
+POST	/sick-leaves	salarii	personal	Adaugă un concediu medical	Add a sick leave certificate	+
+DELETE	/sick-leaves/{id}	salarii	personal	Șterge un concediu medical	Delete a sick leave certificate	sick_leave.id={id}
+PUT	/sick-leaves/{id}	salarii	personal	Modifică un concediu medical	Change a sick leave certificate	sick_leave.id={id}
 GET	/sick-leaves/{id}/base	salarii	personal,read	Calculează baza și procentul unui concediu medical salvat	Calculate the base and percentage of a saved sick leave
 GET	/sick-percents	salarii	personal,read	Listează procentele proprii pentru concediul medical	List the custom sick pay percentages
-PUT	/sick-percents	salarii	personal	Modifică procentul unui cod de concediu medical	Change the percentage of a sick leave code
+PUT	/sick-percents	salarii	decides,personal	Modifică procentul unui cod de concediu medical	Change the percentage of a sick leave code	sick_percent
 GET	/sick-table	salarii	personal,read	Listează concediile medicale ale unui salariat cu sumele lor	List the sick leaves of one employee with their amounts
 GET	/state	contabilitate	read	Citește luna de început, stadiul închiderii și setările	Read the start month, closing state and settings
 GET	/statement/in/advance-totals	parteneri	read	Listează totalurile avansurilor date furnizorilor	List the totals of advances paid to suppliers
 GET	/statement/in/advances	parteneri	read	Listează avansurile date unui furnizor	List the advances paid to a supplier
 GET	/statement/in/broken-links	parteneri	read	Listează legăturile greșite dintre plăți și facturile furnizorilor	List broken links of payments to supplier invoices
-POST	/statement/in/matching	parteneri	-	Leagă automat plățile de facturile furnizorilor	Match payments to supplier invoices automatically
+POST	/statement/in/matching	parteneri	-	Leagă automat plățile de facturile furnizorilor	Match payments to supplier invoices automatically	+
 GET	/statement/in/notes	parteneri	read	Listează avizele de la furnizori și cât s-a facturat din ele	List supplier delivery notes and how much is invoiced
 GET	/statement/in/overdue	parteneri	read	Listează facturile scadente neplătite către furnizori	List overdue unpaid invoices of suppliers
 GET	/statement/in/page	parteneri	read	Citește facturile și plățile unui furnizor dintr-o perioadă	Read the invoices and payments of a supplier in an interval
@@ -651,148 +657,148 @@ GET	/statement/in/totals	parteneri	read	Citește situația furnizorilor, cu tota
 GET	/statement/out/advance-totals	parteneri	read	Listează totalurile avansurilor primite de la clienți	List the totals of advances received from customers
 GET	/statement/out/advances	parteneri	read	Listează avansurile primite de la un client	List the advances received from a customer
 GET	/statement/out/broken-links	parteneri	read	Listează legăturile greșite dintre încasări și facturile clienților	List broken links of receipts to customer invoices
-POST	/statement/out/matching	parteneri	-	Leagă automat încasările de facturile clienților	Match receipts to customer invoices automatically
+POST	/statement/out/matching	parteneri	-	Leagă automat încasările de facturile clienților	Match receipts to customer invoices automatically	+
 GET	/statement/out/notes	parteneri	read	Listează avizele către clienți și cât s-a facturat din ele	List customer delivery notes and how much is invoiced
 GET	/statement/out/overdue	parteneri	read	Listează facturile scadente neîncasate de la clienți	List overdue uncollected invoices of customers
 GET	/statement/out/page	parteneri	read	Citește facturile și încasările unui client dintr-o perioadă	Read the invoices and receipts of a customer in an interval
 GET	/statement/out/totals	parteneri	read	Citește situația clienților, cu totaluri pe fiecare	Read the customer statement with totals for each customer
 GET	/statements	contabilitate	read	Calculează situațiile financiare (bilanț) la o dată	Calculate the financial statements (balance sheet) at a date
 GET	/statements/data	contabilitate	read	Citește datele generale ale situațiilor financiare	Read the general data of the financial statements
-PUT	/statements/data	contabilitate	-	Modifică datele generale ale situațiilor financiare	Change the general data of the financial statements
-PUT	/statements/formula	contabilitate	-	Modifică formula unui rând din situațiile financiare	Change the formula of a financial statement row
-DELETE	/statements/formulas	contabilitate	-	Reface formulele standard și șterge valorile tastate din bilanț	Restore standard statement formulas and drop typed values
+PUT	/statements/data	contabilitate	-	Modifică datele generale ale situațiilor financiare	Change the general data of the financial statements	statement_info
+PUT	/statements/formula	contabilitate	decides	Modifică formula unui rând din situațiile financiare	Change the formula of a financial statement row	statement_formula
+DELETE	/statements/formulas	contabilitate	-	Reface formulele standard și șterge valorile tastate din bilanț	Restore standard statement formulas and drop typed values	statement_formula
 GET	/statements/notes	contabilitate	read	Citește notele explicative la situațiile financiare	Read the explanatory notes to the financial statements
-PUT	/statements/notes	contabilitate	-	Salvează textul unei note explicative la bilanț	Save the text of an explanatory note
+PUT	/statements/notes	contabilitate	-	Salvează textul unei note explicative la bilanț	Save the text of an explanatory note	statement_note
 GET	/statements/paper	contabilitate	read	Generează o declarație, un raport sau o hotărâre de bilanț	Draft a declaration, report or resolution for year end
-DELETE	/statements/value	contabilitate	-	Șterge toate valorile tastate în situațiile financiare	Clear all typed values of the financial statements
-PUT	/statements/value	contabilitate	-	Scrie sau scoate o valoare tastată în situațiile financiare	Set or remove a typed value in the financial statements
+DELETE	/statements/value	contabilitate	-	Șterge toate valorile tastate în situațiile financiare	Clear all typed values of the financial statements	statement_edit
+PUT	/statements/value	contabilitate	-	Scrie sau scoate o valoare tastată în situațiile financiare	Set or remove a typed value in the financial statements	statement_edit
 GET	/statements/versions	contabilitate	read	Listează versiunile salvate ale situațiilor financiare	List the saved versions of the financial statements
-POST	/statements/versions	contabilitate	-	Salvează o versiune a situațiilor financiare	Save a version of the financial statements
-DELETE	/statements/versions/{id}	contabilitate	-	Șterge o versiune salvată a situațiilor financiare	Delete a saved version of the financial statements
+POST	/statements/versions	contabilitate	-	Salvează o versiune a situațiilor financiare	Save a version of the financial statements	+
+DELETE	/statements/versions/{id}	contabilitate	-	Șterge o versiune salvată a situațiilor financiare	Delete a saved version of the financial statements	statement_version.id={id}
 GET	/statements/versions/{id}	contabilitate	read	Citește valorile unei versiuni de situații financiare	Read the values of a financial statements version
 GET	/statements/xml	contabilitate	read	Generează fișierul XML al bilanțului pentru ANAF	Generate the balance sheet XML file for ANAF
 GET	/statements/{direction}	contabilitate	read	Listează facturile neachitate și restante pe parteneri	List unpaid and overdue invoices by partner
-POST	/stock-adjustments	stocuri	-	Generează ajustări pentru valorile de stoc rămase fără cantitate	Make adjustments for stock values left without quantity
+POST	/stock-adjustments	stocuri	-	Generează ajustări pentru valorile de stoc rămase fără cantitate	Make adjustments for stock values left without quantity	+
 GET	/stock-documents	stocuri	read	Listează transferurile, consumurile, producția și inventarele	List transfers, goods issue notes, production and stocktakings
-POST	/stock-documents	stocuri	-	Adaugă un document de stoc: transfer, bon de consum, inventar	Add a stock document: transfer, goods issue note, stocktaking
-DELETE	/stock-documents/{id}	stocuri	-	Șterge un document de stoc nevalidat	Delete an unvalidated stock document
+POST	/stock-documents	stocuri	-	Adaugă un document de stoc: transfer, bon de consum, inventar	Add a stock document: transfer, goods issue note, stocktaking	+
+DELETE	/stock-documents/{id}	stocuri	-	Șterge un document de stoc nevalidat	Delete an unvalidated stock document	stock_doc.id={id}
 GET	/stock-documents/{id}	stocuri	read	Citește un document de stoc cu liniile lui	Read a stock document with its lines
-PUT	/stock-documents/{id}	stocuri	-	Modifică antetul unui document de stoc	Change the header of a stock document
+PUT	/stock-documents/{id}	stocuri	-	Modifică antetul unui document de stoc	Change the header of a stock document	stock_doc.id={id}
 GET	/stock-documents/{id}/activities	stocuri	read	Citește activitățile de pe liniile unui document de stoc	Read the activities of the lines of a stock document
-POST	/stock-documents/{id}/alternatives	stocuri	-	Înlocuiește în producție componentele lipsă cu alternativele lor	Replace missing production components with their alternatives
-DELETE	/stock-documents/{id}/consumption-validation	stocuri	-	Devalidează consumul unei producții de durată	Devalidate the consumption of a long production
-POST	/stock-documents/{id}/consumption-validation	stocuri	-	Validează consumul unei producții de durată	Validate the consumption of a long production
+POST	/stock-documents/{id}/alternatives	stocuri	-	Înlocuiește în producție componentele lipsă cu alternativele lor	Replace missing production components with their alternatives	stock_doc.id={id}
+DELETE	/stock-documents/{id}/consumption-validation	stocuri	-	Devalidează consumul unei producții de durată	Devalidate the consumption of a long production	stock_doc.id={id}
+POST	/stock-documents/{id}/consumption-validation	stocuri	-	Validează consumul unei producții de durată	Validate the consumption of a long production	stock_doc.id={id}
 GET	/stock-documents/{id}/count-sheet	stocuri	read	Descarcă în Excel lista de inventar de completat	Download the stocktaking count sheet as an Excel file
-PUT	/stock-documents/{id}/count-type	stocuri	-	Alege tipul special de inventar (TVA sau intermitent)	Choose a special stocktaking type (VAT change or intermittent)
-POST	/stock-documents/{id}/devalidation	stocuri	-	Devalidează un document de stoc	Devalidate a stock document
-POST	/stock-documents/{id}/duplicate	stocuri	-	Copiază un document de stoc într-unul nou, cu data de azi	Copy a stock document into a new one dated today
+PUT	/stock-documents/{id}/count-type	stocuri	-	Alege tipul special de inventar (TVA sau intermitent)	Choose a special stocktaking type (VAT change or intermittent)	stock_doc.id={id}
+POST	/stock-documents/{id}/devalidation	stocuri	-	Devalidează un document de stoc	Devalidate a stock document	stock_doc.id={id}
+POST	/stock-documents/{id}/duplicate	stocuri	-	Copiază un document de stoc într-unul nou, cu data de azi	Copy a stock document into a new one dated today	stock_doc.id={id}
 GET	/stock-documents/{id}/employee	stocuri	read	Citește salariatul care primește obiectele de inventar	Read the employee who receives the inventory objects
-PUT	/stock-documents/{id}/employee	stocuri	-	Alege salariatul care primește obiectele de inventar	Choose the employee who receives the inventory objects
+PUT	/stock-documents/{id}/employee	stocuri	-	Alege salariatul care primește obiectele de inventar	Choose the employee who receives the inventory objects	stock_doc.id={id}
 GET	/stock-documents/{id}/entries	stocuri	read	Citește nota contabilă a unui document de stoc	Read the journal entries of a stock document
-POST	/stock-documents/{id}/fill	stocuri	-	Completează automat liniile unui document de stoc	Fill in the lines of a stock document automatically
+POST	/stock-documents/{id}/fill	stocuri	-	Completează automat liniile unui document de stoc	Fill in the lines of a stock document automatically	stock_doc.id={id}
 GET	/stock-documents/{id}/goods	stocuri	read	Citește producția, loturile și proiectele unui document de stoc	Read the production, lots and projects of a stock document
-POST	/stock-documents/{id}/import	stocuri	-	Importă liniile unui document de stoc dintr-un fișier	Import the lines of a stock document from a file
-POST	/stock-documents/{id}/lines	stocuri	-	Adaugă o linie pe un document de stoc	Add a line to a stock document
-DELETE	/stock-documents/{id}/lines/{line}	stocuri	-	Șterge o linie de pe un document de stoc	Delete a line of a stock document
-PUT	/stock-documents/{id}/lines/{line}	stocuri	-	Modifică o linie de pe un document de stoc	Change a line of a stock document
-PUT	/stock-documents/{id}/lines/{line}/activity	stocuri	-	Stabilește activitatea unei linii de document de stoc	Set the activity of a stock document line
+POST	/stock-documents/{id}/import	stocuri	-	Importă liniile unui document de stoc dintr-un fișier	Import the lines of a stock document from a file	stock_doc.id={id}
+POST	/stock-documents/{id}/lines	stocuri	-	Adaugă o linie pe un document de stoc	Add a line to a stock document	stock_doc.id={id}
+DELETE	/stock-documents/{id}/lines/{line}	stocuri	-	Șterge o linie de pe un document de stoc	Delete a line of a stock document	stock_doc.id={id}
+PUT	/stock-documents/{id}/lines/{line}	stocuri	-	Modifică o linie de pe un document de stoc	Change a line of a stock document	stock_doc.id={id}
+PUT	/stock-documents/{id}/lines/{line}/activity	stocuri	-	Stabilește activitatea unei linii de document de stoc	Set the activity of a stock document line	stock_doc.id={id}
 GET	/stock-documents/{id}/lines/{line}/discharge	stocuri	read	Citește loturile din care poate ieși o linie de document de stoc	Read the lots that a stock document line can take from
-PUT	/stock-documents/{id}/lines/{line}/project	stocuri	-	Stabilește proiectul unei linii de document de stoc	Set the project of a stock document line
-PUT	/stock-documents/{id}/lines/{line}/serials	stocuri	-	Salvează numerele de serie de pe o linie de document de stoc	Save the serial numbers of a stock document line
-PUT	/stock-documents/{id}/lines/{line}/stock-choice	stocuri	-	Alege lotul sau recepția pentru o linie de document de stoc	Choose the lot or receipt of a stock document line
-PUT	/stock-documents/{id}/lines/{line}/transfer-price	stocuri	-	Schimbă prețul de intrare al unei linii de transfer	Change the entry price of a transfer line
+PUT	/stock-documents/{id}/lines/{line}/project	stocuri	-	Stabilește proiectul unei linii de document de stoc	Set the project of a stock document line	stock_doc.id={id}
+PUT	/stock-documents/{id}/lines/{line}/serials	stocuri	-	Salvează numerele de serie de pe o linie de document de stoc	Save the serial numbers of a stock document line	stock_doc.id={id}
+PUT	/stock-documents/{id}/lines/{line}/stock-choice	stocuri	-	Alege lotul sau recepția pentru o linie de document de stoc	Choose the lot or receipt of a stock document line	stock_doc.id={id}
+PUT	/stock-documents/{id}/lines/{line}/transfer-price	stocuri	-	Schimbă prețul de intrare al unei linii de transfer	Change the entry price of a transfer line	stock_doc.id={id}
 GET	/stock-documents/{id}/open-discharges	stocuri	read	Listează liniile de document de stoc care așteaptă lotul	List stock document lines that still need a lot choice
-PUT	/stock-documents/{id}/product-lot	stocuri	-	Alege lotul produsului dintr-o producție sau dezmembrare	Choose the product lot of a production or disassembly
+PUT	/stock-documents/{id}/product-lot	stocuri	-	Alege lotul produsului dintr-o producție sau dezmembrare	Choose the product lot of a production or disassembly	stock_doc.id={id}
 GET	/stock-documents/{id}/product-serials	stocuri	read	Listează numerele de serie ale produsului fabricat	List the serial numbers of the produced pieces
-PUT	/stock-documents/{id}/product-serials	stocuri	-	Salvează numerele de serie ale produsului fabricat	Save the serial numbers of the produced pieces
-POST	/stock-documents/{id}/production-costs	stocuri	-	Adaugă sau modifică un cost al unei producții	Add or change a cost of a production
-DELETE	/stock-documents/{id}/production-costs/{line}	stocuri	-	Șterge un cost al unei producții	Delete a cost of a production
+PUT	/stock-documents/{id}/product-serials	stocuri	-	Salvează numerele de serie ale produsului fabricat	Save the serial numbers of the produced pieces	stock_doc.id={id}
+POST	/stock-documents/{id}/production-costs	stocuri	-	Adaugă sau modifică un cost al unei producții	Add or change a cost of a production	stock_doc.id={id}
+DELETE	/stock-documents/{id}/production-costs/{line}	stocuri	-	Șterge un cost al unei producții	Delete a cost of a production	stock_doc.id={id}
 GET	/stock-documents/{id}/serials	stocuri	read	Citește numerele de serie de pe liniile unui document de stoc	Read the serial numbers of the lines of a stock document
-POST	/stock-documents/{id}/validation	stocuri	-	Validează un document de stoc	Validate a stock document
+POST	/stock-documents/{id}/validation	stocuri	-	Validează un document de stoc	Validate a stock document	stock_doc.id={id}
 GET	/stock/card	stocuri	read	Citește fișa de magazie a unui articol	Read the stock card of an item
 GET	/stock/current	stocuri	read	Citește stocul curent sau obiectele de inventar în folosință	Read the current stock or the inventory objects in use
 GET	/stock/management	stocuri	read	Citește raportul de gestiune pe o perioadă	Read the warehouse management report of an interval
 GET	/stock/reports/{report}	stocuri	read	Citește raportul de intrări, ieșiri, consum sau producție	Read the purchases, sales, consumption or production report
 GET	/stock/status	stocuri	read	Citește situația stocurilor pe o perioadă, cu filtre	Read the stock status report of an interval, with filters
 GET	/suppliers	parteneri	read	Listează furnizorii firmei	List the suppliers of the company
-POST	/suppliers	parteneri	-	Adaugă un furnizor în nomenclator	Add a supplier to the company records
-DELETE	/suppliers/{id}	parteneri	-	Șterge un furnizor din nomenclator	Delete a supplier from the company records
-PUT	/suppliers/{id}	parteneri	-	Modifică datele unui furnizor	Change the data of a supplier
+POST	/suppliers	parteneri	-	Adaugă un furnizor în nomenclator	Add a supplier to the company records	+
+DELETE	/suppliers/{id}	parteneri	-	Șterge un furnizor din nomenclator	Delete a supplier from the company records	partner.id={id}
+PUT	/suppliers/{id}	parteneri	-	Modifică datele unui furnizor	Change the data of a supplier	partner.id={id}
 GET	/tax	declaratii	read	Calculează impozitul pe profit sau micro pe trimestru	Calculate the profit or micro tax of a quarter
 GET	/tax-orders	declaratii	read	Listează ordinele de plată pentru taxe dintr-o perioadă	List the tax payment orders of a period
-POST	/tax-orders	declaratii	-	Adaugă un ordin de plată pentru taxe	Add a tax payment order
-PUT	/tax-orders	declaratii	-	Modifică un ordin de plată pentru taxe	Change a tax payment order
-POST	/tax-orders/removal	declaratii	-	Șterge ordinele de plată pentru taxe alese	Delete the chosen tax payment orders
+POST	/tax-orders	declaratii	decides	Adaugă un ordin de plată pentru taxe	Add a tax payment order	+
+PUT	/tax-orders	declaratii	decides	Modifică un ordin de plată pentru taxe	Change a tax payment order	tax_order.id=id
+POST	/tax-orders/removal	declaratii	-	Șterge ordinele de plată pentru taxe alese	Delete the chosen tax payment orders	tax_order.id=ids
 GET	/tax-redirects	declaratii	personal,read	Listează redirecționările de 3,5% ale salariaților	List the 3.5% tax redirections of employees
-PUT	/tax-redirects	declaratii	personal	Salvează redirecționarea de 3,5% a unui salariat	Save the 3.5% tax redirection of an employee
+PUT	/tax-redirects	declaratii	decides,personal	Salvează redirecționarea de 3,5% a unui salariat	Save the 3.5% tax redirection of an employee	tax_redirect.employee=employee
 GET	/tax/bonus	declaratii	read	Calculează bonificația de impozit conform OUG 153/2020	Calculate the tax bonus under OUG 153/2020
-PUT	/tax/bonus	declaratii	-	Modifică valorile pentru bonificația de impozit OUG 153/2020	Change the figures for the OUG 153/2020 tax bonus
+PUT	/tax/bonus	declaratii	decides	Modifică valorile pentru bonificația de impozit OUG 153/2020	Change the figures for the OUG 153/2020 tax bonus	setting
 GET	/tax/extras	declaratii	read	Citește cheltuielile nedeductibile sau sfatul micro	Read non-deductible expenses or the micro tax advice
-PUT	/tax/input	declaratii	-	Salvează valorile tastate la impozitul pe trimestru	Save the typed values of the quarterly tax
-PUT	/tax/nondeductible	declaratii	-	Aplică sau anulează cheltuielile nedeductibile calculate	Apply or unapply the computed non-deductible expenses
+PUT	/tax/input	declaratii	decides	Salvează valorile tastate la impozitul pe trimestru	Save the typed values of the quarterly tax	setting
+PUT	/tax/nondeductible	declaratii	decides	Aplică sau anulează cheltuielile nedeductibile calculate	Apply or unapply the computed non-deductible expenses	setting
 GET	/tax/regime	declaratii	read	Citește regimul de impozitare folosit într-un trimestru	Read the tax regime booked for a quarter
 GET	/tax/register	declaratii	read	Citește calculul detaliat al impozitului pe trimestru	Read the detailed calculation of the quarterly tax
 GET	/tax/settings	declaratii	read	Citește setările impozitului pe profit sau micro	Read the settings of the profit or micro tax
-PUT	/tax/settings	declaratii	-	Modifică setările impozitului pe profit sau micro	Change the settings of the profit or micro tax
+PUT	/tax/settings	declaratii	decides	Modifică setările impozitului pe profit sau micro	Change the settings of the profit or micro tax	setting
 GET	/tax/yearly	declaratii	read	Citește valorile anuale pentru declarațiile D392 și D700	Read the yearly values for the D392 and D700 returns
-PUT	/tax/yearly	declaratii	-	Salvează valorile anuale tastate pentru D392 și D700	Save the typed yearly values for D392 and D700
-POST	/tax/yearly/refresh	declaratii	-	Actualizează valorile anuale D392 din contabilitate	Refresh the yearly D392 values from the books
+PUT	/tax/yearly	declaratii	decides	Salvează valorile anuale tastate pentru D392 și D700	Save the typed yearly values for D392 and D700	setting
+POST	/tax/yearly/refresh	declaratii	decides	Actualizează valorile anuale D392 din contabilitate	Refresh the yearly D392 values from the books	setting
 GET	/tax/yearly/xml	declaratii	read	Generează fișierul XML al declarației D392	Generate the XML file of the D392 return
 GET	/trade-options	liste	read	Citește opțiunile de TVA la încasare și furnizorii care o aplică	Read cash VAT options and the suppliers that apply cash VAT
-PUT	/trade-options	liste	-	Modifică opțiunile de TVA la încasare și furnizorii care o aplică	Change cash VAT options and the suppliers that apply cash VAT
+PUT	/trade-options	liste	decides	Modifică opțiunile de TVA la încasare și furnizorii care o aplică	Change cash VAT options and the suppliers that apply cash VAT	setting cash_vat_partner
 GET	/transports	efactura	read	Listează notificările e-Transport	List the e-Transport notifications
-POST	/transports	efactura	-	Adaugă o notificare e-Transport	Add an e-Transport notification
-POST	/transports/from-document/{id}	efactura	-	Creează ciorna e-Transport dintr-o intrare sau ieșire	Draft an e-Transport notification from a purchase or sale
-POST	/transports/from-transfer/{id}	efactura	-	Creează ciorna e-Transport dintr-un transfer de gestiune	Draft an e-Transport notification from a warehouse transfer
-GET	/transports/messages	efactura	outside,read	Cere de la ANAF mesajele e-Transport din ultimele zile	Fetch the recent e-Transport messages from ANAF
-DELETE	/transports/{id}	efactura	-	Șterge o notificare e-Transport netransmisă	Delete an unsent e-Transport notification
-PUT	/transports/{id}	efactura	-	Modifică o notificare e-Transport	Change an e-Transport notification
-POST	/transports/{id}/check	efactura	outside	Întreabă ANAF ce s-a întâmplat cu o notificare e-Transport	Ask ANAF for the status of an e-Transport notification
-POST	/transports/{id}/confirmation	efactura	outside	Trimite la ANAF confirmarea e-Transport sau dă fișierul XML	Send the e-Transport confirmation to ANAF or return XML
-POST	/transports/{id}/correction	efactura	-	Redeschide un e-Transport trimis pentru corecție, cu confirmare	Reopen a sent e-Transport for correction, after confirmation
-POST	/transports/{id}/deletion	efactura	outside	Șterge la ANAF un e-Transport sau dă XML-ul, cu confirmare	Delete an e-Transport at ANAF or return XML, after confirmation
-POST	/transports/{id}/file	efactura	-	Generează XML-ul unei notificări e-Transport, fără trimitere	Generate the XML of an e-Transport notification, no sending
-POST	/transports/{id}/send	efactura	outside	Trimite notificarea e-Transport la ANAF și primește codul UIT	Send an e-Transport notification to ANAF and get the UIT
-PUT	/transports/{id}/uit	efactura	-	Notează codul UIT al unei notificări e-Transport	Record the UIT code of an e-Transport notification
-POST	/transports/{id}/vehicle	efactura	outside	Trimite la ANAF schimbarea vehiculului sau dă fișierul XML	Send a vehicle change to ANAF or return the XML file
+POST	/transports	efactura	-	Adaugă o notificare e-Transport	Add an e-Transport notification	+
+POST	/transports/from-document/{id}	efactura	-	Creează ciorna e-Transport dintr-o intrare sau ieșire	Draft an e-Transport notification from a purchase or sale	document.id={id}
+POST	/transports/from-transfer/{id}	efactura	-	Creează ciorna e-Transport dintr-un transfer de gestiune	Draft an e-Transport notification from a warehouse transfer	stock_doc.id={id}
+GET	/transports/messages	efactura	outside,read	Cere de la ANAF mesajele e-Transport din ultimele zile	Fetch the recent e-Transport messages from ANAF	-
+DELETE	/transports/{id}	efactura	-	Șterge o notificare e-Transport netransmisă	Delete an unsent e-Transport notification	transport.id={id}
+PUT	/transports/{id}	efactura	-	Modifică o notificare e-Transport	Change an e-Transport notification	transport.id={id}
+POST	/transports/{id}/check	efactura	outside	Întreabă ANAF ce s-a întâmplat cu o notificare e-Transport	Ask ANAF for the status of an e-Transport notification	transport.id={id}
+POST	/transports/{id}/confirmation	efactura	outside	Trimite la ANAF confirmarea e-Transport sau dă fișierul XML	Send the e-Transport confirmation to ANAF or return XML	transport.id={id}
+POST	/transports/{id}/correction	efactura	-	Redeschide un e-Transport trimis pentru corecție, cu confirmare	Reopen a sent e-Transport for correction, after confirmation	transport.id={id}
+POST	/transports/{id}/deletion	efactura	outside	Șterge la ANAF un e-Transport sau dă XML-ul, cu confirmare	Delete an e-Transport at ANAF or return XML, after confirmation	transport.id={id}
+POST	/transports/{id}/file	efactura	-	Generează XML-ul unei notificări e-Transport, fără trimitere	Generate the XML of an e-Transport notification, no sending	transport.id={id}
+POST	/transports/{id}/send	efactura	outside	Trimite notificarea e-Transport la ANAF și primește codul UIT	Send an e-Transport notification to ANAF and get the UIT	transport.id={id}
+PUT	/transports/{id}/uit	efactura	-	Notează codul UIT al unei notificări e-Transport	Record the UIT code of an e-Transport notification	transport.id={id}
+POST	/transports/{id}/vehicle	efactura	outside	Trimite la ANAF schimbarea vehiculului sau dă fișierul XML	Send a vehicle change to ANAF or return the XML file	transport.id={id}
 GET	/treasury	trezorerie	read	Citește registrul de casă sau de bancă în lei pe zile	Read the cash or bank register by day
-POST	/treasury/day/delete	trezorerie	-	Șterge toate încasările și plățile unei zile din registru	Delete all receipts and payments of a register day
-POST	/treasury/day/move	trezorerie	-	Mută operațiile unei zile din registru la altă dată	Move the lines of a register day to another date
-POST	/treasury/lines	trezorerie	-	Adaugă o încasare sau plată în registrul de casă sau bancă	Add a receipt or payment to the cash or bank register
-DELETE	/treasury/lines/{id}	trezorerie	-	Șterge o încasare sau plată din registrul de casă sau bancă	Delete a cash or bank register line
+POST	/treasury/day/delete	trezorerie	-	Șterge toate încasările și plățile unei zile din registru	Delete all receipts and payments of a register day	entry.date=date
+POST	/treasury/day/move	trezorerie	-	Mută operațiile unei zile din registru la altă dată	Move the lines of a register day to another date	entry.date=date
+POST	/treasury/lines	trezorerie	-	Adaugă o încasare sau plată în registrul de casă sau bancă	Add a receipt or payment to the cash or bank register	+
+DELETE	/treasury/lines/{id}	trezorerie	-	Șterge o încasare sau plată din registrul de casă sau bancă	Delete a cash or bank register line	entry.id={id}
 GET	/treasury/lines/{id}	trezorerie	read	Citește facturile stinse de o linie de registru	Read the invoices settled by a register line
-PUT	/treasury/lines/{id}	trezorerie	-	Modifică o încasare sau plată din registrul de casă sau bancă	Change a cash or bank register line
-POST	/treasury/lines/{id}/payment-file	trezorerie	-	Generează fișierul bancar pentru plata unei linii de registru	Generate the bank payment file of a register line
+PUT	/treasury/lines/{id}	trezorerie	-	Modifică o încasare sau plată din registrul de casă sau bancă	Change a cash or bank register line	entry.id={id}
+POST	/treasury/lines/{id}/payment-file	trezorerie	-	Generează fișierul bancar pentru plata unei linii de registru	Generate the bank payment file of a register line	entry.id={id}
 GET	/trial-balance	contabilitate	read	Citește balanța de verificare pe o perioadă	Read the trial balance of a period
-POST	/trips	salarii	personal	Adaugă sau modifică o foaie de parcurs	Add or change a trip sheet
-DELETE	/trips/{id}	salarii	personal	Șterge o foaie de parcurs	Delete a vehicle trip sheet
+POST	/trips	salarii	personal	Adaugă sau modifică o foaie de parcurs	Add or change a trip sheet	+
+DELETE	/trips/{id}	salarii	personal	Șterge o foaie de parcurs	Delete a vehicle trip sheet	trip.id={id}
 GET	/units	articole	read	Listează unitățile de măsură	List the units of measure
 GET	/vat-adjustments	declaratii	read	Listează diferențele de TVA neexigibilă la sfârșit de lună	List the deferred VAT differences at month end
 GET	/vat-journal/{direction}	declaratii	read	Citește jurnalul de TVA de cumpărări sau vânzări	Read the purchases or sales VAT journal
 GET	/vat-offers	documente	read	Arată ce deconturi de TVA cer evidențele firmei	Show which VAT returns the books of the company call for
 GET	/vat-return	declaratii	read	Calculează decontul de TVA pe o perioadă din jurnale	Calculate the VAT return of a period from the journals
 GET	/vehicle-papers	liste	read	Listează actele și costurile mașinilor dintr-o perioadă	List vehicle papers and their costs for a period
-POST	/vehicle-papers	liste	-	Adaugă un act de mașină (RCA, ITP, rovinietă, revizie)	Add a vehicle paper (insurance, ITP, vignette, service)
-DELETE	/vehicle-papers/{id}	liste	-	Șterge un act de mașină	Delete a vehicle paper
-PUT	/vehicle-papers/{id}	liste	-	Modifică un act de mașină	Change a vehicle paper
+POST	/vehicle-papers	liste	-	Adaugă un act de mașină (RCA, ITP, rovinietă, revizie)	Add a vehicle paper (insurance, ITP, vignette, service)	+
+DELETE	/vehicle-papers/{id}	liste	-	Șterge un act de mașină	Delete a vehicle paper	vehicle_paper.id={id}
+PUT	/vehicle-papers/{id}	liste	-	Modifică un act de mașină	Change a vehicle paper	vehicle_paper.id={id}
 GET	/vehicles	salarii	personal,read	Listează mașinile cu termenele actelor lor	List vehicles with the expiry dates of their papers
-POST	/vehicles	salarii	personal	Adaugă o mașină în parcul auto	Add a vehicle to the fleet
-DELETE	/vehicles/{id}	salarii	personal	Șterge o mașină cu actele și foile de parcurs, cu confirmare	Delete a vehicle, its papers and trip sheets, once confirmed
-PUT	/vehicles/{id}	salarii	personal	Modifică datele unei mașini	Change the data of a vehicle
+POST	/vehicles	salarii	personal	Adaugă o mașină în parcul auto	Add a vehicle to the fleet	+
+DELETE	/vehicles/{id}	salarii	personal	Șterge o mașină cu actele și foile de parcurs, cu confirmare	Delete a vehicle, its papers and trip sheets, once confirmed	vehicle.id={id}
+PUT	/vehicles/{id}	salarii	personal	Modifică datele unei mașini	Change the data of a vehicle	vehicle.id={id}
 GET	/vehicles/{id}/papers	salarii	personal,read	Listează actele unei mașini	List the papers of a vehicle
 GET	/vehicles/{id}/trips	salarii	personal,read	Listează foile de parcurs ale unei mașini	List the trip sheets of a vehicle
-POST	/vies/check	liste	outside	Verifică un cod de TVA în VIES	Check a VAT number in VIES
+POST	/vies/check	liste	outside	Verifică un cod de TVA în VIES	Check a VAT number in VIES	-
 GET	/warehouses	stocuri	read	Listează gestiunile firmei	List the warehouses of the company
-POST	/warehouses	stocuri	-	Adaugă o gestiune nouă	Add a warehouse to the company
-DELETE	/warehouses/{id}	stocuri	-	Șterge o gestiune a firmei	Delete a warehouse of the company
-PUT	/warehouses/{id}	stocuri	-	Modifică o gestiune a firmei	Change a warehouse of the company
+POST	/warehouses	stocuri	decides	Adaugă o gestiune nouă	Add a warehouse to the company	+
+DELETE	/warehouses/{id}	stocuri	-	Șterge o gestiune a firmei	Delete a warehouse of the company	warehouse.id={id}
+PUT	/warehouses/{id}	stocuri	decides	Modifică o gestiune a firmei	Change a warehouse of the company	warehouse.id={id}
 GET	/work-points	liste	read	Listează punctele de lucru ale societății	List the work points of the company
-POST	/work-points	liste	-	Adaugă un punct de lucru	Add a work point of the company
-DELETE	/work-points/{id}	liste	-	Șterge un punct de lucru	Delete a work point of the company
-PUT	/work-points/{id}	liste	-	Modifică un punct de lucru	Change a work point of the company
+POST	/work-points	liste	-	Adaugă un punct de lucru	Add a work point of the company	+
+DELETE	/work-points/{id}	liste	-	Șterge un punct de lucru	Delete a work point of the company	work_point.id={id}
+PUT	/work-points/{id}	liste	-	Modifică un punct de lucru	Change a work point of the company	work_point.id={id}
 GET	/work-records	salarii	personal,read	Listează realizările salariaților pe norme într-o perioadă	List the piecework records of employees for a period
-POST	/work-records	salarii	personal	Adaugă realizarea unui salariat pe o normă	Add a piecework record of an employee
-DELETE	/work-records/{id}	salarii	personal	Șterge o realizare pe normă	Delete a piecework record
-PUT	/work-records/{id}	salarii	personal	Modifică o realizare pe normă	Change a piecework record
-POST	/z-files	trezorerie	-	Citește un fișier Z al casei de marcat, fără înregistrare	Read a cash register Z file without booking it
-POST	/z-report	trezorerie	-	Înregistrează raportul Z al casei de marcat ca vânzări	Book the cash register Z report as sales
+POST	/work-records	salarii	personal	Adaugă realizarea unui salariat pe o normă	Add a piecework record of an employee	+
+DELETE	/work-records/{id}	salarii	personal	Șterge o realizare pe normă	Delete a piecework record	work_record.id={id}
+PUT	/work-records/{id}	salarii	personal	Modifică o realizare pe normă	Change a piecework record	work_record.id={id}
+POST	/z-files	trezorerie	-	Citește un fișier Z al casei de marcat, fără înregistrare	Read a cash register Z file without booking it	+
+POST	/z-report	trezorerie	-	Înregistrează raportul Z al casei de marcat ca vânzări	Book the cash register Z report as sales	+

@@ -1,6 +1,7 @@
 #!/bin/sh
 # check.sh TEST [NAME]: one test of the ledger. The takeover tests need the folder of the
 # test databases in SAGA_DB_DIR. `cargo test` ignores them; here they run.
+# check.sh server FILTER | corelib FILTER: tests inside the server and inside the core.
 # check.sh recorded | stock | core | rights | browser | theme: a group of tests. The last two need
 # PLAYWRIGHT; they take the main path and a few parts, all of e2e/parts takes longer.
 cd "$(dirname "$0")/.." || exit 1
@@ -50,12 +51,14 @@ saga_takeover)
     ls "${SAGA_DB_DIR:?the folder of the SAGA C test databases}"/*/config.fdb >/dev/null || exit 1
     ignored=--include-ignored
     ;;
-saga_link_cut) # What is ignored there is a fault that is known and not repaired yet.
+saga_link_cut)
     ls "${SAGA_DB_DIR:?the folder of the SAGA C test databases}"/tools-1/0001.fdb >/dev/null || exit 1
     ;;
 esac
 if [ "$1" = server ]; then
     out=$(cargo test -q -p libreconta-server --lib -- "$2" 2>&1)
+elif [ "$1" = corelib ]; then
+    out=$(cargo test -q -p libreconta-core --lib -- "$2" 2>&1)
 else
     out=$(cargo test -q -p libreconta-core --test "$1" -- $ignored "$2" 2>&1)
 fi

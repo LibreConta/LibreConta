@@ -413,6 +413,7 @@ mod shown {
                 files,
                 asked: None,
                 drawn: false,
+                ready: false,
                 waited: Instant::now() + PATIENCE,
             },
         )
@@ -597,6 +598,8 @@ mod shown {
         /// The page was asked whether the window can close.
         asked: Option<Instant>,
         drawn: bool,
+        /// The page itself has said so: from then on it can hold something typed.
+        ready: bool,
         waited: Instant,
     }
 
@@ -629,9 +632,9 @@ mod shown {
         }
 
         /// The user closes the window. The page asks about what was typed and not saved; when it
-        /// does not answer, the second try closes it.
+        /// does not answer, the second try closes it. A page that is not loaded cannot hear it.
         fn closing(&mut self) -> bool {
-            if self.asked.is_some_and(|at| at.elapsed() > PATIENCE) || !self.drawn {
+            if self.asked.is_some_and(|at| at.elapsed() > PATIENCE) || !self.ready {
                 return true;
             }
             self.asked.get_or_insert_with(Instant::now);
@@ -701,7 +704,10 @@ mod shown {
                         self.anaf_said(None);
                     }
                 }
-                Some(Said::Ready) => self.draw(),
+                Some(Said::Ready) => {
+                    self.ready = true;
+                    self.draw();
+                }
                 Some(Said::Theme { dark }) => {
                     self.place.dark = Some(dark);
                     self.window.set_theme(Some(theme(dark)));

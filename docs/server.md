@@ -31,11 +31,13 @@ Un serviciu este un program pe care îl pornește sistemul. Merge și când nime
 
 ## Instalare pe Linux
 
-Nu există un pachet gata făcut pentru Linux. Construiți programul din sursă. Aveți nevoie de Rust și de un compilator C: vedeți
+Luați arhiva pentru procesorul serverului din [versiuni](https://gitlab.com/LibreConta/libreconta/-/releases): `x86_64` pentru Intel
+și AMD, `aarch64` pentru ARM. Programul din ea merge pe orice distribuție. Îl puteți și construi din sursă: vedeți
 [Rulare din sursă](../README.md#rulare-din-sursă).
 
-    cargo build --release -p libreconta-server
-    sudo install -D -m 755 target/release/libreconta-server /opt/libreconta/libreconta-server
+    tar xzf LibreConta-<versiune>-linux-x86_64.tar.gz
+    cd LibreConta-<versiune>-linux-x86_64
+    sudo install -D -m 755 libreconta-server /opt/libreconta/libreconta-server
     sudo useradd --system --home-dir /var/lib/libreconta --create-home --shell /usr/sbin/nologin libreconta
     sudo chmod 700 /var/lib/libreconta
     sudo /opt/libreconta/libreconta-server --serviciu --data /var/lib/libreconta
@@ -302,11 +304,10 @@ Ca să puneți la loc tot dosarul pe Linux:
 
 Programul nu caută singur versiuni noi. Faceți întâi copia întreagă.
 
-Pe Linux, din dosarul sursei noi:
+Pe Linux, din dosarul arhivei noi:
 
-    cargo build --release -p libreconta-server
     sudo systemctl stop libreconta
-    sudo install -m 755 target/release/libreconta-server /opt/libreconta/libreconta-server
+    sudo install -m 755 libreconta-server /opt/libreconta/libreconta-server
     sudo systemctl start libreconta
 
 Pe Windows:

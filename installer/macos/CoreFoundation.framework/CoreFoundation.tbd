@@ -1,0 +1,15 @@
+--- !tapi-tbd
+# What the linker must know of CoreFoundation, a part of every macOS: its place and the names that
+# the program calls (chrono asks it for the time zone). It is written by hand, so that nothing of
+# Apple's SDK is needed or given away; it holds no code. When a library calls another function, the
+# linker says "undefined symbol": add its name here, with `_` before it.
+tbd-version:     4
+targets:         [ x86_64-macos, arm64-macos ]
+install-name:    '/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation'
+current-version: 150
+compatibility-version: 150
+exports:
+  - targets:     [ x86_64-macos, arm64-macos ]
+    symbols:     [ _CFRelease, _CFStringGetBytes, _CFStringGetCStringPtr, _CFStringGetLength,
+                   _CFTimeZoneCopySystem, _CFTimeZoneGetName, _CFTimeZoneResetSystem ]
+...

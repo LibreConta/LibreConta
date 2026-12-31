@@ -1036,7 +1036,12 @@ impl<'a> Maker<'a> {
             ("TVAI", Cell::flag(head.cash_vat)),
             (
                 if purchase { "CONT_FUR" } else { "CONT_CLI" },
-                Cell::text(account),
+                // The one it was booked on, which the partner can have changed since. A delivery
+                // note is booked on another one, and names that of the partner there.
+                Cell::text(match &document.account {
+                    Some(booked) if head.kind != "A" => booked.as_str().to_owned(),
+                    _ => account,
+                }),
             ),
             ("AGENT", Cell::text(agent)),
             ("DEN_AGENT", Cell::text(agent_name)),

@@ -4,6 +4,7 @@
 use std::collections::HashMap;
 use std::net::{IpAddr, Ipv4Addr};
 use std::path::Path as FolderPath;
+use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 use std::time::{Duration, Instant};
 
@@ -28,6 +29,7 @@ use serde::Deserialize;
 use serde_json::{Value, json};
 
 use super::{Failure, Input, Shared, blocking, limits, ok};
+use crate::net;
 
 /// A session ends after this long without a request, and in any case after [`LIFETIME`].
 const IDLE: Duration = Duration::from_secs(60 * 60);
@@ -35,9 +37,18 @@ const LIFETIME: Duration = Duration::from_secs(12 * 60 * 60);
 const SESSIONS: usize = 1000;
 const SESSIONS_OF_ONE: usize = 10;
 const PROOF: &str = "x-session";
-/// Wrong passwords for one name that cost nothing.
+/// Wrong passwords for one name, from one address, that cost nothing.
 const FREE_ATTEMPTS: u32 = 3;
+/// The same for one name from all addresses together. Strangers must not keep a user out, so
+/// it is much more, and who sits at this computer or in a known browser does not feel it.
+const FREE_FROM_ALL: u32 = 30;
 const LONGEST_WAIT: u64 = 15;
+/// Passwords that one address may try at once, by whatever names, and how many more each
+/// second. A whole office can be behind one address, and a second step takes two tries.
+const TRIES: f64 = 60.0;
+const TRIES_A_SECOND: f64 = 0.5;
+/// How many may stand in one line for a password. Each takes a small part of a second.
+const LINE: usize = 32;
 const OWN_ATTEMPTS: u32 = 5;
 /// A shorter start code could be guessed.
 const SETUP_CODE: usize = 12;
@@ -266,6 +277,13 @@ pub(crate) struct Client {
     pub(crate) agent: String,
 }
 
+impl Client {
+    /// Somebody at this computer, not through a door by which others come.
+    fn near(&self) -> bool {
+        !self.secure && self.from.is_loopback()
+    }
+}
+
 impl Default for Client {
     fn default() -> Self {
         Client {
@@ -285,6 +303,8 @@ struct Session {
     /// How the list of the open sessions calls it.
     number: u64,
     client: Client,
+    /// It began with the second step, not with the password alone.
+    second: bool,
     began: DateTime<Utc>,
     last: DateTime<Utc>,
     /// The hash of the second secret. The page keeps it in a store of its own port and sends
@@ -306,12 +326,36 @@ struct Attempts {
 /// The hash of a session token. Only hashes stay on the server.
 type Key = [u8; 32];
 
+/// Who waits for a password to be worked on: one at a time, because each takes much memory on
+/// purpose, and only so many.
+#[derive(Default)]
+struct Line {
+    one: Mutex<()>,
+    there: AtomicUsize,
+}
+
+/// The turn of one of them, until it is dropped.
+pub(super) struct Turn<'a> {
+    line: &'a Line,
+    _one: MutexGuard<'a, ()>,
+}
+
+impl Drop for Turn<'_> {
+    fn drop(&mut self) {
+        self.line.there.fetch_sub(1, Ordering::Relaxed);
+    }
+}
+
 pub(super) struct Auth {
     users: Mutex<Users>,
     sessions: Mutex<HashMap<Key, Session>>,
-    attempts: Mutex<HashMap<String, Attempts>>,
-    /// One password at a time: each takes much memory on purpose.
-    hashing: Mutex<()>,
+    /// Wrong passwords by the name, and by the address or the browser that they came from.
+    attempts: Mutex<HashMap<(String, String), Attempts>>,
+    /// What is left of the tries of each address, and since when.
+    tries: Mutex<HashMap<IpAddr, (Instant, f64)>>,
+    /// Three lines, so that nobody waits behind strangers: for this computer, for the network
+    /// of the firm and the known browsers, and for the internet.
+    lines: [Line; 3],
     /// The secrets that wait for the first code of a phone, by user.
     phones: Mutex<HashMap<i64, (Vec<u8>, Instant)>>,
     count: std::sync::atomic::AtomicU64,
@@ -394,7 +438,8 @@ impl Auth {
             setup,
             sessions: Mutex::default(),
             attempts: Mutex::default(),
-            hashing: Mutex::default(),
+            tries: Mutex::default(),
+            lines: Default::default(),
             phones: Mutex::default(),
             count: Default::default(),
         }))
@@ -505,9 +550,11 @@ impl Auth {
         who: &Account,
         typed: &str,
     ) -> Result<(), Error> {
-        let _one = lock(&self.hashing);
+        let client = key_of(headers)
+            .and_then(|key| lock(&self.sessions).get(&key).map(|s| s.client.clone()));
+        let _one = self.turn(&client.unwrap_or_default(), true)?;
         // Requests that waited here do not outlive the session that they came from.
-        if self.user(headers)?.is_none() {
+        if self.owner(headers)?.is_none() {
             return Err(Error::Login);
         }
         let found = lock(&self.users).credentials(&who.name)?;
@@ -521,7 +568,7 @@ impl Auth {
     }
 
     /// A new session: the token of the cookie, and the proof that the page keeps.
-    fn start(&self, user: i64, client: &Client) -> Result<(String, String), Error> {
+    fn start(&self, user: i64, client: &Client, second: bool) -> Result<(String, String), Error> {
         let (token, proof) = (secret()?, secret()?);
         let now = Instant::now();
         let mut sessions = lock(&self.sessions);
@@ -552,6 +599,7 @@ impl Auth {
                 .fetch_add(1, std::sync::atomic::Ordering::Relaxed)
                 + 1,
             client: client.clone(),
+            second,
             began: Utc::now(),
             last: Utc::now(),
             proof: hashed(&proof),
@@ -576,12 +624,26 @@ impl Auth {
         }
     }
 
-    /// The user of a session that is still valid. Rights are read again on every request.
-    fn user(&self, headers: &HeaderMap) -> Result<Option<Account>, Error> {
+    /// The user of a session that is still valid, for a request from this place. A browser
+    /// keeps its session on the way from the office into the internet, where an Admin needs the
+    /// second step; the session waits until the browser is back.
+    fn user(&self, headers: &HeaderMap, client: &Client) -> Result<Option<Account>, Error> {
+        let Some((user, second)) = self.owner(headers)? else {
+            return Ok(None);
+        };
+        let enough = client.inside
+            || !user.admin
+            || second && lock(&self.users).second_step(user.id)?.is_some();
+        Ok(enough.then_some(user))
+    }
+
+    /// The user of a session that is still valid, and whether it began with the second step.
+    /// Rights are read again on every request.
+    fn owner(&self, headers: &HeaderMap) -> Result<Option<(Account, bool)>, Error> {
         let Some(key) = key_of(headers) else {
             return Ok(None);
         };
-        let id = {
+        let (id, second) = {
             let mut sessions = lock(&self.sessions);
             let Some(session) = sessions.get_mut(&key) else {
                 return Ok(None);
@@ -596,18 +658,18 @@ impl Auth {
             }
             session.seen = Instant::now();
             session.last = Utc::now();
-            session.user
+            (session.user, session.second)
         };
         let user = lock(&self.users).get(id)?;
         if user.is_none() {
             lock(&self.sessions).remove(&key);
         }
-        Ok(user)
+        Ok(user.map(|user| (user, second)))
     }
 
     /// Ends the session of a request that has its proof too.
     fn end(&self, headers: &HeaderMap) -> Result<(), Error> {
-        if self.user(headers)?.is_some()
+        if self.owner(headers)?.is_some()
             && let Some(key) = key_of(headers)
         {
             lock(&self.sessions).remove(&key);
@@ -631,11 +693,55 @@ impl Auth {
         lock(&self.sessions).retain(|key, s| s.user != user || Some(*key) == keep);
     }
 
+    /// Waits for the turn to work on a password. `known` is somebody who is in already, or
+    /// whose browser was.
+    fn turn(&self, client: &Client, known: bool) -> Result<Turn<'_>, Error> {
+        let line = match client {
+            client if client.near() => &self.lines[0],
+            client if client.inside || known => &self.lines[1],
+            _ => &self.lines[2],
+        };
+        if line.there.fetch_add(1, Ordering::Relaxed) >= LINE {
+            line.there.fetch_sub(1, Ordering::Relaxed);
+            return Err(Error::Throttled(2));
+        }
+        Ok(Turn {
+            line,
+            _one: lock(&line.one),
+        })
+    }
+
+    /// Somebody who takes long over a password.
+    #[cfg(test)]
+    pub(super) fn hold(&self, client: &Client) -> Turn<'_> {
+        self.turn(client, false).unwrap_or_else(|_| unreachable!())
+    }
+
+    /// Takes one try from those of an address, whatever name it goes to.
+    fn take_try(&self, from: IpAddr) -> Result<(), Error> {
+        let now = Instant::now();
+        let filled = |(since, left): (Instant, f64)| {
+            (left + now.duration_since(since).as_secs_f64() * TRIES_A_SECOND).min(TRIES)
+        };
+        let mut tries = lock(&self.tries);
+        if tries.len() >= 10_000 {
+            tries.retain(|_, left| filled(*left) < TRIES);
+        }
+        let left = tries.get(&from).map_or(TRIES, |left| filled(*left));
+        if left < 1.0 {
+            #[allow(clippy::cast_possible_truncation, clippy::cast_sign_loss)]
+            let wait = ((1.0 - left) / TRIES_A_SECOND).ceil() as u64;
+            return Err(Error::Throttled(wait.max(1)));
+        }
+        tries.insert(from, (now, left - 1.0));
+        Ok(())
+    }
+
     /// Refuses a name that has had too many wrong passwords, before looking at this one.
-    fn wait(&self, name: &str) -> Result<(), Error> {
+    fn wait(&self, whose: &(String, String)) -> Result<(), Error> {
         let attempts = lock(&self.attempts);
         let left = attempts
-            .get(name)
+            .get(whose)
             .map(|a| a.blocked_until.saturating_duration_since(Instant::now()));
         match left {
             Some(left) if !left.is_zero() => Err(Error::Throttled(left.as_secs() + 1)),
@@ -643,7 +749,7 @@ impl Auth {
         }
     }
 
-    fn failed(&self, name: &str) {
+    fn failed(&self, whose: &(String, String), free: u32) {
         let now = Instant::now();
         let mut attempts = lock(&self.attempts);
         attempts.retain(|_, a| a.last.elapsed() < LIFETIME);
@@ -655,37 +761,61 @@ impl Auth {
         {
             attempts.remove(&oldest);
         }
-        let entry = attempts.entry(name.to_owned()).or_insert(Attempts {
+        let entry = attempts.entry(whose.clone()).or_insert(Attempts {
             failures: 0,
             blocked_until: now,
             last: now,
         });
         entry.failures = entry.failures.saturating_add(1);
         entry.last = now;
-        if entry.failures >= FREE_ATTEMPTS {
-            let power = (entry.failures - FREE_ATTEMPTS).min(16);
+        if entry.failures >= free {
+            let power = (entry.failures - free).min(16);
             entry.blocked_until = now + Duration::from_secs((1u64 << power).min(LONGEST_WAIT));
         }
     }
 
-    /// Checks a password with the delay for wrong ones. `name` must be in capitals. A browser
-    /// that the user has used before has its own delay, so strangers do not lock it out.
+    /// Checks a password with the delay for wrong ones. `name` must be in capitals. The delay
+    /// is of the address, or of a browser that the user has used before, so strangers do not
+    /// lock the user out.
     fn check_password(
         &self,
         name: &str,
         password: &str,
         device: Option<&Key>,
         code: Option<&str>,
+        client: &Client,
     ) -> Result<Entered, Error> {
-        let _one = lock(&self.hashing);
-        let own = match device {
-            Some(hash) if lock(&self.users).knows_device(name, hash)? => {
-                let hex: String = hash.iter().map(|b| format!("{b:02x}")).collect();
-                format!("{name} {hex}")
-            }
-            _ => name.to_owned(),
+        let known = match device {
+            Some(hash) => lock(&self.users).knows_device(name, hash)?.then_some(hash),
+            None => None,
         };
-        self.wait(&own)?;
+        let from = net::subscriber(client.from);
+        let whose = known.map_or_else(
+            || from.to_string(),
+            |hash| hash.iter().map(|b| format!("{b:02x}")).collect(),
+        );
+        let own = (name.to_owned(), whose);
+        // The internet does not make the network of the firm wait either.
+        let everywhere = if client.inside { "inside" } else { "outside" };
+        let all =
+            (known.is_none() && !client.near()).then(|| (name.to_owned(), everywhere.to_owned()));
+        let wait = || {
+            self.wait(&own)?;
+            all.as_ref().map_or(Ok(()), |all| self.wait(all))
+        };
+        let failed = || {
+            self.failed(&own, FREE_ATTEMPTS);
+            if let Some(all) = &all {
+                self.failed(all, FREE_FROM_ALL);
+            }
+        };
+        wait()?;
+        if all.is_some() {
+            self.take_try(from)?;
+        }
+        let _one = self.turn(client, known.is_some())?;
+        // Those who stood before in the line can have been wrong for the same name.
+        wait()?;
         let found = lock(&self.users).credentials(name)?;
         let stored = found.as_ref().and_then(|(_, hash)| hash.as_deref());
         if password_matches(password, stored)
@@ -695,20 +825,24 @@ impl Auth {
             match code.map(str::trim).filter(|c| !c.is_empty()) {
                 None if second => return Ok(Entered::NeedsCode),
                 Some(code) if second && !self.proves(user.id, code)? => {
-                    self.failed(&own);
+                    failed();
                     return Err(Error::Refused(
                         "Codul nu este bun. Fiecare cod se folosește o singură dată: așteptați-l pe următorul",
                     ));
                 }
                 _ => {}
             }
-            lock(&self.attempts).remove(&own);
+            let mut attempts = lock(&self.attempts);
+            attempts.remove(&own);
+            if let Some(all) = &all {
+                attempts.remove(all);
+            }
             return Ok(Entered::Whole {
                 user: Box::new(user),
                 second,
             });
         }
-        self.failed(&own);
+        failed();
         Err(Error::Login)
     }
 }
@@ -759,9 +893,10 @@ fn signed_in(
     headers: &HeaderMap,
     client: &Client,
     user: &Account,
+    second: bool,
     own: Option<&Key>,
 ) -> Result<Response, Failure> {
-    let (token, proof) = auth.start(user.id, client)?;
+    let (token, proof) = auth.start(user.id, client, second)?;
     let known = match own {
         Some(hash) if lock(&auth.users).device_exists(hash)? => Some(hash),
         _ => None,
@@ -779,10 +914,18 @@ fn signed_in(
     Ok((set, Json(answer)).into_response())
 }
 
-async fn session(State(auth): State<Arc<Auth>>, headers: HeaderMap) -> Response {
+async fn session(
+    State(auth): State<Arc<Auth>>,
+    Extension(client): Extension<Client>,
+    headers: HeaderMap,
+) -> Response {
     blocking(move || {
-        let user = auth.user(&headers)?;
+        let user = auth.user(&headers, &client)?;
         let setup = lock(&auth.users).is_empty()?;
+        // Which version it is tells a stranger which mistakes to try.
+        if user.is_none() && !client.inside {
+            return ok(json!({ "setup": setup, "user": user }));
+        }
         let version = env!("CARGO_PKG_VERSION");
         let (commit, functions) = (env!("LIBRECONTA_COMMIT"), env!("LIBRECONTA_FUNCTIONS"));
         let built = env!("LIBRECONTA_BUILT");
@@ -811,11 +954,11 @@ async fn setup(
             return Err(Error::SetupCode.into());
         }
         let user = {
-            let _one = lock(&auth.hashing);
+            let _one = auth.turn(&client, true)?;
             let hash = hash_password(&new.password)?;
             lock(&auth.users).create_admin(&hash)?
         };
-        signed_in(&auth, &headers, &client, &user, None)
+        signed_in(&auth, &headers, &client, &user, false, None)
     })
     .await
 }
@@ -829,8 +972,9 @@ async fn login(
     blocking(move || {
         let name: String = login.name.trim().to_uppercase().chars().take(32).collect();
         let device = login.device.as_deref().map(hashed);
+        let code = login.code.as_deref();
         let entered =
-            auth.check_password(&name, &login.password, device.as_ref(), login.code.as_deref());
+            auth.check_password(&name, &login.password, device.as_ref(), code, &client);
         match entered {
             Ok(Entered::NeedsCode) => ok(json!({ "second": true })),
             Ok(Entered::Whole {
@@ -843,7 +987,7 @@ async fn login(
                 )
                 .into())
             }
-            Ok(Entered::Whole { user, .. }) => {
+            Ok(Entered::Whole { user, second }) => {
                 auth.end(&headers)?;
                 let from = if client.from.is_loopback() {
                     String::new()
@@ -851,7 +995,7 @@ async fn login(
                     client.from.to_string()
                 };
                 auth.record(&user.name, "autentificare", &from);
-                signed_in(&auth, &headers, &client, &user, device.as_ref())
+                signed_in(&auth, &headers, &client, &user, second, device.as_ref())
             }
             Err(error) => {
                 if matches!(error, Error::Login) {
@@ -874,7 +1018,7 @@ async fn logout(
     Input(Nothing {}): Input<Nothing>,
 ) -> Response {
     blocking(move || {
-        if let Some(user) = auth.user(&headers)? {
+        if let Some((user, _)) = auth.owner(&headers)? {
             auth.record(&user.name, "ieșire", "");
         }
         auth.end(&headers)?;
@@ -887,13 +1031,14 @@ async fn logout(
 async fn change_password(
     State(auth): State<Arc<Auth>>,
     Extension(Identity(who)): Extension<Identity>,
+    Extension(client): Extension<Client>,
     headers: HeaderMap,
     Input(change): Input<Change>,
 ) -> Response {
     blocking(move || {
         auth.own_password(&headers, &who, &change.current)?;
         {
-            let _one = lock(&auth.hashing);
+            let _one = auth.turn(&client, true)?;
             let hash = hash_password(&change.password)?;
             lock(&auth.users).set_password(&who.name, who.id, &hash)?;
         }
@@ -943,11 +1088,17 @@ impl Typed {
     }
 
     /// The user and the password are saved together. A password that is refused saves nothing.
-    fn save(&self, auth: &Auth, by: &str, id: Option<i64>) -> Result<Account, Error> {
+    fn save(
+        &self,
+        auth: &Auth,
+        client: &Client,
+        by: &str,
+        id: Option<i64>,
+    ) -> Result<Account, Error> {
         let hash = match &self.password {
             None => None,
             Some(password) => {
-                let _one = lock(&auth.hashing);
+                let _one = auth.turn(client, true)?;
                 Some(hash_password(password)?)
             }
         };
@@ -961,14 +1112,16 @@ const OWN_PASSWORD: Error =
 async fn add_user(
     State(auth): State<Arc<Auth>>,
     Extension(Identity(who)): Extension<Identity>,
+    Extension(client): Extension<Client>,
     Input(body): Input<Value>,
 ) -> Response {
-    blocking(move || ok(Typed::read(body)?.save(&auth, &who.name, None)?)).await
+    blocking(move || ok(Typed::read(body)?.save(&auth, &client, &who.name, None)?)).await
 }
 
 async fn update_user(
     State(auth): State<Arc<Auth>>,
     Extension(Identity(who)): Extension<Identity>,
+    Extension(client): Extension<Client>,
     Path(id): Path<i64>,
     Input(body): Input<Value>,
 ) -> Response {
@@ -977,7 +1130,7 @@ async fn update_user(
         if typed.password.is_some() && id == who.id {
             return Err(OWN_PASSWORD.into());
         }
-        let saved = typed.save(&auth, &who.name, Some(id))?;
+        let saved = typed.save(&auth, &client, &who.name, Some(id))?;
         if typed.password.is_some() {
             auth.end_others(id, None);
         }
@@ -1006,6 +1159,7 @@ async fn delete_user(
 async fn reset_password(
     State(auth): State<Arc<Auth>>,
     Extension(Identity(who)): Extension<Identity>,
+    Extension(client): Extension<Client>,
     Path(id): Path<i64>,
     Input(new): Input<NewPassword>,
 ) -> Response {
@@ -1014,7 +1168,7 @@ async fn reset_password(
             return Err(OWN_PASSWORD.into());
         }
         {
-            let _one = lock(&auth.hashing);
+            let _one = auth.turn(&client, true)?;
             let hash = hash_password(&new.password)?;
             lock(&auth.users).set_password(&who.name, id, &hash)?;
         }
@@ -1585,7 +1739,8 @@ fn company_needs(route: &str, asked: &Asked, ledger: &Ledger) -> Result<Option<V
         "/agents" | "/agents/{id}" => master("agents", AGENT_USERS),
         "/warehouses" | "/warehouses/{id}" => nomenclature("warehouses"),
         "/items" | "/items/{id}" => nomenclature("items"),
-        "/item-types" | "/item-types/{id}" => nomenclature("itemTypes"),
+        // The API calls the part of the address by what it is: a code.
+        "/item-types" | "/item-types/{id}" | "/item-types/{code}" => nomenclature("itemTypes"),
         route if route.starts_with("/groups/") => nomenclature("groups"),
 
         "/stock-documents" => {
@@ -2592,9 +2747,14 @@ pub(super) async fn enforce(State(gate): State<Gate>, request: Request, next: Ne
     let through = parts.extensions.remove::<super::v1::Through>();
     let program = through.as_ref().map(|t| (t.program.clone(), t.trial));
     let drafts_only = through.as_ref().is_some_and(|t| t.drafts_only);
+    let client = parts.extensions.get::<Client>().cloned();
+    let client = client.unwrap_or_else(|| Client {
+        inside: false,
+        ..Client::default()
+    });
     let found = move || match through {
         Some(through) => Ok(Some(through.account)),
-        None => auth.user(&headers),
+        None => auth.user(&headers, &client),
     };
     let user = match tokio::task::spawn_blocking(found).await {
         Ok(Ok(Some(user))) => user,
@@ -2701,7 +2861,7 @@ pub(super) fn rights_of(
     Ok(needs.iter().map(|need| need.operation).collect())
 }
 
-/// Whether this user could send that request from the screens.
+/// Refuses what this user could not send from the screens.
 #[allow(clippy::too_many_arguments)]
 pub(super) fn may(
     user: &Account,
@@ -2712,7 +2872,7 @@ pub(super) fn may(
     params: HashMap<String, String>,
     query: &str,
     body: Option<Value>,
-) -> bool {
+) -> Result<(), Error> {
     let query = query
         .split('&')
         .filter_map(|pair| pair.split_once('='))
@@ -2726,7 +2886,7 @@ pub(super) fn may(
         body,
     };
     let route = format!("/api/companies/{{code}}{route}");
-    check(user, companies, &route, &asked).is_ok()
+    check(user, companies, &route, &asked)
 }
 
 fn check(user: &Account, companies: &Shared, route: &str, asked: &Asked) -> Result<(), Error> {

@@ -1,0 +1,14 @@
+# made by 100x verify mutate
+# command: verify/check.sh server promise_tests::keys
+# defect: crates/server/src/api/v1.rs:314 edit: a key reads another company through a takeover
+# exit: 1
+# digest: c3190b92c0b14c6d
+FAIL  keys-stay-inside. a planted defect made the check fail at crates/server/src/api/v1.rs:314: edit: a key reads another company through a takeover (exit 1)
+thread 'api::v1::promise_tests::keys::a_key_reads_no_other_company_through_its_own' (2161597) panicked at crates/server/src/api/v1/promise_tests.rs:215:9:
+    "program /opening/take-over: 200 OK null",
+    "program /goods/opening-stock/take-over: 422 Unprocessable Entity {\"code\":\"invalid\",\"error\":\"Societatea sursă nu are stoc la data preluării\"}",
+    "assistant /opening/take-over: 202 Accepted {\"message\":\"Operația așteaptă aprobarea unei persoane, în LibreConta: Administrare, De aprobat. Nu s-a făcut încă nimic.\",\"waiting\":1}",
+    "assistant /goods/opening-stock/take-over: 422 Unprocessable Entity {\"code\":\"invalid\",\"error\":\"Societatea sursă nu are stoc la data preluării\"}",
+test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 273 filtered out; finished in 10.23s
+error: test failed, to rerun pass `-p libreconta-server --lib`
+FAIL server promise_tests::keys

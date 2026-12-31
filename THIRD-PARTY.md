@@ -48,8 +48,9 @@ The names of banks, couriers, online shops and programs in the file formats are 
 | Bibliotecile Rust din `Cargo.lock` / the Rust crates of `Cargo.lock` | MIT, Apache-2.0, BSD, ISC, Zlib, Unicode, MPL-2.0 sau similare / or similar |
 | Certificatele rădăcină Mozilla (`webpki-roots`) / Mozilla root certificates | CDLA-Permissive-2.0 |
 | SQLite, prin / through `libsqlite3-sys` | domeniu public / public domain |
+| Biblioteca C musl (Linux) / the C library musl | MIT |
 | `WebView2Loader.dll`, © Microsoft Corporation (Windows) | [WebView2-LICENSE.txt](installer/windows/WebView2-LICENSE.txt) |
 
-Instalatorul pune textele licențelor în `LICENTE-BIBLIOTECI.txt`
+Instalatorul și arhivele de Linux și macOS au textele licențelor în `LICENTE-BIBLIOTECI.txt`
 (`installer/windows/licences.py`).
-The installer puts the licence texts into `LICENTE-BIBLIOTECI.txt`.
+The installer and the archives for Linux and macOS have the licence texts in `LICENTE-BIBLIOTECI.txt`.

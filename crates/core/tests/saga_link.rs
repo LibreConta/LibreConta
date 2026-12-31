@@ -2311,11 +2311,188 @@ fn the_same_invoice_typed_in_both_programs_is_one() {
             .filter(|d| d.starts_with("FN-500 "))
             .count();
         assert_eq!(count, 1);
-        if keep == Keep::Here {
-            assert!(answer.unwrap().done);
-            both.assert_equal();
-        }
+        assert!(answer.unwrap().done);
+        both.assert_equal();
+        let total = if keep == Keep::Here {
+            "121.00"
+        } else {
+            "242.00"
+        };
+        let there = "SELECT 'T=' || TOTAL || ';' FROM INTRARI WHERE NR_INTRARE = 'FN-500';";
+        assert!(answers(&both, there).contains(&format!("T={total};")));
+        let again = both.sync(&[]);
+        assert_eq!((again.to_saga_count, again.from_saga_count), (0, 0));
     }
+}
+
+/// What SAGA C corrected to something shorter is no text that was cut: it comes, and the next
+/// change here does not put the old one back.
+#[test]
+fn a_shorter_number_account_or_tax_code_of_saga_comes() {
+    let Some((mut both, Some(_))) = one(LinkMode::Write) else {
+        return;
+    };
+    let id = invoice(&mut both, "12345");
+    assert!(both.sync(&[]).done);
+    let account = both.ledger().document(id).unwrap().account.unwrap();
+    assert!(account.as_str().starts_with("401."), "{account:?}");
+    both.change_saga("UPDATE FURNIZORI SET COD_FISCAL = '98765438' WHERE COD = '00001'; COMMIT;");
+    assert!(both.sync(&[]).done);
+    both.change_saga(
+        "SET TERM ^ ;
+         EXECUTE BLOCK AS DECLARE F BIGINT; BEGIN
+           SELECT ID_INTRARE FROM INTRARI WHERE NR_INTRARE = '12345' INTO :F;
+           UPDATE REGISTRU SET CONT_C = '401', ID_CONT_C = '401' WHERE ID_NOTA = :F AND CONT_C STARTING WITH '401.';
+           UPDATE REGISTRU SET NDP = '1234' WHERE ID_NOTA = :F;
+           UPDATE INTRARI SET NR_INTRARE = '1234', CONT_FUR = '401' WHERE ID_INTRARE = :F;
+           UPDATE FURNIZORI SET COD_FISCAL = '9876543' WHERE COD = '00001';
+         END^ SET TERM ; ^ COMMIT;",
+    );
+    let done = both.sync(&[]);
+    assert!(done.done, "{done:?}");
+    let found = both.ledger().document(id).unwrap();
+    assert_eq!(found.header.number, "1234");
+    assert_eq!(found.account.unwrap().as_str(), "401");
+    assert_eq!(supplier(&both, "00001").tax_code, "9876543");
+    // Work here goes on from what SAGA has.
+    both.ledger()
+        .pay(&user(), id, &payment("2026-12-06", "5121", "50"))
+        .unwrap();
+    let mut partner = supplier(&both, "00001");
+    partner.phone = "0212345678".to_owned();
+    both.ledger()
+        .save_partner(&user(), PartnerKind::Supplier, Some(partner.id), &partner)
+        .unwrap();
+    assert!(both.sync(&[]).done);
+    both.assert_equal();
+    let there = "SELECT 'D=' || NR_INTRARE || '/' || CONT_FUR || '/' || NEACHITAT || ';' FROM INTRARI WHERE NR_INTRARE STARTING WITH '1234';
+         SELECT 'F=' || COD_FISCAL || '/' || TEL || ';' FROM FURNIZORI WHERE COD = '00001';";
+    let there = answers(&both, there);
+    assert!(there.contains("D=1234/401/71.00;"), "{there}");
+    assert!(there.contains("F=9876543/0212345678;"), "{there}");
+}
+
+/// In SAGA C a note can be set against an invoice also when it books another account. It takes
+/// off what is unpaid on both sides, once.
+#[test]
+fn a_note_on_another_account_settles_an_invoice_once() {
+    const PAID: &str = "SET TERM ^ ;
+         EXECUTE BLOCK AS DECLARE N BIGINT; DECLARE F BIGINT; BEGIN
+           N = GEN_ID(GEN_DB, 1);
+           SELECT ID_INTRARE FROM INTRARI WHERE NR_INTRARE = 'PLATIT' INTO :F;
+           INSERT INTO REGISTRU (ID_NOTA, SUMA, EXPLICATIE, DATA, NDP, CONT_D, CONT_C, ID_CONT_D, ID_CONT_C, FEL_D, VALIDAT, TIP)
+             VALUES (:N, 20, 'Achit.', DATE '2026-12-07', 'OP8', '401', '5121', '401', '5121', 'Banca', 'l', 'A');
+           INSERT INTO NOTE_FACTURI (ID_NOTA, ID_FACTURA, SUMA, DATA) VALUES (:N, :F, 20, DATE '2026-12-07');
+           UPDATE INTRARI SET NEACHITAT = NEACHITAT - 20 WHERE ID_INTRARE = :F;
+         END^ SET TERM ; ^ COMMIT;";
+    const LEFT: &str = "SELECT 'N=' || NEACHITAT || ';' FROM INTRARI WHERE NR_INTRARE = 'PLATIT';";
+    let Some((mut both, Some(_))) = one(LinkMode::Write) else {
+        return;
+    };
+    let id = invoice(&mut both, "PLATIT");
+    assert!(both.sync(&[]).done);
+    both.change_saga(PAID);
+    assert!(both.sync(&[]).done);
+    assert_eq!(common::unpaid(&both.ledger(), id), "101.00");
+    both.assert_equal();
+    // A payment here, now that the note is on both sides.
+    both.ledger()
+        .pay(&user(), id, &payment("2026-12-08", "5121", "10"))
+        .unwrap();
+    assert!(both.sync(&[]).done);
+    assert_eq!(common::unpaid(&both.ledger(), id), "91.00");
+    assert!(answers(&both, LEFT).contains("N=91.00;"));
+    both.assert_equal();
+    // Both at once.
+    both.ledger()
+        .pay(&user(), id, &payment("2026-12-09", "5121", "11"))
+        .unwrap();
+    both.change_saga(&PAID.replace("OP8", "OP9"));
+    assert!(both.sync(&[]).done);
+    assert_eq!(common::unpaid(&both.ledger(), id), "60.00");
+    assert!(answers(&both, LEFT).contains("N=60.00;"));
+    both.assert_equal();
+    // SAGA takes one of them back.
+    both.change_saga(
+        "SET TERM ^ ;
+         EXECUTE BLOCK AS DECLARE N BIGINT; BEGIN
+           SELECT ID_NOTA FROM REGISTRU WHERE NDP = 'OP9' INTO :N;
+           DELETE FROM NOTE_FACTURI WHERE ID_NOTA = :N;
+           DELETE FROM REGISTRU WHERE ID_NOTA = :N;
+           UPDATE INTRARI SET NEACHITAT = NEACHITAT + 20 WHERE NR_INTRARE = 'PLATIT';
+         END^ SET TERM ; ^ COMMIT;",
+    );
+    assert!(both.sync(&[]).done);
+    assert_eq!(common::unpaid(&both.ledger(), id), "80.00");
+    both.assert_equal();
+    let again = both.sync(&[]);
+    assert_eq!((again.to_saga_count, again.from_saga_count), (0, 0));
+}
+
+/// The same when the note was there before the link: a payment here is all that changes.
+#[test]
+fn a_note_on_another_account_from_before_the_link_is_counted_once() {
+    let (Some(tool), Some((_, database))) =
+        (tool(), moments().into_iter().find(|m| m.0 == "sales-1"))
+    else {
+        return;
+    };
+    let folder = tempfile::tempdir().unwrap();
+    let before = folder.path().join("inainte.fdb");
+    std::fs::copy(&database, &before).unwrap();
+    let said = tool.run(
+        &before,
+        b"SET TERM ^ ;
+         EXECUTE BLOCK AS DECLARE N BIGINT; DECLARE F BIGINT; BEGIN
+           SELECT FIRST 1 ID_INTRARE FROM INTRARI WHERE VALIDAT = 'V' AND NEACHITAT > 40 ORDER BY ID_INTRARE INTO :F;
+           N = GEN_ID(GEN_DB, 1);
+           INSERT INTO REGISTRU (ID_NOTA, SUMA, EXPLICATIE, DATA, NDP, CONT_D, CONT_C, ID_CONT_D, ID_CONT_C, FEL_D, VALIDAT, TIP)
+             VALUES (:N, 20, 'Achit.', DATE '2026-12-07', 'OP8', '401', '5121', '401', '5121', 'Banca', 'l', 'A');
+           INSERT INTO NOTE_FACTURI (ID_NOTA, ID_FACTURA, SUMA, DATA) VALUES (:N, :F, 20, DATE '2026-12-07');
+           UPDATE INTRARI SET NEACHITAT = NEACHITAT - 20 WHERE ID_INTRARE = :F;
+         END^ SET TERM ; ^ COMMIT;",
+    );
+    assert!(!said.unwrap().contains("Statement failed"));
+    let mut both = linked(&before, LinkMode::Write, Some(&tool));
+    let books = both.folder.path().join("date").join(&both.code);
+    let id: i64 = rusqlite::Connection::open(books.join("registre.db"))
+        .unwrap()
+        .query_row(
+            "SELECT document FROM payment
+             WHERE entry IS NULL AND other = document AND amount = 2000",
+            [],
+            |r| r.get(0),
+        )
+        .unwrap();
+    let left = common::unpaid(&both.ledger(), id);
+    both.ledger()
+        .pay(&user(), id, &payment("2026-12-08", "5121", "10"))
+        .unwrap();
+    assert!(both.sync(&[]).done);
+    assert_ne!(common::unpaid(&both.ledger(), id), left);
+    both.assert_equal();
+}
+
+/// The same when nothing is written in SAGA C.
+#[test]
+fn a_note_on_another_account_is_counted_when_the_link_only_reads() {
+    let Some((mut both, Some(_))) = one(LinkMode::Read) else {
+        return;
+    };
+    both.change_saga(
+        "SET TERM ^ ;
+         EXECUTE BLOCK AS DECLARE N BIGINT; DECLARE F BIGINT; BEGIN
+           SELECT FIRST 1 ID_INTRARE FROM INTRARI WHERE VALIDAT = 'V' AND NEACHITAT > 30 ORDER BY ID_INTRARE INTO :F;
+           N = GEN_ID(GEN_DB, 1);
+           INSERT INTO REGISTRU (ID_NOTA, SUMA, EXPLICATIE, DATA, NDP, CONT_D, CONT_C, ID_CONT_D, ID_CONT_C, FEL_D, VALIDAT, TIP)
+             VALUES (:N, 20, 'Achit.', DATE '2026-12-07', 'OP8', '401', '5121', '401', '5121', 'Banca', 'l', 'A');
+           INSERT INTO NOTE_FACTURI (ID_NOTA, ID_FACTURA, SUMA, DATA) VALUES (:N, :F, 20, DATE '2026-12-07');
+           UPDATE INTRARI SET NEACHITAT = NEACHITAT - 20 WHERE ID_INTRARE = :F;
+         END^ SET TERM ; ^ COMMIT;",
+    );
+    let done = both.sync(&[]);
+    assert!(done.done, "{done:?}");
+    both.assert_equal();
 }
 
 #[test]

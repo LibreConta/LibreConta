@@ -1107,3 +1107,28 @@ fn cleaning_removes_only_what_nothing_refers_to() {
     );
     assert!(ledger.delete_unused(&user(), Recoded::Warehouse).is_err());
 }
+
+/// A code counts once. One that was used while the clock was a day ahead does not close the door
+/// until that day.
+#[test]
+fn a_clock_that_was_ahead_does_not_block_the_codes_of_the_phone() {
+    let folder = tempfile::tempdir().unwrap();
+    let mut users = Users::open(folder.path()).unwrap();
+    let admin = users.create_admin("hash").unwrap();
+    let (now, day) = (59_000_000, 2880);
+    users
+        .set_second_step(&admin, b"secret", now - 10, &[])
+        .unwrap();
+    assert!(users.use_step(admin.id, now).unwrap());
+    for used in [now, now - 1, now - 2] {
+        assert!(!users.use_step(admin.id, used).unwrap(), "{used}");
+    }
+    assert!(users.use_step(admin.id, now + day).unwrap());
+    assert!(
+        users.use_step(admin.id, now + 1).unwrap(),
+        "the clock is right again"
+    );
+    for used in [now + 1, now] {
+        assert!(!users.use_step(admin.id, used).unwrap(), "{used}");
+    }
+}

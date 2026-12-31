@@ -1,0 +1,20 @@
+[
+ {
+  "file": "crates/core/src/saga/link.rs",
+  "find": "            &unsent,\n            free,\n        )?;",
+  "replace": "            &unsent,\n            free,\n        )\n        .or(Ok::<(), Error>(()))?;",
+  "why": "a copy with other sums than here is accepted"
+ },
+ {
+  "file": "crates/core/src/saga/link.rs",
+  "find": "        if skipped.contains(&unit.own) {\n",
+  "replace": "        if skipped.contains(&unit.own) || matches!(unit.own.0, \"account\" | \"opening\") {\n",
+  "why": "another opening balance is not seen"
+ },
+ {
+  "file": "crates/core/src/saga/link.rs",
+  "find": "if answer.contains(\"GATA\") && !answer.contains(\"Statement failed\") {",
+  "replace": "if !answer.contains(\"GATA?\") {",
+  "why": "an engine that failed is believed"
+ }
+]

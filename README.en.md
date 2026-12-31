@@ -122,9 +122,13 @@ A test keeps the table of [README.md](README.md) equal to the list. Where LibreC
 
 ## Installation on Windows
 
+The files of each version are at https://gitlab.com/LibreConta/libreconta/-/releases: the installer for Windows, a program for
+Linux (x86_64 and aarch64) and one for macOS, not yet tried on a Mac. For the last two, the steps are in `CITESTE-MA.txt` in the
+archive, also in English; the screens open in the browser.
+
 You need Windows 10 or later, 64-bit. No administrator rights are asked for.
 
-1. Take `LibreConta-<version>-instalare.exe` from where you have this project, or
+1. Take `LibreConta-<version>-instalare.exe` from the [releases](https://gitlab.com/LibreConta/libreconta/-/releases), or
    [build it](#building-the-windows-installer).
 2. Compare its checksum with the one in `SHA256SUMS.txt` beside it: `certutil -hashfile <file> SHA256`.
 3. Start it. The installer has no digital signature, so Windows warns about an unknown publisher: "Mai multe informații" (more
@@ -297,6 +301,7 @@ The program does not look for new versions. Watch the place where you got it.
 - No accountant has checked the program.
 - The program was tried on Windows only under Wine 12: there the window opens, receives its messages, saves files and closes, but
   Wine does not show what WebView2 draws. On a real Windows only a few screens have been seen.
+- The program for macOS is built on Linux. Nobody has started it on a Mac yet.
 - The parts that talk to other services have run only with stand-ins, never with the real ones.
 - Nothing was tried at ANAF with a real certificate.
 - Let's Encrypt was tried with a test authority on our computer, not with a real domain.
@@ -326,8 +331,8 @@ The program does not look for new versions. Watch the place where you got it.
 ## Running from source
 
 You need [Rust](https://rustup.rs) and a C compiler, for SQLite. `rust-toolchain.toml` names the version of Rust, and `rustup`
-fetches it. The program is built and tested on Linux; the Windows version is built there too. A build on macOS or on Windows itself
-was not tried.
+fetches it. The program is built and tested on Linux; the versions for Windows and macOS are built there too
+([installer/README.md](installer/README.md)). A build on macOS or on Windows itself was not tried.
 
     cargo run --release -- --data ./data
 
@@ -386,7 +391,8 @@ Code, comments and git messages are in English; screens and documents are in Rom
 | `crates/server/ui` | the screens: plain JavaScript modules and one style sheet, without a build step |
 | `e2e` | the browser test |
 | `verify` | what must always be true, with the check of each property and the proof that the check can fail |
-| `installer/windows` | the installer, its container and CITESTE-MA |
+| `installer` | how the [releases](installer/README.md) are made: the Windows installer, the archives for Linux and macOS |
+| `docs/noutati` | what is new in each version |
 | `docs` | list of functions, what was observed, chart of accounts, pictures, guides for [server](docs/server.md) and [API](docs/api.md) |
 
 The core knows nothing about the server. The server is built with [axum](https://github.com/tokio-rs/axum) and answers the screens
@@ -413,9 +419,9 @@ In another:
     cd e2e && npm ci && npx playwright-core install chromium && cd ..
     LIBRECONTA_URL=http://127.0.0.1:7340 node e2e/ui.mjs
 
-`PARTS=sales,theme` runs only these parts of the 41, and `SHOTS=<folder>` saves pictures.
+`PARTS=sales,theme` runs only these parts of the 53, and `SHOTS=<folder>` saves pictures.
 
-**Properties.** `verify/ledger.tsv` has 15 statements that must always be true, for example "after a takeover, each account has the
+**Properties.** `verify/ledger.tsv` has 25 statements that must always be true, for example "after a takeover, each account has the
 same balance as in the old data", each with the code that it covers.
 
 **The takeover.** `saga_sample.rs` tries it on a small company of our own. The tests of `saga_takeover.rs` need databases

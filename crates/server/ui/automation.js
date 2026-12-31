@@ -34,7 +34,7 @@ async function keysOf(kind, holder, made) {
       el("fieldset", {}, el("legend", {}, assistant ? "Ce poate cere, pe lângă citire" : "Ce poate face, pe lângă citire"), ...rights.map(([k, label]) => check(label, k, key.rights?.[k] ?? false)),
         el("p", { class: "note wide" }, `Nimic bifat: ${assistant ? "asistentul" : "programul"} numai citește.`)),
       el("fieldset", {}, el("legend", {}, "Date personale"), check("Vede salarii, CNP și conturi bancare de persoane", "personal", key.personal ?? false),
-        assistant ? el("p", { class: "note wide" }, "Fără această bifă, CNP, IBAN și sumele salariilor apar ca [ascuns]. Registrele contabile se citesc și fără ea: acolo sunt totalurile salariilor, iar în explicații pot fi nume de salariați.") : null));
+        el("p", { class: "note wide" }, "Fără această bifă, CNP, IBAN, actul de identitate și sumele salariilor apar ca [ascuns]. Registrele contabile se citesc și fără ea: acolo sunt totalurile salariilor, iar în explicații pot fi nume de salariați.")));
     const everyCompany = () => form.querySelector("[name=scope]:checked").value === "all";
     const narrow = () => {
       for (const tick of ticks) tick.disabled = everyCompany();
@@ -42,7 +42,7 @@ async function keysOf(kind, holder, made) {
     };
     form.addEventListener("change", narrow);
     narrow();
-    if (assistant) form.append(el("p", { class: "note wide" }, "Tot ce adaugă asistentul rămâne nevalidat. Validarea, ștergerea, articolele contabile, plățile, e-mailul și trimiterea la ANAF nu se fac niciodată direct: așteaptă în „De aprobat” hotărârea unei persoane."));
+    if (assistant) form.append(el("p", { class: "note wide" }, "Documentele adăugate de asistent rămân nevalidate. Validarea, ștergerea, articolele contabile, plățile, e-mailul, trimiterea la ANAF, setările, prețurile de vânzare și conturile bancare nu se fac niciodată direct: așteaptă în „De aprobat” hotărârea unei persoane."));
     form.append(el("div", { class: "bar" }, button("_Salvez", async () => {
       const v = values(form);
       if (!v.name) throw wrong(form.querySelector("[name=name]"), "Dați-i un nume, ca să o recunoașteți");

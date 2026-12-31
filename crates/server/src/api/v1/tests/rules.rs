@@ -6,7 +6,7 @@ const ENTRIES: &str = "/api/v1/companies/0001/entries";
 const SPAN: &str = "/api/v1/companies/0001/entries?from=2026-01-01&to=2026-12-31";
 
 /// An address of the table with a number in the place of each name.
-fn filled(path: &str) -> String {
+pub(super) fn filled(path: &str) -> String {
     let parts = path
         .split('/')
         .map(|p| if p.starts_with('{') { "1" } else { p });
@@ -89,6 +89,43 @@ async fn a_key_without_personal_data_gets_no_operation_marked_so() {
 }
 
 #[tokio::test]
+async fn a_program_without_the_right_to_personal_data_gets_them_covered_too() {
+    let all = Outside::new().await;
+    let (iban, cnp) = ("RO49AAAA1B31007593840000", "1960101410019");
+    let supplier = json!({ "name": "Partener Nou SRL", "tax_code": cnp, "iban": iban });
+    let agent = json!({ "name": "Agent", "id_series": "CJ", "id_number": "123456" });
+    for (path, body) in [("suppliers", &supplier), ("agents", &agent)] {
+        let path = format!("/api/companies/0001/{path}");
+        let made = all.server.post(&path, &all.admin, body.clone()).await;
+        assert_eq!(made.status, StatusCode::OK, "{}", made.body);
+    }
+    let secrets = [iban, cnp, "123456"];
+    let (_, key) = all.key("magazin", json!({})).await;
+    let (_, whole) = all.key("tot", json!({ "personal": true })).await;
+    for (path, kept) in [("suppliers", &secrets[..2]), ("agents", &secrets[2..])] {
+        let path = format!("{BOOK}/{path}");
+        let shown = all.ask(&key, "GET", &path, Value::Null).await;
+        assert_eq!(shown.status, StatusCode::OK, "{}", shown.body);
+        let text = shown.body.to_string();
+        assert!(text.contains("[ascuns]"), "{path}: {text}");
+        for secret in secrets {
+            assert!(!text.contains(secret), "{path}: {secret} in {text}");
+        }
+        let open = all.ask(&whole, "GET", &path, Value::Null).await;
+        let text = open.body.to_string();
+        for secret in kept {
+            assert!(text.contains(secret), "{path}: {secret} not in {text}");
+        }
+    }
+    // A refusal that quotes what was sent, or what is kept, is covered as well.
+    let twice = all
+        .ask(&key, "POST", &format!("{BOOK}/suppliers"), supplier)
+        .await;
+    assert_ne!(twice.status, StatusCode::OK, "{}", twice.body);
+    assert!(!twice.body.to_string().contains(cnp), "{}", twice.body);
+}
+
+#[tokio::test]
 async fn two_keys_with_the_same_repeat_key_get_their_own_answers() {
     let all = Outside::new().await;
     let named = [("idempotency-key", "comanda-1")];
@@ -107,6 +144,53 @@ async fn two_keys_with_the_same_repeat_key_get_their_own_answers() {
     let (key, _, _) = &made[0];
     let other = all.with(key, "POST", ENTRIES, entry("6.00"), &named).await;
     assert_eq!(other.body["code"], "other_request");
+}
+
+#[tokio::test]
+async fn a_kept_answer_is_heard_only_with_the_screens_and_the_rights_of_today() {
+    let all = Outside::new().await;
+    let user = json!({ "name": "OPERATOR", "rights": all_rights() });
+    let (id, _) = all.server.user(&all.admin, user.clone()).await;
+    let given = json!({ "user": id, "personal": true });
+    let (number, key) = all.key("magazin", given.clone()).await;
+    let named = [("idempotency-key", "furnizor-1"), ("confirmed", "1")];
+    let iban = "RO49AAAA1B31007593840000";
+    let path = format!("{BOOK}/suppliers");
+    let send = || {
+        let body = json!({ "name": "Partener Nou SRL", "iban": iban });
+        all.with(&key, "POST", &path, body, &named)
+    };
+    let first = send().await;
+    assert_eq!(first.status, StatusCode::OK, "{}", first.body);
+    assert_eq!(first.body["iban"], iban);
+
+    // The key lost the right to personal data: the answer is the same, covered.
+    let less = json!({ "name": "magazin", "user": id, "per_minute": 6000, "rights": all_rights() });
+    let changed = format!("/api/automation/keys/{number}");
+    let changed = all.server.put(&changed, &all.admin, less).await;
+    assert_eq!(changed.status, StatusCode::OK, "{}", changed.body);
+    let again = send().await;
+    assert_eq!(again.status, StatusCode::OK, "{}", again.body);
+    assert_eq!(again.body["iban"], "[ascuns]");
+
+    // The screen was closed to the user, who keeps every right.
+    let mut closed = user;
+    closed["denied_screens"] = json!(["suppliers"]);
+    let saved = all
+        .server
+        .put(&format!("/api/users/{id}"), &all.admin, closed)
+        .await;
+    assert_eq!(saved.status, StatusCode::OK, "{}", saved.body);
+    let again = send().await;
+    assert_eq!(again.status, StatusCode::FORBIDDEN, "{}", again.body);
+
+    // A removal took away what tells its screen. The same request is still answered the same.
+    let named = [("idempotency-key", "sterg-1")];
+    for _ in 0..2 {
+        let path = format!("{BOOK}/entries/1");
+        let gone = all.with(&key, "DELETE", &path, Value::Null, &named).await;
+        assert_eq!(gone.status, StatusCode::OK, "{}", gone.body);
+    }
 }
 
 /// What the program keeps: the files with their content, except the databases, whose pages move
@@ -197,20 +281,6 @@ async fn a_trial_of_any_operation_keeps_nothing_and_what_goes_outside_has_none()
 
 fn bought(price: &str) -> Value {
     json!({ "name": "Servicii", "unit": "buc", "rate": "21.00", "quantity": "1", "price": price, "value": price, "vat": "0.00", "total": price, "account": "628" })
-}
-
-impl Outside {
-    /// The requests that wait, as the screen of this person gets them.
-    async fn asked_of(&self, cookie: &str) -> Vec<Value> {
-        let list = self.server.get("/api/approvals", cookie).await.body;
-        list["waiting"].as_array().unwrap().clone()
-    }
-
-    async fn approve(&self, cookie: &str, asked: &Value) -> Reply {
-        let path = format!("/api/approvals/{}", asked["id"]);
-        let seen = json!({ "seen": asked["seen"] });
-        self.server.post(&path, cookie, seen).await
-    }
 }
 
 #[tokio::test]
@@ -478,4 +548,113 @@ async fn the_secret_of_an_address_is_told_once_and_is_in_no_journal() {
             "{path}: {answer}"
         );
     }
+}
+
+/// What stands in the place of a value that the key does not see is never kept as that value,
+/// and who leaves the field out loses nothing.
+#[tokio::test]
+async fn the_cover_of_a_value_is_not_saved_and_a_covered_field_that_is_left_out_stays() {
+    let all = Outside::new().await;
+    let (iban, cnp) = ("RO49AAAA1B31007593840000", "1960101410019");
+    let customer = json!({ "name": "Partener Nou SRL", "tax_code": cnp, "iban": iban, "phone": "1", "id_series": "CJ", "id_number": "123456", "notes": format!("cont {iban}") });
+    let own = "/api/companies/0001/customers";
+    let made = all.server.post(own, &all.admin, customer).await;
+    assert_eq!(made.status, StatusCode::OK, "{}", made.body);
+    let agent = json!({ "name": "Agent", "id_series": "CJ", "id_number": "123456" });
+    let agents = "/api/companies/0001/agents";
+    all.server.post(agents, &all.admin, agent).await;
+    let path = format!("{BOOK}/customers/{}", made.body["id"]);
+    let yes = [("confirmed", "1")];
+    let given = json!({ "kind": "assistant" });
+    for (key, phone) in [
+        (all.key("magazin", json!({})).await.1, "2"),
+        (all.key("claude", given).await.1, "3"),
+    ] {
+        let list = format!("{BOOK}/customers");
+        let shown = all.ask(&key, "GET", &list, Value::Null).await.body;
+        let mut shown = shown["data"][0].clone();
+        shown["phone"] = json!(phone);
+        assert_eq!(shown["iban"], "[ascuns]");
+        for body in [
+            shown.clone(),
+            json!({ "name": "x", "iban": "[ascuns]" }),
+            json!({ "name": "x", "notes": "vezi cont [ascuns]" }),
+        ] {
+            for headers in [&yes[..], &[("check-only", "true")]] {
+                let sent = body.clone();
+                let back = all.with(&key, "PUT", &path, sent, headers).await;
+                assert_eq!(
+                    back.status,
+                    StatusCode::UNPROCESSABLE_ENTITY,
+                    "{}",
+                    back.body
+                );
+                let said = back.body["error"].as_str().unwrap();
+                assert!(said.contains("Lăsați câmpul afară"), "{said}");
+                assert!(back.body["fields"][0]["field"].is_string());
+            }
+        }
+        // Without the covered fields the rest is saved, and they are as they were.
+        let fields = shown.as_object_mut().unwrap();
+        fields.retain(|_, value| !value.to_string().contains("[ascuns]"));
+        let saved = all.with(&key, "PUT", &path, shown, &yes).await;
+        assert_eq!(saved.status, StatusCode::OK, "{}", saved.body);
+        assert!(!saved.body.to_string().contains(iban), "{}", saved.body);
+        let kept = all.server.get(own, &all.admin).await.body[0].clone();
+        assert_eq!(kept["phone"], phone);
+        for field in ["tax_code", "iban", "id_series", "id_number", "notes"] {
+            assert_eq!(kept[field], made.body[field], "{field}");
+        }
+        let agent = json!({ "name": "Agent", "phone": phone });
+        let agent = all
+            .ask(&key, "PUT", &format!("{BOOK}/agents/1"), agent)
+            .await;
+        assert_eq!(agent.status, StatusCode::OK, "{}", agent.body);
+        let kept = all.server.get(agents, &all.admin).await.body[0].clone();
+        assert_eq!(
+            (&kept["phone"], &kept["id_number"]),
+            (&json!(phone), &json!("123456"))
+        );
+    }
+    // Who may see the value may also empty it.
+    let (_, whole) = all.key("tot", json!({ "personal": true })).await;
+    let less = json!({ "name": "Partener Nou SRL" });
+    let saved = all.with(&whole, "PUT", &path, less, &yes).await;
+    assert_eq!(saved.status, StatusCode::OK, "{}", saved.body);
+    assert_eq!(saved.body["iban"], "");
+}
+
+#[tokio::test]
+async fn a_trial_is_asked_for_in_words_that_cannot_be_mistaken() {
+    let all = Outside::new().await;
+    let (_, key) = all.key("magazin", json!({})).await;
+    let count = async || {
+        let list = all.ask(&key, "GET", SPAN, Value::Null).await;
+        list.body["total"].as_i64().unwrap()
+    };
+    let before = count().await;
+    for (said, kept) in [
+        ("true", Some(false)),
+        ("True", Some(false)),
+        ("1", Some(false)),
+        ("false", Some(true)),
+        ("False", Some(true)),
+        ("0", Some(true)),
+        ("yes", None),
+        ("", None),
+        ("true, false", None),
+    ] {
+        let was = count().await;
+        let trial = [("check-only", said)];
+        let reply = all.with(&key, "POST", ENTRIES, entry("5.00"), &trial).await;
+        let status = if kept.is_some() {
+            StatusCode::OK
+        } else {
+            StatusCode::BAD_REQUEST
+        };
+        assert_eq!(reply.status, status, "{said}: {}", reply.body);
+        let more = i64::from(kept == Some(true));
+        assert_eq!(count().await, was + more, "{said}: {}", reply.body);
+    }
+    assert_eq!(count().await, before + 3);
 }

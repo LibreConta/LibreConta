@@ -1,0 +1,20 @@
+[
+ {
+  "file": "crates/core/src/saga/link.rs",
+  "find": "            self.keep_before(&folder, &file)?;\n",
+  "replace": "            let _ = self.keep_before(&folder, &file);\n",
+  "why": "the database is replaced although its archive could not be made"
+ },
+ {
+  "file": "crates/core/src/saga/link.rs",
+  "find": "let whole = ready.is_file() && file_sum(&ready)? == state.info(\"after\");",
+  "replace": "let whole = ready.is_file();",
+  "why": "a waiting copy takes the place of the database without a look at its content"
+ },
+ {
+  "file": "crates/core/src/saga/link.rs",
+  "find": "            place(&copy, &ready, &file)?;\n",
+  "replace": "            place(&copy, &ready, &file)?;\n            place(&copy, &file, &file)?;\n",
+  "why": "the database is written in place, before the books and the state"
+ }
+]

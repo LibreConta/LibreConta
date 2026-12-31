@@ -1,14 +1,16 @@
-//! What a program gets back: pages of the long lists, mistakes with their field, and for an
-//! assistant the personal data covered.
+//! What a program gets back: pages of the long lists, mistakes with their field, and the
+//! personal data covered for a key without the right to them.
 
 use std::cmp::Ordering;
+use std::sync::Arc;
 
-use axum::Json;
-use axum::http::{StatusCode, header};
+use axum::extract::State;
+use axum::http::{HeaderMap, StatusCode, header};
 use axum::response::{IntoResponse, Response};
+use axum::{Extension, Json};
 use serde_json::{Value, json};
 
-use super::{Bytes, Reply};
+use super::{Bytes, Client, Gateway, Reply, in_thread};
 
 const USUAL: usize = 200;
 const MOST: usize = 1000;
@@ -345,6 +347,50 @@ pub(super) fn explained(reply: &Reply, sent: &Value, path: &str) -> Reply {
 
 const COVERED: &str = "[ascuns]";
 
+/// Would a key without the right to personal data see this field covered?
+pub(super) fn is_covered(name: &str, text: &str) -> bool {
+    cover(&mut json!({ name: text }))
+}
+
+/// Refuses a request that brings back what stood in the place of a value: it would be kept as
+/// the value itself.
+pub(super) fn cover_sent_back(body: &[u8]) -> Option<Reply> {
+    let mut found = Vec::new();
+    match serde_json::from_slice::<Value>(body) {
+        Ok(sent) => {
+            let fits = |_: &str, v: &Value| v.as_str().is_some_and(|t| t.contains(COVERED));
+            places(&sent, "", &fits, &mut found);
+            if found.is_empty() && !sent.to_string().contains(COVERED) {
+                return None;
+            }
+        }
+        Err(_) if String::from_utf8_lossy(body).contains(COVERED) => {}
+        Err(_) => return None,
+    }
+    let refused = |what: &str| {
+        format!(
+            "{what} are „{COVERED}” în locul unei date pe care cheia nu o vede. Lăsați câmpul afară din cerere: ce este în program rămâne neschimbat"
+        )
+    };
+    let Some(place) = found.first() else {
+        let text = refused("Cererea");
+        return Some(Reply::refused(
+            StatusCode::UNPROCESSABLE_ENTITY,
+            "invalid",
+            &text,
+        ));
+    };
+    let text = refused(&format!("Câmpul {place}"));
+    let fields: Vec<Value> = found
+        .iter()
+        .map(|place| json!({ "field": place, "error": refused(&format!("Câmpul {place}")) }))
+        .collect();
+    Some(Reply::json(
+        StatusCode::UNPROCESSABLE_ENTITY,
+        &json!({ "error": text, "code": "invalid", "fields": fields }),
+    ))
+}
+
 /// Is it a personal numeric code, with its check figure?
 fn personal_code(text: &str) -> bool {
     const WEIGHTS: [u32; 12] = [2, 7, 9, 1, 4, 6, 3, 5, 8, 2, 7, 9];
@@ -412,9 +458,11 @@ const SECRET: [&str; 12] = [
     "bank_account",
 ];
 
-fn cover(value: &mut Value) {
+/// Covers what is personal, and says whether there was anything.
+fn cover(value: &mut Value) -> bool {
     match value {
         Value::Object(object) => {
+            let mut any = false;
             for (name, value) in object.iter_mut() {
                 let secret = SECRET.iter().any(|s| {
                     name == s
@@ -426,27 +474,37 @@ fn cover(value: &mut Value) {
                         continue;
                     }
                     *value = json!(COVERED);
+                    any = true;
                 } else {
-                    cover(value);
+                    any |= cover(value);
                 }
             }
+            any
         }
-        Value::Array(list) => list.iter_mut().for_each(cover),
-        Value::String(text) => {
-            if let Some(covered) = cover_text(text) {
-                *text = covered;
+        Value::Array(list) => {
+            let mut any = false;
+            for one in list {
+                any |= cover(one);
             }
+            any
         }
-        _ => {}
+        Value::String(text) => cover_text(text).is_some_and(|covered| {
+            *text = covered;
+            true
+        }),
+        _ => false,
     }
 }
 
-/// An answer for an assistant without the right to personal data. A file goes out only as text
-/// in which the same is covered.
+/// An answer for a key without the right to personal data. A file goes out only as text in
+/// which the same is covered.
 pub(super) fn masked(reply: Reply) -> Reply {
     if reply.is_json() {
         let mut value = reply.value();
-        cover(&mut value);
+        if !cover(&mut value) {
+            // To the letter as the screens get it.
+            return reply;
+        }
         return Reply {
             body: Bytes::from(value.to_string()),
             ..reply
@@ -463,17 +521,29 @@ pub(super) fn masked(reply: Reply) -> Reply {
         Err(_) => Reply::refused(
             StatusCode::FORBIDDEN,
             "forbidden",
-            "Fișierul poate avea date personale, iar cheia asistentului nu are dreptul la ele",
+            "Fișierul poate avea date personale, iar cheia nu are bifa „Date personale”",
         ),
     }
 }
 
-pub(super) async fn about() -> Response {
-    Json(json!({
-        "program": "LibreConta", "version": env!("CARGO_PKG_VERSION"), "api": 1,
+/// The version is not for strangers: who comes from the internet shows a key first.
+pub(super) async fn about(
+    State(gateway): State<Arc<Gateway>>,
+    Extension(client): Extension<Client>,
+    headers: HeaderMap,
+) -> Response {
+    let mut about = json!({
+        "program": "LibreConta", "api": 1,
         "docs": "/api/v1/docs", "openapi": "/api/v1/openapi.json",
-    }))
-    .into_response()
+    });
+    let known = client.inside
+        || in_thread(&gateway, move |gateway| gateway.key(&headers))
+            .await
+            .is_ok();
+    if known {
+        about["version"] = json!(env!("CARGO_PKG_VERSION"));
+    }
+    Json(about).into_response()
 }
 
 pub(super) async fn docs() -> Response {
@@ -534,6 +604,22 @@ mod tests {
             assert_eq!(field_of(text, &sent).as_deref(), Some(place), "{text}");
         }
         assert_eq!(field_of("Luna este închisă", &sent), None);
+    }
+
+    #[test]
+    fn an_answer_with_nothing_to_cover_stays_as_it_is_to_the_letter() {
+        let answer = |body: &'static str| {
+            let reply = Reply::json(StatusCode::OK, &Value::Null);
+            let body = Bytes::from(body);
+            masked(Reply { body, ..reply }).body
+        };
+        let plain = r#"{"name": "Ana", "amount": 1.50, "code": "1"}"#;
+        assert_eq!(answer(plain), plain);
+        // Every one of them, not only the first.
+        let two = answer(r#"[{"iban":"x","cnp":"y"},{"iban":"z","notes":"CNP 1960101410019"}]"#);
+        let hidden =
+            r#"[{"cnp":"[ascuns]","iban":"[ascuns]"},{"iban":"[ascuns]","notes":"CNP [ascuns]"}]"#;
+        assert_eq!(two, hidden);
     }
 
     #[test]

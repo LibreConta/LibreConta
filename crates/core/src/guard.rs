@@ -29,7 +29,8 @@ pub struct Restriction {
     /// of an invoice or of an order.
     pub no_new_suppliers: bool,
     pub no_new_customers: bool,
-    /// An assistant works: drafts only, nothing that counts in the books at once.
+    /// An assistant works: drafts only, nothing that counts in the books at once, and no new
+    /// bank account, salary or sale price in a record that is there.
     pub drafts_only: bool,
 }
 
@@ -147,7 +148,7 @@ pub fn needs_a_person() -> Error {
 }
 
 /// What counts in the books without a further step, by its table: always, or when it is or
-/// becomes validated.
+/// becomes validated. And what decides about money in the records without a draft.
 fn draft_triggers() -> String {
     let mut triggers = String::new();
     let mut refuse = |table: &str, event: &str, when: &str| {
@@ -180,6 +181,34 @@ fn draft_triggers() -> String {
         refuse(table, "INSERT", "WHEN NEW.validated = 1");
         refuse(table, "UPDATE", "WHEN NEW.validated <> OLD.validated");
         refuse(table, "DELETE", "WHEN OLD.validated = 1");
+    }
+    // These have no draft: the next payment, payroll or sale takes what stands here.
+    refuse(
+        "partner",
+        "UPDATE",
+        "WHEN NEW.iban IS NOT OLD.iban OR NEW.bank IS NOT OLD.bank",
+    );
+    // The detail of an employee is written whole each time.
+    refuse(
+        "employee_detail",
+        "INSERT",
+        "WHEN NEW.iban IS NOT coalesce(
+             (SELECT iban FROM employee_detail WHERE employee = NEW.employee), '')",
+    );
+    refuse(
+        "employee",
+        "UPDATE",
+        "WHEN NEW.salary IS NOT OLD.salary OR NEW.advance IS NOT OLD.advance
+             OR NEW.hourly IS NOT OLD.hourly",
+    );
+    refuse(
+        "item",
+        "UPDATE",
+        "WHEN NEW.price IS NOT OLD.price OR NEW.price_with_vat IS NOT OLD.price_with_vat
+             OR NEW.vat IS NOT OLD.vat OR NEW.in_currency IS NOT OLD.in_currency",
+    );
+    for event in ["INSERT", "UPDATE", "DELETE"] {
+        refuse("item_price", event, "");
     }
     triggers
 }

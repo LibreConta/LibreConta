@@ -324,10 +324,12 @@ pub(super) struct Selection {
     pub settings: Vec<(String, String)>,
     /// How goods leave the stock, month by month.
     pub method: bool,
-    /// The lengths of the texts there, by the table and the column here.
-    pub lengths: HashMap<(&'static str, &'static str), Vec<usize>>,
-    /// The same for the other columns, by the table here.
-    pub any_length: HashMap<&'static str, Vec<usize>>,
+    /// The lengths of the texts there, by the table and the column here, each with the kind of
+    /// record that it is for (empty: for all).
+    pub lengths: HashMap<(&'static str, &'static str), Vec<(&'static str, usize)>>,
+    /// Documents whose corrections of what is unpaid come from there: their numbers here, and
+    /// those in the takeover. The documents themselves stay as they are.
+    pub corrected: (HashSet<i64>, HashSet<i64>),
     /// The records of the takeover that are already here, by table: number there, number here.
     pub known: HashMap<&'static str, HashMap<i64, i64>>,
 }
@@ -726,14 +728,31 @@ impl Work<'_> {
         let Some((_, paths)) = PARTS.iter().find(|p| p.0 == table) else {
             return HashSet::new();
         };
+        let place = |name: &str| shape.columns.iter().position(|c| c == name);
         let paths: Vec<(usize, &str)> = paths
             .iter()
-            .filter_map(|(column, parent)| {
-                Some((shape.columns.iter().position(|c| c == column)?, *parent))
-            })
+            .filter_map(|(column, parent)| Some((place(column)?, *parent)))
             .collect();
+        let corrected = if going {
+            &selection.corrected.0
+        } else {
+            &selection.corrected.1
+        };
+        let correction = |row: &[Value]| {
+            let (Some(document), Some(other), Some(entry)) =
+                (place("document"), place("other"), place("entry"))
+            else {
+                return false;
+            };
+            row[entry] == Value::Null
+                && row[other] == row[document]
+                && matches!(row[document], Value::Integer(id) if corrected.contains(&id))
+        };
         all.filter(|at| {
             let row = &content.rows[*at];
+            if table == "payment" && correction(row) {
+                return true;
+            }
             paths
                 .iter()
                 .find(|(column, _)| row[*column] != Value::Null)
@@ -856,17 +875,19 @@ impl Work<'_> {
             .iter()
             .map(|c| only_here.contains(&c.as_str()))
             .collect();
-        let lengths: Vec<&[usize]> = shape
+        let lengths: Vec<&[(&str, usize)]> = shape
             .columns
             .iter()
             .map(|c| {
-                let of = |k: &&(&'static str, &'static str)| k.0 == shape.name && k.1 == c;
-                let key = self.selection.lengths.keys().find(of);
-                let whole = self.selection.any_length.get(shape.name.as_str());
-                let whole = whole.map_or(&[][..], Vec::as_slice);
-                key.map_or(whole, |k| &self.selection.lengths[k])
+                let all = self.selection.lengths.iter();
+                let mut of = all.filter(|(k, _)| k.0 == shape.name && k.1 == c);
+                of.next().map_or(&[][..], |(_, lengths)| lengths)
             })
             .collect();
+        let kind = shape
+            .columns
+            .iter()
+            .position(|c| c == "kind" || c == "direction");
         let key = |row: &[Value]| -> Vec<Value2> {
             shape.keys.iter().map(|k| Value2::from(&row[*k])).collect()
         };
@@ -896,6 +917,10 @@ impl Work<'_> {
             if !shape.keys.is_empty()
                 && let Some(old) = before.get(&key(&row))
             {
+                let kind = match kind.map(|k| &old[k]) {
+                    Some(Value::Text(kind)) => kind.as_str(),
+                    _ => "",
+                };
                 for (column, value) in row.iter_mut().enumerate() {
                     let was = &old[column];
                     let same = match (&*value, was) {
@@ -903,9 +928,11 @@ impl Work<'_> {
                         // where its column ends.
                         (Value::Text(new), Value::Text(was)) => {
                             let was = letters(was);
-                            let cut = |length: &usize| {
+                            let cut = |(of, length): &(&str, usize)| {
                                 let part: String = was.chars().take(*length).collect();
-                                part.len() < was.len() && part.trim() == new.trim()
+                                (of.is_empty() || *of == kind)
+                                    && part.len() < was.len()
+                                    && part.trim() == new.trim()
                             };
                             was.trim() == new.trim()
                                 || !new.trim().is_empty() && lengths[column].iter().any(cut)

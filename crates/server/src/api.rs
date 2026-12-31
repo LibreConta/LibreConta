@@ -780,8 +780,17 @@ async fn guard(
     let peer = request
         .extensions()
         .get::<ConnectInfo<Peer>>()
-        .map(|ConnectInfo(peer)| *peer);
-    let door = peer.map_or_else(|| network.main_door().1, |peer| peer.door);
+        .map(|ConnectInfo(peer)| peer.clone());
+    let _working = peer.as_ref().map(|peer| peer.work.begins());
+    let door = match &peer {
+        Some(peer) => network.door_at(peer.at, peer.door),
+        None => Some(network.main_door().1),
+    };
+    let Some(door) = door else {
+        // The browser then looks for the program again, and finds the doors of today.
+        let gone = [(header::CONNECTION, "close")];
+        return (StatusCode::FORBIDDEN, gone, CLOSED_DOOR).into_response();
+    };
     if door == Door::Forward {
         return forward(&network, name, request.uri());
     }
@@ -797,7 +806,7 @@ async fn guard(
         let place = format!("http://{}/", host.replacen("localhost", "127.0.0.1", 1));
         return Redirect::temporary(&place).into_response();
     }
-    let from = match (door, peer) {
+    let from = match (door, &peer) {
         // The door looks at each new connection; one from before can be of a proxy that the
         // settings do not name any more.
         (Door::Proxy, Some(peer)) if !network.proxies(peer.from.ip()) => {
@@ -807,17 +816,30 @@ async fn guard(
             Ok(from) => from.unwrap_or(peer.from.ip()),
             Err(text) => return (StatusCode::FORBIDDEN, text).into_response(),
         },
-        (_, peer) => peer.map_or(Ipv4Addr::LOCALHOST.into(), |peer| peer.from.ip()),
+        (_, peer) => peer
+            .as_ref()
+            .map_or(Ipv4Addr::LOCALHOST.into(), |peer| peer.from.ip()),
     };
-    // Whoever comes through a proxy looks as if he sat at this computer.
-    if door == Door::Own && headers.contains_key(FORWARDED_FOR) {
+    // Whoever comes through a proxy of this computer looks as if he sat at it.
+    if !secure && from.is_loopback() && headers.keys().any(says_proxy) {
         return (StatusCode::FORBIDDEN, WRONG_DOOR).into_response();
     }
     if door == Door::Office && !net::inside(from) {
         return (StatusCode::FORBIDDEN, NOT_HERE).into_response();
     }
     if !network.answers(door, name) {
-        let said = if door == Door::Own { "" } else { UNKNOWN_NAME };
+        let here = name.is_empty()
+            || name == "localhost"
+            || name
+                .trim_matches(['[', ']'])
+                .parse::<IpAddr>()
+                .is_ok_and(|a| a.is_loopback());
+        let said = match door {
+            Door::Own if here => "",
+            // Only a proxy brings another name to the door of this computer.
+            Door::Own => WRONG_DOOR,
+            _ => UNKNOWN_NAME,
+        };
         return (StatusCode::FORBIDDEN, said).into_response();
     }
     if !same_origin || foreign {
@@ -865,7 +887,14 @@ async fn guard(
     response
 }
 
+/// Does a proxy write this header?
+fn says_proxy(name: &header::HeaderName) -> bool {
+    let name = name.as_str();
+    name.starts_with("x-forwarded-") || matches!(name, "forwarded" | "via" | "x-real-ip")
+}
+
 const FORWARDED_FOR: &str = "x-forwarded-for";
+const CLOSED_DOOR: &str = "LibreConta nu mai răspunde la această adresă. Un Admin a schimbat-o în Administrare, Întreținere BD, Client-Server.";
 const WRONG_DOOR: &str = "Proxy-ul trebuie să trimită la portul ales pentru el în LibreConta: Administrare, Întreținere BD, Client-Server.";
 const NOT_HERE: &str = "LibreConta nu răspunde din internet fără HTTPS. Un Admin pornește HTTPS din rețeaua firmei: Administrare, Întreținere BD, Client-Server.";
 const UNKNOWN_NAME: &str = "LibreConta nu este pornit sub acest nume. Un Admin îl adaugă în Administrare, Întreținere BD, Client-Server.";

@@ -1,0 +1,20 @@
+[
+ {
+  "file": "crates/core/src/saga/link.rs",
+  "find": "            if !untouched()? {\n                return Err(changed_meanwhile());\n            }\n            leave_mark(&file, &mark);",
+  "replace": "            leave_mark(&file, &mark);",
+  "why": "what SAGA wrote after the last look is overwritten"
+ },
+ {
+  "file": "crates/core/src/saga/link.rs",
+  "find": "Ok(stamp(&file)? == before && file_sum(&file)? == sum_before)",
+  "replace": "Ok(stamp(&file)? == before)",
+  "why": "a change that left size and time as they were is not seen"
+ },
+ {
+  "file": "crates/core/src/saga/link.rs",
+  "find": "        if writes && raw.version != VERSION {",
+  "replace": "        if writes && raw.version > 100_000 {",
+  "why": "a database of another version is written"
+ }
+]

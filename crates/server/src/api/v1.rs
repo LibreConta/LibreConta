@@ -27,6 +27,7 @@ use axum::routing::{any, get};
 use axum::{Json, Router};
 use blake2::{Blake2s256, Digest};
 use libreconta_core::automation::{ApiKey, Approval, Automation, KeyKind, Repeat};
+use libreconta_core::stand::Stand;
 use libreconta_core::users::{Limits, Operation as Right, Rights, User as Account, UserKind};
 use libreconta_core::{Error, Result};
 use serde_json::{Value, json};
@@ -83,7 +84,7 @@ pub(super) struct Call {
     pub(super) key: ApiKey,
     pub(super) method: Method,
     pub(super) company: String,
-    /// The address inside the company, with its parameters.
+    /// The address inside the company, each part of it read once, with its parameters.
     pub(super) path: String,
     pub(super) body: Bytes,
     pub(super) kind: Option<String>,
@@ -269,8 +270,7 @@ impl Gateway {
         if key.stopped {
             return refused("Cheia este oprită");
         }
-        let today = chrono::Local::now().date_naive();
-        if key.until.is_some_and(|last| last < today) {
+        if has_ended(&key) {
             return refused("Cheia a expirat");
         }
         Ok(key)
@@ -334,8 +334,8 @@ impl Gateway {
         )
     }
 
-    /// Must a person look at it first? For an assistant: everything that cannot be taken back
-    /// or that leaves the program.
+    /// Must a person look at it first? For an assistant: everything that cannot be taken back,
+    /// that leaves the program, or that decides for the whole company or about money.
     pub(super) fn waits(&self, call: &Call, operation: &Operation) -> Result<bool> {
         if call.key.kind != KeyKind::Assistant || operation.only_reads() || call.approved.is_some()
         {
@@ -343,7 +343,11 @@ impl Gateway {
         }
         // Those in the books count at once: there is no draft of them. Some removals ask of a
         // person only the right to change the whole.
-        if operation.outside || operation.booked() || call.method == Method::DELETE {
+        if operation.outside
+            || operation.decides
+            || operation.booked()
+            || call.method == Method::DELETE
+        {
             return Ok(true);
         }
         let needs = self.needs(call, operation)?;
@@ -354,14 +358,19 @@ impl Gateway {
 
     /// Does a request of an assistant about the same record wait for a person? Then the record
     /// stays as that person sees it.
-    fn is_being_decided(&self, call: &Call) -> Result<bool> {
-        let Some(record) = table::record_at(&call.path) else {
+    fn is_being_decided(&self, call: &Call, operation: &Operation) -> Result<bool> {
+        let body = serde_json::from_slice(&call.body).unwrap_or_default();
+        let mut own = operation.stands(&call.path, &body);
+        // A whole table is no record: who changes another line of it changes nothing here.
+        own.retain(|stand| !stand.column.is_empty());
+        if own.is_empty() {
             return Ok(false);
-        };
+        }
         let waiting = self.store().approvals(true)?;
         Ok(waiting
             .iter()
-            .any(|asked| asked.company == call.company && records_of(asked).contains(&record)))
+            .filter(|asked| asked.company == call.company)
+            .any(|asked| stands_of(asked).iter().any(|stand| own.contains(stand))))
     }
 
     /// Does what was asked, with the rights of the key.
@@ -386,7 +395,10 @@ impl Gateway {
             );
         }
         let alone = call.key.kind == KeyKind::Assistant && call.approved.is_none() && !call.trial;
-        if alone && !operation.only_reads() && self.is_being_decided(&call).unwrap_or(true) {
+        if alone
+            && !operation.only_reads()
+            && self.is_being_decided(&call, operation).unwrap_or(true)
+        {
             return Reply::refused(
                 StatusCode::UNPROCESSABLE_ENTITY,
                 "waiting",
@@ -410,15 +422,18 @@ impl Gateway {
                 Err(reply) => return reply,
             },
         };
-        let covered =
-            call.key.kind == KeyKind::Assistant && !call.key.personal && call.approved.is_none();
+        let covered = !call.key.personal && call.approved.is_none();
         // A trial keeps nothing, so it may go to the end.
         let drafts_only =
             call.key.kind == KeyKind::Assistant && call.approved.is_none() && !call.trial;
         let sent: Value = serde_json::from_slice(&call.body).unwrap_or_default();
         let mut request = Request::builder()
             .method(call.method.clone())
-            .uri(format!("/api/companies/{}{}", call.company, call.path))
+            .uri(format!(
+                "/api/companies/{}{}",
+                call.company,
+                written(&call.path)
+            ))
             .header("station", format!("cheie-{}", call.key.id));
         if let Some(kind) = &call.kind {
             request = request.header(header::CONTENT_TYPE, kind);
@@ -459,12 +474,13 @@ impl Gateway {
             name: parts.headers.get(header::CONTENT_DISPOSITION).cloned(),
             body,
         };
-        if !reply.status.is_success() {
-            return answers::explained(&reply, &sent, operation.path);
-        }
-        if call.trial {
-            return Reply::json(StatusCode::OK, &json!({ "checked": true }));
-        }
+        let reply = if !reply.status.is_success() {
+            answers::explained(&reply, &sent, operation.path)
+        } else if call.trial {
+            Reply::json(StatusCode::OK, &json!({ "checked": true }))
+        } else {
+            reply
+        };
         if covered {
             return answers::masked(reply);
         }
@@ -509,15 +525,22 @@ impl Gateway {
     }
 }
 
-/// The records that a request speaks of: in its address, and documents by their numbers.
-fn records_of(asked: &Approval) -> Vec<(String, i64)> {
-    let ids = asked.body["ids"].as_array().into_iter().flatten();
-    let listed = asked.path.starts_with("/documents/");
-    ids.filter(|_| listed)
-        .filter_map(Value::as_i64)
-        .map(|id| ("/documents".to_owned(), id))
-        .chain(table::record_at(&asked.path))
-        .collect()
+/// The records that a waiting request is about.
+fn stands_of(asked: &Approval) -> Vec<Stand> {
+    let path = asked.path.split('?').next().unwrap_or_default();
+    let method = asked.method.parse().unwrap_or_default();
+    match TABLE.find(&method, path) {
+        Ok(operation) => operation.stands(path, &asked.body),
+        Err(_) => Vec::new(),
+    }
+}
+
+/// An address that was read, written again for a request.
+fn written(path: &str) -> String {
+    let (path, query) = path.split_once('?').unwrap_or((path, ""));
+    let parts: Vec<String> = path.split('/').map(table::coded).collect();
+    let mark = if query.is_empty() { "" } else { "?" };
+    format!("{}{mark}{query}", parts.join("/"))
 }
 
 /// How far the address goes in, after `/api/v1/companies/`.
@@ -529,6 +552,26 @@ fn split(path: &str) -> Option<(String, String)> {
         .chars()
         .all(|c| c.is_ascii_alphanumeric())
         .then(|| (company.to_owned(), format!("/{inside}")))
+}
+
+/// Is its last day over?
+fn has_ended(key: &ApiKey) -> bool {
+    let today = chrono::Local::now().date_naive();
+    key.until.is_some_and(|last| last < today)
+}
+
+/// Is the request only a trial? Nothing when the header says neither yes nor no: a program that
+/// wanted a trial must not find its request kept.
+fn is_trial(headers: &HeaderMap) -> Option<bool> {
+    let mut trial = false;
+    for said in headers.get_all("check-only") {
+        match said.to_str().ok()?.trim().to_ascii_lowercase().as_str() {
+            "true" | "1" => trial = true,
+            "false" | "0" => {}
+            _ => return None,
+        }
+    }
+    Some(trial)
 }
 
 fn text(headers: &HeaderMap, name: &str) -> Option<String> {
@@ -608,8 +651,16 @@ async fn answer(
             answers::paged(Value::Array(list), &answers::Page::default()).into_response()
         });
     }
-    let Some((company, mut path)) = split(uri.path()) else {
+    let Some((company, path)) = split(uri.path()) else {
         return not_found();
+    };
+    let Some(mut path) = table::read_once(&path) else {
+        return Reply::refused(
+            StatusCode::BAD_REQUEST,
+            "invalid",
+            "Adresa are un semn care nu este al unui număr sau al unui cod",
+        )
+        .into_response();
     };
     let operation = match TABLE.find(method, &path) {
         Ok(operation) => operation,
@@ -624,6 +675,14 @@ async fn answer(
     if !query.is_empty() {
         path = format!("{path}?{query}");
     }
+    let Some(trial) = is_trial(headers) else {
+        return Reply::refused(
+            StatusCode::BAD_REQUEST,
+            "invalid",
+            "Antetul Check-Only este true sau false",
+        )
+        .into_response();
+    };
     let call = Call {
         key,
         method: method.clone(),
@@ -632,7 +691,7 @@ async fn answer(
         body,
         kind: text(headers, "content-type"),
         confirmed: text(headers, "confirmed"),
-        trial: text(headers, "check-only").is_some_and(|v| v != "false" && v != "0"),
+        trial,
         approved: None,
     };
     if operation.only_reads() {
@@ -754,17 +813,17 @@ impl Gateway {
             Err(reply) => return reply.into_response(),
             Ok(Repeat::New) => {}
             Ok(Repeat::Done { status, body }) => {
-                let allowed = in_thread(&self, move |g| g.may_hear_again(&call, operation));
-                if let Err(reply) = allowed.await {
-                    return reply.into_response();
-                }
                 let reply = Reply {
                     status: StatusCode::from_u16(status).unwrap_or(StatusCode::OK),
                     kind: "application/json".to_owned(),
                     name: None,
                     body: Bytes::from(body),
                 };
-                return ([("idempotent-replayed", "true")], reply).into_response();
+                let heard = in_thread(&self, move |g| g.heard_again(&call, operation, reply));
+                return match heard.await {
+                    Ok(reply) => ([("idempotent-replayed", "true")], reply).into_response(),
+                    Err(reply) => reply.into_response(),
+                };
             }
             Ok(Repeat::Unknown) => {
                 return Reply::refused(
@@ -811,18 +870,33 @@ impl Gateway {
     }
 
     /// The kept answer of a request goes only to who could still send that request.
-    fn may_hear_again(&self, call: &Call, operation: &Operation) -> std::result::Result<(), Reply> {
+    fn heard_again(
+        &self,
+        call: &Call,
+        operation: &Operation,
+        kept: Reply,
+    ) -> std::result::Result<Reply, Reply> {
         let account = self.account(&call.key)?;
-        // The record can be gone since then, by this same request.
-        let mut needs = self.needs(call, operation).unwrap_or_default();
-        needs.push(Right::Read);
         let allowed = Self::open_to(&call.key, &call.company)
             && (call.key.personal || !operation.personal)
-            && needs
-                .iter()
-                .all(|right| account.check(Some(&call.company), &[], *right).is_ok());
-        if allowed {
-            Ok(())
+            && match self.allows(&account, call, operation) {
+                Ok(()) => true,
+                // The record can be gone since then, by this same request, and nobody knows any
+                // more on which screen it was.
+                Err(
+                    Error::UnknownRecord(_) | Error::UnknownEntry(_) | Error::UnknownAccount(_),
+                ) => {
+                    let open = |s: &String| !call.key.personal && PERSONAL.contains(&s.as_str());
+                    kept.value().is_null()
+                        || account.denied_screens.iter().all(open)
+                            && account.restriction(&call.company).is_none()
+                }
+                Err(_) => false,
+            };
+        if allowed && !call.key.personal {
+            Ok(answers::masked(kept))
+        } else if allowed {
+            Ok(kept)
         } else {
             Err(Reply::refused(
                 StatusCode::FORBIDDEN,
@@ -838,6 +912,14 @@ impl Gateway {
         operation: &'static Operation,
         why: Option<String>,
     ) -> Reply {
+        if let Some(refused) = answers::cover_sent_back(&call.body) {
+            return refused;
+        }
+        let call = match in_thread(self, move |g| Ok(g.with_what_is_covered(call, operation))).await
+        {
+            Ok(call) => call,
+            Err(reply) => return reply,
+        };
         if call.key.kind == KeyKind::Program || call.trial {
             return self.run(call).await;
         }
@@ -857,9 +939,10 @@ impl Gateway {
             Ok(true) => {}
             Ok(false) => {
                 let reply = self.run(call.clone()).await;
-                // The books themselves say that it is no draft.
+                // The books themselves say that it is no draft, alone or in a list of reasons.
                 let counts = libreconta_core::guard::needs_a_person().to_string();
-                if reply.status != StatusCode::FORBIDDEN || reply.value()["error"] != counts {
+                let said = reply.value()["error"].as_str().map(str::to_owned);
+                if reply.status.is_success() || said.is_none_or(|s| !s.contains(&counts)) {
                     return reply;
                 }
             }
@@ -878,6 +961,32 @@ impl Gateway {
         })
         .await
         .unwrap_or_else(|reply| reply)
+    }
+
+    /// A body replaces the whole record, and what it leaves out becomes empty. A field that this
+    /// key sees covered cannot be sent back, so it goes along as it is kept.
+    fn with_what_is_covered(&self, mut call: Call, operation: &Operation) -> Call {
+        let path = call.path.split('?').next().unwrap_or_default();
+        let stand = operation.replaces(path).filter(|_| !call.key.personal);
+        let sent = stand.zip(serde_json::from_slice::<Value>(&call.body).ok());
+        let Some((stand, mut sent)) = sent else {
+            return call;
+        };
+        let kept = lock(&self.companies)
+            .ledger(&call.company)
+            .and_then(|ledger| ledger.texts_of(&stand));
+        if let (Some(fields), Ok(kept)) = (sent.as_object_mut(), kept) {
+            let sent_fields = fields.len();
+            for (name, text) in kept {
+                if !fields.contains_key(&name) && answers::is_covered(&name, &text) {
+                    fields.insert(name, json!(text));
+                }
+            }
+            if fields.len() > sent_fields {
+                call.body = Bytes::from(sent.to_string());
+            }
+        }
+        call
     }
 
     /// Removes the draft that the same request of an assistant began and could not finish. The
@@ -910,9 +1019,15 @@ impl Gateway {
         let account = self
             .account(&call.key)
             .map_err(|_| Error::Refused("Utilizatorul cheii nu mai există"))?;
+        self.allows(&account, call, operation)
+            .map_err(|_| Error::Refused("Cheia nu are dreptul pentru această cerere"))
+    }
+
+    /// Refuses what this account could not send from the screens.
+    fn allows(&self, account: &Account, call: &Call, operation: &Operation) -> Result<()> {
         let (path, query) = call.path.split_once('?').unwrap_or((&call.path, ""));
-        let allowed = access::may(
-            &account,
+        access::may(
+            account,
             &self.companies,
             operation.path,
             &call.company,
@@ -920,12 +1035,7 @@ impl Gateway {
             operation.parameters(path),
             query,
             serde_json::from_slice(&call.body).ok(),
-        );
-        if allowed {
-            Ok(())
-        } else {
-            Err(Error::Refused("Cheia nu are dreptul pentru această cerere"))
-        }
+        )
     }
 }
 

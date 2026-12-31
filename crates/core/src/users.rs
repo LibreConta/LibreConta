@@ -379,6 +379,10 @@ impl Ledger {
     }
 }
 
+/// Codes of the phone that are used so many half minutes ahead of now, 10 minutes, tell that
+/// the clock of the computer was wrong.
+const WRONG_CLOCK: i64 = 20;
+
 pub struct Users {
     conn: Connection,
 }
@@ -758,9 +762,12 @@ impl Users {
     }
 
     /// A code of the phone counts once: false when this one, or a later one, was used already.
+    /// One that was used far ahead of now came while the clock was wrong. It must not stand in
+    /// the way of every code until that day.
     pub fn use_step(&self, user: i64, step: i64) -> Result<bool> {
-        let sql = "UPDATE second_step SET last_step = ?2 WHERE user = ?1 AND last_step < ?2";
-        Ok(self.conn.execute(sql, [user, step])? == 1)
+        let sql = "UPDATE second_step SET last_step = ?2
+                   WHERE user = ?1 AND (last_step < ?2 OR last_step > ?2 + ?3)";
+        Ok(self.conn.execute(sql, [user, step, WRONG_CLOCK])? == 1)
     }
 
     /// A spare code counts once too.

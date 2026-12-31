@@ -159,6 +159,25 @@ fn typed_in_saga(file: &Path, number: u16, bani: u16, document: &str) {
     journal.save();
 }
 
+/// The name of the account 1012 in the test database, and another one as long.
+const CAPITAL: [&str; 2] = ["CAPITAL SUBSCRIS VARSAT", "CAPITAL SUBSCRIS LA ZI "];
+
+/// The record of the account 1012 up to its name, which is one of the two above. The older
+/// versions of the record stand behind it on the page.
+fn capital(all: &mut [u8]) -> &mut [u8] {
+    let conturi = |page: usize| all[page] == 5 && u16_at(all, page + 20) == 158;
+    let pages: Vec<usize> = (0..all.len())
+        .step_by(PAGE)
+        .filter(|p| conturi(*p))
+        .collect();
+    let at = pages.iter().find_map(|page| {
+        let names = CAPITAL.map(|name| find(&all[*page..page + PAGE], name.as_bytes()));
+        names.into_iter().flatten().min().map(|at| page + at)
+    });
+    let at = at.expect("the account 1012");
+    &mut all[at - 80..at + CAPITAL[0].len()]
+}
+
 type Meanwhile = Box<dyn Fn(&Path) + Send + Sync>;
 
 /// The small engine, and what is wrong with it.
@@ -195,6 +214,7 @@ impl Firebird for Small {
         }
         if !self.idle {
             let mut journal = Journal::open(database);
+            let renamed = format!("UPDATE CONTURI SET DENUMIRE = '{}'", CAPITAL[1].trim());
             for command in script.lines() {
                 if let Some(rest) = command.strip_prefix("INSERT INTO REGISTRU (") {
                     let (names, values) = rest.split_once(") VALUES (").unwrap();
@@ -212,6 +232,10 @@ impl Firebird for Small {
                 } else if let Some(rest) = command.strip_prefix("DELETE FROM REGISTRU WHERE PK = ")
                 {
                     journal.remove(rest.trim_end_matches(';').parse().unwrap());
+                } else if command.starts_with(&renamed) {
+                    let record = capital(&mut journal.all);
+                    let at = record.len() - CAPITAL[1].len();
+                    record[at..].copy_from_slice(CAPITAL[1].as_bytes());
                 } else {
                     let known = ["SET ", "COMMIT;", "SELECT 'GA'"];
                     assert!(known.iter().any(|k| command.starts_with(k)), "{command}");
@@ -523,8 +547,10 @@ enum Cut {
     Copy,
     /// Before the books are replaced.
     State,
-    /// Before the copy takes the place of the database.
+    /// Before the mark of the write is left beside the database.
     Books,
+    /// Before the copy takes the place of the database.
+    Mark,
     /// Before the new state takes the place of the old one.
     Database,
     /// Before the rest is cleared away.
@@ -575,13 +601,13 @@ impl Both {
         let from = |after: bool| if after { &course.after } else { &course.before };
         // The mark of a write is left beside the database just before it is replaced.
         let mark = self.file.with_file_name("cont_baza.fdb.libreconta");
-        match &from(matches!(at, Cut::Database | Cut::Rest)).mark {
+        match &from(matches!(at, Cut::Mark | Cut::Database | Cut::Rest)).mark {
             Some(content) => fs::write(mark, content).unwrap(),
             None => {
                 let _ = fs::remove_file(mark);
             }
         }
-        let changed = matches!(at, Cut::Books | Cut::Database | Cut::Rest);
+        let changed = !matches!(at, Cut::HalfCopy | Cut::Copy | Cut::State);
         fs::write(self.own("registre.db"), &from(changed).books).unwrap();
         fs::write(self.own("punte.db"), &from(at == Cut::Rest).state).unwrap();
         fs::write(
@@ -600,7 +626,7 @@ impl Both {
             Cut::Database | Cut::Rest => {}
             _ => put(self.waiting(), &course.copy),
         }
-        if matches!(at, Cut::State | Cut::Books | Cut::Database) {
+        if matches!(at, Cut::State | Cut::Books | Cut::Mark | Cut::Database) {
             put(self.own(BESIDE[0]), &course.beside[0]);
         }
         put(self.own(BESIDE[1]), &course.beside[1]);
@@ -747,13 +773,21 @@ mod whole_file {
         let mut both = Both::linked(&database, LinkMode::Write);
         both.post("N1", "123.45");
         let before = both.pieces();
-        std::os::unix::fs::symlink("/dev/full", both.waiting()).unwrap();
-        both.sync(&good()).unwrap_err();
+        let waiting = both.waiting();
+        let full = Small {
+            // Each synchronization clears that place when it begins, so the disk fills up later.
+            meanwhile: Some(Box::new(move |_| {
+                std::os::unix::fs::symlink("/dev/full", &waiting).unwrap();
+            })),
+            ..good()
+        };
+        both.sync(&full).unwrap_err();
         let after = both.pieces();
         assert!(
             after.saga == before.saga && after.books == before.books && after.state == before.state
         );
-        let _ = fs::remove_file(both.waiting());
+        // The program clears only files of its own there.
+        fs::remove_file(both.waiting()).unwrap();
         assert!(both.sync(&good()).unwrap().done);
         both.assert_settled(&[("N1", 12345)]);
     }
@@ -782,6 +816,7 @@ mod whole_file {
                 Cut::Copy,
                 Cut::State,
                 Cut::Books,
+                Cut::Mark,
                 Cut::Database,
                 Cut::Rest,
             ] {
@@ -790,7 +825,7 @@ mod whole_file {
                 assert!(done.done, "{at:?}: {done:?}");
                 both.assert_settled(&documents);
                 // What stood ready is taken as it is, not written a second time.
-                if matches!(at, Cut::Books | Cut::Database | Cut::Rest) {
+                if !matches!(at, Cut::HalfCopy | Cut::Copy | Cut::State) {
                     assert!(fs::read(&both.file).unwrap() == course.after.saga, "{at:?}");
                 }
             }
@@ -815,6 +850,32 @@ mod whole_file {
     }
 
     #[test]
+    fn a_lost_mark_of_the_last_write_is_told_and_a_new_link_goes_on() {
+        let Some(database) = database() else { return };
+        let mark = |both: &Both| both.file.with_file_name("cont_baza.fdb.libreconta");
+        let mut wrong = Vec::new();
+        for left in [None, Some(""), Some("altceva")] {
+            let mut both = Both::linked(&database, LinkMode::Write);
+            both.post("N1", "123.45");
+            assert!(both.sync(&good()).unwrap().done);
+            match left {
+                Some(content) => fs::write(mark(&both), content).unwrap(),
+                None => fs::remove_file(mark(&both)).unwrap(),
+            }
+            both.post("N2", "10");
+            let before = fs::read(&both.file).unwrap();
+            let error = both.sync(&Never).unwrap_err().to_string();
+            assert!(error.contains("Alegeți din nou"), "{left:?}: {error}");
+            assert!(fs::read(&both.file).unwrap() == before);
+            match both.link(LinkMode::Write, &Never) {
+                Ok(done) if done.done => both.assert_settled(&[("N1", 12345)]),
+                other => wrong.push(format!("the mark is {left:?}: {other:?}")),
+            }
+        }
+        assert!(wrong.is_empty(), "{wrong:#?}");
+    }
+
+    #[test]
     fn books_from_before_a_finished_write_do_not_send_it_again() {
         let Some(database) = database() else { return };
         let mut both = Both::linked(&database, LinkMode::Write);
@@ -836,6 +897,13 @@ mod whole_file {
         both.cut(Cut::Database, &course);
         both.restore(&archive);
         count("the archive of before, after a cut", &mut both);
+        // The same, and the database was not replaced yet.
+        both.cut(Cut::Mark, &course);
+        both.restore(&archive);
+        count(
+            "the archive of before, after a cut before the database",
+            &mut both,
+        );
         // The whole data folder comes back from a copy of before.
         both.cut(Cut::Database, &course);
         both.companies = None;
@@ -1029,7 +1097,7 @@ mod refuses {
     #[test]
     fn a_write_that_waited_while_saga_worked_on_goes_over_once() {
         let Some(database) = database() else { return };
-        for from_saga in [false, true] {
+        for (from_saga, at) in [(false, Cut::Books), (true, Cut::Books), (true, Cut::Mark)] {
             let mut both = Both::linked(&database, LinkMode::Write);
             both.post("N1", "123.45");
             let mut documents = vec![("N1", 12345), ("S2", 7770)];
@@ -1038,7 +1106,7 @@ mod refuses {
                 documents.push(("S1", 5550));
             }
             let course = both.course();
-            both.cut(Cut::Books, &course);
+            both.cut(at, &course);
             typed_in_saga(&both.file, 900, 7770, "S2");
             assert!(both.sync(&good()).unwrap().done);
             both.assert_settled(&documents);
@@ -1356,6 +1424,50 @@ mod equal {
         }
         let [here, there] = both.sides();
         assert_eq!(here.balances, there.balances, "the write was accepted");
+    }
+
+    /// The account itself was sent, so a change in its record alone is no surprise.
+    #[test]
+    fn a_sent_account_with_another_opening_stops_the_write() {
+        let Some(database) = database() else { return };
+        for wrong in [false, true] {
+            let mut both = Both::linked(&database, LinkMode::Write);
+            {
+                let companies = both.companies.as_ref().unwrap();
+                let mut ledger = companies.ledger(&both.code).unwrap();
+                let mut account = ledger.account(&sym("1012")).unwrap();
+                assert_eq!(account.name, CAPITAL[0]);
+                account.name = CAPITAL[1].trim().into();
+                ledger.update_account(&user(), &account).unwrap();
+            }
+            let before = fs::read(&both.file).unwrap();
+            let engine = Small {
+                // 1500.50 becomes 1503.06.
+                meanwhile: wrong.then(|| -> Meanwhile {
+                    Box::new(|copy| {
+                        let mut all = fs::read(copy).unwrap();
+                        let record = capital(&mut all);
+                        let mut count = 0;
+                        while let Some(at) = find(record, b"\x22\x4a\x02") {
+                            record[at + 1] = 0x4b;
+                            count += 1;
+                        }
+                        assert!(count > 0, "the opening of the account");
+                        fs::write(copy, all).unwrap();
+                    })
+                }),
+                ..good()
+            };
+            let done = both.sync(&engine);
+            if wrong {
+                let error = done.unwrap_err().to_string();
+                assert!(error.contains("1012"), "{error}");
+                assert!(fs::read(&both.file).unwrap() == before);
+            } else {
+                assert!(done.unwrap().done);
+                both.assert_settled(&[]);
+            }
+        }
     }
 
     #[test]

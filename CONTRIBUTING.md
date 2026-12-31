@@ -49,6 +49,7 @@ termenii.
 ### Cum trimiteți
 
 Un merge request pe GitLab, cu un singur subiect. Contribuția se publică sub licența proiectului, AGPL-3.0-or-later.
+Cum se face o versiune, cu fișierele pentru Windows, Linux și macOS: [installer/README.md](installer/README.md).
 
 ## English
 
@@ -98,4 +99,5 @@ and terms.
 ### How to send it
 
 A merge request on GitLab with one subject. A contribution is published under the licence of the project,
-AGPL-3.0-or-later.
+AGPL-3.0-or-later. How a release is made, with the files for Windows, Linux and macOS:
+[installer/README.md](installer/README.md).

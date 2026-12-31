@@ -1,0 +1,15 @@
+# made by 100x verify mutate
+# command: verify/check.sh corelib automation && verify/check.sh server promise_tests::messages
+# defect: crates/server/src/hooks.rs:234 edit: damaged books of one company stop the messages of all
+# exit: 1
+# digest: 8011ed2cf7d3f78f
+FAIL  hooks-end. a planted defect made the check fail at crates/server/src/hooks.rs:234: edit: damaged books of one company stop the messages of all (exit 1)
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 108 filtered out; finished in 0.03s
+PASS corelib automation
+thread 'api::v1::promise_tests::messages::damaged_books_hold_up_no_other_company' (2148052) panicked at crates/server/src/api/v1/promise_tests.rs:765:9:
+assertion `left == right` failed: the other company waits for ever: [Err(Database(SqliteFailure(Error { code: DatabaseCorrupt, extended_code: 11 }, Some("database disk image is malformed")))), Err(Database(SqliteFailure(Error { code: DatabaseCorrupt, extended_code: 11 }, Some("database disk image is
+  left: 0
+ right: 1
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 275 filtered out; finished in 4.58s
+error: test failed, to rerun pass `-p libreconta-server --lib`
+FAIL server promise_tests::messages

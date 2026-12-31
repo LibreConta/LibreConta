@@ -6,6 +6,7 @@ use std::collections::HashMap;
 use std::io;
 use std::net::{IpAddr, Ipv6Addr, SocketAddr};
 use std::pin::Pin;
+use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex, PoisonError};
 use std::task::{Context, Poll};
 use std::time::Duration;
@@ -28,26 +29,57 @@ const GREETING: Duration = Duration::from_secs(10);
 /// Who says nothing for so long at a door of the internet goes away. A long takeover of data
 /// has to fit in it.
 const SILENCE: Duration = Duration::from_secs(20 * 60);
-/// Before the first word it is much shorter.
-const FIRST_WORD: Duration = Duration::from_secs(30);
+/// The whole head of a request has to come in this time, however the letters are spread.
+const HEAD: Duration = Duration::from_secs(if cfg!(test) { 2 } else { 30 });
 /// Connections at the doors of the internet, from one address and from all of them.
 const OF_ONE: usize = 64;
 const OF_ALL: usize = 1024;
 
 /// From where a request came, and by which door.
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone, Debug)]
 pub(crate) struct Peer {
     pub(crate) from: SocketAddr,
     pub(crate) door: Door,
+    /// The address of this computer to which the connection stands.
+    pub(crate) at: SocketAddr,
+    pub(crate) work: Work,
+}
+
+/// The requests of one connection, as the program behind the door counts them.
+#[derive(Clone, Debug, Default)]
+pub(crate) struct Work(Arc<Requests>);
+
+#[derive(Debug, Default)]
+struct Requests {
+    begun: AtomicUsize,
+    ended: AtomicUsize,
+}
+
+/// One request that is being worked on, until it is dropped.
+pub(crate) struct Working(Work);
+
+impl Work {
+    /// The head of a request is whole.
+    pub(crate) fn begins(&self) -> Working {
+        self.0.begun.fetch_add(1, Ordering::Relaxed);
+        Working(self.clone())
+    }
+}
+
+impl Drop for Working {
+    fn drop(&mut self) {
+        self.0.0.ended.fetch_add(1, Ordering::Relaxed);
+    }
 }
 
 impl Connected<IncomingStream<'_, Doors>> for Peer {
     fn connect_info(stream: IncomingStream<'_, Doors>) -> Self {
-        *stream.remote_addr()
+        stream.remote_addr().clone()
     }
 }
 
-/// How many are connected from each address, at the doors of the internet.
+/// How many are connected from each address, at the doors of the internet. Of the new
+/// addresses a whole network counts as one.
 type Count = Arc<Mutex<HashMap<IpAddr, usize>>>;
 
 struct Place {
@@ -56,16 +88,18 @@ struct Place {
 }
 
 impl Place {
-    fn take(count: &Count, from: IpAddr) -> Option<Place> {
+    fn take(count: &Count, from: IpAddr, door: Door) -> Option<Place> {
+        let from = super::subscriber(from);
         let mut there = count.lock().unwrap_or_else(PoisonError::into_inner);
         let all: usize = there.values().sum();
-        let of_one = there.entry(from).or_default();
-        // The proxy brings everybody from one address.
-        let most = if from.is_loopback() { OF_ALL } else { OF_ONE };
-        if *of_one >= most || all >= OF_ALL {
+        let of_one = there.get(&from).copied().unwrap_or_default();
+        // The proxy brings everybody from one address, wherever it is.
+        let proxy = door == Door::Proxy || from.is_loopback();
+        let most = if proxy { OF_ALL } else { OF_ONE };
+        if of_one >= most || all >= OF_ALL {
             return None;
         }
-        *of_one += 1;
+        there.insert(from, of_one + 1);
         Some(Place {
             from,
             count: count.clone(),
@@ -93,15 +127,49 @@ enum Way {
 /// One connection, whatever door it came by.
 pub(crate) struct Stream {
     way: Way,
-    /// At the doors of the internet: until when the next word must come.
+    /// At the doors of the internet: until when the next word, or the whole head, must come.
     patience: Option<Pin<Box<Sleep>>>,
+    work: Work,
+    /// The requests whose head was whole when this one was last looked at.
+    begun: usize,
+    /// The head of a request is on its way.
+    head: bool,
     _place: Option<Place>,
 }
 
 impl Stream {
-    fn heard(&mut self) {
+    fn wait(&mut self, time: Duration) {
         if let Some(patience) = &mut self.patience {
-            patience.as_mut().reset(Instant::now() + SILENCE);
+            patience.as_mut().reset(Instant::now() + time);
+        }
+    }
+
+    /// Has the head that was on its way become a request since?
+    fn look(&mut self) {
+        let begun = self.work.0.begun.load(Ordering::Relaxed);
+        if begun != self.begun {
+            self.begun = begun;
+            self.head = false;
+            self.wait(SILENCE);
+        }
+    }
+
+    fn heard(&mut self) {
+        self.look();
+        let works = self.work.0.ended.load(Ordering::Relaxed) < self.begun;
+        if works {
+            self.wait(SILENCE);
+        } else if !self.head {
+            // The first letters of the next request. The others get no more time.
+            self.head = true;
+            self.wait(HEAD);
+        }
+    }
+
+    fn said(&mut self) {
+        self.look();
+        if !self.head {
+            self.wait(SILENCE);
         }
     }
 }
@@ -123,6 +191,7 @@ impl AsyncRead for Stream {
             }
             return read;
         }
+        self.look();
         if let Some(patience) = &mut self.patience
             && patience.as_mut().poll(cx).is_ready()
         {
@@ -143,7 +212,7 @@ impl AsyncWrite for Stream {
             Way::Secure(stream) => Pin::new(stream).poll_write(cx, bytes),
         };
         if written.is_ready() {
-            self.heard();
+            self.said();
         }
         written
     }
@@ -320,7 +389,7 @@ impl Opener {
                 }
                 let guarded = matches!(door, Door::Secure | Door::Forward | Door::Proxy);
                 let place = if guarded {
-                    let Some(place) = Place::take(&count, from.ip()) else {
+                    let Some(place) = Place::take(&count, from.ip(), door) else {
                         continue;
                     };
                     Some(place)
@@ -328,8 +397,17 @@ impl Opener {
                     None
                 };
                 let _ = stream.set_nodelay(true);
-                let peer = Peer { from, door };
-                let patience = guarded.then(|| Box::pin(sleep(FIRST_WORD)));
+                let Ok(at) = stream.local_addr() else {
+                    continue;
+                };
+                let work = Work::default();
+                let peer = Peer {
+                    from,
+                    door,
+                    at,
+                    work: work.clone(),
+                };
+                let patience = guarded.then(|| Box::pin(sleep(HEAD)));
                 let (line, acceptor) = (line.clone(), acceptor.clone());
                 // Who greets slowly does not hold the door for the others.
                 tokio::spawn(async move {
@@ -350,6 +428,9 @@ impl Opener {
                     let stream = Stream {
                         way,
                         patience,
+                        work,
+                        begun: 0,
+                        head: true,
                         _place: place,
                     };
                     let _ = line.send((stream, peer)).await;
@@ -358,7 +439,8 @@ impl Opener {
         })
     }
 
-    /// Closes the doors that are not in the plan and opens the new ones. Who is inside stays.
+    /// Closes the doors that are not in the plan and opens the new ones. A connection that came
+    /// by a closed one is refused with its next request (`Network::door_at`).
     /// When one cannot be opened, all of them are again as they were. Only the one that sends on
     /// to the secure door may stay closed: the answer says so.
     pub(crate) async fn change(&self, plan: Vec<(SocketAddr, Door)>) -> Result<Vec<Closed>> {
@@ -404,5 +486,36 @@ impl Opener {
             // The port is free only after the task has let it go.
             let _ = stands.await;
         }
+    }
+}
+
+#[cfg(test)]
+#[allow(clippy::unwrap_used)]
+mod tests {
+    use super::*;
+
+    /// How many of 200 connections get in, each from the next address.
+    fn let_in(door: Door, from: impl Fn(u16) -> String) -> usize {
+        let count = Count::default();
+        let all = (1..=200).map(|n| Place::take(&count, from(n).parse().unwrap(), door));
+        let held: Vec<Place> = all.flatten().collect();
+        let there = held.len();
+        drop(held);
+        assert!(
+            count.lock().unwrap().is_empty(),
+            "each gives its place back"
+        );
+        there
+    }
+
+    #[test]
+    fn a_subscriber_has_so_many_places_and_the_proxy_all_of_them() {
+        for door in [Door::Secure, Door::Forward] {
+            assert_eq!(let_in(door, |_| "198.51.100.7".to_owned()), OF_ONE);
+            assert_eq!(let_in(door, |n| format!("2001:db8:1:1::{n:x}")), OF_ONE);
+            assert_eq!(let_in(door, |n| format!("2001:db8:1:{n:x}::1")), 200);
+            assert_eq!(let_in(door, |n| format!("198.51.100.{n}")), 200);
+        }
+        assert_eq!(let_in(Door::Proxy, |_| "10.0.0.7".to_owned()), 200);
     }
 }

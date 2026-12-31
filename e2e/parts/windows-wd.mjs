@@ -60,7 +60,7 @@ export default async ({ page, screen, go, title, click, fill, settled }) => {
   // The warnings of the assistants take the width of the form, and the first one is read at the top.
   await click("Adaug un asistent");
   const form = await screen.locator("form.form").boundingBox();
-  for (const words of ["Fără această bifă", "Tot ce adaugă asistentul"]) {
+  for (const words of ["Fără această bifă", "Documentele adăugate de asistent"]) {
     assert.ok((await screen.locator(".form .note", { hasText: words }).boundingBox()).width > form.width * 0.9, words);
   }
   await screen.locator("p.note", { hasText: "Un asistent ca Claude" }).filter({ hasText: "ajunge la firma care îl face" }).waitFor();

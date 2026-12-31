@@ -2,6 +2,7 @@
 //! what an assistant may not do alone.
 #![allow(clippy::unwrap_used)]
 
+mod approvals;
 mod rules;
 
 use std::sync::Mutex;

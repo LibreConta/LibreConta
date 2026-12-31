@@ -1548,9 +1548,12 @@ async fn only_the_window_on_this_computer_keeps_a_file_and_only_after_login() {
                 .unwrap();
             let from: SocketAddr = format!("{from}:50000").parse().unwrap();
             let door = Door::Office;
-            request
-                .extensions_mut()
-                .insert(ConnectInfo(Peer { from, door }));
+            request.extensions_mut().insert(ConnectInfo(Peer {
+                from,
+                door,
+                at: SocketAddr::from(([127, 0, 0, 1], 7340)),
+                work: Default::default(),
+            }));
             let response = windowed.app.clone().oneshot(request).await.unwrap();
             assert_eq!(response.status(), status, "{path} from {from}");
         }
@@ -1604,6 +1607,8 @@ async fn other_computers_wait_for_the_admin_and_open_no_folder() {
         request.extensions_mut().insert(ConnectInfo(Peer {
             from: SocketAddr::from((from, 50000)),
             door: Door::Office,
+            at: SocketAddr::from(([192, 168, 1, 10], 7340)),
+            work: Default::default(),
         }));
         let reply = again.app.clone().oneshot(request).await.unwrap();
         assert_eq!(reply.status(), status, "{from}");

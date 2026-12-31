@@ -166,17 +166,7 @@ impl Source {
             .is_some_and(|t| t.columns.iter().any(|c| c.0 == column))
     }
 
-    /// How long each text of a table can be.
-    pub fn text_lengths(&self, table: &str) -> Vec<usize> {
-        let Some(table) = self.db.table(table) else {
-            return Vec::new();
-        };
-        let lengths = table.columns.iter();
-        lengths
-            .filter_map(|c| self.db.text_length(table, &c.0))
-            .collect()
-    }
-
+    /// How long the text of a column can be.
     pub fn text_length(&self, table: &str, column: &str) -> Option<usize> {
         self.db.text_length(self.db.table(table)?, column)
     }

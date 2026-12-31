@@ -200,3 +200,106 @@ ts	id	event	commit	hash	note	result
 2026-12-30T04:51:49Z	screens-lead-to-books	sync	6ec7cb0	9f3fa35e38de1fdc	Read the change: new look, two themes, one way to save files, the switch; menus, buttons, columns and fields have the order of before (91 screens compared); the browser suite passes in strict mode.	holds
 2026-12-30T09:49:56Z	screens-lead-to-books	run	81617bc	d6654e43b0b1e7e3	exit 0, 324.1 s	holds
 2026-12-30T09:55:26Z	screens-lead-to-books	sync	81617bc	d6654e43b0b1e7e3	Only a comment in start.js changed: a path in it was broken by an earlier automatic renaming.	holds
+2026-12-30T18:31:31Z	link-three-ways	add	d24e329	6e081caabace7e77	A company is linked to SAGA C in one of three ways, and only the one that writes ever changes a byte of its database, also when a write waited while the link was changed.	unchecked
+2026-12-30T18:31:32Z	link-whole-file	add	d24e329	6e081caabace7e77	A write replaces the database of SAGA C only as a whole, by a copy that is held against its sum, after an archive of the day, and a cut between any two steps ends with each record once on both sides.	unchecked
+2026-12-30T18:31:32Z	link-refuses	add	d24e329	6e081caabace7e77	Nothing is written when SAGA C holds the file, when its version is not the known one, or when it changed since it was read.	unchecked
+2026-12-30T18:31:32Z	link-equal	add	d24e329	6b3052b8a35d0665	After a write each account has the same opening and the same balance in both programs, or the database is byte for byte the one from before.	unchecked
+2026-12-30T18:31:32Z	keys-stay-inside	add	d24e329	38ae61ad9af36baf	A key or an assistant reaches only the companies, rights and addresses that it was given, never one of the settings, and nothing after its last day.	unchecked
+2026-12-30T18:31:33Z	repeat-once	add	d24e329	c915cfad5f918ff9	The same request with the same repeat key makes one record, also when many come at once or the caller hangs up in the middle.	unchecked
+2026-12-30T18:31:33Z	assistant-waits	add	d24e329	f6d96c6e89350ad9	What an assistant writes stays unvalidated and out of the entries, openings and payments until a person approves it in the program.	unchecked
+2026-12-30T18:31:33Z	user-whole	add	d24e329	9d5752995f490283	A user is saved with password and rights together, or nothing changed, also when any write of it fails.	unchecked
+2026-12-30T18:31:33Z	open-only-https	add	d24e329	ef3d34ef30a7d751	An address that is not private is answered only over HTTPS, and an Admin there only after the second step, also with a session that began inside.	unchecked
+2026-12-30T18:31:34Z	hooks-end	add	d24e329	8533826373409122	Each message to another program is delivered or marked as failed after its last attempt, whatever the clock did and whatever is wrong with another company, provided the program runs.	unchecked
+2026-12-30T18:31:36Z	user-whole	run	3b1f5d0	9d5752995f490283	exit 0, 2.5 s	holds
+2026-12-30T18:39:18Z	user-whole	mutate	3b1f5d0	9d5752995f490283	killed 2, survived 0, invalid 0. 2 planted. Report in verify/mutation/user-whole.txt	killed 2 of 2
+2026-12-30T18:39:19Z	hooks-end	run	3b1f5d0	8533826373409122	exit 0, 4.7 s	holds
+2026-12-30T18:54:22Z	hooks-end	mutate	3b1f5d0	8533826373409122	killed 3 (1 by a timeout), survived 0, invalid 0. 3 planted. Report in verify/mutation/hooks-end.txt	killed 3 of 3
+2026-12-30T18:54:22Z	open-only-https	run	3b1f5d0	ef3d34ef30a7d751	exit 0, 1.9 s	holds
+2026-12-30T19:00:16Z	open-only-https	mutate	3b1f5d0	ef3d34ef30a7d751	killed 4, survived 0, invalid 0. 4 planted. Report in verify/mutation/open-only-https.txt	killed 4 of 4
+2026-12-30T19:00:16Z	repeat-once	run	3b1f5d0	c915cfad5f918ff9	exit 0, 4 s	holds
+2026-12-30T19:08:04Z	repeat-once	mutate	3b1f5d0	c915cfad5f918ff9	killed 3, survived 0, invalid 0. 3 planted. Report in verify/mutation/repeat-once.txt	killed 3 of 3
+2026-12-30T19:08:05Z	keys-stay-inside	run	3b1f5d0	38ae61ad9af36baf	exit 0, 12.1 s	holds
+2026-12-30T19:16:56Z	keys-stay-inside	mutate	3b1f5d0	38ae61ad9af36baf	killed 4, survived 0, invalid 0. 4 planted. Report in verify/mutation/keys-stay-inside.txt	killed 4 of 4
+2026-12-30T19:16:56Z	assistant-waits	run	3b1f5d0	f6d96c6e89350ad9	exit 0, 53.3 s	holds
+2026-12-30T19:27:20Z	assistant-waits	mutate	3b1f5d0	f6d96c6e89350ad9	killed 3, survived 0, invalid 0. 3 planted. Report in verify/mutation/assistant-waits.txt	killed 3 of 3
+2026-12-30T19:27:21Z	link-three-ways	run	3b1f5d0	6e081caabace7e77	exit 0, 17.7 s	holds
+2026-12-30T19:31:32Z	link-three-ways	mutate	3b1f5d0	6e081caabace7e77	killed 2, survived 0, invalid 0. 2 planted. Report in verify/mutation/link-three-ways.txt	killed 2 of 2
+2026-12-30T20:32:08Z	link-refuses	run	92d5ad5	a5a6e25af25bdf80	exit 0, 90.9 s	holds
+2026-12-30T20:42:06Z	link-refuses	mutate	92d5ad5	a5a6e25af25bdf80	killed 3, survived 0, invalid 0. 3 planted. Report in verify/mutation/link-refuses.txt	killed 3 of 3
+2026-12-30T20:42:06Z	link-equal	run	92d5ad5	b935d239b4366013	exit 0, 16.6 s	holds
+2026-12-30T20:47:36Z	link-equal	mutate	92d5ad5	b935d239b4366013	killed 2, survived 1, invalid 0. 3 planted. Report in verify/mutation/link-equal.txt	killed 2 of 3
+2026-12-30T20:47:37Z	link-whole-file	run	92d5ad5	a5a6e25af25bdf80	exit 0, 99.2 s	holds
+2026-12-30T20:58:39Z	link-whole-file	mutate	92d5ad5	a5a6e25af25bdf80	killed 3, survived 0, invalid 0. 3 planted. Report in verify/mutation/link-whole-file.txt	killed 3 of 3
+2026-12-30T20:58:40Z	hooks-end	run	92d5ad5	9f13a169a219a074	exit 0, 51.7 s	holds
+2026-12-30T21:04:39Z	hooks-end	mutate	92d5ad5	9f13a169a219a074	killed 3, survived 0, invalid 0. 3 planted. Report in verify/mutation/hooks-end.txt	killed 3 of 3
+2026-12-30T21:04:39Z	link-three-ways	run	92d5ad5	a5a6e25af25bdf80	exit 1, 9.6 s	broken
+2026-12-30T21:04:49Z	keys-stay-inside	run	92d5ad5	38ae61ad9af36baf	exit 0, 10.3 s	holds
+2026-12-30T21:04:59Z	repeat-once	run	92d5ad5	0b32f9e33cf3e12e	exit 0, 4.1 s	holds
+2026-12-30T21:05:04Z	assistant-waits	run	92d5ad5	54c0378b8e6d50a8	exit 0, 49.5 s	holds
+2026-12-30T21:05:53Z	user-whole	run	92d5ad5	9d5752995f490283	exit 0, 2.5 s	holds
+2026-12-30T21:05:56Z	open-only-https	run	92d5ad5	28d1eb2aef284410	exit 0, 1 s	holds
+2026-12-30T21:12:58Z	link-equal	mutate	6ba0577	b935d239b4366013	killed 3, survived 0, invalid 0. 3 planted. Report in verify/mutation/link-equal.txt	killed 3 of 3
+2026-12-30T21:12:58Z	link-three-ways	run	6ba0577	a5a6e25af25bdf80	exit 0, 62.1 s	holds
+2026-12-30T21:14:02Z	link-whole-file	run	6ba0577	a5a6e25af25bdf80	exit 0, 97.3 s	holds
+2026-12-30T21:15:40Z	link-refuses	run	6ba0577	a5a6e25af25bdf80	exit 0, 67.6 s	holds
+2026-12-30T21:16:48Z	link-equal	run	6ba0577	b935d239b4366013	exit 0, 19.4 s	holds
+2026-12-30T21:17:07Z	keys-stay-inside	run	6ba0577	38ae61ad9af36baf	exit 0, 111.6 s	holds
+2026-12-30T21:19:00Z	repeat-once	run	6ba0577	0b32f9e33cf3e12e	exit 0, 7.2 s	holds
+2026-12-30T21:19:07Z	assistant-waits	run	6ba0577	54c0378b8e6d50a8	exit 0, 45.6 s	holds
+2026-12-30T21:19:53Z	user-whole	run	6ba0577	9d5752995f490283	exit 0, 2.3 s	holds
+2026-12-30T21:19:56Z	open-only-https	run	6ba0577	28d1eb2aef284410	exit 0, 0.9 s	holds
+2026-12-30T21:19:57Z	hooks-end	run	6ba0577	9f13a169a219a074	exit 0, 40.7 s	holds
+2026-12-30T22:01:25Z	link-three-ways	run	bb37fd0	8dae66537641a981	exit 0, 74.8 s	holds
+2026-12-30T22:02:41Z	link-whole-file	run	bb37fd0	8dae66537641a981	exit 0, 104.5 s	holds
+2026-12-30T22:04:26Z	link-refuses	run	bb37fd0	8dae66537641a981	exit 0, 64.1 s	holds
+2026-12-30T22:05:30Z	link-equal	run	bb37fd0	db3f0e906533b736	exit 0, 24.4 s	holds
+2026-12-30T22:05:55Z	keys-stay-inside	run	bb37fd0	7bdd8fb2ee6db0e7	exit 0, 99.6 s	holds
+2026-12-30T22:07:35Z	repeat-once	run	bb37fd0	b3796ba4075672ed	exit 0, 4.7 s	holds
+2026-12-30T22:07:40Z	assistant-waits	run	bb37fd0	8ce3680c8c90f437	exit 0, 37.6 s	holds
+2026-12-30T22:08:18Z	user-whole	run	bb37fd0	9d5752995f490283	exit 0, 2.3 s	holds
+2026-12-30T22:08:21Z	open-only-https	run	bb37fd0	0c0e92aece3f3e7e	exit 0, 1.1 s	holds
+2026-12-30T22:08:22Z	hooks-end	run	bb37fd0	ca2ef455ffadfaa7	exit 0, 33.7 s	holds
+2026-12-30T22:19:41Z	link-equal	amend	b1e7e62	892d0120c237cb0e	was {"property":"After a write each account has the same opening and the same balance in both programs, or the database is byte for byte the one from before.","covers":"crates/core/src/saga/link.rs,crates/core/src/saga/merge.rs,crates/core/src/saga/script.rs,crates/core/src/saga/rows.rs","command":"verify/check.sh saga_link_cut equal","level":"sampled"} evidence: The rows that go to SAGA C were split into four more files (assets, books, currency, stock); the promise is the same and holds for them too.	unchecked
+2026-12-30T22:19:42Z	user-whole	run	b1e7e62	9d5752995f490283	exit 0, 233 s	holds
+2026-12-30T22:30:21Z	user-whole	mutate	b1e7e62	9d5752995f490283	killed 2, survived 0, invalid 0. 2 planted. Report in verify/mutation/user-whole.txt	killed 2 of 2
+2026-12-30T22:30:21Z	open-only-https	run	b1e7e62	0c0e92aece3f3e7e	exit 0, 114.7 s	holds
+2026-12-30T22:37:51Z	open-only-https	mutate	b1e7e62	0c0e92aece3f3e7e	killed 4, survived 0, invalid 0. 4 planted. Report in verify/mutation/open-only-https.txt	killed 4 of 4
+2026-12-30T22:37:52Z	repeat-once	run	b1e7e62	b3796ba4075672ed	exit 0, 116.3 s	holds
+2026-12-30T22:46:44Z	repeat-once	mutate	b1e7e62	b3796ba4075672ed	killed 3, survived 0, invalid 0. 3 planted. Report in verify/mutation/repeat-once.txt	killed 3 of 3
+2026-12-30T22:46:44Z	assistant-waits	run	b1e7e62	8ce3680c8c90f437	exit 0, 215.8 s	holds
+2026-12-30T23:02:38Z	assistant-waits	mutate	b1e7e62	8ce3680c8c90f437	killed 3, survived 0, invalid 0. 3 planted. Report in verify/mutation/assistant-waits.txt	killed 3 of 3
+2026-12-30T23:14:25Z	link-three-ways	run	4ca3d38	c81c86c0087c4fe4	exit 0, 91.7 s	holds
+2026-12-30T23:19:24Z	link-three-ways	mutate	4ca3d38	c81c86c0087c4fe4	killed 2, survived 0, invalid 0. 2 planted. Report in verify/mutation/link-three-ways.txt	killed 2 of 2
+2026-12-30T23:19:25Z	link-whole-file	run	4ca3d38	c81c86c0087c4fe4	exit 0, 157.6 s	holds
+2026-12-30T23:31:22Z	link-whole-file	mutate	4ca3d38	c81c86c0087c4fe4	killed 3, survived 0, invalid 0. 3 planted. Report in verify/mutation/link-whole-file.txt	killed 3 of 3
+2026-12-30T23:31:22Z	link-refuses	run	4ca3d38	c81c86c0087c4fe4	exit 0, 122.1 s	holds
+2026-12-30T23:41:34Z	link-refuses	mutate	4ca3d38	c81c86c0087c4fe4	killed 3, survived 0, invalid 0. 3 planted. Report in verify/mutation/link-refuses.txt	killed 3 of 3
+2026-12-30T23:41:34Z	link-equal	run	4ca3d38	915a7c906a4ff75c	exit 0, 76 s	holds
+2026-12-31T00:05:07Z	link-equal	run	2c35d91	ed9009afa59ac796	exit 0, 85 s	holds
+2026-12-31T00:16:27Z	link-equal	mutate	0f3331b	2f25e33250ac2f1f	killed 2, survived 1, invalid 0. 3 planted. Report in verify/mutation/link-equal.txt	killed 2 of 3
+2026-12-31T00:19:50Z	link-three-ways	mutate	0f3331b	a803f107787864ee	killed 2, survived 0, invalid 0. 2 planted. Report in verify/mutation/link-three-ways.txt	killed 2 of 2
+2026-12-31T00:29:02Z	link-whole-file	mutate	0f3331b	a803f107787864ee	killed 3, survived 0, invalid 0. 3 planted. Report in verify/mutation/link-whole-file.txt	killed 3 of 3
+2026-12-31T00:31:06Z	hooks-end	mutate	0f3331b	ca2ef455ffadfaa7	killed 3, survived 0, invalid 0. 3 planted. Report in verify/mutation/hooks-end.txt	killed 3 of 3
+2026-12-31T00:37:19Z	link-refuses	mutate	0f3331b	a803f107787864ee	killed 3, survived 0, invalid 0. 3 planted. Report in verify/mutation/link-refuses.txt	killed 3 of 3
+2026-12-31T00:39:00Z	keys-stay-inside	mutate	0f3331b	b733ae3ce8c21793	killed 4, survived 0, invalid 0. 4 planted. Report in verify/mutation/keys-stay-inside.txt	killed 4 of 4
+2026-12-31T00:45:55Z	open-only-https	mutate	941f690	70c67f511eea943a	killed 4, survived 0, invalid 0. 4 planted. Report in verify/mutation/open-only-https.txt	killed 4 of 4
+2026-12-31T00:51:08Z	link-equal	mutate	941f690	2f25e33250ac2f1f	killed 3, survived 0, invalid 0. 3 planted. Report in verify/mutation/link-equal.txt	killed 3 of 3
+2026-12-31T00:51:08Z	link-three-ways	run	941f690	a803f107787864ee	exit 0, 61.1 s	holds
+2026-12-31T00:52:10Z	link-whole-file	run	941f690	a803f107787864ee	exit 0, 97.9 s	holds
+2026-12-31T00:53:48Z	link-refuses	run	941f690	a803f107787864ee	exit 0, 69.6 s	holds
+2026-12-31T00:54:58Z	link-equal	run	941f690	2f25e33250ac2f1f	exit 0, 22 s	holds
+2026-12-31T00:55:21Z	keys-stay-inside	run	941f690	b733ae3ce8c21793	exit 0, 148.4 s	holds
+2026-12-31T00:57:50Z	repeat-once	run	941f690	f9a25ab31d507676	exit 0, 6 s	holds
+2026-12-31T00:57:56Z	assistant-waits	run	941f690	e2169d13145df110	exit 0, 48.8 s	holds
+2026-12-31T00:58:45Z	user-whole	run	941f690	9d5752995f490283	exit 0, 2.4 s	holds
+2026-12-31T00:58:48Z	open-only-https	run	941f690	70c67f511eea943a	exit 0, 1.3 s	holds
+2026-12-31T00:58:50Z	hooks-end	sync	941f690	ca2ef455ffadfaa7	Read the change: the address of a message is looked at again with each connection, requests that nobody decided end after 7 days. The attempts, their pauses and the last state are the same.	holds
+2026-12-31T00:58:50Z	hooks-end	run	941f690	ca2ef455ffadfaa7	exit 0, 49.8 s	holds
+2026-12-31T01:00:12Z	link-three-ways	sync	941f690	a803f107787864ee	Read the change: records typed in both programs are taken as one, the unpaid sums are set by a second script on the copy before it is compared, the copy beside the database is held against its sum, a database marked as read only is refused by name. The three ways, the order of the write and the comparison are the same.	holds
+2026-12-31T01:00:12Z	link-whole-file	sync	941f690	a803f107787864ee	Read the change: records typed in both programs are taken as one, the unpaid sums are set by a second script on the copy before it is compared, the copy beside the database is held against its sum, a database marked as read only is refused by name. The three ways, the order of the write and the comparison are the same.	holds
+2026-12-31T01:00:12Z	link-refuses	sync	941f690	a803f107787864ee	Read the change: records typed in both programs are taken as one, the unpaid sums are set by a second script on the copy before it is compared, the copy beside the database is held against its sum, a database marked as read only is refused by name. The three ways, the order of the write and the comparison are the same.	holds
+2026-12-31T01:00:13Z	link-equal	sync	941f690	2f25e33250ac2f1f	Read the change: records typed in both programs are taken as one, the unpaid sums are set by a second script on the copy before it is compared, the copy beside the database is held against its sum, a database marked as read only is refused by name. The three ways, the order of the write and the comparison are the same.	holds
+2026-12-31T01:00:13Z	keys-stay-inside	sync	941f690	b733ae3ce8c21793	Read the change: a kept answer is given only to who could still ask, a record that waits for a person is not changed, removals of an assistant wait, the approval names what was seen, the proxy is checked with each request. The promise is the same.	holds
+2026-12-31T01:00:13Z	repeat-once	sync	941f690	f9a25ab31d507676	Read the change: a kept answer is given only to who could still ask, a record that waits for a person is not changed, removals of an assistant wait, the approval names what was seen, the proxy is checked with each request. The promise is the same.	holds
+2026-12-31T01:00:13Z	assistant-waits	sync	941f690	e2169d13145df110	Read the change: a kept answer is given only to who could still ask, a record that waits for a person is not changed, removals of an assistant wait, the approval names what was seen, the proxy is checked with each request. The promise is the same.	holds
+2026-12-31T01:00:14Z	open-only-https	sync	941f690	70c67f511eea943a	Read the change: a kept answer is given only to who could still ask, a record that waits for a person is not changed, removals of an assistant wait, the approval names what was seen, the proxy is checked with each request. The promise is the same.	holds

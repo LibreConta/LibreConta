@@ -35,7 +35,7 @@ cp "$(find "$built/build" -path '*/x64/WebView2Loader.dll' | head -1)" "$work/"
 windows_text() { printf '\xef\xbb\xbf'; sed 's/$/\r/'; }
 windows_text < LICENSE > "$work/LICENSE.txt"
 windows_text < $here/CITESTE-MA.txt > "$work/CITESTE-MA.txt"
-python3 $here/licences.py | windows_text > "$work/LICENTE-BIBLIOTECI.txt"
+python3 $here/licences.py $target | windows_text > "$work/LICENTE-BIBLIOTECI.txt"
 
 makensis -V2 -INPUTCHARSET UTF8 -DVERSION="$version" -DBUILD="$PWD/$work" \
   -DOUT="$PWD/$out/LibreConta-$version-instalare.exe" $here/libreconta.nsi

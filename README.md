@@ -119,9 +119,13 @@ spune cum și de ce.
 
 ## Instalare pe Windows
 
+Fișierele fiecărei versiuni stau la https://gitlab.com/LibreConta/libreconta/-/releases: instalatorul pentru Windows, câte un
+program pentru Linux (x86_64 și aarch64) și unul pentru macOS, neîncercat încă pe un Mac. Pentru ultimele două, pașii sunt în
+`CITESTE-MA.txt` din arhivă; ecranele se deschid în browser.
+
 Aveți nevoie de Windows 10 sau mai nou, pe 64 de biți. Nu se cer drepturi de administrator.
 
-1. Luați `LibreConta-<versiune>-instalare.exe` de unde aveți acest proiect, sau
+1. Luați `LibreConta-<versiune>-instalare.exe` din [versiuni](https://gitlab.com/LibreConta/libreconta/-/releases), sau
    [construiți-l](#construirea-instalatorului-de-windows).
 2. Comparați suma lui de control cu cea din `SHA256SUMS.txt`, care stă lângă el: `certutil -hashfile <fișier> SHA256`.
 3. Porniți-l. Instalatorul nu are semnătură digitală, așa că Windows avertizează despre un editor necunoscut: „Mai multe
@@ -294,6 +298,7 @@ Programul nu caută versiuni noi. Urmăriți locul de unde îl aveți.
 - Niciun contabil nu a verificat programul.
 - Programul a fost încercat pe Windows numai sub Wine 12: acolo fereastra se deschide, își primește mesajele, salvează fișiere și
   se închide, dar Wine nu arată ce desenează WebView2. Pe un Windows adevărat s-au văzut numai câteva ecrane.
+- Programul pentru macOS este construit pe Linux. Nimeni nu l-a pornit încă pe un Mac.
 - Părțile care vorbesc cu alte servicii au rulat numai cu înlocuitori, niciodată cu cele reale.
 - Nimic nu a fost încercat la ANAF cu un certificat real.
 - Let's Encrypt a fost încercat cu o autoritate de probă pe calculatorul nostru, nu cu un domeniu real.
@@ -324,8 +329,8 @@ Programul nu caută versiuni noi. Urmăriți locul de unde îl aveți.
 ## Rulare din sursă
 
 Aveți nevoie de [Rust](https://rustup.rs) și de un compilator C, pentru SQLite. `rust-toolchain.toml` numește versiunea de Rust, iar
-`rustup` o aduce singur. Programul se construiește și se testează pe Linux; tot acolo se construiește și versiunea de Windows. O
-construire pe macOS sau direct pe Windows nu a fost încercată.
+`rustup` o aduce singur. Programul se construiește și se testează pe Linux; tot acolo se construiesc și versiunile de Windows și de
+macOS ([installer/README.md](installer/README.md)). O construire pe macOS sau direct pe Windows nu a fost încercată.
 
     cargo run --release -- --data ./data
 
@@ -384,7 +389,8 @@ Codul, comentariile și mesajele din git sunt în engleză; ecranele și documen
 | `crates/server/ui` | ecranele: module JavaScript simple și o singură foaie de stil, fără pas de construire |
 | `e2e` | testul din browser |
 | `verify` | ce trebuie să fie adevărat mereu, cu verificarea fiecărei proprietăți și dovada că verificarea poate pica |
-| `installer/windows` | instalatorul, containerul lui și CITESTE-MA |
+| `installer` | cum se fac [versiunile](installer/README.md): instalatorul de Windows, arhivele de Linux și de macOS |
+| `docs/noutati` | ce este nou în fiecare versiune |
 | `docs` | lista de funcții, ce s-a observat, planul de conturi, imagini, ghidurile pentru [server](docs/server.md), [API](docs/api.md) și [legătura](docs/punte-saga.md) |
 
 Nucleul nu știe nimic despre server. Serverul este făcut cu [axum](https://github.com/tokio-rs/axum) și răspunde ecranelor cu JSON.
@@ -411,9 +417,9 @@ articolele contabile, jurnalele de TVA, decontul 300, sumele neachitate, adaosul
     cd e2e && npm ci && npx playwright-core install chromium && cd ..
     LIBRECONTA_URL=http://127.0.0.1:7340 node e2e/ui.mjs
 
-`PARTS=sales,theme` rulează numai aceste părți din cele 41, iar `SHOTS=<dosar>` salvează imagini.
+`PARTS=sales,theme` rulează numai aceste părți din cele 53, iar `SHOTS=<dosar>` salvează imagini.
 
-**Proprietăți.** `verify/ledger.tsv` are 15 afirmații care trebuie să fie adevărate mereu, de exemplu „după o preluare, fiecare cont
+**Proprietăți.** `verify/ledger.tsv` are 25 de afirmații care trebuie să fie adevărate mereu, de exemplu „după o preluare, fiecare cont
 are același sold ca în datele vechi”, fiecare cu codul pe care îl acoperă.
 
 **Preluarea.** `saga_sample.rs` o încearcă pe o societate mică, făcută de noi. Testele din `saga_takeover.rs` au nevoie de baze de

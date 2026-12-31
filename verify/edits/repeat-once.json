@@ -1,0 +1,20 @@
+[
+ {
+  "file": "crates/core/src/automation.rs",
+  "find": "        if new == 1 {\n            return Ok(Repeat::New);",
+  "replace": "        if new <= 1 {\n            return Ok(Repeat::New);",
+  "why": "the same request is done each time"
+ },
+ {
+  "file": "crates/server/src/api/v1.rs",
+  "find": "            tokio::spawn(async move { gateway.change_named(call, operation, name, why).await });",
+  "replace": "            async move { Ok::<_, tokio::task::JoinError>(gateway.change_named(call, operation, name, why).await) };",
+  "why": "a request ends in the middle when its caller hangs up"
+ },
+ {
+  "file": "crates/server/src/api/v1.rs",
+  "find": "            Some(kept.unwrap_or_else(|| (200, \"null\".to_owned())))\n        } else {\n            None\n        };",
+  "replace": "            Some(kept.unwrap_or_else(|| (200, \"null\".to_owned())))\n        } else {\n            Some((200, \"null\".to_owned()))\n        };",
+  "why": "a question uses up the repeat key, and the record is never made"
+ }
+]

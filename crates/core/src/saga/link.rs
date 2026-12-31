@@ -153,6 +153,9 @@ const KINDS: [&str; 19] = [
 ];
 const LOCK: &str = "lock";
 
+/// The corrections of a document in SAGA at the last synchronization, by its number there.
+const CORRECTED: &str = "corectat ";
+
 fn kind_of(name: &str) -> &'static str {
     KINDS.iter().find(|k| **k == name).copied().unwrap_or(LOCK)
 }
@@ -1212,8 +1215,9 @@ impl Companies {
         if !twins.is_empty() {
             report.notes.push(
                 "O înregistrare nouă în amândouă programele, cu același număr, aceeași dată și \
-                 aceleași sume, este luată drept una singură. Dacă sunt două înregistrări \
-                 diferite, schimbați numărul la una dintre ele și reluați"
+                 același terț sau același conținut, este luată drept una singură: orice ați \
+                 alege, rămâne numai una dintre ele. Dacă sunt două înregistrări diferite, \
+                 schimbați numărul la una dintre ele și reluați"
                     .to_owned(),
             );
         }
@@ -1343,6 +1347,7 @@ impl Companies {
                 &units,
                 &sent,
                 &numbers.known,
+                &differences.keys,
             )?;
             if !commands.is_empty() {
                 run_script(engine, &copy, &script::script(&commands, numbers.last()))?;
@@ -1400,6 +1405,7 @@ impl Companies {
         }
 
         // What changed there comes into a copy of the books.
+        let corrections_there = corrections(&their_ledger.conn, &their_numbers_all)?;
         let mark = format!("{} {}", file.display(), unique_moment());
         let mut known = numbers.known.clone();
         let result = work.join("r.db");
@@ -1407,7 +1413,7 @@ impl Companies {
         if takes {
             let mut target = Connection::open(&result)?;
             copy_database(&ledger.conn, &mut target)?;
-            let selection = select(
+            let mut selection = select(
                 &differences,
                 &units,
                 &known,
@@ -1416,6 +1422,12 @@ impl Companies {
                 first,
                 moved.clone(),
                 &merged,
+            );
+            selection.corrected = corrected(
+                &state,
+                &corrections(&ledger.conn, &known)?,
+                &corrections_there,
+                writes,
             );
             let done = bring(&mut target, &their_ledger.conn, &selection, actor, &mark)?;
             for (table, count) in &done.dropped {
@@ -1553,6 +1565,10 @@ impl Companies {
         }
         for (table, sum) in &raw_after.tables {
             next.put(&format!("tabela {table}"), sum.clone());
+        }
+        next.info.retain(|key, _| !key.starts_with(CORRECTED));
+        for (number, (_, amount)) in &corrections_there {
+            next.put(&format!("{CORRECTED}{number}"), amount.to_string());
         }
         next.put("said", takeover.differs.join("\n"));
         next.put("mark", mark.clone());
@@ -1791,7 +1807,16 @@ impl Companies {
                 }
                 let mark = format!("{} {}", unit.own.0, unit.own.1);
                 match keep.get(&mark) {
-                    Some(Keep::Here) => found.keys.retain(|k| !theirs.contains(k)),
+                    Some(Keep::Here) => {
+                        found.keys.retain(|k| !theirs.contains(k));
+                        if !writes {
+                            report.notes.push(format!(
+                                "{} rămâne aici cum este, iar în SAGA C cum este acolo: legătura \
+                                 este pe „Numai citire”",
+                                unit.title
+                            ));
+                        }
+                    }
                     Some(Keep::Saga) => continue,
                     None => {
                         report.conflicts.push(Conflict {
@@ -2413,14 +2438,60 @@ fn twins(state: &State, raw: &Raw, source: &Source, units: &[Unit]) -> Result<Ha
     Ok(found)
 }
 
+/// What is taken off a document without an entry on its account: the corrections of what is
+/// unpaid and the links of SAGA to notes that book something else. By the number of the document
+/// in SAGA, with its number here.
+fn corrections(
+    conn: &Connection,
+    numbers: &HashMap<Own, i64>,
+) -> Result<BTreeMap<i64, (i64, i64)>> {
+    let mut read = conn.prepare(
+        "SELECT document, sum(amount) FROM payment WHERE entry IS NULL AND other = document
+         GROUP BY document",
+    )?;
+    let rows = read.query_map([], |r| Ok((r.get::<_, i64>(0)?, r.get::<_, i64>(1)?)))?;
+    let mut all = BTreeMap::new();
+    for row in rows {
+        let (document, amount) = row?;
+        if let Some(number) = numbers.get(&Own::of("document", document)) {
+            all.insert(*number, (document, amount));
+        }
+    }
+    Ok(all)
+}
+
+/// The documents whose corrections changed in SAGA since the last synchronization: their
+/// numbers here and in the takeover. A correction made here that SAGA does not have yet stays.
+fn corrected(
+    state: &State,
+    here: &BTreeMap<i64, (i64, i64)>,
+    there: &BTreeMap<i64, (i64, i64)>,
+    writes: bool,
+) -> (HashSet<i64>, HashSet<i64>) {
+    let (mut gone, mut come) = (HashSet::new(), HashSet::new());
+    let sum = |all: &BTreeMap<i64, (i64, i64)>, number| all.get(number).map_or(0, |c| c.1);
+    for number in here.keys().chain(there.keys()).collect::<BTreeSet<_>>() {
+        let was = state.info(&format!("{CORRECTED}{number}"));
+        let was: i64 = was.parse().unwrap_or(0);
+        let (here_now, there_now) = (sum(here, number), sum(there, number));
+        if there_now == was || there_now == here_now || !(writes || here_now == was) {
+            continue;
+        }
+        gone.extend(here.get(number).map(|c| c.0));
+        come.extend(there.get(number).map(|c| c.0));
+    }
+    (gone, come)
+}
+
 /// The commands that set what is unpaid of each document in the copy: what is owed, without
-/// all that settles it there.
+/// all that settles it there. `changed` are the marks that changed in SAGA.
 fn unpaid(
     before: &Source,
     copy: &Source,
     units: &[Unit],
     sent: &HashSet<&Own>,
     numbers: &HashMap<Own, i64>,
+    changed: &BTreeSet<String>,
 ) -> Result<Vec<String>> {
     const HEADS: [(&str, &str, &str); 5] = [
         ("INTRARI", "ID_INTRARE", "NEACHITAT"),
@@ -2459,6 +2530,7 @@ fn unpaid(
             ours.insert(*number, bani(row.cell(column)));
         }
     }
+    let mut linked: HashSet<(i64, i64)> = HashSet::new();
     for row in rows(true) {
         if matches!(row.table, "NOTE_FACTURI" | "NOTE_FACTURI_VAL")
             && let Cell::Of(own) = row.cell("ID_FACTURA")
@@ -2466,7 +2538,26 @@ fn unpaid(
             && let Some(owed) = ours.get_mut(number)
         {
             *owed += bani(row.cell("SUMA"));
+            if let Cell::Of(note) = row.cell("ID_NOTA")
+                && let Some(note) = numbers.get(note)
+            {
+                linked.insert((*note, *number));
+            }
         }
+    }
+    // A link of SAGA to a note that books something else came here as a correction: what is
+    // unpaid here is already without it.
+    for table in ["NOTE_FACTURI", "NOTE_FACTURI_VAL"] {
+        copy.read(table, |r| {
+            let (note, number) = (r.int("ID_NOTA"), r.int("ID_FACTURA"));
+            if let Some(owed) = ours.get_mut(&number)
+                && !linked.contains(&(note, number))
+                && !changed.contains(&note.to_string())
+            {
+                *owed += r.money("SUMA")?.bani();
+            }
+            Ok(())
+        })?;
     }
     let of = |sums: &HashMap<i64, i64>, number: i64| sums.get(&number).copied().unwrap_or(0);
     let mut commands = Vec::new();
@@ -2548,132 +2639,158 @@ fn setting_value(value: &str) -> String {
     .to_owned()
 }
 
-/// How long any text of the tables of SAGA can be that a table here goes to, for the columns
-/// that [`lengths`] does not name.
-fn any_length(theirs: &Source) -> HashMap<&'static str, Vec<usize>> {
-    const TABLES: [(&str, &[&str]); 10] = [
-        (
-            "document",
-            &["INTRARI", "IESIRI", "INTRD", "EXPORT", "INTRARI_ASOC"],
-        ),
-        (
-            "document_line",
-            &["INTR_DET", "IES_DET", "INTRD_DET", "EXPORT_DET"],
-        ),
-        (
-            "stock_doc",
-            &[
-                "TRANSFERURI",
-                "BONURI",
-                "PRED_DET",
-                "INVENTAR",
-                "CASARE",
-                "PV_PV",
-            ],
-        ),
-        (
-            "stock_line",
-            &["TRAN_DET", "BON_DET", "INV_DET", "CASARE_DET", "PV_PV"],
-        ),
-        ("entry", &["REGISTRU"]),
-        ("partner", &["FURNIZORI", "CLIENTI"]),
-        ("item", &["ARTICOLE"]),
-        ("warehouse", &["GESTIUNI", "GESTIUNI_GV"]),
-        ("asset", &["PVR"]),
-        ("asset_event", &["PVR_DET"]),
-    ];
-    let of = |tables: &[&str]| -> Vec<usize> {
-        let all = tables.iter().flat_map(|t| theirs.text_lengths(t));
-        all.collect::<BTreeSet<_>>().into_iter().collect()
-    };
-    let mut lengths: HashMap<&'static str, Vec<usize>> = HashMap::new();
-    for (table, there) in TABLES {
-        lengths.insert(table, of(there));
-    }
-    lengths.insert("deferral", of(&["CV_AVANS"]));
-    for area in &AREAS {
-        for table in area.here {
-            lengths.entry(table).or_insert_with(|| of(area.there));
-        }
-    }
-    lengths
-}
-
 /// How long the texts of SAGA can be, for the columns here that hold them. A text that was
-/// cut there is still the one from here.
-fn lengths(theirs: &Source) -> HashMap<(&'static str, &'static str), Vec<usize>> {
-    /// The table and the column here, and those there.
+/// cut there is still the one from here. Accounts, codes and tax codes are never cut: a shorter
+/// one there is another one.
+fn lengths(theirs: &Source) -> HashMap<(&'static str, &'static str), Vec<(&'static str, usize)>> {
+    /// The table and the column here; the kind of record, the table and the column there.
     type Kept = (
         &'static str,
         &'static str,
-        &'static [(&'static str, &'static str)],
+        &'static [(&'static str, &'static str, &'static str)],
     );
-    const TEXTS: [Kept; 12] = [
-        ("account", "name", &[("CONTURI", "DENUMIRE")]),
+    const TEXTS: [Kept; 37] = [
+        ("account", "name", &[("", "CONTURI", "DENUMIRE")]),
+        ("agent", "name", &[("", "IESIRI", "DEN_AGENT")]),
         (
             "partner",
             "name",
-            &[("FURNIZORI", "DENUMIRE"), ("CLIENTI", "DENUMIRE")],
+            &[("S", "FURNIZORI", "DENUMIRE"), ("C", "CLIENTI", "DENUMIRE")],
         ),
         (
             "partner",
             "address",
-            &[("FURNIZORI", "ADRESA"), ("CLIENTI", "ADRESA")],
+            &[("S", "FURNIZORI", "ADRESA"), ("C", "CLIENTI", "ADRESA")],
         ),
         (
             "partner",
             "city",
-            &[("FURNIZORI", "LOCALITATE"), ("CLIENTI", "LOCALITATE")],
+            &[
+                ("S", "FURNIZORI", "LOCALITATE"),
+                ("C", "CLIENTI", "LOCALITATE"),
+            ],
         ),
         (
             "partner",
             "bank",
-            &[("FURNIZORI", "BANCA"), ("CLIENTI", "BANCA")],
+            &[("S", "FURNIZORI", "BANCA"), ("C", "CLIENTI", "BANCA")],
+        ),
+        (
+            "partner",
+            "phone",
+            &[("S", "FURNIZORI", "TEL"), ("C", "CLIENTI", "TEL")],
         ),
         (
             "partner",
             "email",
-            &[("FURNIZORI", "EMAIL"), ("CLIENTI", "EMAIL")],
+            &[("S", "FURNIZORI", "EMAIL"), ("C", "CLIENTI", "EMAIL")],
+        ),
+        (
+            "partner",
+            "trade_register",
+            &[("S", "FURNIZORI", "REG_COM"), ("C", "CLIENTI", "REG_COM")],
         ),
         (
             "partner",
             "notes",
-            &[("FURNIZORI", "INF_SUPL"), ("CLIENTI", "INF_SUPL")],
+            &[("S", "FURNIZORI", "INF_SUPL"), ("C", "CLIENTI", "INF_SUPL")],
         ),
-        ("item", "name", &[("ARTICOLE", "DENUMIRE")]),
+        ("partner", "delegate", &[("C", "CLIENTI", "DELEGAT")]),
+        ("partner", "id_series", &[("C", "CLIENTI", "BI_SERIE")]),
+        ("partner", "id_number", &[("C", "CLIENTI", "BI_NUMAR")]),
+        ("partner", "id_issuer", &[("C", "CLIENTI", "BI_POL")]),
+        ("partner", "vehicle", &[("C", "CLIENTI", "MASINA")]),
+        ("item", "name", &[("", "ARTICOLE", "DENUMIRE")]),
+        ("item", "unit", &[("", "ARTICOLE", "UM")]),
+        ("item", "notes", &[("", "ARTICOLE", "TEXT_SUPL")]),
         (
             "warehouse",
             "name",
-            &[("GESTIUNI", "DENUMIRE"), ("GESTIUNI_GV", "DENUMIRE")],
-        ),
-        (
-            "document_line",
-            "name",
             &[
-                ("INTR_DET", "DENUMIRE"),
-                ("IES_DET", "DENUMIRE"),
-                ("INTRD_DET", "DENUMIRE"),
-                ("EXPORT_DET", "DENUMIRE"),
+                ("", "GESTIUNI", "DENUMIRE"),
+                ("", "GESTIUNI_GV", "DENUMIRE"),
             ],
         ),
+        (
+            "warehouse",
+            "keeper",
+            &[
+                ("", "GESTIUNI", "GESTIONAR"),
+                ("", "GESTIUNI_GV", "GESTIONAR"),
+            ],
+        ),
+        (
+            "document",
+            "number",
+            &[
+                ("in", "INTRARI", "NR_INTRARE"),
+                ("out", "IESIRI", "NR_IESIRE"),
+            ],
+        ),
+        (
+            "document",
+            "notes",
+            &[
+                ("in", "INTRARI", "INF_SUPLM"),
+                ("out", "IESIRI", "INF_SUPLM"),
+            ],
+        ),
+        ("document_line", "name", &[("", "INTR_DET", "DENUMIRE")]),
+        ("document_line", "unit", &[("", "INTR_DET", "UM")]),
         (
             "document_line",
             "notes",
+            &[("", "INTR_DET", "TEXT_SUPL"), ("", "IES_DET", "TEXT_SUPL")],
+        ),
+        (
+            "stock_doc",
+            "number",
             &[
-                ("INTR_DET", "TEXT_SUPL"),
-                ("IES_DET", "TEXT_SUPL"),
-                ("INTRD_DET", "TEXT_SUPL"),
-                ("EXPORT_DET", "TEXT_SUPL"),
+                ("transfer", "TRANSFERURI", "NR"),
+                ("consumption", "BONURI", "NR"),
+                ("use", "BONURI", "NR"),
+                ("production", "PRED_DET", "NR"),
+                ("count", "INVENTAR", "NR"),
+                ("scrap", "CASARE", "NR"),
+                ("price", "PV_PV", "NR_INT"),
             ],
         ),
-        ("entry", "explanation", &[("REGISTRU", "EXPLICATIE")]),
+        (
+            "stock_doc",
+            "notes",
+            &[
+                ("transfer", "TRANSFERURI", "EXPLICATIE"),
+                ("consumption", "BONURI", "EXPLICATIE"),
+                ("use", "BONURI", "EXPLICATIE"),
+                ("production", "PRED_DET", "EXPLICATIE"),
+                ("count", "INVENTAR", "EXPLICATIE"),
+                ("scrap", "CASARE", "EXPLICATIE"),
+            ],
+        ),
+        ("stock_line", "notes", &[("", "BON_DET", "EXPLICATIE")]),
+        ("entry", "document", &[("", "REGISTRU", "NDP")]),
+        ("entry", "explanation", &[("", "REGISTRU", "EXPLICATIE")]),
+        (
+            "entry",
+            "header_explanation",
+            &[("", "REGISTRU", "EXPLICATIE")],
+        ),
+        ("asset", "name", &[("", "PVR", "DENUMIRE")]),
+        ("asset", "document", &[("", "PVR", "NR")]),
+        ("asset_event", "document", &[("", "PVR_DET", "NR")]),
+        ("asset_event", "note", &[("", "PVR_DET", "DENUMIRE")]),
+        ("deferral", "number", &[("", "CV_AVANS", "NR_DOC")]),
+        ("deferral", "notes", &[("", "CV_AVANS", "EXPLICATIE")]),
     ];
+    let of = |there: &[(&'static str, &'static str, &'static str)]| {
+        let lengths = there.iter();
+        lengths
+            .filter_map(|(kind, table, column)| Some((*kind, theirs.text_length(table, column)?)))
+            .collect()
+    };
     TEXTS
         .iter()
-        .map(|(table, column, there)| {
-            let lengths = there.iter().filter_map(|(t, c)| theirs.text_length(t, c));
-            ((*table, *column), lengths.collect())
-        })
+        .map(|(table, column, there)| ((*table, *column), of(there)))
         .collect()
 }
 
@@ -2757,7 +2874,6 @@ fn select(
             .filter(|(key, _)| key != merge::METHOD)
             .collect(),
         lengths: lengths(theirs),
-        any_length: any_length(theirs),
         ..Selection::default()
     };
     let here: Vec<(&Unit, BTreeSet<String>)> =

@@ -3,6 +3,9 @@
 //! every answer of an operation is held against it, so the description cannot say something
 //! else than the program does.
 
+// What learns the shapes runs only while the tests do.
+#![cfg_attr(not(debug_assertions), allow(dead_code))]
+
 use std::collections::BTreeMap;
 
 use serde::{Deserialize, Serialize};

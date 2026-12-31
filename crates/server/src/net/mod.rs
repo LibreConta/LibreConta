@@ -9,8 +9,7 @@ mod keeper;
 mod reach;
 
 use std::fs;
-use std::io::ErrorKind;
-use std::net::{IpAddr, Ipv4Addr, SocketAddr, UdpSocket};
+use std::net::{IpAddr, Ipv4Addr, Ipv6Addr, SocketAddr, UdpSocket};
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex, OnceLock, PoisonError, RwLock};
 
@@ -363,6 +362,28 @@ impl Network {
         plan
     }
 
+    /// By which door a connection to this address of the computer would come today. Nothing when
+    /// the one by which it `came` was closed since. The two doors without encryption can take
+    /// each other's place, so who sits at this computer notices no change.
+    pub(crate) fn door_at(&self, at: SocketAddr, came: Door) -> Option<Door> {
+        let ip = at.ip().to_canonical();
+        let plan = self.plan(&self.settings());
+        let (_, now) = plan.into_iter().find(|(place, _)| {
+            place.port() == at.port() && (place.ip().is_unspecified() || place.ip() == ip)
+        })?;
+        let plain = |door| matches!(door, Door::Own | Door::Office);
+        (now == came || plain(now) && plain(came)).then_some(now)
+    }
+
+    /// Where a door stands today, for a test that makes its connections up. One door can serve
+    /// this computer and the office, so the main one is there for those that are not.
+    #[cfg(test)]
+    pub(crate) fn place_of(&self, door: Door) -> SocketAddr {
+        let plan = self.plan(&self.settings());
+        let place = plan.into_iter().find(|(_, d)| *d == door);
+        place.map_or_else(|| self.main_door().0, |(place, _)| place)
+    }
+
     /// The first door: without it the program cannot be used at all.
     pub(crate) fn main_door(&self) -> (SocketAddr, Door) {
         self.plan(&self.settings())[0]
@@ -430,7 +451,7 @@ impl Network {
     }
 
     /// Opens the doors of the new settings, then keeps them. When one of the doors cannot be
-    /// opened, nothing changes.
+    /// opened, or the settings cannot be written, nothing changes.
     pub(crate) async fn choose(&self, new: Settings) -> Result<()> {
         let new = new.checked()?;
         if new.https == Https::Own {
@@ -440,11 +461,14 @@ impl Network {
             Some(doors) => doors.change(self.plan(&new)).await?,
             None => Vec::new(),
         };
-        secret_file::write(&self.file, &new)?;
-        match fs::remove_file(&self.old) {
-            Err(error) if error.kind() != ErrorKind::NotFound => return Err(error.into()),
-            _ => {}
+        if let Err(error) = secret_file::write(&self.file, &new) {
+            if let Some(doors) = self.doors.get() {
+                doors.change(self.plan(&self.settings())).await?;
+            }
+            return Err(error);
         }
+        // Beside the new file nobody reads it any more.
+        let _ = fs::remove_file(&self.old);
         *self
             .settings
             .write()
@@ -522,6 +546,16 @@ pub(crate) fn inside(address: IpAddr) -> bool {
             a.is_private() || a.is_loopback() || a.is_link_local() || shared
         }
         IpAddr::V6(a) => a.is_loopback() || a.is_unique_local() || a.is_unicast_link_local(),
+    }
+}
+
+/// Who stands behind an address: of the new kind a subscriber gets a whole network (/64).
+pub(crate) fn subscriber(address: IpAddr) -> IpAddr {
+    match address.to_canonical() {
+        IpAddr::V6(a) if !a.is_loopback() => {
+            Ipv6Addr::from_bits(a.to_bits() & (u128::MAX << 64)).into()
+        }
+        other => other,
     }
 }
 

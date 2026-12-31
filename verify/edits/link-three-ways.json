@@ -1,0 +1,14 @@
+[
+ {
+  "file": "crates/core/src/saga/link.rs",
+  "find": "if now == state.info(\"before\") && may_write && whole {",
+  "replace": "if now == state.info(\"before\") && whole {",
+  "why": "a write that waited is finished also after the link was closed or only reads"
+ },
+ {
+  "file": "crates/core/src/saga/link.rs",
+  "find": "let writes = LinkMode::of(state.info(\"mode\")) == LinkMode::Write && !first;",
+  "replace": "let writes = LinkMode::of(state.info(\"mode\")) != LinkMode::Off && !first;",
+  "why": "a link that only reads writes too"
+ }
+]

@@ -1077,6 +1077,37 @@ async fn a_user_and_its_password_are_saved_together_or_not_at_all() {
         list["users"][1]["last_name"], "",
         "the name was not saved either"
     );
+    // Rights that are refused leave the old password, and a stranger's new one opens nothing.
+    let enters = async |password: &str| {
+        let login = json!({ "name": "COLEG", "password": password });
+        let nobody = super::Session {
+            cookie: String::new(),
+            proof: String::new(),
+        };
+        let path = "/api/login";
+        server.asked(&nobody, "POST", path, login, true).await.0 == 200
+    };
+    assert!(enters("parola-coleg").await);
+    for (field, wrong) in [
+        ("denied_screens", json!(["nu-exista"])),
+        ("denied_before", json!(["0001"])),
+        ("denied_accounts", json!(["fara-societate"])),
+        ("name", json!("ADMIN")),
+        ("rights", json!({ "add": "da" })),
+    ] {
+        let mut body = user.clone();
+        body["password"] = json!("parola-noua-1");
+        body["rights"] = json!({ "add": true, "delete": true });
+        body[field] = wrong;
+        let (status, said) = server.asked(&admin, "PUT", &path, body, true).await;
+        assert_ne!(status, 200, "{field}: {said}");
+        let list = server.done(&admin, "GET", "/api/users", Value::Null).await;
+        assert_eq!(list["users"][1], saved, "{field}");
+        assert!(
+            enters("parola-coleg").await && !enters("parola-noua-1").await,
+            "{field}"
+        );
+    }
     // The own password still needs the old one.
     let own = json!({ "name": "ADMIN", "admin": true, "password": "alta-parola" });
     let (status, _) = server.asked(&admin, "PUT", "/api/users/1", own, true).await;

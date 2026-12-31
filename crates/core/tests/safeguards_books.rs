@@ -544,3 +544,87 @@ fn a_closed_account_gets_no_opening_in_currency() {
     });
     assert!(matches!(refused, Err(Error::Forbidden(_))), "{refused:?}");
 }
+
+/// An assistant writes drafts. The tables themselves refuse what counts at once, so that a new
+/// way to book something is closed to it too.
+#[test]
+fn who_writes_only_drafts_books_nothing() {
+    use libreconta_core::treasury::NewPayment;
+    let mut ledger = books();
+    let to = buyer(&mut ledger);
+    let sold = sale(&mut ledger, to, "A1", "2026-01-12");
+    post(&mut ledger, "2026-01-12", "NC1", "628", "401", "5");
+    let all = |ledger: &Ledger| {
+        ledger
+            .entries(day("2026-01-01"), day("2026-12-31"))
+            .unwrap()
+    };
+    let before = all(&ledger);
+    let only = Restriction {
+        user: "CLAUDE".into(),
+        drafts_only: true,
+        ..Restriction::default()
+    };
+    ledger.restrict(&only).unwrap();
+    // A draft with its line, and a new partner.
+    let supplier = Partner {
+        name: "Partener Nou SRL".into(),
+        ..Partner::default()
+    };
+    ledger
+        .save_partner(&user(), PartnerKind::Supplier, None, &supplier)
+        .unwrap();
+    let head = header(Direction::Out, "A2", to, "2026-01-13");
+    let draft = ledger.save_document(&user(), None, &head).unwrap().id;
+    ledger
+        .save_line(&user(), draft, None, &line("1", "100", "704"))
+        .unwrap();
+
+    let id = before.iter().find(|e| e.document == "NC1").unwrap().id;
+    let mut entry = NewEntry {
+        date: day("2026-01-12"),
+        document: "NC1".into(),
+        debit: sym("628"),
+        credit: sym("401"),
+        amount: lei("5"),
+        explanation: String::new(),
+        kind: String::new(),
+    };
+    let money: NewPayment = common::payment("2026-01-14", "5121", "10");
+    let refused = [
+        ("post", ledger.post(&user(), &entry).map(drop)),
+        (
+            "delete an entry",
+            ledger.delete_entry(&user(), id).map(drop),
+        ),
+        ("pay", ledger.pay(&user(), sold, &money).map(drop)),
+        (
+            "validate",
+            ledger.validate_documents(&user(), &[draft]).map(drop),
+        ),
+        (
+            "devalidate",
+            ledger.devalidate_document(&user(), sold, true).map(drop),
+        ),
+        (
+            "opening",
+            ledger
+                .set_opening_fx(&user(), &sym("5124"), "EUR", lei("5"))
+                .map(drop),
+        ),
+        ("change an entry", {
+            entry.amount = lei("6");
+            ledger.update_entry(&user(), id, &entry).map(drop)
+        }),
+    ];
+    for (what, answer) in refused {
+        let said = answer.unwrap_err().to_string();
+        assert!(
+            said.contains("fără aprobarea unei persoane"),
+            "{what}: {said}"
+        );
+    }
+    assert_eq!(all(&ledger), before);
+    assert!(!ledger.document(draft).unwrap().validated);
+    assert!(ledger.document(sold).unwrap().validated);
+}

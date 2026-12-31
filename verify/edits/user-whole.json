@@ -1,0 +1,14 @@
+[
+ {
+  "file": "crates/core/src/users.rs",
+  "find": "            put_password(&tx, by, id, &name, hash)?;",
+  "replace": "            let _ = put_password(&tx, by, id, &name, hash);",
+  "why": "the rights are saved although the password was not"
+ },
+ {
+  "file": "crates/server/src/api/access.rs",
+  "find": "                Some(hash_password(password)?)",
+  "replace": "                hash_password(password).ok()",
+  "why": "a password that is refused saves the rights"
+ }
+]

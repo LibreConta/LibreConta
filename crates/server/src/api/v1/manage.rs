@@ -20,8 +20,7 @@ use serde_json::{Value, json};
 
 use super::super::access::{self, Identity};
 use super::super::{Input, Shared, blocking, ok};
-use super::table::kind_of;
-use super::{Call, Gateway, PREFIX, TABLE, in_thread, records_of, text};
+use super::{Call, Gateway, PREFIX, TABLE, in_thread, stands_of, text};
 use crate::hooks;
 
 /// The secret of an address for messages, as the common libraries take it.
@@ -335,33 +334,31 @@ fn may(gateway: &Gateway, who: &access::Account, asked: &Approval) -> bool {
         query,
         Some(asked.body.clone()),
     )
+    .is_ok()
 }
 
 /// The documents that a request speaks of, as a person knows them.
 fn about(ledger: &Ledger, asked: &Approval) -> Vec<String> {
-    records_of(asked)
+    stands_of(asked)
         .iter()
-        .filter(|(list, _)| list == "/documents")
+        .filter(|stand| stand.table == "document")
+        .filter_map(|stand| stand.key.parse::<i64>().ok())
         .take(50)
-        .map(|(_, id)| match ledger.document_line(*id) {
+        .map(|id| match ledger.document_line(id) {
             Ok(line) => line,
             Err(_) => format!("documentul {id}, care nu mai există"),
         })
         .collect()
 }
 
-/// Did a record of this request change after this place in the history of the books?
-fn changed_after(gateway: &Gateway, asked: &Approval, seen: i64) -> Result<bool, Error> {
-    let of: Vec<(&str, i64)> = records_of(asked)
-        .iter()
-        .filter_map(|(list, id)| Some((kind_of(list)?, *id)))
-        .collect();
-    let ledger = super::lock(&gateway.companies).ledger(&asked.company)?;
-    let changes = ledger.changes(seen, u32::MAX)?;
-    Ok(changes.iter().any(|c| {
-        of.iter()
-            .any(|(what, id)| c.what == *what && c.record == *id)
-    }))
+/// A mark of how everything stands that a request is about. The list of a person carries it,
+/// and an approval counts only while it is the same.
+fn mark(ledger: &Ledger, asked: &Approval) -> Result<String, Error> {
+    let mut sum = Blake2s256::new();
+    for stand in stands_of(asked) {
+        ledger.tell_stand(&stand, &mut |bytes| sum.update(bytes))?;
+    }
+    Ok(sum.finalize().iter().map(|b| format!("{b:02x}")).collect())
 }
 
 async fn approvals(State(gateway): At, Extension(Identity(who)): Extension<Identity>) -> Response {
@@ -374,8 +371,8 @@ async fn approvals(State(gateway): At, Extension(Identity(who)): Extension<Ident
                 if waiting
                     && let Ok(ledger) = super::lock(&gateway.companies).ledger(&asked.company)
                 {
-                    // The place first: what changes while the lines are read counts as unseen.
-                    shown["seen"] = json!(ledger.place().map(|p| p.history).ok());
+                    // The mark first: what changes while the lines are read counts as unseen.
+                    shown["seen"] = json!(mark(&ledger, asked).ok());
                     shown["about"] = json!(about(&ledger, asked));
                 }
                 shown
@@ -413,8 +410,8 @@ async fn refuse(
 
 #[derive(Deserialize)]
 struct Seen {
-    /// Up to where the history of the books went when the list was shown.
-    seen: i64,
+    /// How the records stood when the list was shown.
+    seen: String,
 }
 
 /// Does what the assistant asked for, in the name of the person and with the rights of the
@@ -443,6 +440,16 @@ async fn approve(
                 .store()
                 .key(asked.key)
                 .map_err(|_| refused("Cheia asistentului a fost ștearsă"))?;
+            if key.stopped {
+                return Err(refused(
+                    "Cheia asistentului a fost oprită. Ce a cerut nu se mai face",
+                ));
+            }
+            if super::has_ended(&key) {
+                return Err(refused(
+                    "Cheia asistentului a expirat. Ce a cerut nu se mai face",
+                ));
+            }
             let taken = gateway
                 .store()
                 .take(id, &who.name)
@@ -451,7 +458,8 @@ async fn approve(
                 return Err(refused("Altcineva a hotărât deja, sau cererea a expirat"));
             }
             // It is taken, so no assistant changes the record from here on.
-            if changed_after(gateway, &asked, seen).unwrap_or(true) {
+            let ledger = super::lock(&gateway.companies).ledger(&asked.company);
+            if !ledger.is_ok_and(|l| mark(&l, &asked).is_ok_and(|now| now == seen)) {
                 let store = gateway.store();
                 store.decided(id, None).map_err(super::internal)?;
                 return Err(refused(

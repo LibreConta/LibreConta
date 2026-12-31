@@ -10,18 +10,25 @@ use std::time::Duration;
 
 use serde_json::{Value, json};
 
-use crate::start::Failed;
+use crate::start::{Failed, place_of};
 
 const KEY: &str = "LIBRECONTA_KEY";
 const PLACE: &str = "LIBRECONTA_URL";
 const VERSION: &str = "io.modelcontextprotocol/protocolVersion";
 
-/// Where the program answers: what the environment says, else what the program itself wrote in
-/// the folder of the books.
-fn place(data: &Path) -> Option<String> {
-    let said = std::env::var(PLACE).ok().filter(|p| !p.trim().is_empty());
-    said.or_else(|| std::fs::read_to_string(data.join("adresa")).ok())
-        .map(|p| p.trim().trim_end_matches('/').to_owned())
+/// Where the program answers: what the person `said` in the environment, else what the program
+/// itself wrote in the folder of the books. The key goes there, so that file may only name this
+/// computer.
+fn place(data: &Path, said: Option<String>) -> Result<String, Failed> {
+    if let Some(said) = said.filter(|p| !p.trim().is_empty()) {
+        return Ok(said.trim().trim_end_matches('/').to_owned());
+    }
+    let wrote = std::fs::read_to_string(data.join("adresa"))
+        .map_err(|_| "LibreConta nu a fost pornit niciodată cu acest dosar")?;
+    let place = place_of(&wrote).ok_or_else(|| {
+        format!("fișierul „adresa” din dosarul datelor nu arată spre acest calculator, deci cheia nu pleacă. Porniți din nou LibreConta, sau scrieți adresa în variabila {PLACE}")
+    })?;
+    Ok(format!("http://{place}"))
 }
 
 /// What an assistant reads when nobody answers. For a tool it is an answer that it can show.
@@ -101,9 +108,7 @@ pub(crate) fn run(data: &Path) -> Result<(), Failed> {
         format!("lipsește cheia: puneți-o în variabila {KEY}. Rândurile de copiat sunt în program: Administrare, Asistenți AI")
     })?;
     let key: Arc<str> = key.trim().into();
-    let place: Arc<str> = place(data)
-        .ok_or("LibreConta nu a fost pornit niciodată cu acest dosar")?
-        .into();
+    let place: Arc<str> = place(data, std::env::var(PLACE).ok())?.into();
     let agent: ureq::Agent = ureq::Agent::config_builder()
         .http_status_as_error(false)
         .max_redirects(0)
@@ -136,4 +141,33 @@ pub(crate) fn run(data: &Path) -> Result<(), Failed> {
         let _ = one.join();
     }
     Ok(())
+}
+
+#[cfg(test)]
+#[allow(clippy::unwrap_used)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_key_goes_only_to_this_computer_or_where_the_person_said() {
+        let data = tempfile::tempdir().unwrap();
+        let never = place(data.path(), None).unwrap_err().to_string();
+        assert!(never.contains("niciodată"), "{never}");
+        let wrote = |text: &str| std::fs::write(data.path().join("adresa"), text).unwrap();
+        wrote("http://127.0.0.1:7340\n");
+        assert_eq!(place(data.path(), None).unwrap(), "http://127.0.0.1:7340");
+        for elsewhere in [
+            "http://192.0.2.1:7340",
+            "https://rau.example",
+            "http://127.0.0.1:7340@rau.example",
+            "http://127.0.0.1.rau.example:80",
+            "",
+        ] {
+            wrote(elsewhere);
+            let refused = place(data.path(), None).unwrap_err().to_string();
+            assert!(refused.contains("cheia nu pleacă"), "{elsewhere}");
+        }
+        let said = Some(" https://conta.firma.ro/ ".to_owned());
+        assert_eq!(place(data.path(), said).unwrap(), "https://conta.firma.ro");
+    }
 }

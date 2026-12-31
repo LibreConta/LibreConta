@@ -15,6 +15,8 @@ use crate::{Error, Result};
 
 /// Repeats of a request are recognised for this long.
 const REMEMBERED: &str = "-7 days";
+/// So many of the last ones of a key are remembered whatever the clock says.
+const KEPT_ANYWAY: u32 = 1000;
 /// The messages that ended are kept for this long, for who looks what happened.
 const DELIVERED: &str = "-30 days";
 /// What nobody decided in this time has ended: the books are not what they were.
@@ -245,6 +247,7 @@ impl Automation {
                 at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now')),
                 PRIMARY KEY (key, name)
             ) STRICT, WITHOUT ROWID;
+            CREATE INDEX IF NOT EXISTS repeat_at ON repeat (key, at);
             CREATE TABLE IF NOT EXISTS webhook (
                 id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, url TEXT NOT NULL,
                 company TEXT NOT NULL, events TEXT NOT NULL, secret BLOB NOT NULL,
@@ -331,6 +334,7 @@ impl Automation {
     /// Changes what a key may do. Its kind and its user stay: another one is another key.
     pub fn change_key(&self, id: i64, key: &ApiKey) -> Result<ApiKey> {
         let (name, rights) = self.checked(Some(id), key)?;
+        self.end_old_requests()?;
         let changed = self.conn.execute(
             "UPDATE api_key SET name = ?2, companies = ?3, rights = ?4, personal = ?5,
                  per_minute = ?6, until = ?7 WHERE id = ?1",
@@ -350,11 +354,13 @@ impl Automation {
         self.key(id)
     }
 
+    /// Stops a key or lets it work again. What it asked of a person ends when it is stopped.
     pub fn stop_key(&self, id: i64, stopped: bool) -> Result<ApiKey> {
         self.conn.execute(
             "UPDATE api_key SET stopped = ?2 WHERE id = ?1",
             params![id, stopped],
         )?;
+        self.end_old_requests()?;
         self.key(id)
     }
 
@@ -393,9 +399,13 @@ impl Automation {
 
     /// Notes a request before it is done, so that a second one is never done again.
     pub fn begin(&self, key: i64, name: &str, request: &[u8]) -> Result<Repeat> {
+        // By the clock alone, one that is ahead for a moment would forget all of them.
         self.conn.execute(
-            "DELETE FROM repeat WHERE at < strftime('%Y-%m-%dT%H:%M:%SZ', 'now', ?1)",
-            [REMEMBERED],
+            "DELETE FROM repeat WHERE key = ?1
+                 AND at < strftime('%Y-%m-%dT%H:%M:%SZ', 'now', ?2)
+                 AND at < (SELECT at FROM repeat WHERE key = ?1
+                           ORDER BY at DESC LIMIT 1 OFFSET ?3)",
+            params![key, REMEMBERED, KEPT_ANYWAY - 1],
         )?;
         let new = self.conn.execute(
             "INSERT OR IGNORE INTO repeat (key, name, request) VALUES (?1, ?2, ?3)",
@@ -528,16 +538,19 @@ impl Automation {
         Ok(())
     }
 
-    /// The messages whose time has come.
+    /// The messages whose time has come. A time further away than the longest pause was written
+    /// while the clock was wrong.
     pub fn due(&self, most: u32) -> Result<Vec<(Delivery, Webhook)>> {
         let mut read = self.conn.prepare(
             "SELECT d.* FROM delivery d JOIN webhook w ON w.id = d.webhook
              WHERE d.state = 'waiting' AND NOT w.stopped
-                 AND d.next <= strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
+                 AND (d.next <= strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
+                     OR d.next > strftime('%Y-%m-%dT%H:%M:%SZ', 'now', ?2))
              ORDER BY d.id LIMIT ?1",
         )?;
+        let longest = format!("+{} minutes", PAUSES[PAUSES.len() - 1]);
         let rows: Vec<Delivery> = read
-            .query_map([most], delivery_of)?
+            .query_map(params![most, longest], delivery_of)?
             .collect::<rusqlite::Result<_>>()?;
         rows.into_iter()
             .map(|d| Ok((d.clone(), self.webhook(d.webhook)?)))
@@ -596,6 +609,23 @@ impl Automation {
              WHERE state = 'waiting' AND made < strftime('%Y-%m-%dT%H:%M:%SZ', 'now', ?1)",
             params![DECIDED_IN, serde_json::json!({ "error": said }).to_string()],
         )?;
+        // Nobody answers for them any more.
+        for (which, said) in [
+            ("stopped", "Cheia asistentului a fost oprită"),
+            (
+                "until < date('now', 'localtime')",
+                "Cheia asistentului a expirat",
+            ),
+        ] {
+            self.conn.execute(
+                &format!(
+                    "UPDATE approval SET state = 'failed', answer = ?1,
+                         decided = strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
+                     WHERE state = 'waiting' AND key IN (SELECT id FROM api_key WHERE {which})"
+                ),
+                [serde_json::json!({ "error": said }).to_string()],
+            )?;
+        }
         Ok(())
     }
 
@@ -728,6 +758,32 @@ mod tests {
         assert_eq!(store.begin(other, "r1", b"x").unwrap(), Repeat::New);
     }
 
+    /// The notes are forgotten by their age, and the age is only as good as the clock: one that
+    /// was ahead for a moment must not make the program do a request twice.
+    #[test]
+    fn a_clock_that_was_ahead_forgets_no_request() {
+        let (_folder, store) = opened();
+        let key = store.add_key(&named("magazin"), b"h1", "lc_ab").unwrap().id;
+        let aged = |days: i64| {
+            let sql = "UPDATE repeat SET at = strftime('%Y-%m-%dT%H:%M:%SZ', at, ?1)";
+            store.conn.execute(sql, [format!("-{days} days")]).unwrap()
+        };
+        for name in ["r1", "r2"] {
+            store.begin(key, name, b"x").unwrap();
+            store.end(key, name, Some((200, "{}"))).unwrap();
+        }
+        aged(400);
+        assert_eq!(store.begin(key, "r3", b"x").unwrap(), Repeat::New);
+        let again = store.begin(key, "r1", b"x").unwrap();
+        assert!(matches!(again, Repeat::Done { .. }), "{again:?}");
+
+        // What is old and has many after it goes, so that the file does not grow for ever.
+        for n in 0..KEPT_ANYWAY {
+            store.begin(key, &format!("n{n}"), b"x").unwrap();
+        }
+        assert_eq!(store.begin(key, "r1", b"x").unwrap(), Repeat::New);
+    }
+
     #[test]
     fn a_message_is_tried_a_few_times_and_then_marked_as_failed() {
         let (_folder, mut store) = opened();
@@ -762,6 +818,39 @@ mod tests {
     }
 
     #[test]
+    fn a_message_ends_whatever_the_clock_does() {
+        let (_folder, mut store) = opened();
+        let hook = Webhook {
+            url: "https://magazin.example/x".to_owned(),
+            company: "0001".to_owned(),
+            events: vec!["month.closed".to_owned()],
+            ..Webhook::default()
+        };
+        let id = store.save_webhook(None, &hook, b"secret").unwrap().id;
+        let message = (id, "month.closed".to_owned(), "{}".to_owned());
+        store.queue("0001", "7", &[message]).unwrap();
+        // The time of the next attempt was written while the clock was years ahead; it is right
+        // again now. Or it is only late, as after a night without the program.
+        for attempt in 0..=PAUSES.len() {
+            assert_eq!(
+                store.deliveries(id).unwrap()[0].state,
+                "waiting",
+                "{attempt}"
+            );
+            let next = ["2099-01-01", "2001-01-01"][attempt % 2];
+            store
+                .conn
+                .execute("UPDATE delivery SET next = ?1 || 'T00:00:00Z'", [next])
+                .unwrap();
+            let due = store.due(10).unwrap();
+            assert_eq!(due.len(), 1, "attempt {attempt} is set for {next}");
+            store.answered(due[0].0.id, false, "500").unwrap();
+            assert!(store.due(10).unwrap().is_empty(), "it waits for its time");
+        }
+        assert_eq!(store.deliveries(id).unwrap()[0].state, "failed");
+    }
+
+    #[test]
     fn a_request_for_a_person_is_decided_by_one_of_them() {
         let (folder, mut store) = opened();
         let key = store.add_key(&named("claude"), b"h", "lc_").unwrap();
@@ -786,6 +875,12 @@ mod tests {
         drop(store);
         store = Automation::open(folder.path()).unwrap();
         assert_eq!(store.approval(one.id).unwrap().state, "failed");
+        // A key that is stopped takes its requests along, and they do not come back with it.
+        let two = ask(&store);
+        store.stop_key(key.id, true).unwrap();
+        store.stop_key(key.id, false).unwrap();
+        assert!(store.approvals(true).unwrap().is_empty());
+        assert!(!store.take(two.id, "ANA").unwrap());
         ask(&store);
         store.drop_key(key.id).unwrap();
         assert!(store.approvals(true).unwrap().is_empty());

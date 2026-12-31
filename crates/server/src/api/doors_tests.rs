@@ -1,6 +1,8 @@
 //! What each door lets in: who may ask, by what name, over which way.
 #![allow(clippy::unwrap_used)]
 
+mod connections;
+mod entering;
 mod rules;
 
 use std::net::SocketAddr;
@@ -24,6 +26,7 @@ const NAME: &str = "conta.firma.ro";
 
 struct Program {
     app: Router,
+    auth: Arc<Auth>,
     network: Network,
     _data: tempfile::TempDir,
 }
@@ -67,9 +70,10 @@ impl Program {
         let network = Network::open(data.path(), 7340).unwrap();
         network.choose(settings).await.unwrap();
         let companies = Companies::open(data.path()).unwrap();
-        let app = super::app(companies, auth, network.clone(), Arc::default()).unwrap();
+        let app = super::app(companies, auth.clone(), network.clone(), Arc::default()).unwrap();
         let program = Program {
             app,
+            auth,
             network,
             _data: data,
         };
@@ -106,6 +110,8 @@ impl Program {
         request.extensions_mut().insert(ConnectInfo(Peer {
             from: SocketAddr::from((from, 50000)),
             door: who.door,
+            at: self.network.place_of(who.door),
+            work: Default::default(),
         }));
         let reply = self.app.clone().oneshot(request).await.unwrap();
         let (parts, body) = reply.into_parts();
@@ -119,7 +125,16 @@ impl Program {
 
     /// Signs in and gives the same browser with its session.
     async fn enter(&self, who: &Browser, code: Option<String>) -> Result<Browser, Reply> {
-        let body = json!({ "name": "ADMIN", "password": PASSWORD, "code": code });
+        self.enter_as(who, "ADMIN", code).await
+    }
+
+    async fn enter_as(
+        &self,
+        who: &Browser,
+        name: &str,
+        code: Option<String>,
+    ) -> Result<Browser, Reply> {
+        let body = json!({ "name": name, "password": PASSWORD, "code": code });
         let reply = self.ask(who, "POST", "/api/login", body).await;
         let Some(cookie) = reply.headers.get(header::SET_COOKIE) else {
             return Err(reply);
@@ -387,4 +402,155 @@ async fn the_port_without_encryption_only_sends_on_and_answers_lets_encrypt() {
         program.ask(&other, "GET", "/", Value::Null).await.status,
         StatusCode::NOT_FOUND
     );
+}
+
+/// The same name leads to the program from the office and from home, and a browser keeps its
+/// session on the way.
+#[tokio::test]
+async fn a_session_that_began_inside_does_not_follow_an_admin_into_the_internet() {
+    let program = Program::new(secure()).await;
+    let near = Browser {
+        from: "192.168.1.20",
+        ..far()
+    };
+    let inside = program.enter(&near, None).await.ok().unwrap();
+    let at = |from: &'static str, who: &Browser| Browser {
+        from,
+        ..who.clone()
+    };
+    let home = at("93.184.216.34", &inside);
+    let status = |who: Browser, path: &'static str| {
+        let program = &program;
+        async move { program.ask(&who, "GET", path, Value::Null).await.status }
+    };
+    assert_eq!(status(inside.clone(), "/api/users").await, StatusCode::OK);
+    for path in [
+        "/api/users",
+        "/api/companies",
+        "/api/second-step",
+        "/api/sessions",
+    ] {
+        assert_eq!(
+            status(home.clone(), path).await,
+            StatusCode::UNAUTHORIZED,
+            "{path}"
+        );
+    }
+    let known = program.ask(&home, "GET", "/api/session", Value::Null).await;
+    assert_eq!(known.json()["user"], Value::Null, "{}", known.text);
+    assert_eq!(
+        status(inside.clone(), "/api/users").await,
+        StatusCode::OK,
+        "back at the office"
+    );
+
+    // Who is no Admin may go home with it, until he becomes one.
+    let clerk = json!({ "name": "ANA", "password": PASSWORD, "rights": {} });
+    let made = program.ask(&inside, "POST", "/api/users", clerk).await;
+    assert_eq!(made.status, StatusCode::OK, "{}", made.text);
+    let login = json!({ "name": "ANA", "password": PASSWORD });
+    let reply = program.ask(&far(), "POST", "/api/login", login).await;
+    let mut ana = far();
+    let cookie = reply.headers[header::SET_COOKIE]
+        .to_str()
+        .unwrap()
+        .to_owned();
+    ana.more
+        .push(("cookie", cookie.split(';').next().unwrap().to_owned()));
+    ana.more.push((
+        "x-session",
+        reply.json()["proof"].as_str().unwrap().to_owned(),
+    ));
+    assert_eq!(status(ana.clone(), "/api/companies").await, StatusCode::OK);
+    let mut raised = made.json();
+    raised["admin"] = json!(true);
+    raised.as_object_mut().unwrap().remove("has_password");
+    let path = format!("/api/users/{}", raised["id"]);
+    let saved = program.ask(&inside, "PUT", &path, raised).await;
+    assert_eq!(saved.status, StatusCode::OK, "{}", saved.text);
+    assert_eq!(
+        status(ana, "/api/companies").await,
+        StatusCode::UNAUTHORIZED
+    );
+
+    // With the second step he stays in, for as long as he has it.
+    let path = "/api/second-step";
+    let begun = program.ask(&inside, "POST", path, json!({})).await.json();
+    let secret = begun["secret"].as_str().unwrap().to_owned();
+    let code = json!({ "code": code_now(&secret) });
+    let spare = program.ask(&inside, "PUT", path, code).await.json()["codes"].clone();
+    let spare = spare[0].as_str().unwrap().to_owned();
+    assert_eq!(
+        status(home.clone(), "/api/users").await,
+        StatusCode::UNAUTHORIZED
+    );
+    let proven = program.enter(&far(), Some(spare)).await.ok().unwrap();
+    assert_eq!(status(proven.clone(), "/api/users").await, StatusCode::OK);
+    let own = json!({ "password": PASSWORD });
+    let ended = program.ask(&inside, "DELETE", path, own).await;
+    assert_eq!(ended.status, StatusCode::OK, "{}", ended.text);
+    assert_eq!(status(proven, "/api/users").await, StatusCode::UNAUTHORIZED);
+}
+
+#[tokio::test]
+async fn no_address_answers_the_internet_without_encryption() {
+    let program = Program::new(Settings {
+        bind: Bind::All,
+        names: vec![NAME.to_owned()],
+        ..Settings::default()
+    })
+    .await;
+    let asked = [
+        ("GET", "/"),
+        ("GET", "/api/session"),
+        ("POST", "/api/login"),
+        ("POST", "/api/setup"),
+        ("GET", "/api/companies"),
+        ("GET", "/api/v1"),
+        ("GET", "/api/v1/docs"),
+        ("GET", "/api/v1/openapi.json"),
+        ("GET", "/api/v1/companies"),
+        ("POST", "/mcp"),
+        ("GET", "/nu/exista"),
+    ];
+    let guest = |from, host| Browser {
+        from,
+        door: Door::Office,
+        host,
+        more: Vec::new(),
+    };
+    for from in [
+        "93.184.216.34",
+        "172.32.0.1",
+        "192.169.0.1",
+        "11.0.0.1",
+        "100.128.0.1",
+        "2001:db8::1",
+        "::ffff:93.184.216.34",
+    ] {
+        for host in ["conta.firma.ro:7340", "192.168.1.10:7340", "127.0.0.1:7340"] {
+            for (method, path) in asked {
+                let reply = program
+                    .ask(&guest(from, host), method, path, json!({}))
+                    .await;
+                assert_eq!(
+                    reply.status,
+                    StatusCode::FORBIDDEN,
+                    "{from} {host} {method} {path}"
+                );
+            }
+        }
+    }
+    for from in [
+        "10.1.2.3",
+        "172.16.0.1",
+        "192.168.1.20",
+        "fd00::1",
+        "::ffff:192.168.1.20",
+    ] {
+        let reply = program
+            .ask(&guest(from, "conta.firma.ro:7340"), "GET", "/", Value::Null)
+            .await;
+        assert_eq!(reply.status, StatusCode::OK, "{from}");
+    }
 }

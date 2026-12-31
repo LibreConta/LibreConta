@@ -124,6 +124,13 @@ Apoi sincronizați din nou.
 
 Dacă în ambele programe a apărut un terț sau un articol nou cu același cod și alt nume, schimbați codul în LibreConta și reluați.
 
+Declarațiile 300 salvate în SAGA C vin aici, fiecare la luna ei. Cele salvate în LibreConta rămân și nu trec în SAGA C, care și le face
+singur. Dacă aceeași lună este salvată în ambele, cu alte sume, programul vă întreabă care rămâne. Numai la prima legătură nu
+întreabă: rămâne cea din SAGA C, cea de aici este în arhiva făcută atunci, iar raportul o spune.
+
+O sumă neachitată corectată de mână trece în ambele sensuri. Dacă ați corectat-o la același document și aici, și în SAGA C, programul
+vă întreabă care rămâne.
+
 **Ștergeri în SAGA C.** Un cont, un terț, un articol sau o gestiune șters în SAGA C rămâne cât timp îl folosește ceva din
 LibreConta; la „Citire și scriere” este scris din nou în SAGA C. Un document șters în SAGA C, dar plătit în LibreConta, este un
 conflict. Când lipsesc deodată cel puțin zece înregistrări, programul întreabă dacă nu cumva s-a restaurat în SAGA C o arhivă mai veche.
@@ -141,6 +148,12 @@ Programul nu schimbă direct baza de date din SAGA C.
 Înainte de prima scriere dintr-o zi, programul păstrează baza de date din SAGA C așa cum era. O pune în dosarul societății din
 LibreConta, ca `punte/cont_baza-AAAA-LL-ZZ.fdb`. Ține ultimele 14 astfel de copii. Baza de dinainte de ultima scriere este
 `punte/ultima.fdb`.
+
+> [!IMPORTANT]
+> Înainte de prima „Citire și scriere” faceți o arhivă din SAGA C și țineți-o în alt loc.
+
+**Cum vă întoarceți.** Puneți legătura pe „Oprit”, închideți programul SAGA C și copiați `punte/ultima.fdb` peste `cont_baza.fdb` din
+dosarul societății din SAGA C. Pentru starea de la începutul unei zile, copiați fișierul cu data ei.
 
 Lângă baza de date din SAGA C apare un fișier mic, `cont_baza.fdb.libreconta`. El spune care sincronizare a scris ultima. Nu îl
 ștergeți: fără el, programul vă cere să alegeți din nou baza de date.
@@ -187,7 +200,7 @@ Altfel soldurile preluate stau la conturi, dar lipsesc din balanțele programulu
 
 ## Limite
 
-- Închideți programul SAGA C cât LibreConta scrie în baza de date. Nu se poate lucra în amândouă în același timp.
+- Închideți programul SAGA C, pe toate calculatoarele din rețea, cât LibreConta scrie în baza de date. Nu se poate lucra în amândouă în același timp.
 - Scrierea merge numai la versiunea 3.0.607 a bazei de date din SAGA C.
 - Legătura a fost încercată numai pe bazele de test ale unei societăți inventate, nu pe datele unei firme reale.
 - Niciun contabil nu a verificat ce scrie programul în SAGA C.

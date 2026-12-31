@@ -3,6 +3,7 @@
 #![allow(clippy::unwrap_used)]
 
 mod approvals;
+mod keys;
 mod rules;
 
 use std::sync::Mutex;

@@ -261,6 +261,7 @@ impl<'a> Maker<'a> {
         units.extend(self.deferrals()?);
         units.extend(self.notes(&entries, &places)?);
         units.extend(self.closings()?);
+        units.extend(rows_books::returns(&self.ledger.conn)?);
         self.count_left()?;
         Ok(units)
     }
@@ -1010,8 +1011,26 @@ impl<'a> Maker<'a> {
             None => Default::default(),
         };
         let day = |d: Option<NaiveDate>| d.map_or(Cell::Null, Cell::Day);
+        let corrected: Money = self
+            .ledger
+            .conn
+            .prepare_cached(
+                "SELECT coalesce(sum(amount), 0) FROM payment
+                 WHERE document = ?1 AND entry IS NULL AND other = ?1",
+            )?
+            .query_row([document.id], |r| r.get(0))?;
         let mut cells = vec![
             (if purchase { "ID_INTRARE" } else { "ID_IESIRE" }, id),
+            // No column of SAGA: a payment changes what is unpaid, and only a correction by
+            // hand changes this too.
+            (
+                "DATORAT",
+                if document.validated {
+                    Cell::money(document.owed - corrected)
+                } else {
+                    Cell::Null
+                },
+            ),
             (
                 if purchase { "NR_INTRARE" } else { "NR_IESIRE" },
                 Cell::text(head.number.clone()),

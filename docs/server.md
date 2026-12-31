@@ -24,16 +24,17 @@ Ghidul este pentru cine se ocupă de calculatoarele firmei. Aveți nevoie de dre
 
 ## Ce vă trebuie
 
-- Un calculator cu Linux și systemd (programul din Linux care pornește serviciile), sau cu Windows 10 sau mai nou, pe 64 de biți.
+- Un calculator cu Linux și systemd (programul din Linux care pornește serviciile), sau cu Windows 10 sau mai nou, pe 64 de
+  biți.
 - Pentru acces din internet: un nume din domeniul firmei, de exemplu `conta.firma.ro`, și acces la setările routerului.
 
 Un serviciu este un program pe care îl pornește sistemul. Merge și când nimeni nu a intrat în cont.
 
 ## Instalare pe Linux
 
-Luați arhiva pentru procesorul serverului din [versiuni](https://gitlab.com/LibreConta/libreconta/-/releases): `x86_64` pentru Intel
-și AMD, `aarch64` pentru ARM. Programul din ea merge pe orice distribuție. Îl puteți și construi din sursă: vedeți
-[Rulare din sursă](../README.md#rulare-din-sursă).
+Luați arhiva pentru procesorul serverului din [versiuni](https://gitlab.com/LibreConta/libreconta/-/releases): `x86_64`
+pentru Intel și AMD, `aarch64` pentru ARM. Programul din ea merge pe orice distribuție. Îl puteți și construi din sursă:
+vedeți [Rulare din sursă](../README.md#rulare-din-sursă).
 
     tar xzf LibreConta-<versiune>-linux-x86_64.tar.gz
     cd LibreConta-<versiune>-linux-x86_64
@@ -77,7 +78,8 @@ aleasă.
 
 ## Instalare pe Windows
 
-1. Instalați LibreConta cu instalatorul, ca pe orice calculator: vedeți [Instalare pe Windows](../README.md#instalare-pe-windows).
+1. Instalați LibreConta cu instalatorul, ca pe orice calculator: vedeți [Instalare pe
+Windows](../README.md#instalare-pe-windows).
 2. Porniți programul, alegeți parola ADMIN și creați sau preluați societatea.
 3. În Administrare, „Întreținere BD”, pagina „Client-Server”, apăsați „Pornește cu calculatorul”.
 4. Windows cere acordul unui administrator. Programul se închide și pornește ca serviciu.
@@ -95,8 +97,8 @@ drept de citire în dosarul programului.
     sc.exe stop LibreConta
     sc.exe start LibreConta
 
-Pentru a scoate serviciul, apăsați „Nu mai pornește cu calculatorul” sau rulați programul cu `--fara-serviciu`, ca administrator.
-Scoateți serviciul înainte de a dezinstala programul: dezinstalarea nu îl scoate.
+Pentru a scoate serviciul, apăsați „Nu mai pornește cu calculatorul” sau rulați programul cu `--fara-serviciu`, ca
+administrator. Scoateți serviciul înainte de a dezinstala programul: dezinstalarea nu îl scoate.
 
 ## Cine ajunge la program
 
@@ -143,8 +145,9 @@ Apoi, în pagina „Client-Server”:
 4. Citiți și bifați termenii Let's Encrypt.
 5. Apăsați „Salvez”, apoi „Verific legătura”. Pagina spune ce lipsește.
 
-Programul reînnoiește singur certificatul când a trecut două treimi din timpul lui. După un refuz așteaptă o oră, apoi de două ori
-mai mult, până la o zi. „Cer acum certificatul” nu mai așteaptă. Cine scrie adresa cu `http://` este trimis la `https://`.
+Programul reînnoiește singur certificatul când a trecut două treimi din timpul lui. După un refuz așteaptă o oră, apoi de
+două ori mai mult, până la o zi. „Cer acum certificatul” nu mai așteaptă. Cine scrie adresa cu `http://` este trimis la
+`https://`.
 
 Numele trebuie să fie public. Pentru un nume ca `conta.local` programul refuză: folosiți certificatul firmei sau un proxy.
 
@@ -175,6 +178,10 @@ Un proxy este un program așezat în fața LibreConta. El face HTTPS și trimite
    LibreConta ascultă atunci pe portul 7341 în rețea și răspunde numai acelei adrese.
 
 Proxy-ul trebuie să trimită numele (`Host`) și antetele `X-Forwarded-Proto` și `X-Forwarded-For`. Fără ele programul refuză.
+
+Dacă în fața proxy-ului mai stă un proxy, un CDN sau un tunel, `X-Forwarded-For` are mai multe adrese. Cererea este din rețeaua
+firmei numai când toate sunt adrese private. Altfel este din internet, de la ultima adresă publică. O adresă care nu se poate
+citi înseamnă tot internet.
 
 Caddy, pentru proxy pe același calculator:
 
@@ -329,12 +336,31 @@ Datele mai vechi se aduc la zi când se deschid, după o arhivă a lor. Un progr
 | alegerea primei parole din internet | primul venit ar putea deveni Admin |
 | Let's Encrypt pentru un nume care nu este public, sau fără acceptarea termenilor | certificatul nu poate fi dat |
 | un proxy care nu spune că legătura cu browserul este HTTPS | programul nu știe dacă legătura este criptată |
-| un proxy care trimite la portul 7340, nu la portul lui | cine vine prin proxy ar părea că stă la server |
+| un proxy care trimite la portul 7340, nu la portul lui, dacă scrie `X-Forwarded-…`, `Forwarded` sau `X-Real-IP` | cine vine prin proxy ar părea că stă la server |
 | mesaje către alte programe (webhooks) la o adresă din rețeaua firmei sau de pe server, până bifează un Admin că sunt permise | cine schimbă o adresă ar putea ajunge astfel la routere, imprimante și servicii care au încredere în rețea |
 | oprirea programului de pe alt calculator | nimeni de acolo nu l-ar putea porni |
 
-După trei parole greșite, următoarea încercare așteaptă. Așteptarea crește până la 15 secunde. La intrările cu HTTPS programul
-ține cel mult 64 de conexiuni de la o adresă și 1024 în total.
+> [!WARNING] > Un tunel sau un proxy care nu scrie niciunul dintre aceste antete (`ssh -R`, `socat`, nginx fără
+`proxy_set_header`) nu poate fi > recunoscut. Nu trimiteți nimic din internet la portul 7340.
+
+După trei parole greșite, următoarea încercare așteaptă. Așteptarea crește până la 15 secunde. Când un nume a fost încercat
+greșit de multe ori din internet, cine îl scrie într-un browser nou nu este refuzat: cererea așteaptă la rând, cel mult 40
+de secunde, apoi parola este verificată. La rând stau cel mult 30 de adrese, fiecare o singură dată. O adresă are 60 de
+încercări, apoi încă una la două secunde. Se numără și cele refuzate. La IPv6 din internet, toate adresele unei rețele /48
+stau la rând ca una.
+
+Cât timp 30 de adrese din internet încearcă același nume, un browser nou din internet este refuzat pentru acel nume.
+Browserele din care ați mai intrat și rețeaua firmei intră.
+
+La intrările cu HTTPS programul ține:
+
+- cel mult 256 de conexiuni de la o adresă. La IPv6, toate adresele unei rețele /48 din internet se numără împreună;
+- cel mult 512 conexiuni din internet. Rețeaua firmei, proxy-ul și calculatorul programului au locurile lor, separat;
+- o conexiune fără utilizator autentificat încă 60 de secunde după ultimul răspuns, una cu utilizator autentificat 20 de minute.
+  Timpul în care programul lucrează la o cerere nu se numără.
+
+Când locurile pentru internet sunt ocupate, o conexiune nouă ia locul uneia fără utilizator autentificat: a celei care tace
+de cel mai mult timp, întâi de la adresa care ține cele mai multe locuri.
 
 O cheie API (vedeți [api.md](api.md)) merge de oriunde se ajunge la program și nu cere pasul al doilea. În rețeaua firmei, fără
 HTTPS, cheia trece necriptată. O cheie se oprește din Administrare, „Acces API” sau „Asistenți AI”.

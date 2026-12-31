@@ -102,6 +102,8 @@ impl Maker<'_> {
         let sum = |of: &dyn Fn(&LineFx) -> Money| -> Money { lines.iter().map(|l| of(&l.1)).sum() };
         // The part that it shares with a document in lei.
         let mut head = self.head(document)?;
+        // Nobody corrects a sum in currency by hand, and this one is in lei.
+        head.cells.retain(|cell| cell.0 != "DATORAT");
         let own = [
             "BAZA_TVA",
             "TVA",

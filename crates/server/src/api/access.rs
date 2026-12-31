@@ -1,7 +1,7 @@
 //! Login, sessions and what each route needs. Every `/api` route passes [`enforce`].
 //! A route that is not listed here is only for an Admin.
 
-use std::collections::HashMap;
+use std::collections::{HashMap, VecDeque};
 use std::net::{IpAddr, Ipv4Addr};
 use std::path::Path as FolderPath;
 use std::sync::atomic::{AtomicUsize, Ordering};
@@ -10,7 +10,7 @@ use std::time::{Duration, Instant};
 
 use axum::body::{Body, to_bytes};
 use axum::extract::{FromRequestParts, MatchedPath, Path, Query, RawPathParams, Request, State};
-use axum::http::{HeaderMap, Method, StatusCode, header};
+use axum::http::{Extensions, HeaderMap, Method, StatusCode, header};
 use axum::middleware::Next;
 use axum::response::{IntoResponse, Response};
 use axum::routing::{get, post, put};
@@ -27,8 +27,9 @@ pub(super) use libreconta_core::users::User as Account;
 use libreconta_core::users::{LogFilter, Operation, Users, hash_password, password_matches};
 use serde::Deserialize;
 use serde_json::{Value, json};
+use tokio::sync::Notify;
 
-use super::{Failure, Input, Shared, blocking, limits, ok};
+use super::{Failure, Input, Shared, blocking, limits, ok, work_of};
 use crate::net;
 
 /// A session ends after this long without a request, and in any case after [`LIFETIME`].
@@ -43,8 +44,15 @@ const FREE_ATTEMPTS: u32 = 3;
 /// it is much more, and who sits at this computer or in a known browser does not feel it.
 const FREE_FROM_ALL: u32 = 30;
 const LONGEST_WAIT: u64 = 15;
+/// How many may wait together until such a name can be tried again, one of each address, and for
+/// how long.
+const PLACES: usize = 30;
+const LONGEST_HOLD: Duration = Duration::from_secs(40);
+/// How many of them are let through after each wait: more would be more tries at the password.
+const AT_ONCE: u64 = 15;
 /// Passwords that one address may try at once, by whatever names, and how many more each
-/// second. A whole office can be behind one address, and a second step takes two tries.
+/// second. One that is refused counts too. A whole office can be behind one address, and a
+/// second step takes two tries.
 const TRIES: f64 = 60.0;
 const TRIES_A_SECOND: f64 = 0.5;
 /// How many may stand in one line for a password. Each takes a small part of a second.
@@ -346,11 +354,60 @@ impl Drop for Turn<'_> {
     }
 }
 
+/// Those who wait until a name can be tried again, in the order in which they came.
+#[derive(Default)]
+struct Queue {
+    next: u64,
+    /// Those with a smaller number are let through one after the other, also when the ones
+    /// before them were wrong. Without it each would wait once more for each of the others.
+    through: u64,
+    there: VecDeque<(u64, IpAddr)>,
+    moved: Arc<Notify>,
+}
+
+/// The place of one of them, until his password was looked at or he has gone away.
+struct Held {
+    auth: Arc<Auth>,
+    name: (String, String),
+    number: u64,
+}
+
+impl Drop for Held {
+    fn drop(&mut self) {
+        let mut queues = lock(&self.auth.queues);
+        let Some(queue) = queues.get_mut(&self.name) else {
+            return;
+        };
+        queue.there.retain(|(number, _)| *number != self.number);
+        queue.moved.notify_waiters();
+        if queue.there.is_empty() {
+            queues.remove(&self.name);
+        }
+    }
+}
+
+/// Somebody who wants to come in with a password.
+struct Trying {
+    /// In capitals.
+    name: String,
+    password: String,
+    code: Option<String>,
+    client: Client,
+    /// The browser is one that the user came in from before.
+    known: bool,
+    /// Whose wrong passwords make him wait: of his address or browser with this name, and of
+    /// everybody with this name.
+    own: (String, String),
+    all: Option<(String, String)>,
+}
+
 pub(super) struct Auth {
     users: Mutex<Users>,
     sessions: Mutex<HashMap<Key, Session>>,
     /// Wrong passwords by the name, and by the address or the browser that they came from.
     attempts: Mutex<HashMap<(String, String), Attempts>>,
+    /// Who waits for a name to which too many of them went.
+    queues: Mutex<HashMap<(String, String), Queue>>,
     /// What is left of the tries of each address, and since when.
     tries: Mutex<HashMap<IpAddr, (Instant, f64)>>,
     /// Three lines, so that nobody waits behind strangers: for this computer, for the network
@@ -438,6 +495,7 @@ impl Auth {
             setup,
             sessions: Mutex::default(),
             attempts: Mutex::default(),
+            queues: Mutex::default(),
             tries: Mutex::default(),
             lines: Default::default(),
             phones: Mutex::default(),
@@ -696,12 +754,16 @@ impl Auth {
     /// Waits for the turn to work on a password. `known` is somebody who is in already, or
     /// whose browser was.
     fn turn(&self, client: &Client, known: bool) -> Result<Turn<'_>, Error> {
+        self.turn_of(client, known, LINE)
+    }
+
+    fn turn_of(&self, client: &Client, known: bool, most: usize) -> Result<Turn<'_>, Error> {
         let line = match client {
             client if client.near() => &self.lines[0],
             client if client.inside || known => &self.lines[1],
             _ => &self.lines[2],
         };
-        if line.there.fetch_add(1, Ordering::Relaxed) >= LINE {
+        if line.there.fetch_add(1, Ordering::Relaxed) >= most {
             line.there.fetch_sub(1, Ordering::Relaxed);
             return Err(Error::Throttled(2));
         }
@@ -737,15 +799,91 @@ impl Auth {
         Ok(())
     }
 
+    /// How long a name with too many wrong passwords still waits.
+    fn left(&self, whose: &(String, String)) -> Duration {
+        let attempts = lock(&self.attempts);
+        attempts.get(whose).map_or(Duration::ZERO, |a| {
+            a.blocked_until.saturating_duration_since(Instant::now())
+        })
+    }
+
     /// Refuses a name that has had too many wrong passwords, before looking at this one.
     fn wait(&self, whose: &(String, String)) -> Result<(), Error> {
-        let attempts = lock(&self.attempts);
-        let left = attempts
-            .get(whose)
-            .map(|a| a.blocked_until.saturating_duration_since(Instant::now()));
-        match left {
-            Some(left) if !left.is_zero() => Err(Error::Throttled(left.as_secs() + 1)),
-            _ => Ok(()),
+        match self.left(whose) {
+            Duration::ZERO => Ok(()),
+            left => Err(Error::Throttled(left.as_secs() + 1)),
+        }
+    }
+
+    /// Holds a request while everybody waits for a name, and gives it a place in the line.
+    /// Nothing when nobody waits.
+    async fn hold_place(
+        self: &Arc<Self>,
+        name: &(String, String),
+        from: IpAddr,
+        until: Instant,
+    ) -> Result<Option<Held>, Error> {
+        let refused = || Error::Throttled(self.left(name).as_secs() + 1);
+        let (held, moved) = {
+            let mut queues = lock(&self.queues);
+            if !queues.contains_key(name) && self.left(name).is_zero() {
+                return Ok(None);
+            }
+            let queue = queues.entry(name.clone()).or_default();
+            if queue.there.len() >= PLACES || queue.there.iter().any(|(_, of)| *of == from) {
+                return Err(refused());
+            }
+            let number = queue.next;
+            queue.next += 1;
+            queue.there.push_back((number, from));
+            let held = Held {
+                auth: self.clone(),
+                name: name.clone(),
+                number,
+            };
+            (held, queue.moved.clone())
+        };
+        loop {
+            let mut moves = std::pin::pin!(moved.notified());
+            // From here on no move is missed.
+            moves.as_mut().enable();
+            let left = self.left_in_line(&held);
+            let now = Instant::now();
+            match left {
+                Some(Duration::ZERO) => return Ok(Some(held)),
+                _ if now >= until => return Err(refused()),
+                _ => {}
+            }
+            let look = left.map_or(until, |left| until.min(now + left));
+            tokio::select! {
+                () = tokio::time::sleep_until(look.into()) => {}
+                () = moves => {}
+            }
+        }
+    }
+
+    /// How long the first of a line still waits. Nothing for those behind him.
+    fn left_in_line(&self, held: &Held) -> Option<Duration> {
+        let mut queues = lock(&self.queues);
+        let queue = queues.get_mut(&held.name)?;
+        if queue.there.front()?.0 != held.number {
+            return None;
+        }
+        if held.number < queue.through {
+            return Some(Duration::ZERO);
+        }
+        let left = self.left(&held.name);
+        if left.is_zero() {
+            queue.through = queue.next.min(held.number + AT_ONCE);
+        }
+        Some(left)
+    }
+
+    /// Makes a name wait as long as one can, as after many wrong passwords from the internet.
+    #[cfg(test)]
+    pub(super) fn tried_from_everywhere(&self, name: &str) {
+        for _ in 0..FREE_FROM_ALL + 4 {
+            self.failed(&(name.to_owned(), "outside".to_owned()), FREE_FROM_ALL);
         }
     }
 
@@ -777,16 +915,16 @@ impl Auth {
     /// Checks a password with the delay for wrong ones. `name` must be in capitals. The delay
     /// is of the address, or of a browser that the user has used before, so strangers do not
     /// lock the user out.
-    fn check_password(
-        &self,
-        name: &str,
-        password: &str,
+    async fn check_password(
+        self: &Arc<Self>,
+        name: String,
+        password: String,
         device: Option<&Key>,
-        code: Option<&str>,
-        client: &Client,
+        code: Option<String>,
+        client: Client,
     ) -> Result<Entered, Error> {
         let known = match device {
-            Some(hash) => lock(&self.users).knows_device(name, hash)?.then_some(hash),
+            Some(hash) => lock(&self.users).knows_device(&name, hash)?.then_some(hash),
             None => None,
         };
         let from = net::subscriber(client.from);
@@ -794,36 +932,70 @@ impl Auth {
             || from.to_string(),
             |hash| hash.iter().map(|b| format!("{b:02x}")).collect(),
         );
-        let own = (name.to_owned(), whose);
         // The internet does not make the network of the firm wait either.
         let everywhere = if client.inside { "inside" } else { "outside" };
-        let all =
-            (known.is_none() && !client.near()).then(|| (name.to_owned(), everywhere.to_owned()));
-        let wait = || {
-            self.wait(&own)?;
-            all.as_ref().map_or(Ok(()), |all| self.wait(all))
+        let trying = Arc::new(Trying {
+            own: (name.clone(), whose),
+            all: (known.is_none() && !client.near()).then(|| (name.clone(), everywhere.to_owned())),
+            known: known.is_some(),
+            name,
+            password,
+            code,
+            client,
+        });
+        if trying.all.is_some() {
+            self.take_try(from)?;
+        }
+        // One stranger can have thousands of networks of the new kind; an office has one.
+        let place = if trying.client.inside {
+            from
+        } else {
+            net::provider(from)
         };
+        self.wait(&trying.own)?;
+        let until = Instant::now() + LONGEST_HOLD;
+        loop {
+            let held = match &trying.all {
+                Some(all) => self.hold_place(all, place, until).await?,
+                None => None,
+            };
+            let (auth, trying) = (self.clone(), trying.clone());
+            // The place goes along: the next one comes after this password, also when the
+            // browser has hung up meanwhile.
+            let looked =
+                tokio::task::spawn_blocking(move || auth.look_at(&trying, held.as_ref())).await;
+            if let Some(entered) = looked.map_err(std::io::Error::other)?? {
+                return Ok(entered);
+            }
+        }
+    }
+
+    /// Looks at one password. Nothing when the name began to wait before it was its turn.
+    fn look_at(&self, trying: &Trying, held: Option<&Held>) -> Result<Option<Entered>, Error> {
+        let Trying { own, all, .. } = trying;
         let failed = || {
-            self.failed(&own, FREE_ATTEMPTS);
-            if let Some(all) = &all {
+            self.failed(own, FREE_ATTEMPTS);
+            if let Some(all) = all {
                 self.failed(all, FREE_FROM_ALL);
             }
         };
-        wait()?;
-        if all.is_some() {
-            self.take_try(from)?;
-        }
-        let _one = self.turn(client, known.is_some())?;
+        // Who has waited in one line is not sent away from the next: there is one of each name.
+        let most = if held.is_some() { usize::MAX } else { LINE };
+        let _one = self.turn_of(&trying.client, trying.known, most)?;
         // Those who stood before in the line can have been wrong for the same name.
-        wait()?;
-        let found = lock(&self.users).credentials(name)?;
+        self.wait(own)?;
+        if held.is_none() && all.as_ref().is_some_and(|all| !self.left(all).is_zero()) {
+            return Ok(None);
+        }
+        let found = lock(&self.users).credentials(&trying.name)?;
         let stored = found.as_ref().and_then(|(_, hash)| hash.as_deref());
-        if password_matches(password, stored)
+        if password_matches(&trying.password, stored)
             && let Some((user, _)) = found
         {
             let second = lock(&self.users).second_step(user.id)?.is_some();
-            match code.map(str::trim).filter(|c| !c.is_empty()) {
-                None if second => return Ok(Entered::NeedsCode),
+            let code = trying.code.as_deref().map(str::trim);
+            match code.filter(|c| !c.is_empty()) {
+                None if second => return Ok(Some(Entered::NeedsCode)),
                 Some(code) if second && !self.proves(user.id, code)? => {
                     failed();
                     return Err(Error::Refused(
@@ -833,14 +1005,14 @@ impl Auth {
                 _ => {}
             }
             let mut attempts = lock(&self.attempts);
-            attempts.remove(&own);
-            if let Some(all) = &all {
+            attempts.remove(own);
+            if let Some(all) = all {
                 attempts.remove(all);
             }
-            return Ok(Entered::Whole {
+            return Ok(Some(Entered::Whole {
                 user: Box::new(user),
                 second,
-            });
+            }));
         }
         failed();
         Err(Error::Login)
@@ -918,9 +1090,14 @@ async fn session(
     State(auth): State<Arc<Auth>>,
     Extension(client): Extension<Client>,
     headers: HeaderMap,
+    extensions: Extensions,
 ) -> Response {
+    let work = work_of(&extensions);
     blocking(move || {
         let user = auth.user(&headers, &client)?;
+        if let Some(work) = work.filter(|_| user.is_some()) {
+            work.is_of_a_user();
+        }
         let setup = lock(&auth.users).is_empty()?;
         // Which version it is tells a stranger which mistakes to try.
         if user.is_none() && !client.inside {
@@ -967,14 +1144,22 @@ async fn login(
     State(auth): State<Arc<Auth>>,
     Extension(client): Extension<Client>,
     headers: HeaderMap,
+    extensions: Extensions,
     Input(login): Input<Login>,
 ) -> Response {
+    let name: String = login.name.trim().to_uppercase().chars().take(32).collect();
+    let device = login.device.as_deref().map(hashed);
+    let entered = auth
+        .check_password(
+            name.clone(),
+            login.password,
+            device.as_ref(),
+            login.code,
+            client.clone(),
+        )
+        .await;
+    let work = work_of(&extensions);
     blocking(move || {
-        let name: String = login.name.trim().to_uppercase().chars().take(32).collect();
-        let device = login.device.as_deref().map(hashed);
-        let code = login.code.as_deref();
-        let entered =
-            auth.check_password(&name, &login.password, device.as_ref(), code, &client);
         match entered {
             Ok(Entered::NeedsCode) => ok(json!({ "second": true })),
             Ok(Entered::Whole {
@@ -995,6 +1180,9 @@ async fn login(
                     client.from.to_string()
                 };
                 auth.record(&user.name, "autentificare", &from);
+                if let Some(work) = work {
+                    work.is_of_a_user();
+                }
                 signed_in(&auth, &headers, &client, &user, second, device.as_ref())
             }
             Err(error) => {
@@ -2757,7 +2945,12 @@ pub(super) async fn enforce(State(gate): State<Gate>, request: Request, next: Ne
         None => auth.user(&headers, &client),
     };
     let user = match tokio::task::spawn_blocking(found).await {
-        Ok(Ok(Some(user))) => user,
+        Ok(Ok(Some(user))) => {
+            if let Some(work) = work_of(&parts.extensions) {
+                work.is_of_a_user();
+            }
+            user
+        }
         Ok(Ok(None)) => {
             let body = Json(json!({ "error": "Autentificați-vă din nou", "login": true }));
             return (StatusCode::UNAUTHORIZED, body).into_response();

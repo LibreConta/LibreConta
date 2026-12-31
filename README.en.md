@@ -178,7 +178,7 @@ LibreConta reads the database files of SAGA C 3.0 (Firebird 3) itself, without F
 - Close the program that you take over from, then choose Administrare, "Preluare din SAGA C". LibreConta finds the usual folder and
   shows the companies in it.
 - Taken over: accounts, entries, partners, items, documents with their payments, stock, fixed assets, payrolls and settings.
-- Not taken over: the users with their passwords, saved returns, and the tables that the report of the takeover names.
+- Not taken over: the users with their passwords, saved returns other than 300, and the tables that the report of the takeover names.
 - At the end the turnover of each account in each month is compared with the old data. If one differs, nothing is taken over.
 - The files of SAGA C are only read. You can go on working there and take over again later: the newer data replace the company,
   after a backup.
@@ -404,7 +404,7 @@ counted in whole bani, never in floating point.
     cargo test --workspace
     cargo clippy --workspace --all-targets
 
-There are about 1,300 tests. `verify/check.sh core` (or `stock`, `recorded`, `rights`, `browser`, `theme`) runs one group, with its
+There are almost 1,500 tests. `verify/check.sh core` (or `stock`, `recorded`, `rights`, `browser`, `theme`) runs one group, with its
 test programs in parallel, which is faster.
 
 **Recorded sessions.** `crates/core/tests/*_replica.rs` repeat real sessions of the reference program and compare balances, entries,

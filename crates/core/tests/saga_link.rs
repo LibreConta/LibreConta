@@ -27,6 +27,7 @@ use libreconta_core::fx_treasury::FxPayment;
 use libreconta_core::ledger::{Ledger, NewEntry};
 use libreconta_core::money::Money;
 use libreconta_core::partner::{Partner, PartnerKind};
+use libreconta_core::period::Month;
 use libreconta_core::saga::{Firebird, Keep, LinkMode, SagaSync};
 use libreconta_core::stock::StockKind;
 use libreconta_core::stock_doc::{NewStockLine, RecipeLine, StockHeader};
@@ -2470,6 +2471,320 @@ fn a_note_on_another_account_from_before_the_link_is_counted_once() {
         .unwrap();
     assert!(both.sync(&[]).done);
     assert_ne!(common::unpaid(&both.ledger(), id), left);
+    both.assert_equal();
+}
+
+/// Links a payment of SAGA on another account to an invoice, 20 lei each time.
+fn paid_elsewhere(both: &Both, number: &str, paper: &str) {
+    both.change_saga(&format!(
+        "SET TERM ^ ;
+         EXECUTE BLOCK AS DECLARE N BIGINT; DECLARE F BIGINT; BEGIN
+           N = GEN_ID(GEN_DB, 1);
+           SELECT ID_INTRARE FROM INTRARI WHERE NR_INTRARE = '{number}' INTO :F;
+           INSERT INTO REGISTRU (ID_NOTA, SUMA, EXPLICATIE, DATA, NDP, CONT_D, CONT_C, ID_CONT_D, ID_CONT_C, FEL_D, VALIDAT, TIP)
+             VALUES (:N, 20, 'Achit.', DATE '2026-12-07', '{paper}', '401', '5121', '401', '5121', 'Banca', 'l', 'A');
+           INSERT INTO NOTE_FACTURI (ID_NOTA, ID_FACTURA, SUMA, DATA) VALUES (:N, :F, 20, DATE '2026-12-07');
+           UPDATE INTRARI SET NEACHITAT = NEACHITAT - 20 WHERE ID_INTRARE = :F;
+         END^ SET TERM ; ^ COMMIT;"
+    ));
+}
+
+fn left_there(both: &Both, number: &str) -> String {
+    let said = answers(
+        both,
+        &format!("SELECT 'N=' || NEACHITAT || ';' FROM INTRARI WHERE NR_INTRARE = '{number}';"),
+    );
+    said.trim_start_matches("N=")
+        .trim_end_matches(';')
+        .to_owned()
+}
+
+/// A correction by hand here and such a payment of SAGA meet on one invoice.
+#[test]
+fn a_correction_by_hand_and_a_payment_of_saga_both_count() {
+    let Some((mut both, Some(_))) = one(LinkMode::Write) else {
+        return;
+    };
+    let id = invoice(&mut both, "REGLAT");
+    let unpaid = |both: &Both| common::unpaid(&both.ledger(), id);
+    let set = |both: &Both, sum: &str| {
+        let sum = sum.parse().unwrap();
+        both.ledger().set_unpaid(&user(), id, sum).unwrap();
+    };
+    set(&both, "91");
+    paid_elsewhere(&both, "REGLAT", "OP8");
+    assert!(both.sync(&[]).done);
+    assert_eq!(
+        (unpaid(&both), left_there(&both, "REGLAT")),
+        ("71.00".into(), "71.00".into())
+    );
+    both.assert_equal();
+    // The other way round: the payment is here, then the correction, then SAGA takes it back.
+    set(&both, "50");
+    assert!(both.sync(&[]).done);
+    assert_eq!(left_there(&both, "REGLAT"), "50.00");
+    both.change_saga(
+        "SET TERM ^ ;
+         EXECUTE BLOCK AS DECLARE N BIGINT; BEGIN
+           SELECT ID_NOTA FROM REGISTRU WHERE NDP = 'OP8' INTO :N;
+           DELETE FROM NOTE_FACTURI WHERE ID_NOTA = :N;
+           DELETE FROM REGISTRU WHERE ID_NOTA = :N;
+           UPDATE INTRARI SET NEACHITAT = NEACHITAT + 20 WHERE NR_INTRARE = 'REGLAT';
+         END^ SET TERM ; ^ COMMIT;",
+    );
+    assert!(both.sync(&[]).done);
+    assert_eq!(unpaid(&both), "70.00");
+    both.assert_equal();
+    let again = both.sync(&[]);
+    assert_eq!((again.to_saga_count, again.from_saga_count), (0, 0));
+}
+
+/// With "Numai citire" a correction here stays; what SAGA has comes once it is taken back.
+#[test]
+fn a_payment_of_saga_comes_after_the_correction_here_is_taken_back() {
+    let Some((mut both, Some(_))) = one(LinkMode::Read) else {
+        return;
+    };
+    let answer = answers(
+        &both,
+        "SELECT FIRST 1 NR_INTRARE || ';' FROM INTRARI WHERE VALIDAT = 'V' AND NEACHITAT > 40 AND NEACHITAT = TOTAL ORDER BY ID_INTRARE;",
+    );
+    let number = answer.trim_end_matches(';').trim().to_owned();
+    let (id, whole) = {
+        let ledger = both.ledger();
+        let all = ledger
+            .documents(Direction::In, &DocumentFilter::default())
+            .unwrap();
+        let found = all.iter().find(|d| d.header.number == number);
+        let found = found.unwrap_or_else(|| panic!("{number:?}"));
+        (found.id, found.unpaid)
+    };
+    let ten: Money = "10".parse().unwrap();
+    let twenty: Money = "20".parse().unwrap();
+    both.ledger().set_unpaid(&user(), id, whole - ten).unwrap();
+    assert!(both.sync(&[]).done);
+    paid_elsewhere(&both, &number, "OP8");
+    assert!(both.sync(&[]).done);
+    both.ledger().set_unpaid(&user(), id, whole).unwrap();
+    assert!(both.sync(&[]).done);
+    assert_eq!(both.ledger().document(id).unwrap().unpaid, whole - twenty);
+    both.assert_equal();
+}
+
+/// What is unpaid can be corrected by hand in SAGA too: the correction comes, and one on each
+/// side is a question.
+#[test]
+fn a_correction_by_hand_in_saga_comes_or_is_asked_about() {
+    let Some((mut both, Some(_))) = one(LinkMode::Write) else {
+        return;
+    };
+    let id = invoice(&mut both, "REGLAT");
+    both.change_saga("UPDATE INTRARI SET NEACHITAT = 100 WHERE NR_INTRARE = 'REGLAT'; COMMIT;");
+    assert!(both.sync(&[]).done);
+    assert_eq!(common::unpaid(&both.ledger(), id), "100.00");
+    both.assert_equal();
+    both.change_saga("UPDATE INTRARI SET NEACHITAT = 90 WHERE NR_INTRARE = 'REGLAT'; COMMIT;");
+    both.ledger()
+        .set_unpaid(&user(), id, "80".parse().unwrap())
+        .unwrap();
+    let asked = both.sync(&[]);
+    assert!(!asked.done && asked.conflicts.len() == 1, "{asked:?}");
+    let key = asked.conflicts[0].key.clone();
+    assert!(both.sync(&[(&key, Keep::Here)]).done);
+    assert_eq!(common::unpaid(&both.ledger(), id), "80.00");
+    assert_eq!(left_there(&both, "REGLAT"), "80.00");
+    both.assert_equal();
+}
+
+/// A document that was validated again here has lost what SAGA took off it: that comes back.
+#[test]
+fn a_document_validated_again_keeps_the_payment_of_saga() {
+    let Some((mut both, Some(_))) = one(LinkMode::Write) else {
+        return;
+    };
+    let id = invoice(&mut both, "REGLAT");
+    paid_elsewhere(&both, "REGLAT", "OP8");
+    assert!(both.sync(&[]).done);
+    {
+        let mut ledger = both.ledger();
+        ledger.devalidate_document(&user(), id, true).unwrap();
+        ledger
+            .save_line(&user(), id, None, &common::line("1", "7", "628"))
+            .unwrap();
+        ledger.validate_documents(&user(), &[id]).unwrap();
+    }
+    assert!(both.sync(&[]).done);
+    assert_eq!(common::unpaid(&both.ledger(), id), "109.47");
+    assert_eq!(left_there(&both, "REGLAT"), "109.47");
+    both.assert_equal();
+    let again = both.sync(&[]);
+    assert_eq!((again.to_saga_count, again.from_saga_count), (0, 0));
+}
+
+/// The same with "Numai citire": validated again without a change, it is no work of here.
+#[test]
+fn a_document_validated_again_follows_saga_when_the_link_only_reads() {
+    let Some((mut both, Some(_))) = one(LinkMode::Read) else {
+        return;
+    };
+    let whole = {
+        let all = both
+            .ledger()
+            .documents(Direction::In, &DocumentFilter::default());
+        let all = all.unwrap();
+        let found = all.iter().find(|d| d.header.number == "BC1").unwrap();
+        (found.id, found.unpaid)
+    };
+    let twenty: Money = "20".parse().unwrap();
+    paid_elsewhere(&both, "BC1", "OP8");
+    assert!(both.sync(&[]).done);
+    {
+        let mut ledger = both.ledger();
+        ledger.devalidate_document(&user(), whole.0, true).unwrap();
+        ledger.validate_documents(&user(), &[whole.0]).unwrap();
+    }
+    assert!(both.sync(&[]).done);
+    let unpaid = |both: &Both| both.ledger().document(whole.0).unwrap().unpaid;
+    assert_eq!(unpaid(&both), whole.1 - twenty);
+    paid_elsewhere(&both, "BC1", "OP9");
+    assert!(both.sync(&[]).done);
+    assert_eq!(unpaid(&both), whole.1 - twenty - twenty);
+    both.assert_equal();
+}
+
+/// The rows of the saved returns 300 here, by month.
+fn returns(both: &Both) -> Vec<String> {
+    let books = both.folder.path().join("date").join(&both.code);
+    let conn = rusqlite::Connection::open(books.join("registre.db")).unwrap();
+    let mut read = conn
+        .prepare(
+            "SELECT period || ' ' || row || ' ' || base || ' ' || vat FROM d300_row ORDER BY 1",
+        )
+        .unwrap();
+    let rows = read.query_map([], |r| r.get(0)).unwrap();
+    rows.map(|r| r.unwrap()).collect()
+}
+
+/// Each month of the returns goes by itself: one that is saved here stays, one of SAGA comes,
+/// and only the same month with other sums is a question, asked once.
+#[test]
+fn a_saved_return_is_lost_on_no_side() {
+    let database = moments().into_iter().find(|m| m.0 == "sales-1");
+    let (Some((_, database)), Some(tool)) = (database, tool()) else {
+        return;
+    };
+    let month = |text: &str| text.parse::<Month>().unwrap();
+    let mut both = linked(&database, LinkMode::Write, Some(&tool));
+    let of = |both: &Both, month: &str| -> Vec<String> {
+        let all = returns(both).into_iter();
+        all.filter(|r| r.starts_with(month)).collect()
+    };
+    let february = of(&both, "2026-02");
+    assert!(!february.is_empty());
+    let save =
+        |both: &Both, text: &str| both.ledger().save_return_300(&user(), month(text)).unwrap();
+    invoice(&mut both, "DECONT");
+    save(&both, "2026-12");
+    let own = of(&both, "2026-12");
+    assert!(!own.is_empty());
+    // The link is made again: what only stands here stays.
+    let again = both
+        .companies
+        .link_to_saga(&user(), &both.code, LinkMode::Off, None, None);
+    again.unwrap();
+    std::fs::remove_file(
+        both.folder
+            .path()
+            .join("date")
+            .join(&both.code)
+            .join("punte.db"),
+    )
+    .ok();
+    let made = both.companies.link_to_saga(
+        &user(),
+        &both.code,
+        LinkMode::Write,
+        Some(&both.file),
+        Some(&tool),
+    );
+    assert!(made.unwrap().done);
+    assert_eq!(of(&both, "2026-12"), own);
+    both.change_saga(
+        "INSERT INTO D300 (PK, RAND, VALOARE, TVA, LUNA, \"an\") VALUES (900001, '9', 700, 147, 10, 2026); COMMIT;",
+    );
+    assert!(both.sync(&[]).done);
+    assert_eq!(of(&both, "2026-10"), ["2026-10 9 700 147"]);
+    assert_eq!(
+        (of(&both, "2026-12"), of(&both, "2026-02")),
+        (own.clone(), february)
+    );
+    // The same month on both sides.
+    both.change_saga(
+        "INSERT INTO D300 (PK, RAND, VALOARE, TVA, LUNA, \"an\") VALUES (900002, '9', 1, 0, 12, 2026); COMMIT;",
+    );
+    let asked = both.sync(&[]);
+    assert!(!asked.done && asked.conflicts.len() == 1, "{asked:?}");
+    assert!(!asked.conflicts[0].versions.is_empty(), "{asked:?}");
+    let key = asked.conflicts[0].key.clone();
+    assert!(both.sync(&[(&key, Keep::Here)]).done);
+    assert_eq!(of(&both, "2026-12"), own);
+    let again = both.sync(&[]);
+    assert!(again.done && again.conflicts.is_empty(), "{again:?}");
+    // The answer holds for that return of SAGA, not for its next one.
+    both.change_saga("UPDATE D300 SET VALOARE = 2 WHERE PK = 900002; COMMIT;");
+    let asked = both.sync(&[]);
+    assert!(!asked.done && asked.conflicts.len() == 1, "{asked:?}");
+    let key = asked.conflicts[0].key.clone();
+    assert!(both.sync(&[(&key, Keep::Saga)]).done);
+    assert_eq!(of(&both, "2026-12"), ["2026-12 9 2 0"]);
+    // Saved here again, and other work goes over in between.
+    save(&both, "2026-12");
+    invoice(&mut both, "INTRE");
+    both.change_saga("UPDATE D300 SET VALOARE = 3 WHERE PK = 900002; COMMIT;");
+    let asked = both.sync(&[]);
+    assert!(!asked.done && asked.conflicts.len() == 1, "{asked:?}");
+}
+
+/// The VAT that a payment makes due comes with it.
+#[test]
+fn the_vat_of_a_payment_of_saga_comes_with_it() {
+    let Some((mut both, Some(_))) = one(LinkMode::Write) else {
+        return;
+    };
+    let partner = supplier(&both, "00001");
+    let mut head = header(Direction::In, "INCASARE", partner.id, "2026-12-03");
+    head.cash_vat = true;
+    common::validated(
+        &mut both.ledger(),
+        &head,
+        &[common::line("1", "100", "628")],
+    );
+    assert!(both.sync(&[]).done);
+    both.change_saga(
+        "SET TERM ^ ;
+         EXECUTE BLOCK AS DECLARE N BIGINT; DECLARE F BIGINT; BEGIN
+           N = GEN_ID(GEN_DB, 1);
+           SELECT ID_INTRARE FROM INTRARI WHERE NR_INTRARE = 'INCASARE' INTO :F;
+           INSERT INTO REGISTRU (ID_NOTA, SUMA, EXPLICATIE, DATA, NDP, CONT_D, CONT_C, ID_CONT_D, ID_CONT_C, FEL_D, VALIDAT, TIP)
+             SELECT :N, 60.50, 'Achit.', DATE '2026-12-07', 'OP7', CONT_FUR, '5121', CONT_FUR, '5121', 'Banca', 'l', 'A' FROM INTRARI WHERE ID_INTRARE = :F;
+           INSERT INTO REGISTRU (ID_NOTA, SUMA, EXPLICATIE, DATA, NDP, CONT_D, CONT_C, ID_CONT_D, ID_CONT_C, FEL_D, VALIDAT, TIP)
+             VALUES (:N, 10.50, 'TVA', DATE '2026-12-07', 'OP7', '4426', '4428', '4426', '4428', 'TVA - plată', 'l', 'A');
+           INSERT INTO NOTE_FACTURI (ID_NOTA, ID_FACTURA, SUMA, DATA, TVAINC, TVA_P) VALUES (:N, :F, 60.50, DATE '2026-12-07', 10.50, 21);
+           UPDATE INTRARI SET NEACHITAT = NEACHITAT - 60.50 WHERE ID_INTRARE = :F;
+         END^ SET TERM ; ^ COMMIT;",
+    );
+    assert!(both.sync(&[]).done);
+    let books = both.folder.path().join("date").join(&both.code);
+    let due: i64 = rusqlite::Connection::open(books.join("registre.db"))
+        .unwrap()
+        .query_row(
+            "SELECT coalesce(sum(v.vat), 0) FROM payment_vat v JOIN payment p ON p.id = v.payment
+             JOIN document d ON d.id = p.document WHERE d.number = 'INCASARE'",
+            [],
+            |r| r.get(0),
+        )
+        .unwrap();
+    assert_eq!(due, 1050);
     both.assert_equal();
 }
 

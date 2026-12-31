@@ -46,7 +46,7 @@ mod shareholders;
 mod staff;
 mod statements;
 
-use std::net::{IpAddr, Ipv4Addr};
+use std::net::{IpAddr, Ipv4Addr, SocketAddr};
 use std::sync::{Arc, Mutex, PoisonError};
 
 use axum::body::Bytes;
@@ -78,7 +78,7 @@ use tokio::sync::Notify;
 
 use crate::anaf_tool::AnafTool;
 use crate::folder::Near;
-use crate::net::doors::Peer;
+use crate::net::doors::{Peer, Work};
 use crate::net::{self, Door, Network};
 
 pub(crate) use window::Window;
@@ -739,6 +739,7 @@ fn whole(
         .with_state(companies);
     gateway.stands_before(inner.clone());
     let app = v1::routes(gateway.clone())
+        .layer(middleware::from_fn_with_state(gateway.clone(), keyed))
         .merge(inner)
         .layer(middleware::from_fn_with_state(network, guard));
     Ok((app, gateway))
@@ -782,6 +783,9 @@ async fn guard(
         .get::<ConnectInfo<Peer>>()
         .map(|ConnectInfo(peer)| peer.clone());
     let _working = peer.as_ref().map(|peer| peer.work.begins());
+    if let Some(peer) = &peer {
+        request = request.map(|body| peer.work.follows(body));
+    }
     let door = match &peer {
         Some(peer) => network.door_at(peer.at, peer.door),
         None => Some(network.main_door().1),
@@ -806,25 +810,28 @@ async fn guard(
         let place = format!("http://{}/", host.replacen("localhost", "127.0.0.1", 1));
         return Redirect::temporary(&place).into_response();
     }
-    let from = match (door, &peer) {
+    let (from, inside) = match (door, &peer) {
         // The door looks at each new connection; one from before can be of a proxy that the
         // settings do not name any more.
         (Door::Proxy, Some(peer)) if !network.proxies(peer.from.ip()) => {
             return StatusCode::FORBIDDEN.into_response();
         }
         (Door::Proxy, Some(peer)) => match behind_proxy(&headers) {
-            Ok(from) => from.unwrap_or(peer.from.ip()),
+            Ok((from, inside)) => (from.unwrap_or(peer.from.ip()), inside),
             Err(text) => return (StatusCode::FORBIDDEN, text).into_response(),
         },
-        (_, peer) => peer
-            .as_ref()
-            .map_or(Ipv4Addr::LOCALHOST.into(), |peer| peer.from.ip()),
+        (_, peer) => {
+            let here = Ipv4Addr::LOCALHOST.into();
+            let from = peer.as_ref().map_or(here, |peer| peer.from.ip());
+            (from, net::inside(from))
+        }
     };
     // Whoever comes through a proxy of this computer looks as if he sat at it.
-    if !secure && from.is_loopback() && headers.keys().any(says_proxy) {
+    if !secure && from.is_loopback() && headers.iter().any(|(name, value)| says_proxy(name, value))
+    {
         return (StatusCode::FORBIDDEN, WRONG_DOOR).into_response();
     }
-    if door == Door::Office && !net::inside(from) {
+    if door == Door::Office && !inside {
         return (StatusCode::FORBIDDEN, NOT_HERE).into_response();
     }
     if !network.answers(door, name) {
@@ -854,7 +861,7 @@ async fn guard(
     let agent = text(header::USER_AGENT).unwrap_or_default();
     request.extensions_mut().insert(access::Client {
         from,
-        inside: net::inside(from),
+        inside,
         secure,
         agent: agent.chars().take(300).collect(),
     });
@@ -887,10 +894,15 @@ async fn guard(
     response
 }
 
-/// Does a proxy write this header?
-fn says_proxy(name: &header::HeaderName) -> bool {
+/// Does this header say that somebody else asks through a proxy? A filter against viruses on the
+/// computer of the user also writes `Via`, and names him himself in `X-Real-IP`.
+fn says_proxy(name: &header::HeaderName, value: &header::HeaderValue) -> bool {
     let name = name.as_str();
-    name.starts_with("x-forwarded-") || matches!(name, "forwarded" | "via" | "x-real-ip")
+    let another = || {
+        let address = value.to_str().ok().and_then(|v| v.trim().parse().ok());
+        !address.is_some_and(|a: IpAddr| a.to_canonical().is_loopback())
+    };
+    name.starts_with("x-forwarded-") || name == "forwarded" || name == "x-real-ip" && another()
 }
 
 const FORWARDED_FOR: &str = "x-forwarded-for";
@@ -900,24 +912,57 @@ const NOT_HERE: &str = "LibreConta nu răspunde din internet fără HTTPS. Un Ad
 const UNKNOWN_NAME: &str = "LibreConta nu este pornit sub acest nume. Un Admin îl adaugă în Administrare, Întreținere BD, Client-Server.";
 const OPEN_PROXY: &str = "Proxy-ul nu spune că legătura cu browserul este HTTPS. El trebuie să trimită X-Forwarded-Proto și X-Forwarded-For, ca în exemplul din LibreConta.";
 
-/// What the proxy says about who asks. Only the last address is written by it; those before
-/// come from the browser and can be anything.
-fn behind_proxy(headers: &HeaderMap) -> Result<Option<IpAddr>, &'static str> {
-    let last = |name: &str| {
-        let line = headers.get_all(name).iter().next_back()?.to_str().ok()?;
-        Some(
-            line.rsplit(',')
-                .next()
-                .unwrap_or_default()
-                .trim()
-                .to_owned(),
-        )
+/// What the proxy says about who asks: the address, and whether it is inside. The last address is
+/// written by our proxy, and can be the private one of another proxy before it. Those before come
+/// from there or from the browser, who can only make itself a stranger with them.
+fn behind_proxy(headers: &HeaderMap) -> Result<(Option<IpAddr>, bool), &'static str> {
+    let lines = |name: &str| -> Vec<String> {
+        let lines = headers.get_all(name).iter();
+        lines
+            .flat_map(|line| line.to_str().unwrap_or_default().split(','))
+            .map(|part| part.trim().to_owned())
+            .collect()
     };
-    if last("x-forwarded-proto").as_deref() != Some("https") {
+    if lines("x-forwarded-proto").last().map(String::as_str) != Some("https") {
         return Err(OPEN_PROXY);
     }
-    let from = last(FORWARDED_FOR).ok_or(OPEN_PROXY)?;
-    from.parse().map(Some).map_err(|_| OPEN_PROXY)
+    let named: Vec<Option<IpAddr>> = lines(FORWARDED_FOR)
+        .iter()
+        .map(|part| {
+            let with_port = || part.parse().map(|place: SocketAddr| place.ip());
+            part.parse().or_else(|_| with_port()).ok()
+        })
+        .collect();
+    if named.is_empty() {
+        return Err(OPEN_PROXY);
+    }
+    let mut read = named.iter().flatten().map(IpAddr::to_canonical);
+    let stranger = read.clone().rfind(|address| !net::inside(*address));
+    let inside = stranger.is_none() && named.iter().all(Option::is_some);
+    Ok((stranger.or(read.next_back()), inside))
+}
+
+/// A connection by which a program asks with a good key is not one of a stranger.
+async fn keyed(State(gateway): State<Arc<v1::Gateway>>, request: Request, next: Next) -> Response {
+    let work = work_of(request.extensions()).filter(|work| !work.known());
+    let headers = request.headers().clone();
+    let response = next.run(request).await;
+    if let Some(work) = work
+        && headers.contains_key(header::AUTHORIZATION)
+        && response.status() != StatusCode::UNAUTHORIZED
+    {
+        let good = tokio::task::spawn_blocking(move || gateway.key(&headers).is_ok());
+        if good.await.unwrap_or(false) {
+            work.is_of_a_user();
+        }
+    }
+    response
+}
+
+/// The connection of a request, when it came by one.
+fn work_of(extensions: &axum::http::Extensions) -> Option<Work> {
+    let ConnectInfo(peer) = extensions.get::<ConnectInfo<Peer>>()?;
+    Some(peer.work.clone())
 }
 
 /// The port without encryption beside a secure one: the answers for Let's Encrypt, and the

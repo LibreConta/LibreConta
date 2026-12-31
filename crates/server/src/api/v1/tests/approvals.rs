@@ -21,7 +21,7 @@ impl Outside {
     }
 
     /// An assistant asks for something that has to wait.
-    async fn asks(&self, key: &str, method: &str, path: &str, body: Value) {
+    pub(super) async fn asks(&self, key: &str, method: &str, path: &str, body: Value) {
         let (path, yes) = (format!("{BOOK}{path}"), [("confirmed", "1")]);
         let reply = self.with(key, method, &path, body.clone(), &yes).await;
         assert_eq!(
@@ -33,7 +33,7 @@ impl Outside {
     }
 
     /// A person does something at the screens, with yes to every question.
-    async fn does(&self, method: &str, path: &str, body: &Value) -> Value {
+    pub(super) async fn does(&self, method: &str, path: &str, body: &Value) -> Value {
         let (path, yes) = (format!("{OWN}{path}"), [("confirmed", "1")]);
         let reply = self
             .server
@@ -233,6 +233,9 @@ async fn a_decision_for_the_firm_or_for_money_waits_for_a_person() {
     all.does("POST", "/employees", &person).await;
     let iban = "RO49AAAA1B31007593840000";
     let before = all.does("GET", "/suppliers", &Value::Null).await;
+    let buyer = json!({ "name": "Partener Nou SRL" });
+    all.does("POST", "/customers", &buyer).await;
+    let buyers = all.does("GET", "/customers", &Value::Null).await;
 
     let changed = |list: &Value, field: &str, value: Value| {
         let mut one = list[0].clone();
@@ -246,6 +249,31 @@ async fn a_decision_for_the_firm_or_for_money_waits_for_a_person() {
     let waits = [
         ("PUT", "/suppliers/1", changed(&before, "iban", json!(iban))),
         ("PUT", "/suppliers/1", changed(&before, "bank", json!("X"))),
+        (
+            "PUT",
+            "/suppliers/1",
+            changed(&before, "account", json!("404")),
+        ),
+        (
+            "PUT",
+            "/suppliers/1",
+            changed(&before, "due_days", json!(90)),
+        ),
+        (
+            "PUT",
+            "/customers/2",
+            changed(&buyers, "discount", json!("5")),
+        ),
+        (
+            "PUT",
+            "/customers/2",
+            changed(&buyers, "balance_limit", json!("9")),
+        ),
+        (
+            "PUT",
+            "/items/1",
+            changed(&priced, "item_type", json!("02")),
+        ),
         ("PUT", "/items/1", changed(&priced, "price", json!("20"))),
         ("PUT", "/items/1", changed(&priced, "vat", json!("11"))),
         (
@@ -301,6 +329,7 @@ async fn a_decision_for_the_firm_or_for_money_waits_for_a_person() {
     assert!(alone.is_empty(), "done without a person: {alone:#?}");
     for (path, was) in [
         ("/suppliers", &before),
+        ("/customers", &buyers),
         ("/items", &items),
         ("/employees", &people),
     ] {
@@ -350,13 +379,16 @@ async fn a_decision_for_the_firm_or_for_money_waits_for_a_person() {
 /// These wait by the right that they need: to validate, to take back, to pay, to remove.
 const BY_RIGHT: &str = "a right that an assistant uses only through a person";
 
+/// These are done at once as long as they leave the terms of the record alone.
+const REFUSED: &str =
+    "the books refuse it: it writes an entry, or changes an account, a rate, a price or a term";
+
 /// Each change that a request of an assistant can do at once, with the reason. A new operation
 /// comes here, or gets the mark `decides`.
 const AT_ONCE: [(&str, &str); 7] = [
     (
         "a draft: it counts when a person validates it, books it at the closing or sends it",
-        "PUT /assets/{id} | POST /assets/{id}/events | POST /contracts | PUT /contracts/{id} \
-         | POST /deferrals | PUT /deferrals/{id} | POST /documents | PUT /documents/{id} | \
+        "POST /assets/{id}/events | POST /contracts | POST /deferrals | POST /documents | PUT /documents/{id} | \
          POST /documents/{id}/associated | PUT /documents/{id}/associated/{at} | \
          PUT /documents/{id}/cost-documents | POST /documents/{id}/discount | \
          POST /documents/{id}/duplicate | PUT /documents/{id}/extra | \
@@ -369,16 +401,16 @@ const AT_ONCE: [(&str, &str); 7] = [
          POST /efactura/issued | POST /efactura/issued/accept | POST /efactura/received | \
          POST /efactura/received/accept | PUT /efactura/received/{id} | \
          POST /efactura/received/{id}/import | POST /efactura/received/{id}/link | \
-         PUT /employees/{id}/setup | POST /fx/documents | PUT /fx/documents/{id} | \
+         POST /fx/documents | PUT /fx/documents/{id} | \
          POST /fx/documents/{id}/lines | PUT /fx/documents/{id}/lines/{line} | \
          PUT /fx/documents/{id}/lines/{line}/lei | POST /fx/documents/{id}/tariffs | \
          PUT /fx/documents/{id}/tariffs/{tariff} | POST /goods/productions | \
          POST /income-payrolls | POST /income-payrolls/{id}/refresh | POST /income-records | \
          PUT /income-records/{id} | PUT /items/{id}/alternatives | PUT /items/{id}/recipe | \
          PUT /items/{id}/recipe-card | POST /leaves | PUT /leaves/{id} | POST /order-files | \
-         POST /orders | PUT /orders/{id} | POST /orders/{id}/consumptions | \
+         POST /orders | POST /orders/{id}/consumptions | \
          PUT /orders/{id}/consumptions/{line} | POST /orders/{id}/invoice | \
-         POST /orders/{id}/lines | PUT /orders/{id}/lines/{line} | POST /payrolls | \
+         POST /orders/{id}/lines | POST /payrolls | \
          PUT /payrolls/{id} | PUT /payrolls/{id}/lines/{employee} | \
          PUT /payrolls/{id}/lines/{employee}/awards | \
          PUT /payrolls/{id}/lines/{employee}/hours | \
@@ -428,10 +460,11 @@ const AT_ONCE: [(&str, &str); 7] = [
          POST /tax-orders/removal | POST /z-report",
     ),
     (
-        "the books refuse it: it writes an entry, or changes a bank account, a salary or a price",
-        "POST /assets/{id}/events/{event}/entries | PUT /customers/{id} | PUT /employees/{id} \
-         | PUT /employees/{id}/detail | POST /installments/{id}/penalty | PUT /items/{id} | \
-         PUT /suppliers/{id}",
+        REFUSED,
+        "PUT /assets/{id} | POST /assets/{id}/events/{event}/entries | PUT /customers/{id} | \
+         PUT /deferrals/{id} | PUT /employees/{id} | PUT /employees/{id}/detail | \
+         PUT /employees/{id}/setup | POST /installments/{id}/penalty | PUT /items/{id} | \
+         PUT /orders/{id} | PUT /orders/{id}/lines/{line} | PUT /suppliers/{id}",
     ),
     (
         "a part of a return, which a person reads, signs and sends",
@@ -468,6 +501,14 @@ const AT_ONCE: [(&str, &str); 7] = [
          | PUT /work-records/{id}",
     ),
 ];
+
+/// Does an assistant do it without a person, also when the books refuse some of its values?
+pub(super) fn done_at_once(name: &str) -> bool {
+    AT_ONCE
+        .iter()
+        .filter(|(reason, _)| *reason != BY_RIGHT && *reason != REFUSED)
+        .any(|(_, list)| list.split('|').any(|one| one.trim() == name))
+}
 
 #[tokio::test]
 async fn every_change_waits_or_has_a_reason_to_be_done_at_once() {

@@ -168,6 +168,50 @@ async fn the_door_of_the_proxy_hangs_up_on_everybody_else() {
     }
 }
 
+/// Only then it keeps its place while strangers fill the door.
+#[tokio::test]
+async fn a_connection_is_of_a_user_once_one_was_answered_by_it() {
+    let program = Program::new(secure()).await;
+    let admin = program.enter(&here(), None).await.ok().unwrap();
+    let user = json!({ "name": "ANA", "password": PASSWORD, "rights": {} });
+    program.ask(&admin, "POST", "/api/users", user).await;
+    let ana = program.enter_as(&far(), "ANA", None).await.ok().unwrap();
+    let key = json!({ "name": "magazin", "user": 1, "per_minute": 60, "rights": {} });
+    let key = program.ask(&admin, "POST", "/api/automation/keys", key);
+    let key = key.await.json()["secret"].as_str().unwrap().to_owned();
+    let with = |key: &str| {
+        let mut shop = far();
+        shop.more.push(("authorization", format!("Bearer {key}")));
+        shop
+    };
+    let mut old = ana.clone();
+    old.more[1].1 = "alta".to_owned();
+    let login = |password| json!({ "name": "ANA", "password": password });
+    for (who, method, path, body, known) in [
+        (&far(), "GET", "/", Value::Null, false),
+        (&far(), "GET", "/api/session", Value::Null, false),
+        (&far(), "GET", "/api/companies", Value::Null, false),
+        (&far(), "POST", "/api/login", login("gresit-gresit"), false),
+        (&old, "GET", "/api/companies", Value::Null, false),
+        (&with("lc_x"), "GET", "/api/v1", Value::Null, false),
+        (
+            &with("lc_x"),
+            "GET",
+            "/api/v1/companies",
+            Value::Null,
+            false,
+        ),
+        (&far(), "POST", "/api/login", login(PASSWORD), true),
+        (&ana, "GET", "/api/session", Value::Null, true),
+        (&ana, "GET", "/api/companies", Value::Null, true),
+        (&with(&key), "GET", "/api/v1/companies", Value::Null, true),
+    ] {
+        let work = Work::default();
+        let reply = program.ask_by(&work, who, method, path, body).await;
+        assert_eq!(work.known(), known, "{method} {path}: {}", reply.text);
+    }
+}
+
 #[tokio::test]
 async fn the_door_that_sends_on_says_nothing_else() {
     let program = Program::new(secure()).await;

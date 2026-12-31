@@ -303,3 +303,51 @@ ts	id	event	commit	hash	note	result
 2026-12-31T01:00:13Z	repeat-once	sync	941f690	f9a25ab31d507676	Read the change: a kept answer is given only to who could still ask, a record that waits for a person is not changed, removals of an assistant wait, the approval names what was seen, the proxy is checked with each request. The promise is the same.	holds
 2026-12-31T01:00:13Z	assistant-waits	sync	941f690	e2169d13145df110	Read the change: a kept answer is given only to who could still ask, a record that waits for a person is not changed, removals of an assistant wait, the approval names what was seen, the proxy is checked with each request. The promise is the same.	holds
 2026-12-31T01:00:14Z	open-only-https	sync	941f690	70c67f511eea943a	Read the change: a kept answer is given only to who could still ask, a record that waits for a person is not changed, removals of an assistant wait, the approval names what was seen, the proxy is checked with each request. The promise is the same.	holds
+2026-12-31T02:42:37Z	network-closed	amend	8353bdb	da6d7fe75e48785d	was {"property":"Another computer or another name is answered only after an Admin allowed the network, and a name of another site never is.","covers":"crates/server/src/network.rs,crates/server/src/api.rs","command":"verify/check.sh server other_computers","level":"sampled"} evidence: crates/server/src/network.rs was split into crates/server/src/net/mod.rs and net/doors.rs in 0.6.0; the promise and its test are the same	unchecked
+2026-12-31T03:05:38Z	waived-installer-macos-check-py	waive	5b41fc8		Reads the finished macOS program and stops the build when it is wrong; it decides nothing in the books.	waived
+2026-12-31T03:45:17Z	network-closed	run	2c46fb5	71e7a0228d1a0f08	exit 0, 86.4 s	holds
+2026-12-31T03:46:43Z	network-closed	sync	2c46fb5	71e7a0228d1a0f08	Read net/mod.rs, net/doors.rs, api.rs, access.rs and start.rs: new doors for HTTPS and a proxy, the service, keys and approvals; every address still needs its right, and strangers are refused before anything else.	holds
+2026-12-31T03:46:44Z	old-books-move	run	2c46fb5	6b0c339a2fe47f37	exit 0, 3.7 s	holds
+2026-12-31T03:46:48Z	old-books-move	sync	2c46fb5	6b0c339a2fe47f37	Read net/mod.rs, net/doors.rs, api.rs, access.rs and start.rs: new doors for HTTPS and a proxy, the service, keys and approvals; every address still needs its right, and strangers are refused before anything else.	holds
+2026-12-31T03:46:48Z	keys-stay-inside	run	2c46fb5	ef2b3e4ef71c72bd	exit 0, 17 s	holds
+2026-12-31T03:47:06Z	keys-stay-inside	sync	2c46fb5	ef2b3e4ef71c72bd	Read v1.rs, table.rs, manage.rs, access.rs, automation.rs, guard.rs, users.rs, hooks.rs and the doors after the repairs of the judge; the promise is the same and its tests grew.	holds
+2026-12-31T03:47:06Z	repeat-once	run	2c46fb5	43b2ecb3cdda265f	exit 0, 5 s	holds
+2026-12-31T03:47:12Z	repeat-once	sync	2c46fb5	43b2ecb3cdda265f	Read v1.rs, table.rs, manage.rs, access.rs, automation.rs, guard.rs, users.rs, hooks.rs and the doors after the repairs of the judge; the promise is the same and its tests grew.	holds
+2026-12-31T03:47:12Z	assistant-waits	run	2c46fb5	d2b60b7e7e80975d	exit 0, 162.8 s	holds
+2026-12-31T03:49:55Z	assistant-waits	sync	2c46fb5	d2b60b7e7e80975d	Read v1.rs, table.rs, manage.rs, access.rs, automation.rs, guard.rs, users.rs, hooks.rs and the doors after the repairs of the judge; the promise is the same and its tests grew.	holds
+2026-12-31T03:49:55Z	user-whole	run	2c46fb5	4004c5b2e75fef87	exit 0, 2.4 s	holds
+2026-12-31T03:49:58Z	user-whole	sync	2c46fb5	4004c5b2e75fef87	Read v1.rs, table.rs, manage.rs, access.rs, automation.rs, guard.rs, users.rs, hooks.rs and the doors after the repairs of the judge; the promise is the same and its tests grew.	holds
+2026-12-31T03:49:59Z	open-only-https	run	2c46fb5	c189917964fff104	exit 0, 47.7 s	holds
+2026-12-31T03:50:46Z	open-only-https	sync	2c46fb5	c189917964fff104	Read v1.rs, table.rs, manage.rs, access.rs, automation.rs, guard.rs, users.rs, hooks.rs and the doors after the repairs of the judge; the promise is the same and its tests grew.	holds
+2026-12-31T03:50:47Z	hooks-end	run	2c46fb5	349592039c259d8b	exit 0, 5.5 s	holds
+2026-12-31T03:50:53Z	hooks-end	sync	2c46fb5	349592039c259d8b	Read v1.rs, table.rs, manage.rs, access.rs, automation.rs, guard.rs, users.rs, hooks.rs and the doors after the repairs of the judge; the promise is the same and its tests grew.	holds
+2026-12-31T03:50:53Z	vat-books-agree	run	2c46fb5	e2053f25aa1b1e00	exit 0, 7.3 s	holds
+2026-12-31T03:51:00Z	vat-books-agree	sync	2c46fb5	e2053f25aa1b1e00	Read the changes: the twenty repaired functions, the costs of a purchase from outside the EU, the user saved whole and the link; the recorded figures were not touched and all agree.	holds
+2026-12-31T03:51:01Z	stock-books-equal	run	2c46fb5	e634610a6e799ee8	exit 0, 101.1 s	holds
+2026-12-31T03:52:42Z	stock-books-equal	sync	2c46fb5	e634610a6e799ee8	Read the changes: the twenty repaired functions, the costs of a purchase from outside the EU, the user saved whole and the link; the recorded figures were not touched and all agree.	holds
+2026-12-31T03:52:42Z	recorded-in-reference	run	2c46fb5	dafbbc8184a5deb3	exit 0, 14.3 s	holds
+2026-12-31T03:52:57Z	recorded-in-reference	sync	2c46fb5	dafbbc8184a5deb3	Read the changes: the twenty repaired functions, the costs of a purchase from outside the EU, the user saved whole and the link; the recorded figures were not touched and all agree.	holds
+2026-12-31T03:52:57Z	functions-tested	run	2c46fb5	10cdb957774d0c09	exit 123, 311.2 s	broken
+2026-12-31T03:58:09Z	rights-on-the-server	run	2c46fb5	eefa945dda0081ef	exit 123, 550.9 s	broken
+2026-12-31T03:45:17Z	takeover-balances	run	2c46fb5	e3bf4b06acc3d211	exit 0, 114.9 s	holds
+2026-12-31T03:47:12Z	takeover-balances	sync	2c46fb5	e3bf4b06acc3d211	Read the changes since the last sync: the takeover also takes ZIP archives and folders, closes a database that SAGA left in shutdown state only in its own copy, and reads the returns and corrections for the link; the balances are compared as before.	holds
+2026-12-31T03:47:12Z	takeover-all-or-nothing	run	2c46fb5	efc400db5a854b04	exit 0, 116.8 s	holds
+2026-12-31T03:49:09Z	takeover-all-or-nothing	sync	2c46fb5	efc400db5a854b04	Read the changes since the last sync: the takeover also takes ZIP archives and folders, closes a database that SAGA left in shutdown state only in its own copy, and reads the returns and corrections for the link; the balances are compared as before.	holds
+2026-12-31T03:49:09Z	takeover-rates	run	2c46fb5	004a6566fe681c7b	exit 0, 14.4 s	holds
+2026-12-31T03:49:24Z	takeover-rates	sync	2c46fb5	004a6566fe681c7b	Read the changes since the last sync: the takeover also takes ZIP archives and folders, closes a database that SAGA left in shutdown state only in its own copy, and reads the returns and corrections for the link; the balances are compared as before.	holds
+2026-12-31T03:49:24Z	link-three-ways	run	2c46fb5	bafb36753c825585	exit 0, 16.4 s	holds
+2026-12-31T03:49:41Z	link-three-ways	sync	2c46fb5	bafb36753c825585	Read link.rs, merge.rs, script.rs and rows*.rs after six looks of the judge: corrections, saved returns, the VAT of payments and payroll details come over; the write is still on a checked copy that takes the place of the file at once.	holds
+2026-12-31T03:49:41Z	link-whole-file	run	2c46fb5	bafb36753c825585	exit 0, 107.5 s	holds
+2026-12-31T03:51:29Z	link-whole-file	sync	2c46fb5	bafb36753c825585	Read link.rs, merge.rs, script.rs and rows*.rs after six looks of the judge: corrections, saved returns, the VAT of payments and payroll details come over; the write is still on a checked copy that takes the place of the file at once.	holds
+2026-12-31T03:51:30Z	link-refuses	run	2c46fb5	bafb36753c825585	exit 0, 71.5 s	holds
+2026-12-31T03:52:42Z	link-refuses	sync	2c46fb5	bafb36753c825585	Read link.rs, merge.rs, script.rs and rows*.rs after six looks of the judge: corrections, saved returns, the VAT of payments and payroll details come over; the write is still on a checked copy that takes the place of the file at once.	holds
+2026-12-31T03:52:42Z	link-equal	run	2c46fb5	3dfb472e670820d2	exit 0, 23.4 s	holds
+2026-12-31T03:53:06Z	link-equal	sync	2c46fb5	3dfb472e670820d2	Read link.rs, merge.rs, script.rs and rows*.rs after six looks of the judge: corrections, saved returns, the VAT of payments and payroll details come over; the write is still on a checked copy that takes the place of the file at once.	holds
+2026-12-31T04:03:54Z	functions-tested	run	2c46fb5	10cdb957774d0c09	exit 0, 305.7 s	holds
+2026-12-31T04:09:00Z	functions-tested	sync	2c46fb5	10cdb957774d0c09	Read the changes: the twenty repaired functions, the costs of a purchase from outside the EU, the user saved whole and the link; the recorded figures were not touched and all agree.	holds
+2026-12-31T04:10:58Z	screens-lead-to-books	run	2c46fb5	1baf06692ca4c9d9	exit 0, 349.6 s	holds
+2026-12-31T04:16:48Z	screens-lead-to-books	sync	2c46fb5	1baf06692ca4c9d9	Read the changes of the usability rounds in ui/*.js and style.css: labels, stars, borders, the assistants, the new windows; menus, buttons and keys are where they were.	holds
+2026-12-31T04:16:48Z	both-themes-readable	run	2c46fb5	6a406783d74cff40	exit 0, 319.3 s	holds
+2026-12-31T04:22:08Z	both-themes-readable	sync	2c46fb5	6a406783d74cff40	Read the changes of the usability rounds in ui/*.js and style.css: labels, stars, borders, the assistants, the new windows; menus, buttons and keys are where they were.	holds
+2026-12-31T04:18:49Z	rights-on-the-server	run	2c46fb5	eefa945dda0081ef	exit 0, 440.2 s	holds
+2026-12-31T04:26:10Z	rights-on-the-server	sync	2c46fb5	eefa945dda0081ef	Read net/mod.rs, net/doors.rs, api.rs, access.rs and start.rs: new doors for HTTPS and a proxy, the service, keys and approvals; every address still needs its right, and strangers are refused before anything else.	holds

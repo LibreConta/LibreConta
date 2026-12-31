@@ -340,7 +340,7 @@ async function saga(root) {
     await enter(firm, undefined, true);
   });
   show(root, "Preluare din SAGA C",
-    el("p", { class: "note" }, "Închideți întâi programul SAGA C. La preluare fișierele lui sunt numai citite, nu se schimbă nimic în ele. Parolele utilizatorilor și declarațiile salvate nu se preiau."),
+    el("p", { class: "note" }, "Închideți întâi programul SAGA C. La preluare fișierele lui sunt numai citite, nu se schimbă nimic în ele. Parolele utilizatorilor nu se preiau, iar dintre declarațiile salvate vin numai cele 300."),
     form,
     problem ? el("p", { class: "bad pre" }, problem) : null,
     names.size ? el("p", { class: "bad" }, /\.zip$/i.test(state.place) ? "O arhivă SAGA C nu conține denumirea societății. Scrieți-o în tabel, în coloana „Denumirea societății”."

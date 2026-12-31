@@ -559,6 +559,15 @@ pub(crate) fn subscriber(address: IpAddr) -> IpAddr {
     }
 }
 
+/// Whose connections and places in a line are counted together: one subscriber can have many networks of
+/// the new kind, so all of a /48 count as one.
+pub(crate) fn provider(address: IpAddr) -> IpAddr {
+    match subscriber(address) {
+        IpAddr::V6(a) => Ipv6Addr::from_bits(a.to_bits() & (u128::MAX << 80)).into(),
+        other @ IpAddr::V4(_) => other,
+    }
+}
+
 /// The address of this computer in its network. Choosing the way sends nothing.
 fn own_address() -> Option<String> {
     let socket = UdpSocket::bind((Ipv4Addr::UNSPECIFIED, 0)).ok()?;

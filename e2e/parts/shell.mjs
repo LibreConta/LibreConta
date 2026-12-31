@@ -4,7 +4,10 @@ import assert from "node:assert/strict";
 
 export default async ({ page }) => {
   const own = await page.context().newPage();
-  await own.addInitScript(() => { window.told = []; window.ipc = { postMessage: (text) => window.told.push(text) }; });
+  // Kept outside the page too, which loads itself again after its last word.
+  const heard = [];
+  await own.exposeFunction("hears", (text) => { heard.push(text); });
+  await own.addInitScript(() => { window.told = []; window.ipc = { postMessage: (text) => { window.told.push(text); window.hears(text); } }; });
   await own.goto(page.url());
   await own.waitForFunction(() => window.told.includes("ready"));
   const told = () => own.evaluate(() => window.told.splice(0));
@@ -59,7 +62,9 @@ export default async ({ page }) => {
   // The program behind the window has ended, or answers with an error: the cross closes the window all the same.
   await own.route("**/api/**", (route) => route.abort());
   await own.evaluate(() => { for (const form of document.querySelectorAll(".form[data-dirty]")) delete form.dataset.dirty; });
+  heard.length = 0;
   await says("leaving");
-  await own.waitForFunction(() => window.told.includes("close"));
+  for (let tries = 0; tries < 300 && !heard.includes("close"); tries += 1) await own.waitForTimeout(100);
+  assert.ok(heard.includes("close"), "the window closes");
   await own.close();
 };

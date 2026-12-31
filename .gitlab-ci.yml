@@ -68,17 +68,22 @@ format:
 test:
   extends: .cargo
   stage: test
-  timeout: 1 hour
+  timeout: 90 minutes
+  variables:
+    # The tests spend much of their time in SQLite: optimised, it takes a third off.
+    SQLITE: --config=profile.dev.package.libsqlite3-sys.opt-level=2
   script:
+    # Without it every entry of the tests waits for the disk, and a busy one fails those that measure time.
+    - apt-get update -q && apt-get install -y -q --no-install-recommends eatmydata
     # The tests of the server hold more files open at once than the 1024 that a container may start with.
     - ulimit -n "$(ulimit -Hn)"
-    - cargo clippy --workspace --all-targets --locked -- -D warnings
-    - cargo test --workspace --locked
+    - cargo clippy $SQLITE --workspace --all-targets --locked -- -D warnings
+    - eatmydata cargo test $SQLITE --workspace --locked
 
 .program:
   extends: .cargo
   stage: build
-  timeout: 1 hour
+  timeout: 90 minutes
   artifacts:
     expire_in: 1 week
     paths:

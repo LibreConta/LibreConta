@@ -175,7 +175,7 @@ LibreConta citește singur fișierele bazei de date SAGA C 3.0 (Firebird 3), fă
   din el.
 - Se preiau: conturile, articolele contabile, terții, articolele, documentele cu plățile lor, stocurile, imobilizările,
   statele de salarii și setările.
-- Nu se preiau: utilizatorii cu parolele lor, declarațiile salvate și tabelele pe care le numește raportul preluării.
+- Nu se preiau: utilizatorii cu parolele lor, declarațiile salvate în afară de cele 300, și tabelele pe care le numește raportul preluării.
 - La sfârșit se compară rulajul fiecărui cont, în fiecare lună, cu cel din datele vechi. Dacă unul diferă, nu se preia nimic.
 - La preluare fișierele SAGA C sunt numai citite. Puteți lucra mai departe acolo și puteți face preluarea din nou mai târziu: datele mai
   noi înlocuiesc societatea, după o arhivă.
@@ -402,7 +402,7 @@ bani întregi, niciodată cu virgulă mobilă.
     cargo test --workspace
     cargo clippy --workspace --all-targets
 
-Sunt cam 1.300 de teste. `verify/check.sh core` (sau `stock`, `recorded`, `rights`, `browser`, `theme`) rulează un grup, cu
+Sunt aproape 1.500 de teste. `verify/check.sh core` (sau `stock`, `recorded`, `rights`, `browser`, `theme`) rulează un grup, cu
 programele lui de test în paralel, ceea ce merge mai repede.
 
 **Sesiuni înregistrate.** `crates/core/tests/*_replica.rs` repetă sesiuni reale din programul de referință și compară soldurile,

@@ -1,7 +1,10 @@
 //! The opening balances, the calculation of the profit tax and the recipes, as SAGA keeps them.
 
-use std::collections::HashSet;
+use std::collections::{BTreeMap, HashSet};
 
+use rusqlite::Connection;
+
+use super::super::link::RETURN;
 use super::{Cell, Left, Maker, ONLY_HERE, Own, Row, Unit};
 use crate::ledger::Ledger;
 use crate::period::Month;
@@ -14,6 +17,35 @@ pub(in crate::saga) const OPENING_NOTE: i64 = -1;
 /// The one record with the opening balances.
 pub(in crate::saga) fn opening_own() -> Own {
     Own("opening", String::new())
+}
+
+/// The saved returns 300. SAGA makes its own again, so they are there only to be held against
+/// those that come.
+pub(super) fn returns(conn: &Connection) -> Result<Vec<Unit>> {
+    let mut read = conn.prepare(
+        "SELECT s.period, r.row, r.base, r.vat FROM d300_saved s
+         LEFT JOIN d300_row r ON r.period = s.period ORDER BY 1, 2",
+    )?;
+    let mut months: BTreeMap<Month, Vec<(&'static str, Cell)>> = BTreeMap::new();
+    let mut rows = read.query([])?;
+    while let Some(r) = rows.next()? {
+        let period: String = r.get(0)?;
+        let cells = months.entry(period.parse()?).or_insert_with(|| {
+            // One without any sum is a return too.
+            vec![("", Cell::text(period.clone()))]
+        });
+        if let Some(name) = r.get::<_, Option<String>>(1)? {
+            let (base, vat): (i64, i64) = (r.get(2)?, r.get(3)?);
+            cells.push(("", Cell::text(format!("{name}: {base} / {vat}"))));
+        }
+    }
+    let units = months.into_iter().map(|(month, cells)| Unit {
+        own: Own(RETURN, month.to_string()),
+        title: format!("Declarația 300 din {}", month.first_day().format("%m.%Y")),
+        rows: vec![Row::new(ONLY_HERE, cells)],
+        entries: Vec::new(),
+    });
+    Ok(units.collect())
 }
 
 /// The accounts of the standard chart here that SAGA does not have and that nothing uses, as

@@ -174,6 +174,8 @@ User={user}
 AmbientCapabilities=CAP_NET_BIND_SERVICE
 CapabilityBoundingSet=CAP_NET_BIND_SERVICE
 NoNewPrivileges=yes
+# Each connection is an open file, and 1024 are few for a server on the internet.
+LimitNOFILE=65536
 ProtectSystem=full
 PrivateTmp=yes
 Restart=on-failure

@@ -5,7 +5,7 @@
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 
 use rusqlite::types::Value;
-use rusqlite::{Connection, params_from_iter};
+use rusqlite::{Connection, OptionalExtension, params, params_from_iter};
 
 use super::script::letters;
 use crate::{Error, Result};
@@ -43,6 +43,11 @@ pub(super) const AREAS: [Area; 12] = [
             "sick_initial",
             "payroll",
             "payroll_line",
+            "payroll_item",
+            "payroll_part",
+            "payroll_activity",
+            "payroll_overtime",
+            "payroll_retention",
             "payroll_hour",
             "payroll_entry",
             "payroll_ticket",
@@ -172,7 +177,7 @@ const LISTS: [&str; 4] = ["grp", "agent", "lot", "asset_class"];
 
 /// The rows that belong to a record, by the column that names it. The first column that is not
 /// empty counts.
-const PARTS: [(&str, &[(&str, &str)]); 51] = [
+const PARTS: [(&str, &[(&str, &str)]); 53] = [
     ("opening", &[("account", "account")]),
     ("cash_vat_partner", &[("partner", "partner")]),
     ("item_flag", &[("item", "item")]),
@@ -213,6 +218,7 @@ const PARTS: [(&str, &[(&str, &str)]); 51] = [
     ("stock_entry_sale", &[("entry", "entry")]),
     ("payment", &[("entry", "entry"), ("other", "document")]),
     ("payment_fx", &[("payment", "payment")]),
+    ("payment_vat", &[("payment", "payment")]),
     ("closing_entry", &[("entry", "entry")]),
     ("trade_step_entry", &[("entry", "entry")]),
     ("recipe", &[("item", "item")]),
@@ -222,12 +228,13 @@ const PARTS: [(&str, &[(&str, &str)]); 51] = [
     ("asset_revaluation", &[("event", "asset_event")]),
     ("asset_event_entry", &[("entry", "entry")]),
     ("deferral_posting", &[("deferral", "deferral")]),
+    ("d300_row", &[("period", "d300_saved")]),
     ("closing_step", &[]),
     ("trade_step", &[]),
 ];
 
 /// The tables with the records themselves.
-const HEADS: [&str; 10] = [
+const HEADS: [&str; 11] = [
     "account",
     "partner",
     "warehouse",
@@ -238,6 +245,7 @@ const HEADS: [&str; 10] = [
     "asset",
     "asset_event",
     "deferral",
+    "d300_saved",
 ];
 
 /// The records that change, by table and number (the symbol of an account).
@@ -265,7 +273,7 @@ impl From<&Value> for Value2 {
 }
 
 /// Columns that SAGA has no place for: they stay as they are here when the record comes.
-const ONLY_HERE: [(&str, &[&str]); 14] = [
+const ONLY_HERE: [(&str, &[&str]); 15] = [
     ("sale_extra", &["receipt_made", "mailed"]),
     ("employee", &["id_card_by", "id_card_date"]),
     (
@@ -289,6 +297,7 @@ const ONLY_HERE: [(&str, &[&str]); 14] = [
     ("sick_leave", &["national_programme"]),
     ("instrument", &["notes"]),
     ("asset_event", &["months"]),
+    ("d300_saved", &["refund"]),
 ];
 
 /// Records that no synchronization takes away on its own, only because something that they
@@ -327,11 +336,19 @@ pub(super) struct Selection {
     /// The lengths of the texts there, by the table and the column here, each with the kind of
     /// record that it is for (empty: for all).
     pub lengths: HashMap<(&'static str, &'static str), Vec<(&'static str, usize)>>,
-    /// Documents whose corrections of what is unpaid come from there: their numbers here, and
-    /// those in the takeover. The documents themselves stay as they are.
-    pub corrected: (HashSet<i64>, HashSet<i64>),
+    /// Documents of which only the sum to pay and its corrections come from there: their
+    /// numbers here, with those in the takeover.
+    pub corrected: BTreeMap<i64, i64>,
     /// The records of the takeover that are already here, by table: number there, number here.
     pub known: HashMap<&'static str, HashMap<i64, i64>>,
+}
+
+impl Selection {
+    /// Is this document of ours replaced as a whole?
+    pub fn takes_document(&self, id: i64) -> bool {
+        let gone = self.gone.get("document");
+        self.all || gone.is_some_and(|all| all.contains(&Value2::Number(id)))
+    }
 }
 
 struct Shape {
@@ -459,6 +476,8 @@ struct Work<'a> {
     /// Ids of the rows that go and that come, for the tables that others stand under.
     gone: HashMap<String, HashSet<Value2>>,
     come: HashMap<String, HashSet<Value2>>,
+    /// The months of the returns 300 that SAGA has.
+    returns: HashSet<Value2>,
 }
 
 /// One table with what changes in it.
@@ -476,12 +495,15 @@ pub(super) fn merge(
     there: &Connection,
     selection: &Selection,
 ) -> Result<Merged> {
+    let mut returns = there.prepare("SELECT period FROM d300_saved")?;
+    let returns = returns.query_map([], |r| r.get(0).map(Value2::Text))?;
     let mut work = Work {
         here,
         selection,
         merged: Merged::default(),
         gone: HashMap::new(),
         come: HashMap::new(),
+        returns: returns.collect::<rusqlite::Result<_>>()?,
     };
     let mut changes = Vec::new();
     for table in order(here)? {
@@ -530,6 +552,23 @@ pub(super) fn merge(
             "INSERT OR REPLACE INTO setting (key, value) VALUES (?1, ?2)",
             [key, value],
         )?;
+    }
+    for (own, other) in &selection.corrected {
+        for (table, key) in [("document", "id"), ("document_fx", "document")] {
+            let owed: Option<Option<i64>> = there
+                .query_row(
+                    &format!("SELECT owed FROM {table} WHERE {key} = ?1"),
+                    [other],
+                    |r| r.get(0),
+                )
+                .optional()?;
+            if let Some(owed) = owed {
+                here.execute(
+                    &format!("UPDATE {table} SET owed = ?2 WHERE {key} = ?1"),
+                    params![own, owed],
+                )?;
+            }
+        }
     }
     work.tidy()?;
     Ok(work.merged)
@@ -694,6 +733,17 @@ impl Work<'_> {
         if LISTS.contains(&table) {
             return HashSet::new();
         }
+        if going && self.selection.all && table.starts_with("d300_") {
+            // A return that only stands here is not replaced by any other.
+            let period = shape.columns.iter().position(|c| c == "period");
+            return all
+                .filter(|at| {
+                    period.is_some_and(|p| {
+                        self.returns.contains(&Value2::from(&content.rows[*at][p]))
+                    })
+                })
+                .collect();
+        }
         if self.selection.all || table == METHOD && self.selection.method {
             return all.collect();
         }
@@ -733,10 +783,10 @@ impl Work<'_> {
             .iter()
             .filter_map(|(column, parent)| Some((place(column)?, *parent)))
             .collect();
-        let corrected = if going {
-            &selection.corrected.0
+        let corrected: HashSet<i64> = if going {
+            selection.corrected.keys().copied().collect()
         } else {
-            &selection.corrected.1
+            selection.corrected.values().copied().collect()
         };
         let correction = |row: &[Value]| {
             let (Some(document), Some(other), Some(entry)) =

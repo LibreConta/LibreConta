@@ -34,7 +34,7 @@ const pages = [
     "Bifați societățile și apăsați „Preiau societățile bifate”. Se preiau conturile, soldurile, articolele contabile, terții, articolele, documentele cu plățile lor, stocurile, imobilizările, salariații, statele de salarii și setările.",
     "La sfârșit se compară rulajul fiecărui cont în fiecare lună cu cel din SAGA C. Dacă un singur cont diferă, preluarea se oprește și nu rămâne nimic pe jumătate.",
     "Fișierele SAGA C sunt numai citite. Puteți lucra mai departe în SAGA C și puteți face preluarea din nou: programul înlocuiește societatea preluată, după o arhivă, sau face încă una, cum alegeți.",
-    "Raportul spune ce nu s-a preluat. Parolele utilizatorilor și declarațiile salvate nu se preiau.",
+    "Raportul spune ce nu s-a preluat. Parolele utilizatorilor nu se preiau, iar dintre declarațiile salvate vin numai cele 300.",
     "„Legătura cu SAGA C”, în partea de jos a ferestrei, ține societatea deschisă la fel în amândouă programele. „Numai citire” aduce aici ce s-a schimbat în SAGA C; „Citire și scriere” trimite acolo și ce lucrați aici, și are nevoie de motorul Firebird care se instalează cu SAGA C.",
     "Închideți programul SAGA C și apăsați „Verific ce s-a schimbat”, apoi „Sincronizez acum”. Dacă o înregistrare s-a schimbat în amândouă programele, alegeți care rămâne. Până atunci nu trece nimic.",
     "„Fac o arhivă pentru SAGA C...” scrie registrele de aici într-o arhivă pe care o restaurați în SAGA C.",

@@ -43,6 +43,8 @@ use table::{Operation, TABLE};
 /// The largest body of a request, with the files that some of them carry.
 const BODY: usize = 64 * 1024 * 1024;
 const ANSWER: usize = 512 * 1024 * 1024;
+/// The longest text of a repeat key.
+const MOST_NAMED: usize = 200;
 /// The start of every key, by which people and scanners of source code know it.
 pub(super) const PREFIX: &str = "lc_";
 /// The screens that show salaries and personal codes.
@@ -360,7 +362,7 @@ impl Gateway {
     /// stays as that person sees it.
     fn is_being_decided(&self, call: &Call, operation: &Operation) -> Result<bool> {
         let body = serde_json::from_slice(&call.body).unwrap_or_default();
-        let mut own = operation.stands(&call.path, &body);
+        let mut own = operation.touches(&call.path, &body);
         // A whole table is no record: who changes another line of it changes nothing here.
         own.retain(|stand| !stand.column.is_empty());
         if own.is_empty() {
@@ -370,7 +372,45 @@ impl Gateway {
         Ok(waiting
             .iter()
             .filter(|asked| asked.company == call.company)
-            .any(|asked| stands_of(asked).iter().any(|stand| own.contains(stand))))
+            .filter_map(|asked| Some((asked, operation_of(asked)?)))
+            .flat_map(|(asked, operation)| operation.touches(&asked.path, &asked.body))
+            .any(|stand| own.contains(&stand)))
+    }
+
+    /// Does this function wait for a person when this key calls it? Tried on the last record of
+    /// the first company that has one; nothing when none has.
+    pub(super) fn waits_as_a_rule(&self, key: &ApiKey, operation: &Operation) -> Option<bool> {
+        let companies = self.list_companies(key).ok()?;
+        let codes = companies.iter().filter_map(|c| c["code"].as_str());
+        codes.map(str::to_owned).find_map(|company| {
+            let ledger = lock(&self.companies).ledger(&company).ok()?;
+            let last = |table: &str| ledger.last_record(table).ok().flatten().unwrap_or(1);
+            let own = operation.changes.split(' ').next().unwrap_or_default();
+            let own = own.split_once(".id=").map_or(1, |(table, _)| last(table));
+            let fill = |part: &str| match part {
+                "{direction}" => "in".to_owned(),
+                "{what}" => "document".to_owned(),
+                "{month}" => "2026-01".to_owned(),
+                part if part.starts_with('{') => own.to_string(),
+                part => part.to_owned(),
+            };
+            let path: Vec<String> = operation.path.split('/').map(fill).collect();
+            // The names that say on which screen it is.
+            let body = json!({ "ids": [own], "document": last("document"), "entry": last("entry"),
+                "account": "5311", "direction": "in", "kind": "consumption", "source": company });
+            let call = Call {
+                key: key.clone(),
+                method: operation.method.clone(),
+                company,
+                path: path.join("/"),
+                body: Bytes::from(body.to_string()),
+                kind: None,
+                confirmed: None,
+                trial: false,
+                approved: None,
+            };
+            self.waits(&call, operation).ok()
+        })
     }
 
     /// Does what was asked, with the rights of the key.
@@ -525,14 +565,14 @@ impl Gateway {
     }
 }
 
+fn operation_of(asked: &Approval) -> Option<&'static Operation> {
+    let path = asked.path.split('?').next().unwrap_or_default();
+    TABLE.find(&asked.method.parse().ok()?, path).ok()
+}
+
 /// The records that a waiting request is about.
 fn stands_of(asked: &Approval) -> Vec<Stand> {
-    let path = asked.path.split('?').next().unwrap_or_default();
-    let method = asked.method.parse().unwrap_or_default();
-    match TABLE.find(&method, path) {
-        Ok(operation) => operation.stands(path, &asked.body),
-        Err(_) => Vec::new(),
-    }
+    operation_of(asked).map_or_else(Vec::new, |o| o.stands(&asked.path, &asked.body))
 }
 
 /// An address that was read, written again for a request.
@@ -761,10 +801,7 @@ impl Gateway {
         repeat: Option<String>,
         why: Option<String>,
     ) -> Response {
-        let Some(name) = repeat.filter(|_| !call.trial) else {
-            return self.change_once(call, operation, why).await.into_response();
-        };
-        if name.len() > 200 {
+        if repeat.as_ref().is_some_and(|name| name.len() > MOST_NAMED) && !call.trial {
             return Reply::refused(
                 StatusCode::BAD_REQUEST,
                 "invalid",
@@ -772,23 +809,24 @@ impl Gateway {
             )
             .into_response();
         }
-        // The request goes on also when the other side hangs up in the middle of it, from the
-        // first note about it to the last.
-        let gateway = self.clone();
-        let done =
-            tokio::spawn(async move { gateway.change_named(call, operation, name, why).await });
-        done.await
-            .unwrap_or_else(|_| internal(Error::Refused("eroare a programului")).into_response())
+        let (reply, again) = self.change_named(call, operation, repeat, why).await;
+        if again {
+            return ([("idempotent-replayed", "true")], reply).into_response();
+        }
+        reply.into_response()
     }
 
-    async fn change_named(
-        self: Arc<Self>,
+    /// The same, with the answer itself, and whether it is the one of an earlier request.
+    pub(super) async fn change_named(
+        self: &Arc<Self>,
         call: Call,
         operation: &'static Operation,
-        name: String,
+        repeat: Option<String>,
         why: Option<String>,
-    ) -> Response {
-        let key = call.key.id;
+    ) -> (Reply, bool) {
+        let Some(name) = repeat.filter(|_| !call.trial) else {
+            return (self.change_once(call, operation, why).await, false);
+        };
         // The answers to questions are not part of it: the same request comes back with them.
         let request = Blake2s256::new()
             .chain_update(call.method.as_str())
@@ -798,7 +836,40 @@ impl Gateway {
             .chain_update(&call.path)
             .chain_update([0])
             .chain_update(&call.body)
-            .finalize();
+            .finalize()
+            .to_vec();
+        let (gateway, sent) = (self.clone(), call.clone());
+        let work = async move { gateway.change_once(sent, operation, why).await };
+        self.once(call, operation, name, request, work).await
+    }
+
+    /// Does the work of a request once for each repeat key. `call` says who may hear the answer
+    /// again.
+    pub(super) async fn once(
+        self: &Arc<Self>,
+        call: Call,
+        operation: &'static Operation,
+        name: String,
+        request: Vec<u8>,
+        work: impl Future<Output = Reply> + Send + 'static,
+    ) -> (Reply, bool) {
+        // The request goes on also when the other side hangs up in the middle of it, from the
+        // first note about it to the last.
+        let gateway = self.clone();
+        let done = tokio::spawn(gateway.noted(call, operation, name, request, work));
+        done.await
+            .unwrap_or_else(|_| (internal(Error::Refused("eroare a programului")), false))
+    }
+
+    async fn noted(
+        self: Arc<Self>,
+        call: Call,
+        operation: &'static Operation,
+        name: String,
+        request: Vec<u8>,
+        work: impl Future<Output = Reply> + Send,
+    ) -> (Reply, bool) {
+        let key = call.key.id;
         let begun = {
             let name = name.clone();
             in_thread(&self, move |gateway| {
@@ -810,7 +881,7 @@ impl Gateway {
             .await
         };
         match begun {
-            Err(reply) => return reply.into_response(),
+            Err(reply) => return (reply, false),
             Ok(Repeat::New) => {}
             Ok(Repeat::Done { status, body }) => {
                 let reply = Reply {
@@ -821,35 +892,35 @@ impl Gateway {
                 };
                 let heard = in_thread(&self, move |g| g.heard_again(&call, operation, reply));
                 return match heard.await {
-                    Ok(reply) => ([("idempotent-replayed", "true")], reply).into_response(),
-                    Err(reply) => reply.into_response(),
+                    Ok(reply) => (reply, true),
+                    Err(reply) => (reply, false),
                 };
             }
             Ok(Repeat::Unknown) => {
-                return Reply::refused(
+                let refused = Reply::refused(
                     StatusCode::CONFLICT,
                     "in_progress",
                     "Aceeași cerere este în lucru sau s-a întrerupt. Căutați înregistrarea înainte să o trimiteți cu alt Idempotency-Key",
-                )
-                .into_response();
+                );
+                return (refused, false);
             }
             Ok(Repeat::Other) => {
-                return Reply::refused(
+                let refused = Reply::refused(
                     StatusCode::UNPROCESSABLE_ENTITY,
                     "other_request",
                     "Acest Idempotency-Key a fost folosit pentru altă cerere",
-                )
-                .into_response();
+                );
+                return (refused, false);
             }
         }
-        let reply = self.change_once(call, operation, why).await;
+        let reply = work.await;
         // Only what was done is kept. What was refused changed nothing.
         let text = String::from_utf8_lossy(&reply.body).into_owned();
         let kept =
             (reply.status.is_success() && reply.is_json()).then(|| (reply.status.as_u16(), text));
         // After a fault of the program nobody knows how far it went.
         if reply.status.is_server_error() {
-            return reply.into_response();
+            return (reply, false);
         }
         let kept = if reply.status.is_success() {
             Some(kept.unwrap_or_else(|| (200, "null".to_owned())))
@@ -866,7 +937,7 @@ impl Gateway {
         if let Err(error) = noted {
             eprintln!("API: {}", error.status);
         }
-        reply.into_response()
+        (reply, false)
     }
 
     /// The kept answer of a request goes only to who could still send that request.
@@ -1014,13 +1085,21 @@ impl Gateway {
         }
     }
 
-    /// An assistant asks a person only for what its key allows at all.
+    /// An assistant asks a person only for what its key allows at all. The same is looked at
+    /// again when the person approves: the key can have lost the right since.
     fn may_ask(&self, call: &Call, operation: &Operation) -> Result<()> {
+        const NO_RIGHT: Error = Error::Refused("Cheia nu are dreptul pentru această cerere");
+        if !Self::open_to(&call.key, &call.company) || operation.personal && !call.key.personal {
+            return Err(NO_RIGHT);
+        }
         let account = self
             .account(&call.key)
             .map_err(|_| Error::Refused("Utilizatorul cheii nu mai există"))?;
         self.allows(&account, call, operation)
-            .map_err(|_| Error::Refused("Cheia nu are dreptul pentru această cerere"))
+            .map_err(|error| match error {
+                Error::Database(_) | Error::Io(_) => error,
+                _ => NO_RIGHT,
+            })
     }
 
     /// Refuses what this account could not send from the screens.

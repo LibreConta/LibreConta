@@ -19,8 +19,8 @@ const REMEMBERED: &str = "-7 days";
 const KEPT_ANYWAY: u32 = 1000;
 /// The messages that ended are kept for this long, for who looks what happened.
 const DELIVERED: &str = "-30 days";
-/// What nobody decided in this time has ended: the books are not what they were.
-const DECIDED_IN: &str = "-7 days";
+/// What stands beside a request whose key is over.
+const KEY_ENDED: &str = "Cheia asistentului a expirat";
 /// The pauses between the attempts of a message, in minutes. After the last one it has failed.
 pub const PAUSES: [i64; 8] = [1, 5, 30, 120, 300, 600, 840, 1440];
 
@@ -190,6 +190,12 @@ fn delivery_of(r: &Row<'_>) -> rusqlite::Result<Delivery> {
 
 fn approval_of(r: &Row<'_>) -> rusqlite::Result<Approval> {
     let json = |text: String| serde_json::from_str(&text).unwrap_or(Value::Null);
+    let over: String = r.get("over")?;
+    let over = match over.as_str() {
+        "late" => Some("Cererea a expirat: nu a hotărât nimeni în 7 zile"),
+        "key" => Some(KEY_ENDED),
+        _ => None,
+    };
     Ok(Approval {
         id: r.get("id")?,
         key: r.get("key")?,
@@ -201,15 +207,36 @@ fn approval_of(r: &Row<'_>) -> rusqlite::Result<Approval> {
         summary: r.get("summary")?,
         why: r.get("why")?,
         made: r.get("made")?,
-        state: r.get("state")?,
+        state: match over {
+            Some(_) => "failed".to_owned(),
+            None => r.get("state")?,
+        },
         by: r.get("by_user")?,
-        decided: r.get("decided")?,
-        answer: json(r.get("answer")?),
+        decided: match over {
+            Some(KEY_ENDED) => r
+                .get::<_, String>("until")
+                .map(|day| Some(day + "T23:59:59Z"))?,
+            Some(_) => r.get("last")?,
+            None => r.get("decided")?,
+        },
+        answer: match over {
+            Some(said) => serde_json::json!({ "error": said }),
+            None => json(r.get("answer")?),
+        },
     })
 }
 
-const APPROVALS: &str = "SELECT a.*, coalesce(k.name, '') AS key_name
-    FROM approval a LEFT JOIN api_key k ON k.id = a.key";
+/// The requests as they stand by the clock of now. What is too old, or was asked by a key that
+/// has ended, shows as ended and is written nowhere: a clock that is ahead for a moment ends
+/// nothing, and who decides is measured again.
+const APPROVALS: &str = "SELECT * FROM (
+    SELECT a.*, coalesce(k.name, '') AS key_name, k.until,
+        strftime('%Y-%m-%dT%H:%M:%SZ', a.made, '+7 days') AS last, CASE
+        WHEN a.state <> 'waiting' THEN ''
+        WHEN a.made < strftime('%Y-%m-%dT%H:%M:%SZ', 'now', '-7 days') THEN 'late'
+        WHEN k.until < date('now', 'localtime') THEN 'key'
+        ELSE '' END AS over
+    FROM approval a LEFT JOIN api_key k ON k.id = a.key) a";
 
 impl Automation {
     pub fn open(folder: &Path) -> Result<Self> {
@@ -334,7 +361,12 @@ impl Automation {
     /// Changes what a key may do. Its kind and its user stay: another one is another key.
     pub fn change_key(&self, id: i64, key: &ApiKey) -> Result<ApiKey> {
         let (name, rights) = self.checked(Some(id), key)?;
-        self.end_old_requests()?;
+        // One that has ended and gets a new last day does not bring its old requests back.
+        self.end_requests(
+            "id = ?2 AND until < date('now', 'localtime')",
+            id,
+            KEY_ENDED,
+        )?;
         let changed = self.conn.execute(
             "UPDATE api_key SET name = ?2, companies = ?3, rights = ?4, personal = ?5,
                  per_minute = ?6, until = ?7 WHERE id = ?1",
@@ -360,7 +392,11 @@ impl Automation {
             "UPDATE api_key SET stopped = ?2 WHERE id = ?1",
             params![id, stopped],
         )?;
-        self.end_old_requests()?;
+        self.end_requests(
+            "id = ?2 AND stopped",
+            id,
+            "Cheia asistentului a fost oprită",
+        )?;
         self.key(id)
     }
 
@@ -601,31 +637,16 @@ impl Automation {
         Ok(rows.collect::<rusqlite::Result<_>>()?)
     }
 
-    fn end_old_requests(&self) -> Result<()> {
-        let said = "Cererea a expirat: nu a hotărât nimeni în 7 zile";
+    /// Ends for good what a key asked for, when it is such a key: nobody answers for it any more.
+    fn end_requests(&self, which: &str, key: i64, said: &str) -> Result<()> {
         self.conn.execute(
-            "UPDATE approval SET state = 'failed', answer = ?2,
-                 decided = strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
-             WHERE state = 'waiting' AND made < strftime('%Y-%m-%dT%H:%M:%SZ', 'now', ?1)",
-            params![DECIDED_IN, serde_json::json!({ "error": said }).to_string()],
-        )?;
-        // Nobody answers for them any more.
-        for (which, said) in [
-            ("stopped", "Cheia asistentului a fost oprită"),
-            (
-                "until < date('now', 'localtime')",
-                "Cheia asistentului a expirat",
+            &format!(
+                "UPDATE approval SET state = 'failed', answer = ?1,
+                     decided = strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
+                 WHERE state = 'waiting' AND key IN (SELECT id FROM api_key WHERE {which})"
             ),
-        ] {
-            self.conn.execute(
-                &format!(
-                    "UPDATE approval SET state = 'failed', answer = ?1,
-                         decided = strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
-                     WHERE state = 'waiting' AND key IN (SELECT id FROM api_key WHERE {which})"
-                ),
-                [serde_json::json!({ "error": said }).to_string()],
-            )?;
-        }
+            params![serde_json::json!({ "error": said }).to_string(), key],
+        )?;
         Ok(())
     }
 
@@ -638,9 +659,8 @@ impl Automation {
         body: &Value,
         (summary, why): (&str, &str),
     ) -> Result<Approval> {
-        self.end_old_requests()?;
         let waiting: i64 = self.conn.query_row(
-            "SELECT count(*) FROM approval WHERE key = ?1 AND state = 'waiting'",
+            &format!("SELECT count(*) FROM ({APPROVALS}) WHERE key = ?1 AND state = 'waiting' AND over = ''"),
             [key.id],
             |r| r.get(0),
         )?;
@@ -674,11 +694,11 @@ impl Automation {
 
     /// Those that wait, the oldest first, or the last ones that were decided.
     pub fn approvals(&self, waiting: bool) -> Result<Vec<Approval>> {
-        self.end_old_requests()?;
         let which = if waiting {
-            "WHERE a.state IN ('waiting', 'working') ORDER BY a.id"
+            "WHERE a.state IN ('waiting', 'working') AND a.over = '' ORDER BY a.id"
         } else {
-            "WHERE a.state NOT IN ('waiting', 'working') ORDER BY a.decided DESC, a.id DESC LIMIT 200"
+            "WHERE a.state NOT IN ('waiting', 'working') OR a.over <> ''
+             ORDER BY coalesce(a.decided, a.made) DESC, a.id DESC LIMIT 200"
         };
         let mut read = self.conn.prepare(&format!("{APPROVALS} {which}"))?;
         let rows = read.query_map([], approval_of)?;
@@ -687,11 +707,13 @@ impl Automation {
 
     /// One person takes it: false when somebody else has decided already, or its time is over.
     pub fn take(&self, id: i64, by: &str) -> Result<bool> {
-        self.end_old_requests()?;
-        let sql = "UPDATE approval SET state = 'working', by_user = ?2,
-                       decided = strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
-                   WHERE id = ?1 AND state = 'waiting'";
-        Ok(self.conn.execute(sql, params![id, by])? == 1)
+        let sql = format!(
+            "UPDATE approval SET state = 'working', by_user = ?2,
+                 decided = strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
+             WHERE id = ?1 AND state = 'waiting'
+                 AND id IN (SELECT id FROM ({APPROVALS}) WHERE over = '')"
+        );
+        Ok(self.conn.execute(&sql, params![id, by])? == 1)
     }
 
     /// How it ended. `None` puts it back in the list, for a question that was not answered.
@@ -922,6 +944,49 @@ mod tests {
             .map(|a| a.id)
             .collect();
         assert_eq!(waiting, [new], "the list does not show it either");
+    }
+
+    /// Such a clock is right again a moment later, and a person has decided nothing.
+    #[test]
+    fn a_clock_that_was_ahead_ends_no_request_of_an_assistant() {
+        let (_folder, store) = opened();
+        let until = |day: &str| ApiKey {
+            until: day.parse().ok(),
+            ..named("claude")
+        };
+        let key = store.add_key(&until("2099-01-01"), b"h", "lc_").unwrap();
+        let other = store.add_key(&named("alt"), b"i", "lc_").unwrap();
+        let what = ("DELETE", "/documents/1");
+        let ask = |key| store.ask_person(key, "0001", what, &Value::Null, ("Șterge", ""));
+        let one = ask(&key).unwrap().id;
+        // Seen from a clock that is a year ahead, the request is a year old and the key has ended.
+        let moved = |days: &str, last: &str| {
+            let sql =
+                "UPDATE approval SET made = strftime('%Y-%m-%dT%H:%M:%SZ', made, ?2) WHERE id = ?1";
+            store.conn.execute(sql, params![one, days]).unwrap();
+            let sql = "UPDATE api_key SET until = ?2 WHERE id = ?1";
+            store.conn.execute(sql, params![key.id, last]).unwrap();
+        };
+        for (days, back, last) in [
+            ("-400 days", "+400 days", "2099-01-01"),
+            ("-0 days", "+0 days", "2020-01-01"),
+        ] {
+            moved(days, last);
+            assert!(store.approvals(true).unwrap().is_empty());
+            assert_eq!(store.approval(one).unwrap().state, "failed");
+            assert!(!store.take(one, "ANA").unwrap(), "by that clock it is late");
+            let two = ask(&other).unwrap().id;
+            assert!(store.take(two, "ANA").unwrap());
+            store.decided(two, Some(("refused", &Value::Null))).unwrap();
+            store.change_key(other.id, &named("alt")).unwrap();
+            store.stop_key(other.id, false).unwrap();
+            moved(back, "2099-01-01");
+            let waiting = store.approvals(true).unwrap();
+            assert_eq!(waiting.len(), 1, "{days} {last}");
+            assert_eq!((waiting[0].id, waiting[0].state.as_str()), (one, "waiting"));
+        }
+        assert!(store.take(one, "ANA").unwrap());
+        assert_eq!(store.approval(one).unwrap().state, "working");
     }
 
     #[test]

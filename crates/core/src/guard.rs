@@ -30,7 +30,7 @@ pub struct Restriction {
     pub no_new_suppliers: bool,
     pub no_new_customers: bool,
     /// An assistant works: drafts only, nothing that counts in the books at once, and no new
-    /// bank account, salary or sale price in a record that is there.
+    /// account, price, rate or term in a record that is there.
     pub drafts_only: bool,
 }
 
@@ -79,6 +79,11 @@ pub fn through<T>(program: Option<String>, work: impl FnOnce() -> T) -> T {
     }
     let _reset = Reset(THROUGH.replace(program));
     work()
+}
+
+/// Does a program or an assistant ask, and not a person at the screens?
+pub fn by_program() -> bool {
+    THROUGH.with_borrow(Option::is_some)
 }
 
 /// The detail of an operation, with the program that asked for it.
@@ -147,6 +152,33 @@ pub fn needs_a_person() -> Error {
     Error::Forbidden(COUNTS)
 }
 
+/// What decides on accounts, prices, rates or terms of payment in the records without a draft.
+/// The group of a customer picks a price list. A warehouse and a contract wait whole: see
+/// `decides` in the list of the operations.
+const TERMS: [(&str, &str); 7] = [
+    (
+        "partner",
+        "account iban bank due_days discount balance_limit grp",
+    ),
+    ("item", "item_type price price_with_vat vat in_currency"),
+    (
+        "employee",
+        "contract main_job daily_hours monthly_hours cas_due salary_kind salary advance hourly
+         taxed pensioner no_cam no_health base_is_salary payment_method conditions account_542",
+    ),
+    ("trade_order", "currency"),
+    ("order_line", "item_type rate price"),
+    (
+        "asset",
+        "class date value months method opening opening_months account depreciation_account
+         expense_account",
+    ),
+    (
+        "deferral",
+        "kind start stop months account counterpart value months_left value_left",
+    ),
+];
+
 /// What counts in the books without a further step, by its table: always, or when it is or
 /// becomes validated. And what decides about money in the records without a draft.
 fn draft_triggers() -> String {
@@ -182,12 +214,15 @@ fn draft_triggers() -> String {
         refuse(table, "UPDATE", "WHEN NEW.validated <> OLD.validated");
         refuse(table, "DELETE", "WHEN OLD.validated = 1");
     }
-    // These have no draft: the next payment, payroll or sale takes what stands here.
-    refuse(
-        "partner",
-        "UPDATE",
-        "WHEN NEW.iban IS NOT OLD.iban OR NEW.bank IS NOT OLD.bank",
-    );
+    // These have no draft: the next document, payment, payroll or closing takes what stands
+    // here. A new record goes in whole.
+    for (table, columns) in TERMS {
+        let changed: Vec<String> = columns
+            .split_whitespace()
+            .map(|c| format!("NEW.{c} IS NOT OLD.{c}"))
+            .collect();
+        refuse(table, "UPDATE", &format!("WHEN {}", changed.join(" OR ")));
+    }
     // The detail of an employee is written whole each time.
     refuse(
         "employee_detail",
@@ -196,16 +231,12 @@ fn draft_triggers() -> String {
              (SELECT iban FROM employee_detail WHERE employee = NEW.employee), '')",
     );
     refuse(
-        "employee",
-        "UPDATE",
-        "WHEN NEW.salary IS NOT OLD.salary OR NEW.advance IS NOT OLD.advance
-             OR NEW.hourly IS NOT OLD.hourly",
-    );
-    refuse(
-        "item",
-        "UPDATE",
-        "WHEN NEW.price IS NOT OLD.price OR NEW.price_with_vat IS NOT OLD.price_with_vat
-             OR NEW.vat IS NOT OLD.vat OR NEW.in_currency IS NOT OLD.in_currency",
+        "employee_setup",
+        "INSERT",
+        "WHEN NEW.exemption IS NOT coalesce(
+             (SELECT exemption FROM employee_setup WHERE employee = NEW.employee), '')
+         OR NEW.full_norm IS NOT coalesce(
+             (SELECT full_norm FROM employee_setup WHERE employee = NEW.employee), 0)",
     );
     for event in ["INSERT", "UPDATE", "DELETE"] {
         refuse("item_price", event, "");
@@ -522,6 +553,12 @@ impl Ledger {
                      AND l.user = ?3",
             )?
             .exists(params![what, record, user])?)
+    }
+
+    /// The number of the last record of a table, for who asks how such a record is treated.
+    pub fn last_record(&self, table: &str) -> Result<Option<i64>> {
+        let sql = format!("SELECT max(id) FROM \"{table}\"");
+        Ok(self.conn.query_row(&sql, [], |r| r.get(0))?)
     }
 
     /// Everything that happened to one record, the newest first.

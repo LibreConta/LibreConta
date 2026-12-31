@@ -18,7 +18,7 @@ use tower::ServiceExt;
 
 use super::access::Auth;
 use super::second::code_now;
-use crate::net::doors::Peer;
+use crate::net::doors::{Peer, Work};
 use crate::net::{Bind, Door, Https, Network, Settings};
 
 const PASSWORD: &str = "parola-de-test";
@@ -92,6 +92,18 @@ impl Program {
     }
 
     async fn ask(&self, who: &Browser, method: &str, path: &str, body: Value) -> Reply {
+        self.ask_by(&Work::default(), who, method, path, body).await
+    }
+
+    /// The same by one connection.
+    async fn ask_by(
+        &self,
+        work: &Work,
+        who: &Browser,
+        method: &str,
+        path: &str,
+        body: Value,
+    ) -> Reply {
         let mut request = Request::builder()
             .method(method)
             .uri(path)
@@ -111,7 +123,7 @@ impl Program {
             from: SocketAddr::from((from, 50000)),
             door: who.door,
             at: self.network.place_of(who.door),
-            work: Default::default(),
+            work: work.clone(),
         }));
         let reply = self.app.clone().oneshot(request).await.unwrap();
         let (parts, body) = reply.into_parts();
@@ -369,6 +381,53 @@ async fn who_comes_through_the_proxy_does_not_sit_at_this_computer() {
         "{}",
         reply.text
     );
+}
+
+/// In front of the proxy another one can stand, whose own address is a private one.
+#[tokio::test]
+async fn behind_two_proxies_a_stranger_stays_a_stranger() {
+    let program = Program::new(Settings {
+        https: Https::Proxy,
+        ..secure()
+    })
+    .await;
+    let admin = program.enter(&here(), None).await.ok().unwrap();
+    let user = json!({ "name": "ANA", "password": PASSWORD, "rights": {} });
+    let made = program.ask(&admin, "POST", "/api/users", user).await;
+    assert_eq!(made.status, StatusCode::OK, "{}", made.text);
+    // Each text is a header of its own.
+    for (named, from, inside) in [
+        (vec!["192.168.1.20"], "192.168.1.20", true),
+        (vec!["192.168.1.20, 10.0.0.2"], "10.0.0.2", true),
+        (vec!["93.184.216.34, 10.0.0.2"], "93.184.216.34", false),
+        (vec!["93.184.216.34", "10.0.0.2"], "93.184.216.34", false),
+        (
+            vec!["198.51.100.1, 93.184.216.34, 10.0.0.2, fd00::2"],
+            "93.184.216.34",
+            false,
+        ),
+        (vec!["127.0.0.1, 2001:db8::7"], "2001:db8::7", false),
+        (vec!["necunoscut, 10.0.0.2"], "10.0.0.2", false),
+        (vec!["10.0.0.2, "], "10.0.0.2", false),
+        (vec!["93.184.216.34, necunoscut"], "93.184.216.34", false),
+    ] {
+        let mut more = vec![("x-forwarded-proto", "https".to_owned())];
+        more.extend(named.iter().map(|n| ("x-forwarded-for", (*n).to_owned())));
+        let who = Browser {
+            from: "127.0.0.1",
+            door: Door::Proxy,
+            host: NAME,
+            more,
+        };
+        let ana = program.enter_as(&who, "ANA", None).await;
+        let ana = ana.unwrap_or_else(|reply| panic!("{named:?}: {}", reply.text));
+        let list = program.ask(&admin, "GET", "/api/sessions", Value::Null);
+        let last = list.await.json()[0].clone();
+        assert_eq!(last["from"], from, "{named:?}");
+        assert_eq!(last["inside"], inside, "{named:?}");
+        let end = program.ask(&ana, "POST", "/api/logout", json!({})).await;
+        assert_eq!(end.status, StatusCode::OK);
+    }
 }
 
 #[tokio::test]

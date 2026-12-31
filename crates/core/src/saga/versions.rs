@@ -17,7 +17,7 @@ pub struct Version {
 }
 
 /// The columns that a person knows, with their names.
-const NAMES: [(&str, &str); 62] = [
+const NAMES: [(&str, &str); 63] = [
     ("DENUMIRE", "Denumire"),
     ("COD_FISCAL", "Cod fiscal"),
     ("REG_COM", "Nr. Reg. Com."),
@@ -52,6 +52,7 @@ const NAMES: [(&str, &str); 62] = [
     ("SCADENT", "Scadent"),
     ("BAZA_TVA", "Valoare"),
     ("TOTAL", "Total"),
+    ("NEACHITAT", "Neachitat"),
     ("VALIDAT", "Validat"),
     ("COD_VALUTA", "Moneda"),
     ("CURS", "Curs"),

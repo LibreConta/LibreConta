@@ -12,6 +12,7 @@ use std::time::Instant;
 use rusqlite::{Connection, OptionalExtension};
 use serde::{Deserialize, Serialize};
 
+use super::books::month_of;
 use super::merge::{self, AREAS, Merged, Selection, Value2};
 use super::read::{Record, Source};
 use super::rows::rows_books::{OPENING_NOTE, idle_accounts, opening_own};
@@ -28,7 +29,7 @@ use crate::{Error, Result};
 /// The one version of the database of SAGA C whose rows are known well enough to write them.
 pub(super) const VERSION: i64 = 3607;
 /// Which records go over. A link of fewer kinds does not know the numbers of the others.
-const ROWS: &str = "2";
+const ROWS: &str = "3";
 const STATE: &str = "punte.db";
 /// The state after a synchronization that is not finished yet.
 const NEXT: &str = "punte-nou.db";
@@ -130,7 +131,7 @@ pub struct SagaSync {
 const OURS: &str = "aici:";
 
 /// The names of the records in the state.
-const KINDS: [&str; 19] = [
+const KINDS: [&str; 20] = [
     "account",
     "partner",
     "warehouse",
@@ -149,12 +150,28 @@ const KINDS: [&str; 19] = [
     "asset",
     "asset event",
     "deferral",
+    RETURN,
     "lock",
 ];
+/// A saved return 300, by its month. It only comes from SAGA, which makes its own again.
+pub(super) const RETURN: &str = "return";
 const LOCK: &str = "lock";
 
-/// The corrections of a document in SAGA at the last synchronization, by its number there.
+/// What links of SAGA to notes that book something else took off a document, as it came here
+/// with the last synchronization, by the number of the document there: the sum, and the
+/// payments here that hold it.
 const CORRECTED: &str = "corectat ";
+/// Such links are there that did not come, because the document was changed here.
+const LEFT: &str = "corecturi rămase";
+
+/// The documents with something to pay: their number and what is unpaid.
+const HEADS: [(&str, &str, &str); 5] = [
+    ("INTRARI", "ID_INTRARE", "NEACHITAT"),
+    ("IESIRI", "ID_IESIRE", "NEACHITAT"),
+    ("INTRD", "ID_INTRARE", "NEACHITAT_VAL"),
+    ("EXPORT", "ID_IESIRE", "NEACHITAT"),
+    ("INTRARI_ASOC", "ID_INTRARE", "NEACHITAT_VAL"),
+];
 
 fn kind_of(name: &str) -> &'static str {
     KINDS.iter().find(|k| **k == name).copied().unwrap_or(LOCK)
@@ -261,6 +278,7 @@ fn key_of(table: &str, r: &Record) -> Option<String> {
         "INCH_CV" => {
             return Some(format!("luna {:04}-{:02}", r.int("an"), r.int("LUNA")));
         }
+        "D300" => return month_of(r, "LUNA", "an").map(|month| format!("decont {month}")),
         "PVR_DET" => r.int("ID_U"),
         "REGISTRU" => {
             let mark = if r.text("TIP") == "S" { "S" } else { "" };
@@ -360,6 +378,10 @@ fn title_of(table: &str, r: &Record) -> Option<(u8, String)> {
             ),
         ),
         "REGISTRU" if r.int("ID_NOTA") == OPENING_NOTE => (3, "Soldurile inițiale".to_owned()),
+        "D300" => (
+            3,
+            format!("Declarația 300 din {:02}.{}", r.int("LUNA"), r.int("an")),
+        ),
         "INCHIDERI" => (
             3,
             format!("Închiderea lunii {:02}.{}", r.int("LUNA_I"), r.int("AN_I")),
@@ -412,6 +434,7 @@ impl Raw {
             ("ID_AVANS", "deferral"),
         ];
         let mut raw = Raw::default();
+        let settled = settled(source)?;
         let mut keys: HashMap<String, (u128, u8, String)> = HashMap::new();
         for table in source.table_names() {
             // From which receipts an issue took is worked out again by both programs.
@@ -435,6 +458,14 @@ impl Raw {
                         continue;
                     }
                     text.push_str(&format!("|{name}={value:?}"));
+                }
+                // A payment does not change what is owed; a correction by hand does.
+                if let Some((_, key, unpaid)) = HEADS.iter().find(|h| h.0 == table)
+                    && !r.text("VALIDAT").is_empty()
+                {
+                    let paid = settled.get(&r.int(key)).copied().unwrap_or(0);
+                    let owed = r.money(unpaid)?.bani() + paid;
+                    text.push_str(&format!("|datorat={owed}"));
                 }
                 if table == "SOCIET" {
                     raw.version = r.int("VE");
@@ -535,6 +566,9 @@ fn keys_of(unit: &Unit, numbers: &HashMap<Own, i64>) -> BTreeSet<String> {
         _ => None,
     };
     let mut keys = BTreeSet::new();
+    if unit.own.0 == RETURN {
+        keys.insert(format!("decont {}", unit.own.1));
+    }
     for row in &unit.rows {
         let text = |c: &str| match row.cell(c) {
             Cell::Text(t) => t.clone(),
@@ -737,6 +771,36 @@ impl State {
 
     fn info(&self, key: &str) -> &str {
         self.info.get(key).map_or("", String::as_str)
+    }
+
+    fn corrected(&self, number: i64) -> i64 {
+        let kept = self.info(&format!("{CORRECTED}{number}"));
+        let sum = kept.split(' ').next().unwrap_or_default();
+        sum.parse().unwrap_or(0)
+    }
+
+    /// What of it does not stand here any more: a document that was validated again has lost it.
+    fn lost_corrections(&self, conn: &Connection) -> Result<HashMap<i64, i64>> {
+        let mut lost = HashMap::new();
+        for (name, kept) in &self.info {
+            let Some(Ok(number)) = name.strip_prefix(CORRECTED).map(str::parse::<i64>) else {
+                continue;
+            };
+            let mut left = self.corrected(number);
+            for payment in kept.split(' ').skip(1) {
+                left -= conn.query_row(
+                    "SELECT coalesce(sum(coalesce(f.amount, y.amount)), 0)
+                     FROM payment y LEFT JOIN payment_fx f ON f.payment = y.id
+                     WHERE y.id = ?1 AND y.entry IS NULL AND y.other = y.document",
+                    [payment.parse::<i64>().unwrap_or(0)],
+                    |r| r.get::<_, i64>(0),
+                )?;
+            }
+            if left != 0 {
+                lost.insert(number, left);
+            }
+        }
+        Ok(lost)
     }
 
     fn put(&mut self, key: &str, value: impl Into<String>) {
@@ -1222,10 +1286,32 @@ impl Companies {
             );
         }
         state.numbers.extend(twins.clone());
+        let lost = state.lost_corrections(&ledger.conn)?;
+        let mut restored = false;
+        for unit in &mut units {
+            for row in &mut unit.rows {
+                restored |= put_back(row, &state.numbers, &lost);
+            }
+        }
 
         let mut areas_here = HashMap::new();
         for area in &AREAS {
             areas_here.insert(area.name, merge::seal_of(&ledger.conn, area.here)?);
+        }
+        let mut replaced = Vec::new();
+        if first {
+            let returns = returns_of(&source)?;
+            for unit in units.iter().filter(|u| u.own.0 == RETURN) {
+                if let Some(there) = returns.get(&unit.own.1)
+                    && !different_rows(&unit.rows[0], there).is_empty()
+                {
+                    replaced.push(format!(
+                        "{} era salvată aici cu alte sume. A rămas cea din SAGA C, iar cea de aici \
+                         este în arhiva de dinainte de legătură",
+                        unit.title
+                    ));
+                }
+            }
         }
         let mut differences = if first {
             Differences {
@@ -1288,7 +1374,13 @@ impl Companies {
             ))?;
         }
         let sends = writes && !(differences.own.is_empty() && differences.own_gone.is_empty());
-        let takes = !differences.keys.is_empty() || !differences.areas.is_empty() || settings_moved;
+        // An answer that changes nothing is kept all the same, or it would be asked for again.
+        let takes = !differences.keys.is_empty()
+            || restored
+            || !differences.areas.is_empty()
+            || !keep.is_empty()
+            || settings_moved
+            || !state.info(LEFT).is_empty();
         if !sends && !takes {
             state.put(
                 "last",
@@ -1347,7 +1439,7 @@ impl Companies {
                 &units,
                 &sent,
                 &numbers.known,
-                &differences.keys,
+                &state,
             )?;
             if !commands.is_empty() {
                 run_script(engine, &copy, &script::script(&commands, numbers.last()))?;
@@ -1405,7 +1497,19 @@ impl Companies {
         }
 
         // What changed there comes into a copy of the books.
-        let corrections_there = corrections(&their_ledger.conn, &their_numbers_all)?;
+        let owed_there = owed(&their_ledger.conn, &their_numbers_all)?;
+        let unsent: HashSet<Own> = if sends || first {
+            HashSet::new()
+        } else {
+            let own = differences.own.iter().map(|at| units[*at].own.clone());
+            own.chain(differences.own_gone.iter().cloned()).collect()
+        };
+        // A document changed here that SAGA does not get keeps its own sums.
+        let mut kept: HashSet<i64> = HashSet::new();
+        for unit in units.iter().filter(|u| unsent.contains(&u.own)) {
+            let own = std::iter::once(unit.own.clone()).chain(unit.typed());
+            kept.extend(own.filter_map(|own| numbers.known.get(&own)));
+        }
         let mark = format!("{} {}", file.display(), unique_moment());
         let mut known = numbers.known.clone();
         let result = work.join("r.db");
@@ -1423,12 +1527,16 @@ impl Companies {
                 moved.clone(),
                 &merged,
             );
-            selection.corrected = corrected(
-                &state,
-                &corrections(&ledger.conn, &known)?,
-                &corrections_there,
-                writes,
-            );
+            for (number, here) in owed(&ledger.conn, &known)? {
+                if let Some(there) = owed_there.get(&number)
+                    && here.net != there.net
+                    && !first
+                    && !kept.contains(&number)
+                    && !selection.takes_document(here.id)
+                {
+                    selection.corrected.insert(here.id, there.id);
+                }
+            }
             let done = bring(&mut target, &their_ledger.conn, &selection, actor, &mark)?;
             for (table, count) in &done.dropped {
                 if *count > 0 && !first {
@@ -1485,12 +1593,6 @@ impl Companies {
             }
         }
 
-        let unsent: HashSet<Own> = if sends || first {
-            HashSet::new()
-        } else {
-            let own = differences.own.iter().map(|at| units[*at].own.clone());
-            own.chain(differences.own_gone.iter().cloned()).collect()
-        };
         let mut free = BTreeSet::new();
         for own in &unsent {
             if let Some(was) = state.own.get(own) {
@@ -1508,6 +1610,7 @@ impl Companies {
             &unsent,
             free,
         )?;
+        report.notes.append(&mut replaced);
         // What was said before is not said again.
         let said: Vec<&str> = state.info("said").split('\n').collect();
         let new = takeover
@@ -1545,6 +1648,11 @@ impl Companies {
                 None => next.own.remove(own),
             };
         }
+        // A return never goes there: what differs from the one of SAGA was saved here.
+        next.own.retain(|own, _| own.0 != RETURN);
+        for unit in their_units.iter().filter(|u| u.own.0 == RETURN) {
+            next.own.insert(unit.own.clone(), seal(unit, &known));
+        }
         {
             let result = if takes {
                 Some(Ledger::open(&result)?)
@@ -1552,6 +1660,26 @@ impl Companies {
                 None
             };
             let conn = result.as_ref().map_or(&ledger.conn, |r| &r.conn);
+            next.info.retain(|key, _| !key.starts_with(CORRECTED));
+            next.put(LEFT, "");
+            let owed_here = owed(conn, &known)?;
+            for (number, there) in &owed_there {
+                let name = format!("{CORRECTED}{number}");
+                if kept.contains(number) {
+                    if state.corrected(*number) != there.corrected {
+                        next.put(LEFT, "1");
+                    }
+                    next.put(&name, state.info(&name));
+                } else if there.corrected != 0
+                    && let Some(here) = owed_here.get(number)
+                {
+                    let mut came = there.corrected.to_string();
+                    for payment in same_corrections(conn, here.id, &their_ledger.conn, there.id)? {
+                        came.push_str(&format!(" {payment}"));
+                    }
+                    next.put(&name, came);
+                }
+            }
             for area in &AREAS {
                 // The sum from when both sides were the same: what changed only here since then
                 // is asked about when SAGA changes the same part.
@@ -1565,10 +1693,6 @@ impl Companies {
         }
         for (table, sum) in &raw_after.tables {
             next.put(&format!("tabela {table}"), sum.clone());
-        }
-        next.info.retain(|key, _| !key.starts_with(CORRECTED));
-        for (number, (_, amount)) in &corrections_there {
-            next.put(&format!("{CORRECTED}{number}"), amount.to_string());
         }
         next.put("said", takeover.differs.join("\n"));
         next.put("mark", mark.clone());
@@ -1740,6 +1864,7 @@ impl Companies {
         }
         let mut numbers = Numbering::new(state.numbers.clone(), raw.last);
         let mut books = Books::new(source);
+        let returns = returns_of(source)?;
         let mut seen: HashSet<&Own> = HashSet::new();
         for (at, unit) in units.iter().enumerate() {
             seen.insert(&unit.own);
@@ -1773,14 +1898,21 @@ impl Companies {
                 let mut writer = Writer::new(&mut books, &mut numbers);
                 writer.claim(units);
                 writer.write(unit)?;
+                let saved = (unit.own.0 == RETURN).then(|| {
+                    let there = returns.get(&unit.own.1).cloned().unwrap_or_default();
+                    different_rows(&unit.rows[0], &there)
+                });
                 // One that was typed in both programs is asked about even when nothing differs.
-                let equal = writer.commands.is_empty() && !twins.contains_key(&unit.own);
+                let equal = writer.commands.is_empty()
+                    && !twins.contains_key(&unit.own)
+                    && saved.as_ref().is_none_or(Vec::is_empty);
                 if equal && numbers.known.len() == known {
                     continue;
                 }
                 numbers = Numbering::new(state.numbers.clone(), raw.last);
                 let mut differ = versions(&mut Writer::new(&mut books, &mut numbers), unit)?;
-                if same {
+                differ.extend(saved.unwrap_or_default());
+                if same && bare {
                     differ.insert(
                         0,
                         Version {
@@ -2438,78 +2570,166 @@ fn twins(state: &State, raw: &Raw, source: &Source, units: &[Unit]) -> Result<Ha
     Ok(found)
 }
 
-/// What is taken off a document without an entry on its account: the corrections of what is
-/// unpaid and the links of SAGA to notes that book something else. By the number of the document
-/// in SAGA, with its number here.
-fn corrections(
-    conn: &Connection,
-    numbers: &HashMap<Own, i64>,
-) -> Result<BTreeMap<i64, (i64, i64)>> {
+/// What settles each document of SAGA.
+fn settled(source: &Source) -> Result<HashMap<i64, i64>> {
+    let mut sums: HashMap<i64, i64> = HashMap::new();
+    for table in ["NOTE_FACTURI", "NOTE_FACTURI_VAL"] {
+        source.read(table, |r| {
+            *sums.entry(r.int("ID_FACTURA")).or_default() += r.money("SUMA")?.bani();
+            Ok(())
+        })?;
+    }
+    Ok(sums)
+}
+
+/// A document with something to pay.
+struct Owed {
+    id: i64,
+    /// What is owed without the corrections, before any payment.
+    net: i64,
+    /// What is taken off without an entry on the account of the document: by hand, or by a
+    /// link of SAGA to a note that books something else.
+    corrected: i64,
+}
+
+/// By the numbers of SAGA.
+fn owed(conn: &Connection, numbers: &HashMap<Own, i64>) -> Result<BTreeMap<i64, Owed>> {
     let mut read = conn.prepare(
-        "SELECT document, sum(amount) FROM payment WHERE entry IS NULL AND other = document
-         GROUP BY document",
+        "SELECT d.id, coalesce(x.owed, d.owed),
+             (SELECT coalesce(sum(coalesce(f.amount, y.amount)), 0)
+              FROM payment y LEFT JOIN payment_fx f ON f.payment = y.id
+              WHERE y.document = d.id AND y.entry IS NULL AND y.other = d.id)
+         FROM document d LEFT JOIN document_fx x ON x.document = d.id
+         WHERE d.owed IS NOT NULL",
     )?;
-    let rows = read.query_map([], |r| Ok((r.get::<_, i64>(0)?, r.get::<_, i64>(1)?)))?;
+    let rows = read.query_map([], |r| {
+        let (owed, corrected): (i64, i64) = (r.get(1)?, r.get(2)?);
+        Ok(Owed {
+            id: r.get(0)?,
+            net: owed - corrected,
+            corrected,
+        })
+    })?;
     let mut all = BTreeMap::new();
     for row in rows {
-        let (document, amount) = row?;
-        if let Some(number) = numbers.get(&Own::of("document", document)) {
-            all.insert(*number, (document, amount));
+        let row = row?;
+        if let Some(number) = numbers.get(&Own::of("document", row.id)) {
+            all.insert(*number, row);
         }
     }
     Ok(all)
 }
 
-/// The documents whose corrections changed in SAGA since the last synchronization: their
-/// numbers here and in the takeover. A correction made here that SAGA does not have yet stays.
-fn corrected(
-    state: &State,
-    here: &BTreeMap<i64, (i64, i64)>,
-    there: &BTreeMap<i64, (i64, i64)>,
-    writes: bool,
-) -> (HashSet<i64>, HashSet<i64>) {
-    let (mut gone, mut come) = (HashSet::new(), HashSet::new());
-    let sum = |all: &BTreeMap<i64, (i64, i64)>, number| all.get(number).map_or(0, |c| c.1);
-    for number in here.keys().chain(there.keys()).collect::<BTreeSet<_>>() {
-        let was = state.info(&format!("{CORRECTED}{number}"));
-        let was: i64 = was.parse().unwrap_or(0);
-        let (here_now, there_now) = (sum(here, number), sum(there, number));
-        if there_now == was || there_now == here_now || !(writes || here_now == was) {
-            continue;
+/// Takes off again what a document has lost of the corrections of SAGA, so that only what the
+/// user changed counts as a change.
+fn put_back(row: &mut Row, numbers: &HashMap<Own, i64>, lost: &HashMap<i64, i64>) -> bool {
+    let Some((_, key, unpaid)) = HEADS.iter().find(|h| h.0 == row.table) else {
+        return false;
+    };
+    let sum = match row.cell(key) {
+        Cell::Of(own) => numbers.get(own).and_then(|number| lost.get(number)),
+        _ => None,
+    };
+    let Some(sum) = sum else { return false };
+    let mut any = false;
+    for (name, cell) in &mut row.cells {
+        if (name == unpaid || *name == "DATORAT")
+            && let Cell::Number(n, _) = cell
+        {
+            *n -= sum;
+            any = true;
         }
-        gone.extend(here.get(number).map(|c| c.0));
-        come.extend(there.get(number).map(|c| c.0));
     }
-    (gone, come)
+    any
+}
+
+/// The rows of a return that are not the same in both programs, the first ones.
+fn different_rows(row: &Row, there: &BTreeMap<String, String>) -> Vec<Version> {
+    let here: BTreeMap<&str, &str> = row
+        .cells
+        .iter()
+        .filter_map(|(_, cell)| match cell {
+            Cell::Text(text) => text.split_once(": "),
+            _ => None,
+        })
+        .collect();
+    // A row without sums is kept there and not here.
+    let shown = |sums: Option<&str>| {
+        sums.filter(|s| *s != "0 / 0")
+            .unwrap_or_default()
+            .to_owned()
+    };
+    let names: BTreeSet<&str> = here
+        .keys()
+        .copied()
+        .chain(there.keys().map(String::as_str))
+        .collect();
+    names
+        .into_iter()
+        .map(|name| Version {
+            what: format!("Rândul {name}, valoare / TVA"),
+            here: shown(here.get(name).copied()),
+            there: shown(there.get(name).map(String::as_str)),
+        })
+        .filter(|v| v.here != v.there)
+        .take(10)
+        .collect()
+}
+
+/// The corrections of a document here that stand in the takeover too.
+fn same_corrections(
+    here: &Connection,
+    id: i64,
+    there: &Connection,
+    other: i64,
+) -> Result<Vec<i64>> {
+    let rows = |conn: &Connection, document: i64| -> Result<Vec<(i64, String, i64)>> {
+        let mut read = conn.prepare_cached(
+            "SELECT id, date, amount FROM payment
+             WHERE document = ?1 AND entry IS NULL AND other = ?1 ORDER BY id",
+        )?;
+        let rows = read.query_map([document], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)))?;
+        Ok(rows.collect::<rusqlite::Result<_>>()?)
+    };
+    let mut own = rows(here, id)?;
+    let mut same = Vec::new();
+    for (_, date, amount) in rows(there, other)? {
+        if let Some(at) = own.iter().position(|o| (&o.1, o.2) == (&date, amount)) {
+            same.push(own.remove(at).0);
+        }
+    }
+    Ok(same)
+}
+
+/// The rows of the returns 300 of SAGA, by month, as [`Maker`] writes ours.
+fn returns_of(source: &Source) -> Result<HashMap<String, BTreeMap<String, String>>> {
+    let mut all: HashMap<String, BTreeMap<String, String>> = HashMap::new();
+    source.read("D300", |r| {
+        if let Some(month) = month_of(r, "LUNA", "an") {
+            let whole = |sum: crate::money::Money| sum.bani() / 100;
+            let sums = format!(
+                "{} / {}",
+                whole(r.money("VALOARE")?),
+                whole(r.money("TVA")?)
+            );
+            let rows = all.entry(month.to_string()).or_default();
+            rows.entry(r.text("RAND")).or_insert(sums);
+        }
+        Ok(())
+    })?;
+    Ok(all)
 }
 
 /// The commands that set what is unpaid of each document in the copy: what is owed, without
-/// all that settles it there. `changed` are the marks that changed in SAGA.
+/// all that settles it there.
 fn unpaid(
     before: &Source,
     copy: &Source,
     units: &[Unit],
     sent: &HashSet<&Own>,
     numbers: &HashMap<Own, i64>,
-    changed: &BTreeSet<String>,
+    state: &State,
 ) -> Result<Vec<String>> {
-    const HEADS: [(&str, &str, &str); 5] = [
-        ("INTRARI", "ID_INTRARE", "NEACHITAT"),
-        ("IESIRI", "ID_IESIRE", "NEACHITAT"),
-        ("INTRD", "ID_INTRARE", "NEACHITAT_VAL"),
-        ("EXPORT", "ID_IESIRE", "NEACHITAT"),
-        ("INTRARI_ASOC", "ID_INTRARE", "NEACHITAT_VAL"),
-    ];
-    let settled = |source: &Source| -> Result<HashMap<i64, i64>> {
-        let mut sums: HashMap<i64, i64> = HashMap::new();
-        for table in ["NOTE_FACTURI", "NOTE_FACTURI_VAL"] {
-            source.read(table, |r| {
-                *sums.entry(r.int("ID_FACTURA")).or_default() += r.money("SUMA")?.bani();
-                Ok(())
-            })?;
-        }
-        Ok(sums)
-    };
     let (was, is) = (settled(before)?, settled(copy)?);
     // What our own books say of the documents that were sent.
     let bani = |cell: &Cell| match cell {
@@ -2530,7 +2750,6 @@ fn unpaid(
             ours.insert(*number, bani(row.cell(column)));
         }
     }
-    let mut linked: HashSet<(i64, i64)> = HashSet::new();
     for row in rows(true) {
         if matches!(row.table, "NOTE_FACTURI" | "NOTE_FACTURI_VAL")
             && let Cell::Of(own) = row.cell("ID_FACTURA")
@@ -2538,26 +2757,11 @@ fn unpaid(
             && let Some(owed) = ours.get_mut(number)
         {
             *owed += bani(row.cell("SUMA"));
-            if let Cell::Of(note) = row.cell("ID_NOTA")
-                && let Some(note) = numbers.get(note)
-            {
-                linked.insert((*note, *number));
-            }
         }
     }
-    // A link of SAGA to a note that books something else came here as a correction: what is
-    // unpaid here is already without it.
-    for table in ["NOTE_FACTURI", "NOTE_FACTURI_VAL"] {
-        copy.read(table, |r| {
-            let (note, number) = (r.int("ID_NOTA"), r.int("ID_FACTURA"));
-            if let Some(owed) = ours.get_mut(&number)
-                && !linked.contains(&(note, number))
-                && !changed.contains(&note.to_string())
-            {
-                *owed += r.money("SUMA")?.bani();
-            }
-            Ok(())
-        })?;
+    // What is unpaid here is already without the links that came as corrections.
+    for (number, owed) in &mut ours {
+        *owed += state.corrected(*number);
     }
     let of = |sums: &HashMap<i64, i64>, number: i64| sums.get(&number).copied().unwrap_or(0);
     let mut commands = Vec::new();
@@ -2649,7 +2853,7 @@ fn lengths(theirs: &Source) -> HashMap<(&'static str, &'static str), Vec<(&'stat
         &'static str,
         &'static [(&'static str, &'static str, &'static str)],
     );
-    const TEXTS: [Kept; 37] = [
+    const TEXTS: [Kept; 38] = [
         ("account", "name", &[("", "CONTURI", "DENUMIRE")]),
         ("agent", "name", &[("", "IESIRI", "DEN_AGENT")]),
         (
@@ -2669,6 +2873,11 @@ fn lengths(theirs: &Source) -> HashMap<(&'static str, &'static str), Vec<(&'stat
                 ("S", "FURNIZORI", "LOCALITATE"),
                 ("C", "CLIENTI", "LOCALITATE"),
             ],
+        ),
+        (
+            "partner",
+            "county",
+            &[("S", "FURNIZORI", "JUDET"), ("C", "CLIENTI", "JUDET")],
         ),
         (
             "partner",
@@ -2917,6 +3126,7 @@ fn select(
                 "asset" => Some("asset"),
                 "asset event" => Some("asset_event"),
                 "deferral" => Some("deferral"),
+                RETURN => Some("d300_saved"),
                 "month" => {
                     selection.months.insert(unit.own.1.clone());
                     None

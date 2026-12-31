@@ -41,6 +41,20 @@ impl Heard {
                     "gata"
                 }),
             )
+            .route(
+                "/longer",
+                get(|| async {
+                    sleep(Duration::from_secs(16)).await;
+                    "gata"
+                }),
+            )
+            .route(
+                "/user",
+                get(|ConnectInfo(peer): ConnectInfo<Peer>| async move {
+                    peer.work.is_of_a_user();
+                    "pagina"
+                }),
+            )
             .route("/file", post(|body: String| async move { body }))
             .layer(middleware::from_fn_with_state(
                 network.clone(),
@@ -200,6 +214,40 @@ async fn a_long_work_and_a_slow_file_keep_their_connection() {
     }
     let sent = answer(&mut stream).await;
     assert!(sent.is_some_and(|text| text.ends_with("fisier")));
+}
+
+/// The patience is with who asks, not with the program that works.
+#[tokio::test]
+async fn work_longer_than_the_patience_keeps_its_connection() {
+    let (_heard, port) = Heard::with_proxy().await;
+    let mut stream = connect(port).await;
+    let long = asks(&mut stream, "GET /longer", THROUGH, "").await;
+    assert!(long.is_some_and(|text| text.ends_with("gata")));
+    assert!(is_ok(
+        asks(&mut stream, "GET /", THROUGH, "").await.as_ref()
+    ));
+
+    // A file of which nothing more comes is no work.
+    let head = format!("POST /file HTTP/1.1\r\n{THROUGH}content-length: 6\r\n\r\nf");
+    stream.write_all(head.as_bytes()).await.unwrap();
+    let refused = answer(&mut stream).await;
+    assert!(!is_ok(refused.as_ref()), "{refused:?}");
+    assert!(refused.is_none() || answer(&mut stream).await.is_none());
+}
+
+/// Who only looked at the first page gives his place back soon, a user does not.
+#[tokio::test]
+async fn a_connection_without_a_session_is_not_kept_for_long() {
+    let (_heard, port) = Heard::with_proxy().await;
+    let (mut user, mut stranger) = (connect(port).await, connect(port).await);
+    assert!(is_ok(
+        asks(&mut stranger, "GET /", THROUGH, "").await.as_ref()
+    ));
+    assert!(is_ok(
+        asks(&mut user, "GET /user", THROUGH, "").await.as_ref()
+    ));
+    assert!(answer(&mut stranger).await.is_none());
+    assert!(is_ok(asks(&mut user, "GET /", THROUGH, "").await.as_ref()));
 }
 
 /// Settings that cannot be kept do not count until the next start only.

@@ -20,7 +20,7 @@ use serde_json::{Value, json};
 
 use super::super::access::{self, Identity};
 use super::super::{Input, Shared, blocking, ok};
-use super::{Call, Gateway, PREFIX, TABLE, in_thread, stands_of, text};
+use super::{Call, Gateway, PREFIX, TABLE, in_thread, operation_of, stands_of, text};
 use crate::hooks;
 
 /// The secret of an address for messages, as the common libraries take it.
@@ -423,8 +423,8 @@ async fn approve(
     headers: HeaderMap,
     Input(Seen { seen }): Input<Seen>,
 ) -> Response {
+    let confirmed = text(&headers, "confirmed");
     let taken = {
-        let who = who.clone();
         in_thread(&gateway, move |gateway| {
             let refused = |text: &str| {
                 super::Reply::refused(StatusCode::UNPROCESSABLE_ENTITY, "invalid", text)
@@ -450,12 +450,42 @@ async fn approve(
                     "Cheia asistentului a expirat. Ce a cerut nu se mai face",
                 ));
             }
+            let body = if asked.body.is_null() {
+                Bytes::new()
+            } else {
+                Bytes::from(asked.body.to_string())
+            };
+            let call = Call {
+                key,
+                method: asked.method.parse().unwrap_or_default(),
+                company: asked.company.clone(),
+                path: asked.path.clone(),
+                kind: (!body.is_empty()).then(|| "application/json".to_owned()),
+                body,
+                confirmed,
+                trial: false,
+                approved: Some((*who).clone()),
+            };
+            let still = match operation_of(&asked).map(|o| gateway.may_ask(&call, o)) {
+                Some(Err(Error::Refused(_))) | None => false,
+                Some(Err(error)) => return Err(super::internal(error)),
+                Some(Ok(())) => true,
+            };
             let taken = gateway
                 .store()
                 .take(id, &who.name)
                 .map_err(super::internal)?;
             if !taken {
                 return Err(refused("Altcineva a hotărât deja, sau cererea a expirat"));
+            }
+            if !still {
+                let said = "Cheia asistentului nu mai are dreptul pentru această cerere. Ce a cerut nu se mai face";
+                let answer = json!({ "error": said });
+                let store = gateway.store();
+                store
+                    .decided(id, Some(("failed", &answer)))
+                    .map_err(super::internal)?;
+                return Err(refused(said));
             }
             // It is taken, so no assistant changes the record from here on.
             let ledger = super::lock(&gateway.companies).ledger(&asked.company);
@@ -466,29 +496,13 @@ async fn approve(
                     "Înregistrarea s-a schimbat de când ați deschis lista. Deschideți din nou „De aprobat” și citiți-o",
                 ));
             }
-            Ok((asked, key))
+            Ok(call)
         })
         .await
     };
-    let (asked, key) = match taken {
-        Ok(taken) => taken,
+    let call = match taken {
+        Ok(call) => call,
         Err(reply) => return reply.into_response(),
-    };
-    let body = if asked.body.is_null() {
-        Bytes::new()
-    } else {
-        Bytes::from(asked.body.to_string())
-    };
-    let call = Call {
-        key,
-        method: asked.method.parse().unwrap_or_default(),
-        company: asked.company.clone(),
-        path: asked.path.clone(),
-        kind: (!body.is_empty()).then(|| "application/json".to_owned()),
-        body,
-        confirmed: text(&headers, "confirmed"),
-        trial: false,
-        approved: Some((*who).clone()),
     };
     // It goes on also when the person closes the page in the middle of it.
     let done = tokio::spawn(async move {

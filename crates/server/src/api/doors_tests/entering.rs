@@ -3,7 +3,8 @@
 
 use std::time::Duration;
 
-use tokio::time::timeout;
+use tokio::task::JoinHandle;
+use tokio::time::{sleep, timeout};
 
 use super::*;
 use crate::api::access::Client;
@@ -31,6 +32,12 @@ impl Program {
     async fn types(&self, who: &Browser, name: &str, password: &str) -> StatusCode {
         let body = json!({ "name": name, "password": password });
         self.ask(who, "POST", "/api/login", body).await.status
+    }
+
+    /// Somebody who tries the name of the user from an address, beside the others.
+    fn comes(self: &Arc<Self>, from: &str, password: &'static str) -> JoinHandle<StatusCode> {
+        let (program, from) = (self.clone(), at(from));
+        tokio::spawn(async move { program.types(&from, "ANA", password).await })
     }
 }
 
@@ -95,22 +102,22 @@ async fn twenty_people_behind_one_address_do_not_wait_for_each_other() {
 
 #[tokio::test]
 async fn a_name_that_is_tried_from_everywhere_waits_but_not_at_this_computer() {
-    let program = Program::with_ana().await;
+    let program = Arc::new(Program::with_ana().await);
     // A browser from which she came in before.
     let own = json!({ "name": "ANA", "password": PASSWORD });
     let known = program
         .ask(&at("203.0.113.5"), "POST", "/api/login", own)
         .await;
     let device = known.json()["device"].clone();
-    let mut waits = 0;
-    for n in 1..=60 {
+    for n in 1..=30 {
         let from = at(&format!("198.51.100.{n}"));
-        let status = program.types(&from, "ANA", "gresit-gresit").await;
-        waits += usize::from(status == StatusCode::TOO_MANY_REQUESTS);
+        let wrong = program.types(&from, "ANA", "gresit-gresit").await;
+        assert_eq!(wrong, StatusCode::UNAUTHORIZED, "{n}");
     }
-    assert!(waits > 0 && waits < 40, "{waits} of 60 waited");
-    let new = program.types(&at("203.0.113.9"), "ANA", PASSWORD).await;
-    assert_eq!(new, StatusCode::TOO_MANY_REQUESTS);
+    program.auth.tried_from_everywhere("ANA");
+    let mut held = program.comes("203.0.113.9", PASSWORD);
+    let soon = timeout(Duration::from_millis(500), &mut held).await;
+    assert!(soon.is_err(), "a new browser waits, and is not refused");
     let again = json!({ "name": "ANA", "password": PASSWORD, "device": device });
     let again = program
         .ask(&at("203.0.113.5"), "POST", "/api/login", again)
@@ -118,6 +125,110 @@ async fn a_name_that_is_tried_from_everywhere_waits_but_not_at_this_computer() {
     assert_eq!(again.status, StatusCode::OK, "{}", again.text);
     let near = program.types(&here(), "ANA", PASSWORD).await;
     assert_eq!(near, StatusCode::OK);
+    assert!(!held.is_finished(), "they did not wait for it");
+    assert_eq!(timeout(LONG, held).await.unwrap().unwrap(), StatusCode::OK);
+}
+
+/// The user types once and gets in, however many ask for the name beside her.
+#[tokio::test]
+async fn a_user_gets_in_while_strangers_try_her_name_without_end() {
+    for strangers in [1, 20] {
+        let program = Arc::new(Program::with_ana().await);
+        program.auth.tried_from_everywhere("ANA");
+        let asking: Vec<_> = (1..=strangers)
+            .map(|n| {
+                let (program, from) = (program.clone(), at(&format!("198.51.100.{n}")));
+                tokio::spawn(async move {
+                    loop {
+                        program.types(&from, "ANA", "gresit-gresit").await;
+                        sleep(Duration::from_millis(40)).await;
+                    }
+                })
+            })
+            .collect();
+        sleep(Duration::from_secs(1)).await;
+        let right = timeout(LONG, program.comes("203.0.113.9", PASSWORD)).await;
+        assert_eq!(
+            right.expect("a minute").unwrap(),
+            StatusCode::OK,
+            "{strangers} strangers"
+        );
+        asking.iter().for_each(tokio::task::JoinHandle::abort);
+    }
+}
+
+#[tokio::test]
+async fn in_the_line_of_a_name_each_address_stands_once_and_keeps_its_turn() {
+    let program = Arc::new(Program::with_ana().await);
+    program.auth.tried_from_everywhere("ANA");
+    // Who hangs up leaves the line.
+    let gone = program.comes("198.51.100.1", PASSWORD);
+    sleep(Duration::from_millis(200)).await;
+    assert!(!gone.is_finished());
+    gone.abort();
+    assert!(gone.await.unwrap_err().is_cancelled());
+    let (tell, mut told) = tokio::sync::mpsc::unbounded_channel();
+    for n in 1..=30 {
+        let (program, tell) = (program.clone(), tell.clone());
+        tokio::spawn(async move {
+            let password = if n == 20 { PASSWORD } else { "gresit-gresit" };
+            let from = at(&format!("198.51.100.{n}"));
+            let _ = tell.send((n, program.types(&from, "ANA", password).await));
+        });
+    }
+    sleep(Duration::from_millis(500)).await;
+    for (from, why) in [
+        ("198.51.100.1", "a second one"),
+        ("203.0.113.9", "no place"),
+    ] {
+        let since = std::time::Instant::now();
+        let refused = program.types(&at(from), "ANA", PASSWORD).await;
+        assert_eq!(refused, StatusCode::TOO_MANY_REQUESTS, "{why}");
+        assert!(since.elapsed() < Duration::from_secs(5), "{why}: at once");
+    }
+    for n in 1..=30 {
+        let wanted = if n == 20 {
+            StatusCode::OK
+        } else {
+            StatusCode::UNAUTHORIZED
+        };
+        let next = timeout(LONG, told.recv()).await.unwrap().unwrap();
+        assert_eq!(next, (n, wanted));
+    }
+}
+
+/// One stranger with a whole /48 has one place in the line.
+#[tokio::test]
+async fn the_networks_of_one_stranger_do_not_fill_the_line_of_a_name() {
+    let program = Arc::new(Program::with_ana().await);
+    program.auth.tried_from_everywhere("ANA");
+    let _held: Vec<_> = (1..=60)
+        .map(|n| program.comes(&format!("2001:db8:77:{n:x}::1"), "gresit-gresit"))
+        .collect();
+    sleep(Duration::from_millis(500)).await;
+    let right = timeout(LONG, program.comes("203.0.113.9", PASSWORD)).await;
+    assert_eq!(right.unwrap().unwrap(), StatusCode::OK);
+}
+
+/// Asking while the name waits is not free.
+#[tokio::test]
+async fn a_try_that_is_refused_counts_for_its_address() {
+    let program = Arc::new(Program::with_ana().await);
+    program.auth.tried_from_everywhere("ANA");
+    let held = program.comes("198.51.100.7", "gresit-gresit");
+    sleep(Duration::from_millis(200)).await;
+    let stranger = at("198.51.100.7");
+    for _ in 0..80 {
+        let refused = program.types(&stranger, "ANA", "gresit-gresit").await;
+        assert_eq!(refused, StatusCode::TOO_MANY_REQUESTS);
+    }
+    let other = program.types(&stranger, "ALTUL", "gresit-gresit").await;
+    assert_eq!(other, StatusCode::TOO_MANY_REQUESTS, "no try is left");
+    let beside = program
+        .types(&at("198.51.100.8"), "ALTUL", "gresit-gresit")
+        .await;
+    assert_eq!(beside, StatusCode::UNAUTHORIZED);
+    held.abort();
 }
 
 /// The memory for a password is taken by one person at a time. Strangers stand in a line of
@@ -287,14 +398,19 @@ async fn a_proxy_is_not_taken_for_somebody_at_this_computer() {
             ("x-forwarded-proto", "https"),
             ("x-forwarded-host", "conta.firma.ro"),
             ("forwarded", "for=93.184.216.34"),
-            ("x-real-ip", "93.184.216.34"),
-            ("via", "1.1 proxy"),
         ] {
             let mut through = near.clone();
             through.more.push((name, value.to_owned()));
             let reply = program.ask(&through, "GET", "/", Value::Null).await;
             assert_eq!(reply.status, StatusCode::FORBIDDEN, "{door:?} {name}");
             assert!(reply.text.contains("portul ales pentru el"), "{name}");
+        }
+        // A filter against viruses, or a proxy of the user himself, writes only these.
+        for (name, value) in [("via", "1.1 antivirus"), ("x-real-ip", "127.0.0.1")] {
+            let mut own = near.clone();
+            own.more.push((name, value.to_owned()));
+            let reply = program.ask(&own, "GET", "/", Value::Null).await;
+            assert_eq!(reply.status, StatusCode::OK, "{door:?} {name}");
         }
         let own = program.ask(&near, "GET", "/", Value::Null).await;
         assert_eq!(own.status, StatusCode::OK);

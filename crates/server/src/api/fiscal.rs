@@ -18,6 +18,7 @@ use libreconta_core::efactura::{EXEMPTIONS, Extra};
 use libreconta_core::efactura_import::ImportChoice;
 use libreconta_core::employee_setup::EXEMPTIONS as SALARY_EXEMPTIONS;
 use libreconta_core::fiscal::Declarant;
+use libreconta_core::guard;
 use libreconta_core::intrastat::{Flow, VERSION_FIELDS, intrastat_codes};
 use libreconta_core::period::Month;
 use libreconta_core::sgr::SgrItem;
@@ -279,8 +280,9 @@ async fn file(
         .is_ok();
     with_ledger(shared, code, move |l| {
         let (name, xml) = l.efactura_file(id)?;
-        // Who can send it may upload it by hand: the job must not send it too.
-        if may_send {
+        // Who can send it may upload it by hand: the job must not send it too. A program that
+        // reads the file only reads it.
+        if may_send && !guard::by_program() {
             l.efactura_taken(&user, id)?;
         }
         ok(XmlFile { name, xml })

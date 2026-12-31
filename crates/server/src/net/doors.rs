@@ -2,21 +2,24 @@
 //! them. They can be opened and closed while the program works, so a change of the settings
 //! needs no new start.
 
+use std::cmp::Reverse;
 use std::collections::HashMap;
 use std::io;
 use std::net::{IpAddr, Ipv6Addr, SocketAddr};
 use std::pin::Pin;
-use std::sync::atomic::{AtomicUsize, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex, PoisonError};
 use std::task::{Context, Poll};
 use std::time::Duration;
 
+use axum::body::{Body, BodyDataStream, Bytes, HttpBody};
 use axum::extract::connect_info::Connected;
 use axum::serve::{IncomingStream, Listener};
 use libreconta_core::{Error, Result};
 use tokio::io::{AsyncRead, AsyncWrite, ReadBuf};
 use tokio::net::{TcpListener, TcpStream};
-use tokio::sync::{Mutex as Turn, mpsc};
+use tokio::sync::futures::OwnedNotified;
+use tokio::sync::{Mutex as Turn, Notify, mpsc};
 use tokio::task::JoinHandle;
 use tokio::time::{Instant, Sleep, sleep, timeout};
 use tokio_rustls::TlsAcceptor;
@@ -26,14 +29,20 @@ use super::{Closed, Door, Network};
 
 /// Who does not finish the greeting of TLS in this time goes away.
 const GREETING: Duration = Duration::from_secs(10);
-/// Who says nothing for so long at a door of the internet goes away. A long takeover of data
-/// has to fit in it.
-const SILENCE: Duration = Duration::from_secs(20 * 60);
+/// Who says nothing for so long at a door of the internet goes away, also in the middle of a
+/// file. The time in which the program works on a request does not count.
+const SILENCE: Duration = Duration::from_secs(if cfg!(test) { 12 } else { 20 * 60 });
+/// The same for a connection by which nobody has signed in yet.
+const SILENCE_OF_A_STRANGER: Duration = Duration::from_secs(if cfg!(test) { 5 } else { 60 });
 /// The whole head of a request has to come in this time, however the letters are spread.
 const HEAD: Duration = Duration::from_secs(if cfg!(test) { 2 } else { 30 });
-/// Connections at the doors of the internet, from one address and from all of them.
-const OF_ONE: usize = 64;
+/// Connections at the doors of the internet, from one address and from all of one [`Kind`]. A
+/// browser opens six, and a whole office can be behind one address.
+const OF_ONE: usize = 256;
 const OF_ALL: usize = 1024;
+const OF_A_BROWSER: usize = 6;
+/// Strangers get fewer: a program that somebody starts on Linux may often hold 1024 open.
+const OF_STRANGERS: usize = 512;
 
 /// From where a request came, and by which door.
 #[derive(Clone, Debug)]
@@ -53,6 +62,12 @@ pub(crate) struct Work(Arc<Requests>);
 struct Requests {
     begun: AtomicUsize,
     ended: AtomicUsize,
+    /// The program waits for the rest of a request, so the other side is the silent one.
+    asks: AtomicBool,
+    /// One of them was of a user who is signed in, or came with a good key.
+    known: AtomicBool,
+    /// When something last came or went.
+    last: Mutex<Option<Instant>>,
 }
 
 /// One request that is being worked on, until it is dropped.
@@ -64,11 +79,69 @@ impl Work {
         self.0.begun.fetch_add(1, Ordering::Relaxed);
         Working(self.clone())
     }
+
+    /// The body of a request, watched for who waits for whom.
+    pub(crate) fn follows(&self, body: Body) -> Body {
+        if body.is_end_stream() {
+            return body;
+        }
+        Body::from_stream(Arriving {
+            body: body.into_data_stream(),
+            work: self.clone(),
+        })
+    }
+
+    /// The connection is of somebody who may be here.
+    pub(crate) fn is_of_a_user(&self) {
+        self.0.known.store(true, Ordering::Relaxed);
+    }
+
+    pub(crate) fn known(&self) -> bool {
+        self.0.known.load(Ordering::Relaxed)
+    }
+
+    fn is_unfinished(&self) -> bool {
+        self.0.ended.load(Ordering::Relaxed) < self.0.begun.load(Ordering::Relaxed)
+    }
+
+    /// The program itself is what takes long.
+    fn is_ours(&self) -> bool {
+        self.is_unfinished() && !self.0.asks.load(Ordering::Relaxed)
+    }
+
+    fn stirs(&self) {
+        *self.0.last.lock().unwrap_or_else(PoisonError::into_inner) = Some(Instant::now());
+    }
+
+    fn last(&self) -> Option<Instant> {
+        *self.0.last.lock().unwrap_or_else(PoisonError::into_inner)
+    }
 }
 
 impl Drop for Working {
     fn drop(&mut self) {
         self.0.0.ended.fetch_add(1, Ordering::Relaxed);
+    }
+}
+
+struct Arriving {
+    body: BodyDataStream,
+    work: Work,
+}
+
+impl futures_core::Stream for Arriving {
+    type Item = std::result::Result<Bytes, axum::Error>;
+
+    fn poll_next(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
+        let next = Pin::new(&mut self.body).poll_next(cx);
+        self.work.0.asks.store(next.is_pending(), Ordering::Relaxed);
+        next
+    }
+}
+
+impl Drop for Arriving {
+    fn drop(&mut self) {
+        self.work.0.asks.store(false, Ordering::Relaxed);
     }
 }
 
@@ -78,44 +151,127 @@ impl Connected<IncomingStream<'_, Doors>> for Peer {
     }
 }
 
-/// How many are connected from each address, at the doors of the internet. Of the new
-/// addresses a whole network counts as one.
-type Count = Arc<Mutex<HashMap<IpAddr, usize>>>;
+/// Who shares the places with whom: strangers can fill only their own.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Kind {
+    /// It brings everybody from one address, wherever it is.
+    Proxy,
+    /// This computer.
+    Here,
+    /// The network of the firm.
+    Office,
+    Stranger,
+}
+
+struct Held {
+    kind: Kind,
+    /// Of the new addresses of strangers a whole network counts as one.
+    from: IpAddr,
+    work: Work,
+    leave: Arc<Notify>,
+}
+
+/// Everybody who is connected at the doors of the internet.
+#[derive(Default)]
+struct There {
+    next: u64,
+    held: HashMap<u64, Held>,
+}
+
+type Count = Arc<Mutex<There>>;
 
 struct Place {
-    from: IpAddr,
+    number: u64,
     count: Count,
+    /// Comes when a new connection has taken this place.
+    leave: Pin<Box<OwnedNotified>>,
 }
 
 impl Place {
-    fn take(count: &Count, from: IpAddr, door: Door) -> Option<Place> {
-        let from = super::subscriber(from);
+    fn take(count: &Count, from: IpAddr, door: Door, work: &Work) -> Option<Place> {
+        let from = from.to_canonical();
+        let (kind, from) = match door {
+            Door::Proxy => (Kind::Proxy, from),
+            _ if from.is_loopback() => (Kind::Here, from),
+            _ if super::inside(from) => (Kind::Office, from),
+            _ => (Kind::Stranger, super::provider(from)),
+        };
         let mut there = count.lock().unwrap_or_else(PoisonError::into_inner);
-        let all: usize = there.values().sum();
-        let of_one = there.get(&from).copied().unwrap_or_default();
-        // The proxy brings everybody from one address, wherever it is.
-        let proxy = door == Door::Proxy || from.is_loopback();
-        let most = if proxy { OF_ALL } else { OF_ONE };
-        if of_one >= most || all >= OF_ALL {
+        let of_kind = |held: &&Held| held.kind == kind;
+        let all = there.held.values().filter(of_kind).count();
+        let of_one = there.held.values().filter(of_kind);
+        let of_one = of_one.filter(|held| held.from == from).count();
+        let most = match kind {
+            Kind::Proxy | Kind::Here => OF_ALL,
+            Kind::Office | Kind::Stranger => OF_ONE,
+        };
+        if of_one >= most {
             return None;
         }
-        there.insert(from, of_one + 1);
-        Some(Place {
+        let places = match kind {
+            Kind::Stranger => OF_STRANGERS,
+            _ => OF_ALL,
+        };
+        if all >= places {
+            let leaving = there.silent_stranger().filter(|_| kind == Kind::Stranger)?;
+            if let Some(held) = there.held.remove(&leaving) {
+                held.leave.notify_one();
+            }
+        }
+        work.stirs();
+        let number = there.next;
+        there.next += 1;
+        let leave = Arc::new(Notify::new());
+        let held = Held {
+            kind,
             from,
+            work: work.clone(),
+            leave: leave.clone(),
+        };
+        there.held.insert(number, held);
+        Some(Place {
+            number,
             count: count.clone(),
+            leave: Box::pin(leave.notified_owned()),
         })
+    }
+}
+
+impl There {
+    /// The one without a session who has been silent the longest, of the address that holds the
+    /// most places. Who waits for the program, as in the line for a password, goes only when all
+    /// of them do.
+    fn silent_stranger(&self) -> Option<u64> {
+        let strangers = || {
+            let held = self.held.iter();
+            held.filter(|(_, h)| h.kind == Kind::Stranger && !h.work.known())
+        };
+        let mut places: HashMap<IpAddr, usize> = HashMap::new();
+        for (_, held) in strangers() {
+            *places.entry(held.from).or_default() += 1;
+        }
+        strangers()
+            .min_by_key(|(number, h)| {
+                // What one browser opens says nothing.
+                let most = Reverse(places.get(&h.from).copied().filter(|n| *n > OF_A_BROWSER));
+                (h.work.is_ours(), most, h.work.last(), **number)
+            })
+            .map(|(number, _)| *number)
     }
 }
 
 impl Drop for Place {
     fn drop(&mut self) {
         let mut there = self.count.lock().unwrap_or_else(PoisonError::into_inner);
-        if let Some(left) = there.get_mut(&self.from) {
-            *left -= 1;
-            if *left == 0 {
-                there.remove(&self.from);
-            }
-        }
+        there.held.remove(&self.number);
+    }
+}
+
+/// Waits until the place is given to another.
+async fn shown_out(place: &mut Option<Place>) {
+    match place {
+        Some(place) => place.leave.as_mut().await,
+        None => std::future::pending().await,
     }
 }
 
@@ -134,7 +290,7 @@ pub(crate) struct Stream {
     begun: usize,
     /// The head of a request is on its way.
     head: bool,
-    _place: Option<Place>,
+    place: Option<Place>,
 }
 
 impl Stream {
@@ -144,21 +300,30 @@ impl Stream {
         }
     }
 
+    /// How long it may say nothing.
+    fn silence(&self) -> Duration {
+        if self.work.known() {
+            SILENCE
+        } else {
+            SILENCE_OF_A_STRANGER
+        }
+    }
+
     /// Has the head that was on its way become a request since?
     fn look(&mut self) {
         let begun = self.work.0.begun.load(Ordering::Relaxed);
         if begun != self.begun {
             self.begun = begun;
             self.head = false;
-            self.wait(SILENCE);
+            self.wait(self.silence());
         }
     }
 
     fn heard(&mut self) {
         self.look();
-        let works = self.work.0.ended.load(Ordering::Relaxed) < self.begun;
-        if works {
-            self.wait(SILENCE);
+        self.work.stirs();
+        if self.work.is_unfinished() {
+            self.wait(self.silence());
         } else if !self.head {
             // The first letters of the next request. The others get no more time.
             self.head = true;
@@ -168,9 +333,24 @@ impl Stream {
 
     fn said(&mut self) {
         self.look();
+        self.work.stirs();
         if !self.head {
-            self.wait(SILENCE);
+            self.wait(self.silence());
         }
+    }
+
+    /// Has it been silent for too long, or was its place given to another?
+    fn is_over(&mut self, cx: &mut Context<'_>) -> bool {
+        self.look();
+        let gone = self
+            .place
+            .as_mut()
+            .is_some_and(|place| place.leave.as_mut().poll(cx).is_ready());
+        let silent = self
+            .patience
+            .as_mut()
+            .is_some_and(|patience| patience.as_mut().poll(cx).is_ready());
+        gone || silent && !self.work.is_ours()
     }
 }
 
@@ -191,10 +371,7 @@ impl AsyncRead for Stream {
             }
             return read;
         }
-        self.look();
-        if let Some(patience) = &mut self.patience
-            && patience.as_mut().poll(cx).is_ready()
-        {
+        if self.is_over(cx) {
             return Poll::Ready(Err(io::ErrorKind::TimedOut.into()));
         }
         Poll::Pending
@@ -388,8 +565,9 @@ impl Opener {
                     continue;
                 }
                 let guarded = matches!(door, Door::Secure | Door::Forward | Door::Proxy);
-                let place = if guarded {
-                    let Some(place) = Place::take(&count, from.ip(), door) else {
+                let work = Work::default();
+                let mut place = if guarded {
+                    let Some(place) = Place::take(&count, from.ip(), door, &work) else {
                         continue;
                     };
                     Some(place)
@@ -400,7 +578,6 @@ impl Opener {
                 let Ok(at) = stream.local_addr() else {
                     continue;
                 };
-                let work = Work::default();
                 let peer = Peer {
                     from,
                     door,
@@ -412,7 +589,11 @@ impl Opener {
                 // Who greets slowly does not hold the door for the others.
                 tokio::spawn(async move {
                     let way = if door == Door::Secure {
-                        match timeout(GREETING, acceptor.accept(stream)).await {
+                        let greeted = tokio::select! {
+                            greeted = timeout(GREETING, acceptor.accept(stream)) => greeted,
+                            () = shown_out(&mut place) => return,
+                        };
+                        match greeted {
                             // Let's Encrypt has seen its answer in the greeting itself.
                             Ok(Ok(stream))
                                 if stream.get_ref().1.alpn_protocol()
@@ -431,7 +612,7 @@ impl Opener {
                         work,
                         begun: 0,
                         head: true,
-                        _place: place,
+                        place,
                     };
                     let _ = line.send((stream, peer)).await;
                 });
@@ -494,28 +675,146 @@ impl Opener {
 mod tests {
     use super::*;
 
-    /// How many of 200 connections get in, each from the next address.
+    fn take(count: &Count, from: &str, door: Door) -> Option<Place> {
+        Place::take(count, from.parse().unwrap(), door, &Work::default())
+    }
+
+    fn there(count: &Count) -> usize {
+        count.lock().unwrap().held.len()
+    }
+
+    /// How many of 1100 connections are in at the end, each from the next address.
     fn let_in(door: Door, from: impl Fn(u16) -> String) -> usize {
         let count = Count::default();
-        let all = (1..=200).map(|n| Place::take(&count, from(n).parse().unwrap(), door));
+        let all = (1..=1100).map(|n| take(&count, &from(n), door));
         let held: Vec<Place> = all.flatten().collect();
-        let there = held.len();
+        let most = there(&count);
         drop(held);
-        assert!(
-            count.lock().unwrap().is_empty(),
-            "each gives its place back"
-        );
-        there
+        assert_eq!(there(&count), 0, "each gives its place back");
+        most
+    }
+
+    fn stranger(n: u16) -> String {
+        format!("198.51.{}.{}", n >> 8, n & 255)
     }
 
     #[test]
     fn a_subscriber_has_so_many_places_and_the_proxy_all_of_them() {
         for door in [Door::Secure, Door::Forward] {
-            assert_eq!(let_in(door, |_| "198.51.100.7".to_owned()), OF_ONE);
-            assert_eq!(let_in(door, |n| format!("2001:db8:1:1::{n:x}")), OF_ONE);
-            assert_eq!(let_in(door, |n| format!("2001:db8:1:{n:x}::1")), 200);
-            assert_eq!(let_in(door, |n| format!("198.51.100.{n}")), 200);
+            assert_eq!(let_in(door, |_| "198.51.100.7".to_owned()), 256);
+            assert_eq!(let_in(door, |n| format!("2001:db8:1:1::{n:x}")), 256);
+            assert_eq!(let_in(door, |n| format!("2001:db8:1:{n:x}::1")), 256);
+            assert_eq!(let_in(door, |n| format!("2001:db8:{n:x}::1")), 512);
+            assert_eq!(let_in(door, stranger), 512);
+            // A whole office can have its addresses from one network.
+            assert_eq!(let_in(door, |n| format!("fd00:1:2:3::{n:x}")), 1024);
         }
-        assert_eq!(let_in(Door::Proxy, |_| "10.0.0.7".to_owned()), 200);
+        assert_eq!(let_in(Door::Proxy, |_| "10.0.0.7".to_owned()), 1024);
+    }
+
+    #[test]
+    fn strangers_take_no_place_of_the_office_the_proxy_or_this_computer() {
+        let count = Count::default();
+        let strangers: Vec<_> = (1..=1024)
+            .map(|n| take(&count, &stranger(n), Door::Secure))
+            .collect();
+        assert!(strangers.iter().all(Option::is_some));
+        let near: Vec<_> = [
+            ("192.168.1.20", Door::Secure),
+            ("fd00::20", Door::Secure),
+            ("127.0.0.1", Door::Secure),
+            ("127.0.0.1", Door::Proxy),
+            ("93.184.216.7", Door::Proxy),
+        ]
+        .into_iter()
+        .map(|(from, door)| (from, take(&count, from, door)))
+        .collect();
+        for (from, place) in &near {
+            assert!(place.is_some(), "{from}");
+        }
+        assert_eq!(there(&count), OF_STRANGERS + near.len(), "nobody had to go");
+    }
+
+    /// One end of a real connection that has a place, and the other end.
+    async fn connected(place: Place, work: Work) -> (Stream, TcpStream) {
+        let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let other = TcpStream::connect(listener.local_addr().unwrap());
+        let (other, next) = tokio::join!(other, listener.accept());
+        let stream = Stream {
+            way: Way::Plain(next.unwrap().0),
+            patience: Some(Box::pin(sleep(Duration::from_secs(600)))),
+            work,
+            begun: 0,
+            head: true,
+            place: Some(place),
+        };
+        (stream, other.unwrap())
+    }
+
+    #[tokio::test]
+    async fn at_a_full_door_the_silent_one_without_a_session_makes_room() {
+        use tokio::io::AsyncReadExt;
+        let count = Count::default();
+        let mut inside: Vec<(Place, Work)> = (1..=512)
+            .map(|n| {
+                let work = Work::default();
+                let from = stranger(n).parse().unwrap();
+                (
+                    Place::take(&count, from, Door::Secure, &work).unwrap(),
+                    work,
+                )
+            })
+            .collect();
+        // A user, one for whom the program works, and one who has just said something.
+        inside[0].1.is_of_a_user();
+        let _working = inside[1].1.begins();
+        inside[2].1.stirs();
+        // One of whose file nothing more comes is silent, although his request has begun.
+        let _begun = inside[3].1.begins();
+        inside[3].1.0.asks.store(true, Ordering::Relaxed);
+        let (place, work) = inside.remove(3);
+        let number = place.number;
+        let (mut stream, _other) = connected(place, work).await;
+
+        let new = take(&count, "203.0.113.9", Door::Secure).expect("a place for the new one");
+        assert!(!count.lock().unwrap().held.contains_key(&number));
+        let read = timeout(Duration::from_secs(20), stream.read_u8()).await;
+        assert!(read.expect("it is closed").is_err());
+        drop(stream);
+        assert_eq!(
+            there(&count),
+            OF_STRANGERS,
+            "its place is not given back twice"
+        );
+        for (place, _) in &inside {
+            assert!(count.lock().unwrap().held.contains_key(&place.number));
+        }
+
+        // The next one goes in the same way, also before its connection is whole.
+        let (next, _) = inside.remove(3);
+        let mut next = Some(next);
+        let second = take(&count, "203.0.113.11", Door::Secure);
+        let out = timeout(Duration::from_secs(20), shown_out(&mut next)).await;
+        assert!(second.is_some() && out.is_ok());
+
+        // Strangers who all let the program work do not close the door either.
+        let _works: Vec<Working> = inside.iter().map(|(_, work)| work.begins()).collect();
+        drop((new, second));
+        let late: Vec<_> = (1..=3)
+            .map(|n| {
+                let work = Work::default();
+                let from = format!("203.0.114.{n}").parse().unwrap();
+                let place = Place::take(&count, from, Door::Secure, &work);
+                (place, work.begins(), work)
+            })
+            .collect();
+        assert!(late.iter().all(|(place, ..)| place.is_some()));
+        assert_eq!(there(&count), OF_STRANGERS);
+
+        // Users do not make room for each other.
+        inside.iter().for_each(|(_, work)| work.is_of_a_user());
+        late.iter().for_each(|(.., work)| work.is_of_a_user());
+        assert!(take(&count, "203.0.113.10", Door::Secure).is_none());
+        assert!(take(&count, "192.168.1.20", Door::Secure).is_some());
     }
 }

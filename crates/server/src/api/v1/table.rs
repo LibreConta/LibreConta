@@ -101,12 +101,26 @@ impl Operation {
             .collect()
     }
 
-    /// The records that a request is about, as the books keep them.
+    /// The records that a request is about, as the books keep them, also those that it only names.
     pub(super) fn stands(&self, path: &str, body: &Value) -> Vec<Stand> {
+        self.records(path, body, true)
+    }
+
+    /// Those that it changes.
+    pub(super) fn touches(&self, path: &str, body: &Value) -> Vec<Stand> {
+        self.records(path, body, false)
+    }
+
+    fn records(&self, path: &str, body: &Value, named: bool) -> Vec<Stand> {
         let path = path.split('?').next().unwrap_or_default();
         let parameters = self.parameters(path);
         let mut stands = Vec::new();
         for place in self.changes.split(' ').filter(|p| p.len() > 1) {
+            let place = match place.strip_prefix('&') {
+                Some(_) if !named => continue,
+                Some(place) => place,
+                None => place,
+            };
             let (table, rest) = place.split_once('.').unwrap_or((place, ""));
             let (column, from) = rest.split_once('=').unwrap_or_default();
             let mut keys = Vec::new();
@@ -130,7 +144,7 @@ impl Operation {
 
     /// The one record that an address names with its last part, and that a body replaces.
     pub(super) fn replaces(&self, path: &str) -> Option<Stand> {
-        let (_, from) = self.changes.split_once('=')?;
+        let (_, from) = self.changes.split(' ').next()?.split_once('=')?;
         let own = self.method == Method::PUT && self.path.ends_with(&format!("/{from}"));
         own.then(|| self.stands(path, &Value::Null))
             .and_then(|all| {

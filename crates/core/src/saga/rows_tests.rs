@@ -167,6 +167,8 @@ fn compare(file: &Path, seen: &mut BTreeMap<(String, String), (usize, usize, usi
     };
     let (_, _, numbers) = companies.fill(&admin, &source, &found, &work).unwrap();
     let ledger = Ledger::open(&work.join(LEDGER_FILE)).unwrap();
+    let left = not_carried(&ledger);
+    assert!(left.is_empty(), "{}: {left:?}", file.display());
     let mut maker = Maker::new(&ledger).unwrap();
     let units = maker.units().unwrap();
     let numbers = numbers_of(&units, &numbers);
@@ -297,7 +299,11 @@ fn compare(file: &Path, seen: &mut BTreeMap<(String, String), (usize, usize, usi
 }
 
 /// Columns that may differ, and why nothing is lost by it.
-const MAY_DIFFER: [(&str, &str); 25] = [
+const MAY_DIFFER: [(&str, &str); 28] = [
+    // Ours, for the seal of the document.
+    ("INTRARI", "DATORAT"),
+    ("IESIRI", "DATORAT"),
+    ("INTRARI_ASOC", "DATORAT"),
     // The program adds the stock up from its movements after every script.
     ("ARTICOLE", "STOC"),
     // Shown beside a purchase; no entry and no report of ours needs them.
@@ -378,6 +384,33 @@ fn every_row_is_the_one_that_saga_wrote() {
     assert!(wrong.is_empty(), "{}", wrong.join("\n"));
 }
 
+/// The tables with rows of the takeover that a synchronization would not carry over.
+fn not_carried(ledger: &Ledger) -> Vec<String> {
+    // The settings have a way of their own; the rest is given to every new company.
+    const APART: [&str; 3] = ["setting", "operation_log", "minimum_wage"];
+    let mut read = ledger
+        .conn
+        .prepare("SELECT name FROM sqlite_schema WHERE type = 'table' AND name NOT LIKE 'sqlite%'")
+        .unwrap();
+    let tables: Vec<String> = read
+        .query_map([], |r| r.get(0))
+        .unwrap()
+        .map(|name| name.unwrap())
+        .collect();
+    let filled = |table: &String| -> bool {
+        ledger
+            .conn
+            .query_row(&format!("SELECT EXISTS (SELECT 1 FROM {table})"), [], |r| {
+                r.get(0)
+            })
+            .unwrap()
+    };
+    tables
+        .into_iter()
+        .filter(|t| !merge::known(t) && !APART.contains(&t.as_str()) && filled(t))
+        .collect()
+}
+
 /// A table that a takeover fills and that the merge does not know would lose what changed in it.
 #[test]
 fn the_merge_knows_every_table_that_a_takeover_fills() {
@@ -394,7 +427,7 @@ fn the_merge_knows_every_table_that_a_takeover_fills() {
     for part in code.split("INTO ").skip(1) {
         let table: String = part
             .chars()
-            .take_while(|c| c.is_ascii_lowercase() || *c == '_')
+            .take_while(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || *c == '_')
             .collect();
         // The settings have a way of their own.
         if table.len() > 2 && !merge::known(&table) && table != "setting" {

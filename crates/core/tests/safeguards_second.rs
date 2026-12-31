@@ -24,6 +24,9 @@ use libreconta_core::{Error, Result};
 const NOW: i64 = 1_800_000_000;
 /// The access token is about to end, so the first request renews it.
 const LATE: i64 = NOW + 89 * 86_400;
+/// Books with a lock on them are waited for 5 seconds (`Ledger::connect`); a busy disk alone can take
+/// more than one.
+const LOCKED: Duration = Duration::from_secs(4);
 
 /* Stand-ins */
 
@@ -780,7 +783,7 @@ fn no_lock_stays_after_a_repair_that_failed() {
     let works = |ledger: &mut Ledger, number: &str| {
         let started = Instant::now();
         post(ledger, "2026-03-10", number, "628", "401", "1");
-        assert!(started.elapsed() < Duration::from_secs(1), "a lock stayed");
+        assert!(started.elapsed() < LOCKED, "a lock stayed");
     };
     works(&mut open, "A");
     works(&mut companies.ledger(&company.code).unwrap(), "B");
@@ -871,7 +874,7 @@ fn a_killed_repair_loses_nothing_and_leaves_no_lock() {
         }
         let started = Instant::now();
         post(&mut ledger, "2026-03-10", "NOU", "628", "401", "1");
-        assert!(started.elapsed() < Duration::from_secs(1), "a lock stayed");
+        assert!(started.elapsed() < LOCKED, "a lock stayed");
     }
     // The next repair takes away what the killed one left behind, also when the books are sound.
     fs::write(books.with_file_name("reparare.db"), b"left").unwrap();

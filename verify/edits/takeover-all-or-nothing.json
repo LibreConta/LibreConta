@@ -1,0 +1,8 @@
+[
+ {
+  "file": "crates/core/src/saga.rs",
+  "find": "        if done.is_err() {\n            let _ = fs::remove_dir_all(&work);\n        }",
+  "replace": "        if done.is_err() {\n            let _ = fs::rename(&work, self.folder.join(\"0009\"));\n        }",
+  "why": "a failed takeover leaves its folder"
+ }
+]

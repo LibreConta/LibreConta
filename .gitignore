@@ -1,0 +1,72 @@
+# Build folders.
+target/
+dist/
+node_modules/
+
+# Data folders and local databases: the books, users and service passwords of a running program.
+# Two folders of the source are also named `data` and stay.
+data/
+date/
+!/crates/core/data/
+!/crates/core/tests/data/
+salv_bd/
+sterse/
+*.db
+*.db-wal
+*.db-shm
+*.fdb
+*.FDB
+
+# Certificates and keys. The three of the mail stand-in of the tests are made for the tests only.
+*.pem
+*.key
+*.p12
+*.pfx
+!/crates/server/src/mail_test/ca.pem
+!/crates/server/src/mail_test/server.pem
+!/crates/server/src/mail_test/server-key.pem
+
+# Environment files.
+.env*
+!.env.example
+
+# Installers, libraries and archives that a build makes. The sample books of the tests stay.
+*.exe
+*.dll
+*.msi
+*.zip
+*.tar.gz
+SHA256SUMS.txt
+LICENTE-BIBLIOTECI.txt
+!/crates/core/tests/data/*.zip
+
+# Notes of agents and local tools.
+.100x/
+.agents/
+.claude/
+.codespan/
+.codex/
+.serena/
+.zcode/
+
+# Editors.
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Systems.
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Test output. The browser test writes `esec-*.png` where it was started when SHOTS is not set.
+test-results/
+playwright-report/
+/shots/
+esec-*.png
+*.log
+__pycache__/
+# The working copy of a database that `e2e/firebird.sh` makes beside itself.
+/e2e/.firebird-*

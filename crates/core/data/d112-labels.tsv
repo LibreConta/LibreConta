@@ -1,0 +1,176 @@
+# Denumiri scurte ale câmpurilor D112, pentru ecranul declarației. Din structura ANAF
+# structura_D112_0726_070926 (static.anaf.ro, consultată la 27.12.2026), cu cuvinte proprii.
+# <element sau *> <atribut> <denumire>
+angajator	cif	Cod de identificare fiscală
+angajator	caen	Cod CAEN
+angajator	den	Denumire
+angajator	adrSoc	Adresa
+angajator	casaAng	Casa de sănătate
+angajator	datCAM	Datorează CAM
+angajator	totalPlata_A	Suma de control (total de plată)
+angajator	rgCom	Nr. registrul comerțului
+angajatorA	A_codOblig	Cod obligație
+angajatorA	A_codBugetar	Cod bugetar
+angajatorA	A_datorat	Datorat
+angajatorA	A_deductibil	Deductibil
+angajatorA	A_scutit	Scutit / exceptat
+angajatorA	A_plata	De plată
+angajatorB	B_cnp	Număr de asigurați la somaj
+angajatorB	B_sanatate	Număr de asigurați la sănătate
+angajatorB	B_pensie	Număr de asigurați la pensii
+angajatorB	B_sal	Număr de salariați
+angajatorB	B_brutSalarii	Fond brut de salarii
+angajatorC4	C4_baza	Baza CAM
+angajatorC4	C4_ct	CAM
+asigurat	cnpAsig	CNP
+asigurat	idAsig	Nr. asigurat în declarație
+asigurat	numeAsig	Nume
+asigurat	prenAsig	Prenume
+asigurat	dataAng	Data angajării
+asigurat	dataSf	Data încetării
+asigurat	casaSn	Casa de sănătate
+asigurat	asigCI	Asigurat pentru concedii și indemnizații
+asigurat	asigSO	Asigurat la șomaj
+asigurat	Timp_E3	Impozit total (secțiunea E)
+asigurat	asigExc	Exceptat de la baza minimă
+asigurat	motivExc	Motivul exceptării
+asiguratA	A_1	Tip asigurat
+asiguratA	A_2	Pensionar
+asiguratA	A_3	Tip contract (normă)
+asiguratA	A_4	Ore pe zi ale normei întregi
+asiguratA	A_5	Baza CAM
+asiguratA	A_6	Ore lucrate
+asiguratA	A_7	Ore suspendate
+asiguratA	A_8	Zile lucrate
+asiguratA	A_9	Baza asigurări pentru șomaj
+asiguratA	A_11	Baza CASS
+asiguratA	A_12	CASS
+asiguratA	A_13	Baza CAS
+asiguratA	A_14	CAS
+asiguratA	A_13P	Baza CAS la salariul minim
+asiguratA	A_14P	CAS la salariul minim
+asiguratA	A_14D	CAS suportat de angajator
+asiguratA	A_11P	Baza CASS la salariul minim
+asiguratA	A_12P	CASS la salariul minim
+asiguratA	A_12D	CASS suportată de angajator
+asiguratA	A_13S	Suma netaxabilă din salariul minim
+asiguratA	A_13C	Baza CAS cu suma netaxabilă
+asiguratA	A_sal1	Salariul de încadrare
+asiguratA	A_sal2	Venit brut
+asiguratE1	E1_1	Venit brut la funcția de bază
+asiguratE1	E1_2	Contribuții sociale
+asiguratE1	E1_3	Persoane în întreținere
+asiguratE1	E1_4	Deducere personală
+asiguratE1	E1_41	Deducere personală de bază
+asiguratE1	E1_42	Deducere personală suplimentară
+asiguratE1	E1_421	Deducere pentru sub 26 de ani
+asiguratE1	E1_422	Deducere pentru copii la școală
+asiguratE1	E1_5	Alte deduceri
+asiguratE1	E1_6	Venit bază de calcul
+asiguratE1	E1_7	Impozit reținut
+asiguratE2	E2_1	Venit brut în afara funcției de bază
+asiguratE2	E2_2	Contribuții sociale
+asiguratE2	E2_3	Venit bază de calcul
+asiguratE2	E2_4	Impozit reținut
+asiguratE3	E3_1	Secțiunea asiguratului
+asiguratE3	E3_2	Tip asigurat
+asiguratE3	E3_3	Funcție de bază (1 da, 2 nu)
+asiguratE3	E3_4	Tip venit
+asiguratE3	E3_8	Venit brut
+asiguratE3	E3_9	Contribuții sociale
+asiguratE3	E3_10	Tichete de masă
+asiguratE3	E3_11	Persoane în întreținere
+asiguratE3	E3_12	Deducere personală
+asiguratE3	E3_121	Deducere personală de bază
+asiguratE3	E3_122	Deducere personală suplimentară
+asiguratE3	E3_1221	Deducere pentru sub 26 de ani
+asiguratE3	E3_1222	Deducere pentru copii la școală
+asiguratE3	E3_13	Alte deduceri
+asiguratE3	E3_14	Venit bază de calcul
+asiguratE3	E3_15	Impozit reținut
+asiguratE3	E3_16	Venit net
+asiguratE3	E3_19	Venit scutit (cooperația agricolă)
+asiguratE3	E3_60	Avantaje în bani și în natură
+asiguratE3	E3_62	Indemnizații de delegare neimpozabile
+asiguratE3	E3_63	Indemnizații de detașare neimpozabile
+asiguratE3	E3_69	Venituri neimpozabile (art. 76 alin. 4)
+asiguratE3	E3_90	Venituri neimpozabile (art. 76 alin. 4^1)
+asiguratE3	E3_91	Prestații din clauza de mobilitate neimpozabile
+coAsigurati	tip	Tip coasigurat
+coAsigurati	cnp	CNP coasigurat
+coAsigurati	nume	Nume
+coAsigurati	prenume	Prenume
+asiguratB2	B2_1	Indicativ condiții deosebite sau speciale
+asiguratB2	B2_2	Zile lucrate în condiții normale
+asiguratB2	B2_3	Zile lucrate în condiții deosebite
+asiguratB2	B2_4	Zile lucrate în condiții speciale
+asiguratB2	B2_5	Baza CAS, condiții normale
+asiguratB2	B2_6	Baza CAS, condiții deosebite
+asiguratB2	B2_7	Baza CAS, condiții speciale
+asiguratB2	B2_5P	Baza minimă CAS, condiții normale
+asiguratB2	B2_6P	Baza minimă CAS, condiții deosebite
+asiguratB2	B2_7P	Baza minimă CAS, condiții speciale
+asiguratB3	B3_1	Zile de indemnizație, condiții normale
+asiguratB3	B3_2	Zile de indemnizație, condiții deosebite
+asiguratB3	B3_3	Zile de indemnizație, condiții speciale
+angajatorC1	C1_11	Venit realizat, condiții normale
+angajatorC1	C1_12	Baza indemnizațiilor OUG 158/2005, condiții normale
+angajatorC1	C1_21	Venit realizat, condiții deosebite
+angajatorC1	C1_22	Baza indemnizațiilor OUG 158/2005, condiții deosebite
+angajatorC1	C1_31	Venit realizat, condiții speciale
+angajatorC1	C1_32	Baza indemnizațiilor OUG 158/2005, condiții speciale
+angajatorC1	C1_T1	Total venit realizat
+angajatorC1	C1_T2	Total baza indemnizațiilor OUG 158/2005
+angajatorC1	C1_T3	CAS datorată de angajator
+asiguratE3	E3_68	Servicii turistice și de tratament neimpozabile
+asiguratE3	E3_77	Hrană neimpozabilă
+asiguratE3	E3_78	Cazare și chirie neimpozabile
+asiguratE3	E3_79	Abonamente sportive neimpozabile
+asiguratE3	E3_86	Cadouri neimpozabile (art. 76 alin. 4 lit. a)
+asiguratE3	E3_87	Ajutoare neimpozabile (art. 76 alin. 4 lit. a)
+asiguratE3	E3_94	Educație timpurie, sume neimpozabile
+angajator	*	Date despre angajator
+angajatorB	*	B. Indicatori statistici
+angajatorC1	*	C.1. Condiții de muncă
+angajatorC2	*	C.2. Indemnizații sănătate
+angajatorC3	*	C.3. Indemnizații pentru accidente de muncă și boli profesionale
+angajatorC4	*	C.4. Contribuția asiguratorie pentru muncă
+angajatorD	*	D. Indicatori ai entităților asimilate angajatorului
+angajatorE1	*	E.1. Venituri realizate la entitățile asimilate
+angajatorF1	*	F.1. Impozitul sediului principal
+angajatorF2	*	F.2. Impozitul unui sediu secundar
+asigurat	*	Date identificare
+coAsigurati	*	Coasigurat
+asiguratA	*	A. Contracte standard
+asiguratB1	*	B.1. Contracte beneficiare de scutire
+asiguratB2	*	B.2. CNPAS - Condiții de muncă
+asiguratB3	*	B.3. Indemnizații asigurări sociale
+asiguratB4	*	B.4. Centralizator
+asiguratC	*	C. Contracte colaborare
+asiguratD	*	D. CM
+asiguratE1	*	E.1. Venituri din salarii la funcția de bază
+asiguratE2	*	E.2. Alte venituri din salarii
+asiguratE3	*	E.3. Date detaliate privind impozitul
+asiguratE4	*	E.4. Destinația unei părți din impozit
+angajatorD	D2	Număr de asigurați la concedii și indemnizații
+angajatorD	D3	Număr de asigurați care datorează CAS
+angajatorE1	E1_venit	Total venit realizat
+angajatorF1	F1_suma	Datorat
+angajatorF1	F1_suma_ded	Deductibil
+angajatorF1	F1_suma_scut	Scutit
+angajatorF1	F1_deplata	De plată
+angajatorF2	F2_cif	Cod fiscal sediu secundar
+angajatorF2	F2_id	Nr. crt.
+angajatorF2	F2_suma	Datorat
+angajatorF2	F2_suma_ded	Deductibil
+angajatorF2	F2_suma_scut	Scutit
+angajatorF2	F2_deplata	De plată
+asiguratE3	E3_23	Venit scutit, handicap grav sau accentuat
+asiguratE3	E3_24	Impozit scutit, handicap grav sau accentuat
+asiguratE3	E3_27	Venit scutit, cercetare
+asiguratE3	E3_28	Impozit scutit, cercetare
+asiguratE3	E3_44	Alte avantaje în bani și în natură
+asiguratE3	E3_72	Tichete de creșă
+asiguratE3	E3_73	Tichete cadou
+asiguratE3	E3_74	Tichete culturale
+asiguratE3	E3_75	Vouchere de vacanță

@@ -1,0 +1,20 @@
+[
+ {
+  "file": "crates/core/src/stock.rs",
+  "find": "        self.rest -= kept.leftover;\n",
+  "replace": "",
+  "why": "the value left without pieces is charged to a sale and stays in stock too"
+ },
+ {
+  "file": "crates/core/src/stock.rs",
+  "find": "        (lot.quantity - held).max(0)",
+  "replace": "        (lot.quantity - held.min(0)).max(0)",
+  "why": "pieces that a later validated sale took can be taken by what is typed before it"
+ },
+ {
+  "file": "crates/core/src/closing.rs",
+  "find": "            self.keep_holds(tx, month)?;\n",
+  "replace": "",
+  "why": "what later sales hold is not written down when a month is booked"
+ }
+]

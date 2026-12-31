@@ -1,0 +1,62 @@
+# OMF nr. 2036 din 23.12.2025 (M.Of. 41/20.01.2026), situații financiare anuale pentru 2025.
+# Rânduri: structura XML ANAF pentru S1002/S1003/S1005 (structura_SC_1225_270126.pdf), consultată 28.12.2026.
+# https://static.anaf.ro/static/10/Anaf/legislatie/OMF_2036_2025.pdf
+# Un cont 512 cu sold creditor (descoperit de cont) este o datorie: nu se scade din disponibil (OMFP 1802/2014).
+# „-” este un titlu de capitol. Coloane: cod rând, număr rând, coloanele rândului, formulă, denumire.
+-	A. ACTIVE IMOBILIZATE
+001	1	12	201,d + 203,d + 205,d + 206,d + 2071,d + 208,d + 4094,d - 280,c - 290,c - 4904,c	I. Imobilizări necorporale (ct. 201 + 203 + 205 + 206 + 2071 + 208 + 4094 - 280 - 290 - 4904)
+002	2	12	211,d + 212,d + 213,d + 214,d + 215,d + 216,d + 217,d + 223,d + 224,d + 227,d + 231,d + 235,d + 4093,d - 281,c - 291,c - 2931,c - 2935,c - 4903,c	II. Imobilizări corporale (ct. 211 + 212 + 213 + 214 + 215 + 216 + 217 + 223 + 224 + 227 + 231 + 235 + 4093 - 281 - 291 - 2931 - 2935 - 4903)
+003	3	12	261,d + 262,d + 263,d + 265,d + 266,d + 267,d - 296,c	III. Imobilizări financiare (ct. 261 + 262 + 263 + 265 + 266 + 267 - 296)
+004	4	12	r001 + r002 + r003	ACTIVE IMOBILIZATE - TOTAL (rd. 01 + 02 + 03)
+-	B. ACTIVE CIRCULANTE
+005	5	12	301,d + 302,d + 303,d + 321,d + 322,d + 323,d + 326,d + 327,d + 328,d + 331,d + 332,d + 341,d + 345,d + 346,d + 347,d + 351,d + 354,d + 356,d + 357,d + 358,d + 361,d + 371,d + 381,d + 4091,d + 308,n + 348,n + 368,n + 378,n + 388,n - 391,c - 392,c - 393,c - 394,c - 395,c - 396,c - 397,c - 398,c - 4428g,c - 4901,c	I. Stocuri (ct. 301 + 302 + 303 + 321 + 322 + 323 + 326 + 327 + 328 + 331 + 332 + 341 + 345 + 346 + 347 + 351 + 354 + 356 + 357 + 358 + 361 + 371 + 381 + 4091 +/- 308 +/- 348 +/- 368 +/- 378 +/- 388 - 391 - 392 - 393 - 394 - 395 - 396 - 397 - 398 - din ct. 4428 - 4901)
+-	II. CREANȚE
+301	6a	12	4092,d + 411,d + 413,d + 418,d + 425,d + 4282,d + 431,d + 436,d + 437,d + 4382,d + 441,d + 4424,d + 4428,d + 444,d + 445,d + 446,d + 447,d + 4482,d + 451,d + 453,d + 456,d + 4582,d + 461,d + 4662,d + 473,d + 5187,d - 491,c - 495,c - 496,c - 4902,c	1. Creanțe comerciale și alte creanțe (ct. 4092 + 411 + 413 + 418 + 425 + 4282 + 431 + 436 + 437 + 4382 + 441 + 4424 + 4428 + 444 + 445 + 446 + 447 + 4482 + 451 + 453 + 456 + 4582 + 461 + 4662 + 473 + 5187 - 491 - 495 - 496 - 4902)
+302	6b	12	463,d	2. Creanțe reprezentând dividende repartizate în cursul exercițiului financiar (ct. 463)
+006	6	12	r301 + r302	II. Creanțe - TOTAL (rd. 06a + 06b)
+007	7	12	501,d + 505,d + 506,d + 507,d + 508,d + 5113,d + 5114,d - 591,c - 595,c - 596,c - 598,c	III. Investiții pe termen scurt (ct. 501 + 505 + 506 + 507 + 508 + 5113 + 5114 - 591 - 595 - 596 - 598)
+008	8	12	5112,d + 512,d + 531,d + 532,d + 541,d + 542,d	IV. Casa și conturi la bănci (ct. 5112 + 512 + 531 + 532 + 541 + 542)
+009	9	12	r005 + r006 + r007 + r008	ACTIVE CIRCULANTE - TOTAL (rd. 05 la 08)
+010	10	12	r011 + r012	C. CHELTUIELI ÎN AVANS (ct. 471) (rd. 11 + 12)
+011	11	12	471,d	Sume de reluat într-o perioadă de până la un an (din ct. 471)
+012	12	12		Sume de reluat într-o perioadă mai mare de un an (din ct. 471)
+013	13	12	1681,c + 1682,c + 1685,c + 1686,c + 1687,c + 269,c + 401,c + 403,c + 404,c + 405,c + 408,c + 419,c + 421,c + 423,c + 424,c + 426,c + 427,c + 4281,c + 431,c + 436,c + 437,c + 4381,c + 441,c + 4423,c + 4428,c + 444,c + 446,c + 447,c + 4481,c + 451,c + 453,c + 455,c + 456,c + 457,c + 4581,c + 462,c + 4661,c + 467,c + 473,c + 509,c + 512,c + 5186,c + 519,c	D. DATORII: SUMELE CARE TREBUIE PLĂTITE ÎNTR-O PERIOADĂ DE PÂNĂ LA UN AN (ct. 161 + 162 + 166 + 167 + 168 - 169 + 269 + 401 + 403 + 404 + 405 + 408 + 419 + 421 + 423 + 424 + 426 + 427 + 4281 + 431 + 436 + 437 + 4381 + 441 + 4423 + 4428 + 444 + 446 + 447 + 4481 + 451 + 453 + 455 + 456 + 457 + 4581 + 462 + 4661 + 467 + 473 + 509 + 5186 + 519)
+014	14	12	r009 + r011 - r013 - r020 - r023 - r026	E. ACTIVE CIRCULANTE NETE / DATORII CURENTE NETE (rd. 09 + 11 - 13 - 20 - 23 - 26)
+015	15	12	r004 + r012 + r014	F. TOTAL ACTIVE MINUS DATORII CURENTE (rd. 04 + 12 + 14)
+016	16	12	161,c + 162,c + 166,c + 167,c - 169,d	G. DATORII: SUMELE CARE TREBUIE PLĂTITE ÎNTR-O PERIOADĂ MAI MARE DE UN AN (ct. 161 + 162 + 166 + 167 + 168 - 169 + 269 + 401 + 403 + 404 + 405 + 408 + 419 + 421 + 423 + 424 + 426 + 427 + 4281 + 431 + 436 + 437 + 4381 + 441 + 4423 + 4428 + 444 + 446 + 447 + 4481 + 451 + 453 + 455 + 456 + 4581 + 462 + 4661 + 467 + 473 + 509 + 5186 + 519)
+017	17	12	151,c	H. PROVIZIOANE (ct. 151)
+018	18	12	r019 + r022 + r025 + r028	I. VENITURI ÎN AVANS (rd. 19 + 22 + 25 + 28)
+019	19	12	r020 + r021	1. Subvenții pentru investiții (ct. 475) (rd. 20 + 21)
+020	20	12	475,c	Sume de reluat într-o perioadă de până la un an (din ct. 475)
+021	21	12		Sume de reluat într-o perioadă mai mare de un an (din ct. 475)
+022	22	12	r023 + r024	2. Venituri înregistrate în avans (ct. 472) (rd. 23 + 24)
+023	23	12	472,c	Sume de reluat într-o perioadă de până la un an (din ct. 472)
+024	24	12		Sume de reluat într-o perioadă mai mare de un an (din ct. 472)
+025	25	12	r026 + r027	3. Venituri în avans aferente activelor primite prin transfer de la clienți (ct. 478) (rd. 26 + 27)
+026	26	12	478,c	Sume de reluat într-o perioadă de până la un an (din ct. 478)
+027	27	12		Sume de reluat într-o perioadă mai mare de un an (din ct. 478)
+028	28	12	2075,c	Fond comercial negativ (ct. 2075)
+-	J. CAPITAL ȘI REZERVE
+029	29	12	r030 + r031 + r032 + r033 + r034	I. CAPITAL (rd. 30 la 34)
+030	30	12	1012,c	1. Capital subscris vărsat (ct. 1012)
+031	31	12	1011,c	2. Capital subscris nevărsat (ct. 1011)
+032	32	12	1015,c	3. Patrimoniul regiei (ct. 1015)
+033	33	12	1018,c	4. Patrimoniul institutelor naționale de cercetare-dezvoltare (ct. 1018)
+034	34	12	1031,c	5. Alte elemente de capitaluri proprii (ct. 1031)
+035	35	12	104,c	II. Prime de capital (ct. 104)
+036	36	12	105,c	III. Rezerve din reevaluare (ct. 105)
+037	37	12	106,c	IV. Rezerve (ct. 106)
+038	38	12	109,d	Acțiuni proprii (ct. 109)
+039	39	12	141,c	Câștiguri legate de instrumentele de capitaluri proprii (ct. 141)
+040	40	12	149,d	Pierderi legate de instrumentele de capitaluri proprii (ct. 149)
+-	V. PROFITUL SAU PIERDEREA REPORTAT(Ă) (ct. 117)
+041	41	12	117,c	Sold C
+042	42	12	117,d	Sold D
+-	VI. PROFITUL SAU PIERDEREA EXERCIȚIULUI FINANCIAR (ct. 121)
+043	43	12	121,c	Sold C
+044	44	12	121,d	Sold D
+045	45	12	129,d	Repartizarea profitului (ct. 129)
+046	46	12	r029 + r035 + r036 + r037 - r038 + r039 - r040 + r041 - r042 + r043 - r044 - r045	CAPITALURI PROPRII - TOTAL (rd. 29 + 35 + 36 + 37 - 38 + 39 - 40 + 41 - 42 + 43 - 44 - 45)
+047	47	12	1016,c	Patrimoniul public (ct. 1016)
+048	48	12	1017,c	Patrimoniul privat (ct. 1017)
+049	49	12	r046 + r047 + r048	CAPITALURI - TOTAL (rd. 46 + 47 + 48)

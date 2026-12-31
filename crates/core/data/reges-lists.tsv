@@ -1,0 +1,69 @@
+# Source: nomenclatoare/nomenclatoare.json of github.com/reges-ro/integrare (Inspecția Muncii),
+# commit 8b8021b, read 27 Dec 2026. SIRUTA codes and names as published there.
+# list	code of the schema	name
+state	ContractStareActiv	Activ
+state	ContractStareSuspendare	Suspendat
+state	ContractStareDetasare	Detaşat
+state	ContractStareIncetare	Încetat
+state	ContractStareReactivare	Reactivat
+state	ContractStareMutare	Mutat
+suspension	Art54	Suspendare prin acordul părților
+suspension	Art50LiteraD	Exercitarea unei funcţii în cadrul unei autorităţi executive, legislative ori judecătoreşti
+suspension	Art50LiteraE	Îndeplinirea unei funcţii de conducere salarizate în sindicat
+suspension	Art50LiteraF	Forţă majoră
+suspension	Art50LiteraG	In cazul în care salariatul este arestat preventiv, în condiţiile Codului de procedură penală
+suspension	Art50LiteraH	De la data expirării perioadei pentru care au fost emise avizele, autorizaţiile ori atestările necesare pentru exercitarea profesiei
+suspension	Art50LiteraI	Alte cazuri expres prevăzute de lege
+suspension	Art51Alin1LiteraA	Concediu pentru creşterea copilului în vârstă de până la 2 ani sau, în cazul copilului cu handicap, până la împlinirea vârstei de 3 ani
+suspension	Art51Alin1LiteraB	Concediu pentru îngrijirea copilului bolnav în vârstă de până la 7 ani sau, în cazul copilului cu handicap, pentru afecţiuni intercurente, până la împlinirea vârstei de 18 ani
+suspension	Art51Alin1LiteraC	Concediu paternal
+suspension	Art51Alin1LiteraD	Concediu pentru formare profesională
+suspension	Art51Alin1LiteraE	Exercitarea unor funcţii elective în cadrul organismelor profesionale constituite la nivel central sau local, pe toată durata mandatului
+suspension	Art51Alin1LiteraF	Participarea la grevă
+suspension	Art51Alin2	Suspendat în situaţia absenţelor nemotivate ale salariatului, în condiţiile stabilite prin contractul colectiv de muncă aplicabil, contractul individual de muncă, precum şi prin regulamentul intern
+suspension	Art52Alin1LiteraA	Pe durata cercetării disciplinare prealabile, în condiţiile legii
+suspension	Art52Alin1LiteraB	În cazul în care salariatul a fost trimis în judecată pentru fapte penale incompatibile cu funcţia deţinută, până la rămânerea definitivă a hotărârii judecătoreşti
+suspension	Art52Alin1LiteraC	În cazul întreruperii sau reducerii temporare a activităţii, fără încetarea raportului de muncă, pentru motive economice, tehnologice, structurale sau similare
+suspension	Art52Alin1LiteraD	Pe durata detaşării
+suspension	Art52Alin1LiteraE	Pe durata suspendării de către autorităţile competente a avizelor, autorizaţiilor sau atestărilor necesare pentru exercitarea profesiilor
+suspension	Art52Alin3	În cazul întreruperii sau reducerii temporare a activităţii, pentru motive economice, tehnologice, structurale sau similare, pe perioade care depășesc 30 de zile lucrătoare
+suspension	Art6Alin1	Concediu fără plată pentru creşterea copilului până la vârsta de 2 ani, după împlinirea de către copil a vârstei de un an
+suspension	Art52Alin1LiteraC1	Salariatul se află sub control judiciar ori sub control judiciar pe cauţiune sau este arestat la domiciliu
+suspension	Art50LiteraC	Carantină
+suspension	Art51Alin1LiteraG	Concediu de acomodare
+suspension	Art11Alin2	Concediu fără plată al persoanei care a solicitat iniţial concediul şi indemnizaţia pentru creşterea copilului, în situaţia în care persoana care are dreptul la cel puţin o lună din perioada totală a concediului de creştere a copilului, nu a solicitat dreptul la concediul care ii revine
+suspension	Art31Alin1	Concediu pentru îngrijirea copilului cu dizabilităţi, care a împlinit vârsta de 3 ani, până la vârsta de 7 ani
+termination	Art55LitB	Acordul părților
+termination	Art56Alin1LitA	Decesul salariatului sau al angajatorului persoană fizică sau dizolvarea angajatorului persoană juridică, care îşi încetează existenţa conform legii
+termination	Art56Alin1LitB	Hotarare judecatoreasca de declarare deces sau punere sub interdictie salariat
+termination	Art56Alin1LitC	La data îndeplinirii cumulative a condiţiilor de vârstă standard şi a stagiului minim de cotizare pentru pensionare sau, cu caracter exceptional, pentru salariata care optează în scris pentru continuarea executării contractului individual de muncă, în termen de 60 de zile calendaristice anterior împlinirii condiţiilor de vârstă standard şi a stagiului minim de cotizare pentru pensionare, la vârsta de 65 de ani; la data comunicarii deciziei de pensie în cazul pensiei de invaliditate de gradul III, pensiei anticipate parţiale, pensiei anticipate, pensiei pentru limita de vârstă cu reducerea vârstei standard de pensionare; la data comunicarii deciziei medicale asupra capacităţii de muncă în cazul invalidităţii de gradul I sau II
+termination	Art56Alin1LitD	Urmarea constatării nulităţii absolute a contractului individual de muncă
+termination	Art56Alin1LitE	Reintegrare în functie (in baza unei hotărâri judecătoreşti)
+termination	Art56Alin1LitF	Condamnare la executarea unei pedepse privative de libertate
+termination	Art56Alin1LitG	Retragerea avizelor, autorizatiilor ori atestarilor necesare pentru exercitarea profesiei
+termination	Art56Alin1LitH	Interzicerea exercitarii unei profesii sau a unei functii prin hotarare judecatoreasca
+termination	Art56Alin1LitI	Expirarea termenului contractului individual de munca incheiat pe durata determinata
+termination	Art56Alin1LitJ	Retragerea acordului părinţilor sau al reprezentanţilor legali, în cazul salariaţilor cu vârsta cuprinsă între 15 şi 16 ani
+termination	Art61LitA	Disciplinar
+termination	Art61LitB	Salariatul este arestat preventiv sau arestat la domiciliu pentru o perioadă mai mare de 30 de zile, în condiţiile Codului de procedură penală
+termination	Art61LitC	Inaptitudinea fizica si/sau psihica a salariatului
+termination	Art61LitD	Salariatul nu corespunde profesional locului de munca în care este incadrat
+termination	Art65Alin1	Desfiintarea locului de munca - Concediere individuala
+termination	Art68	Concediere colectiva
+termination	Art81Alin1	Demisie, cu preaviz
+termination	Art81Alin7	Demisie la data renuntarii totale ori partiale de catre angajator la termenul de preaviz
+termination	Art81Alin8	Demisia salariatului fara preaviz daca angajatorul nu isi indeplineste obligatiile asumate prin contractul individual de munca
+termination	Art31Alin3	Notificare scrisă, fără preaviz, la iniţiativa oricăreia dintre părţi, pe durata sau la sfârşitul perioadei de probă
+termination	HJ	Hotărâre judecătorească pentru situații de încetare contract individual de muncă altele decât cele prevăzute de Codul muncii
+termination	NulitateContract	Constatarea nulitatii contractului
+termination	AltTemei	Alte temeiuri de incetare
+termination	Art50LitH	Daca in termen de 6 luni de la expirarea avizelor, autorizatiilor ori atestarilor necesare pentru exercitarea profesiei, salariatul nu le-a reinnoit
+termination	Art95Alin4	Contractul de muncă temporară încetează la terminarea misiunii pentru care a fost încheiat sau dacă utilizatorul renunţă la serviciile sale înainte de încheierea misiunii, în condiţiile contractului de punere la dispoziţie
+termination	L448Art39Alin4	Contractul individual de muncă al asistentului personal încetează de drept în cazul decesului persoanei cu handicap grav
+termination	Art80Alin3	În cazul în care salariatul nu solicită repunerea în situaţia anterioară emiterii actului de concediere, contractul individual de muncă va înceta de drept la data rămânerii definitive şi irevocabile a hotărârii judecătoreşti
+reactivation	Reintegrare	Reintegrare (pe baza hotărârii judecătoreşti)
+end_exception	Art83LitA	Înlocuirea unui salariat în cazul suspendării contractului său de muncă, cu excepţia situaţiei în care acel salariat participă la grevă
+end_exception	Art83LitE	Angajarea unei persoane care, în termen de 5 ani de la data angajării, îndeplineşte condiţiile de pensionare pentru limită de vârstă
+end_exception	Art83LitH	În alte cazuri prevăzute expres de legi speciale ori pentru desfăşurarea unor lucrări, proiecte sau programe
+suspension	Art50LiteraA	Concediu de maternitate (Codul muncii art. 50 lit. a)
+suspension	Art50LiteraB	Concediu pentru incapacitate temporară de muncă (Codul muncii art. 50 lit. b)

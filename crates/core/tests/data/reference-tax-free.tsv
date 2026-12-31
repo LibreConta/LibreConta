@@ -1,0 +1,4 @@
+# The tax-free part of the minimum wage in a month with unpaid days, the reference program, seen on
+# 27.12.2026: February 2026, salary 4 050 lei, 160 hours, 3 days of unpaid leave. Whole lei.
+# hours	tax_free	salary_worked	cas	cass	net_income	deduction	base	tax	net
+136	255	3443	797	319	2327	810	1262	126	2201

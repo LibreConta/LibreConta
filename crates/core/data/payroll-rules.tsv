@@ -1,0 +1,33 @@
+# Reguli de salarizare pe luni. Surse consultate la 27.12.2026.
+# Suma netaxabilă din salariul minim: <de la luna> <suma> <plafonul venitului brut al lunii>
+#   2025: OUG 156/2024 art. LXVI; 2026: OUG 89/2025 art. III, https://legislatie.just.ro/Public/DetaliiDocument/307057
+#   Plafoanele 2026 și suma de la plafonul minim la normă parțială: structura D112 ANAF, 14.08.2026.
+#   2027: proiect în transparență decizională (mfinante.gov.ro), neadoptat la data de mai sus, deci 0.
+# Suma se reduce cu partea din lună fără venit salarial (angajare, încetare, concediu fără plată,
+# absențe, timp redus): OUG 156/2024 art. LXVI (4) și OUG 89/2025 art. III (4),
+# https://static.anaf.ro/static/10/Anaf/legislatie/OUG_89_2025.pdf, consultată la 27.12.2026.
+# Aceeași sumă scade și salariul minim folosit la plafonul minim CAS și CASS (CF art. 146 (5^6)
+# și art. 168 (6^1)), pentru toți angajatorii: OPANAF 605/2026, instrucțiunile D112,
+# https://static.anaf.ro/static/10/Anaf/legislatie/OPANAF_605_2026.pdf
+tax_free	2025-01	300	4300
+tax_free	2026-01	300	4300
+tax_free	2026-07	200	4600
+tax_free	2027-01	0	0
+# Salariul de bază minim brut orar, rotunjit în sus la bani: HG 1506/2024 (24,496 lei/oră) și
+# HG 146/2026 (25,949 lei/oră), https://static.anaf.ro/static/10/Anaf/legislatie/HG_146_2026.pdf
+hour_wage	2025-01	24.50
+hour_wage	2026-07	25.95
+# Câștigul salarial mediu brut din legea bugetului asigurărilor sociale de stat. Surse secundare
+# citite la 27.12.2026: 7.567 lei (2024) și 8.620 lei, Legea 10/2025, în vigoare din 13.02.2025,
+# https://pensii-botosani.ro/2025/02/13/precizari-privind-aplicarea-prevederilor-legii-nr-10-2025-a-bugetului-asigurarilor-sociale-de-stat-pe-anul-2025-a-unor-articole-din-legea-nr-227-2015-privind-codul-fiscal-si-alte-prevederi-aplicabi/
+# și 9.192 lei, Legea 44/2026, în vigoare din 30.03.2026 (folosit din luna 2026-04),
+# https://www.pensiiteleorman.ro/pdf/comunicatsalariu9192.pdf
+average_wage	2025-01	7567
+average_wage	2025-02	8620
+average_wage	2026-04	9192
+# Partea neimpozabilă a cadourilor pentru fiecare persoană și ocazie: CF art. 76 (4) lit. a) și
+# art. 142 lit. b). Sumele pentru educație timpurie, pe lună și copil: CF art. 76 (4^1) lit. i),
+# https://static.anaf.ro/static/10/Anaf/legislatie/Cod_fiscal_norme_2023.htm (actualizat până la
+# Legea 204/2026), consultat la 28.12.2026.
+present_limit	2025-01	300
+education_limit	2025-01	1500

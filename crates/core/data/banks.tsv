@@ -1,0 +1,25 @@
+# Bank code of a Romanian IBAN (characters 5 to 8) and the name of the bank.
+# Compiled from public BIC lists (curs-valutar-bnr.ro/coduri-swift, validatefin.com/en/banks/romania), 27 Dec 2026.
+BTRL	Banca Transilvania
+RNCB	Banca Comercială Română
+BRDE	BRD - Groupe Société Générale
+RZBR	Raiffeisen Bank
+INGB	ING Bank
+BACX	UniCredit Bank
+CECE	CEC Bank
+UGBI	Garanti BBVA
+OTPV	OTP Bank
+PIRB	First Bank
+BREL	Libra Internet Bank
+CARP	Patria Bank
+WBAN	Intesa Sanpaolo Bank
+EGNA	Vista Bank
+BRMA	Exim Banca Românească
+EXIM	EximBank
+MIRO	ProCredit Bank
+FNNB	Nexent Bank
+ROIN	Salt Bank
+CRCO	CREDITCOOP
+TREZ	Trezoreria Statului
+NBOR	Banca Națională a României
+REVO	Revolut Bank

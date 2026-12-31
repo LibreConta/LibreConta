@@ -1,0 +1,14 @@
+[
+ {
+  "file": "crates/core/src/fx_treasury.rs",
+  "find": "            let loss = paying == over;",
+  "replace": "            let loss = paying != over;",
+  "why": "a loss of exchange is booked as a gain"
+ },
+ {
+  "file": "crates/core/src/salary.rs",
+  "find": "    let cas = share(income.cas_base, CAS_PERCENT, 100)?;",
+  "replace": "    let cas = share(income.cas_base, CAS_PERCENT + 1, 100)?;",
+  "why": "one percent more pension contribution"
+ }
+]

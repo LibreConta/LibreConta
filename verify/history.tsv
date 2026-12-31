@@ -1,0 +1,202 @@
+ts	id	event	commit	hash	note	result
+2026-12-28T12:16:13Z	takeover-balances	add	fbcd3da	302a57c9ff98705b	After a takeover every account has the same balance as the sum of the old journal and opening rows, in all 15 test databases.	unchecked
+2026-12-28T12:16:13Z	takeover-all-or-nothing	add	fbcd3da	d7ae7cc5e922989f	A cut or foreign file is refused and leaves no company and no folder behind.	unchecked
+2026-12-28T12:16:13Z	takeover-rates	add	fbcd3da	0803333b233f6885	The lei of each taken entry and document in currency are its amount at its own exchange rate.	unchecked
+2026-12-28T12:16:13Z	statements-complete	add	fbcd3da	cd4113a9404bcb92	Every income and expense account of the chart reaches forms 20 and 30 once, and all correlations of the yearly statements hold for the three sizes of entity.	unchecked
+2026-12-28T12:16:14Z	network-closed	add	fbcd3da	acbdd7ad28dba335	Another computer or another name is answered only after an Admin allowed the network, and a name of another site never is.	unchecked
+2026-12-28T12:16:14Z	declaration-tool	add	fbcd3da	f54d7e3dbecab761	A declaration that the tool of ANAF refuses is never shown as accepted and gives no PDF.	unchecked
+2026-12-28T12:16:21Z	takeover-balances	run	fbcd3da	302a57c9ff98705b	exit 0, 40.5 s	holds
+2026-12-28T12:17:02Z	takeover-all-or-nothing	run	fbcd3da	d7ae7cc5e922989f	exit 0, 1 s	holds
+2026-12-28T12:17:03Z	takeover-rates	run	fbcd3da	0803333b233f6885	exit 0, 4.9 s	holds
+2026-12-28T12:17:07Z	statements-complete	run	fbcd3da	cd4113a9404bcb92	exit 0, 1.1 s	holds
+2026-12-28T12:17:09Z	network-closed	run	fbcd3da	acbdd7ad28dba335	exit 0, 63.8 s	holds
+2026-12-28T12:18:12Z	declaration-tool	run	fbcd3da	f54d7e3dbecab761	exit 0, 0.5 s	holds
+2026-12-28T12:20:17Z	takeover-balances	mutate	c709e36	302a57c9ff98705b	killed 2, survived 0, invalid 0. 2 planted. Report in verify/mutation/takeover-balances.txt	killed 2 of 2
+2026-12-28T12:21:22Z	takeover-all-or-nothing	mutate	c709e36	d7ae7cc5e922989f	killed 0, survived 1, invalid 0. 1 planted. Report in verify/mutation/takeover-all-or-nothing.txt	killed 0 of 1
+2026-12-28T12:22:31Z	takeover-rates	mutate	c709e36	0803333b233f6885	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/takeover-rates.txt	killed 1 of 1
+2026-12-28T12:24:44Z	network-closed	mutate	c709e36	acbdd7ad28dba335	killed 2, survived 0, invalid 0. 2 planted. Report in verify/mutation/network-closed.txt	killed 2 of 2
+2026-12-28T12:26:21Z	declaration-tool	mutate	c709e36	f54d7e3dbecab761	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/declaration-tool.txt	killed 1 of 1
+2026-12-28T12:34:27Z	takeover-all-or-nothing	run	148d9f6	cd612b2a307e6fd6	exit 0, 34 s	holds
+2026-12-28T12:36:14Z	takeover-all-or-nothing	mutate	148d9f6	cd612b2a307e6fd6	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/takeover-all-or-nothing.txt	killed 1 of 1
+2026-12-28T12:36:15Z	statements-complete	run	148d9f6	cd4113a9404bcb92	exit 0, 2 s	holds
+2026-12-28T12:37:52Z	statements-complete	mutate	148d9f6	cd4113a9404bcb92	killed 1, survived 1, invalid 0. 2 planted. Report in verify/mutation/statements-complete.txt	killed 1 of 2
+2026-12-28T12:39:49Z	statements-complete	mutate	ef8189d	cd4113a9404bcb92	killed 2, survived 0, invalid 0. 2 planted. Report in verify/mutation/statements-complete.txt	killed 2 of 2
+2026-12-28T12:39:49Z	takeover-all-or-nothing	sync	ef8189d	cd612b2a307e6fd6	Table.id became public for the test; no change of behaviour	holds
+2026-12-28T12:39:57Z	takeover-balances	run	ef8189d	54f680b056733459	exit 0, 7.5 s	holds
+2026-12-28T12:40:05Z	takeover-balances	sync	ef8189d	54f680b056733459	Table.id became public for the test; no change of behaviour	holds
+2026-12-28T13:15:34Z	takeover-balances	run	921a259	feee4eb69d344104	exit 0, 7.5 s	holds
+2026-12-28T13:15:42Z	takeover-all-or-nothing	run	921a259	ec579f6f58d2f812	exit 0, 2 s	holds
+2026-12-28T13:15:44Z	takeover-rates	run	921a259	0803333b233f6885	exit 0, 5 s	holds
+2026-12-28T13:15:49Z	statements-complete	run	921a259	cd4113a9404bcb92	exit 0, 1.2 s	holds
+2026-12-28T13:15:50Z	network-closed	run	921a259	acbdd7ad28dba335	exit 0, 68 s	holds
+2026-12-28T13:16:58Z	declaration-tool	run	921a259	f54d7e3dbecab761	exit 0, 0.5 s	holds
+2026-12-28T13:16:58Z	takeover-balances	sync	921a259	feee4eb69d344104	A missing folder is refused in words; the takeover itself is unchanged	holds
+2026-12-28T13:16:59Z	takeover-all-or-nothing	sync	921a259	ec579f6f58d2f812	A missing folder is refused in words; the takeover itself is unchanged	holds
+2026-12-28T13:32:34Z	takeover-balances	run	f9282bd	feee4eb69d344104	exit 0, 6.8 s	holds
+2026-12-28T13:32:41Z	takeover-all-or-nothing	run	f9282bd	ec579f6f58d2f812	exit 0, 1.9 s	holds
+2026-12-28T13:32:43Z	takeover-rates	run	f9282bd	0803333b233f6885	exit 0, 4.9 s	holds
+2026-12-28T13:32:47Z	statements-complete	run	f9282bd	cd4113a9404bcb92	exit 0, 0.7 s	holds
+2026-12-28T13:32:48Z	network-closed	run	f9282bd	acbdd7ad28dba335	exit 0, 29.2 s	holds
+2026-12-28T13:33:17Z	declaration-tool	run	f9282bd	f54d7e3dbecab761	exit 0, 0.5 s	holds
+2026-12-29T08:07:53Z	takeover-balances	run	c123ab7	2e5f6618faac0f11	exit 0, 19.5 s	holds
+2026-12-29T08:08:13Z	takeover-all-or-nothing	run	c123ab7	b956b277682793c3	exit 0, 4.2 s	holds
+2026-12-29T08:08:17Z	takeover-rates	run	c123ab7	d6043e1c77a39a1b	exit 0, 9.4 s	holds
+2026-12-29T08:08:26Z	statements-complete	run	c123ab7	a200b73e08305ace	exit 0, 1.6 s	holds
+2026-12-29T08:08:28Z	network-closed	run	c123ab7	834a5dc72b6912ba	exit 0, 1.2 s	holds
+2026-12-29T08:08:29Z	declaration-tool	run	c123ab7	f54d7e3dbecab761	exit 0, 0.5 s	holds
+2026-12-29T08:11:56Z	takeover-balances	mutate	7cafea4	2e5f6618faac0f11	killed 2, survived 0, invalid 0. 2 planted. Report in verify/mutation/takeover-balances.txt	killed 2 of 2
+2026-12-29T08:13:18Z	takeover-all-or-nothing	mutate	7cafea4	b956b277682793c3	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/takeover-all-or-nothing.txt	killed 1 of 1
+2026-12-29T08:14:54Z	takeover-rates	mutate	7cafea4	d6043e1c77a39a1b	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/takeover-rates.txt	killed 1 of 1
+2026-12-29T08:17:13Z	network-closed	mutate	7cafea4	834a5dc72b6912ba	killed 2, survived 0, invalid 0. 2 planted. Report in verify/mutation/network-closed.txt	killed 2 of 2
+2026-12-29T08:21:47Z	statements-complete	amend	7cafea4	d215422bc08d187f	was {"property":"Every income and expense account of the chart reaches forms 20 and 30 once, and all correlations of the yearly statements hold for the three sizes of entity.","covers":"crates/core/src/statements/mod.rs,crates/core/src/statements/forms.rs,crates/core/data/statements/2025-f30-micro.tsv,crates/core/data/statements/2025-f20-micro.tsv","command":"verify/check.sh statement_xml every_account","level":"sampled"} evidence: The rules of the forms moved into a file of their own, crates/core/src/statements/rules.rs, so it is covered too	unchecked
+2026-12-29T08:23:43Z	statements-complete	mutate	7cafea4	d215422bc08d187f	killed 2, survived 0, invalid 0. 2 planted. Report in verify/mutation/statements-complete.txt	killed 2 of 2
+2026-12-29T08:23:44Z	takeover-balances	run	7cafea4	2e5f6618faac0f11	exit 0, 21.2 s	holds
+2026-12-29T08:24:05Z	takeover-all-or-nothing	run	7cafea4	b956b277682793c3	exit 0, 4.6 s	holds
+2026-12-29T08:24:09Z	takeover-rates	run	7cafea4	d6043e1c77a39a1b	exit 0, 11.3 s	holds
+2026-12-29T08:24:21Z	statements-complete	run	7cafea4	d215422bc08d187f	exit 0, 1 s	holds
+2026-12-29T08:24:22Z	network-closed	run	7cafea4	834a5dc72b6912ba	exit 0, 36.9 s	holds
+2026-12-29T08:24:59Z	declaration-tool	run	7cafea4	f54d7e3dbecab761	exit 0, 0.5 s	holds
+2026-12-29T08:24:59Z	takeover-balances	sync	7cafea4	2e5f6618faac0f11	saga.rs: a takeover can replace a company after an archive, more tables are read (timesheets, serials, lots, bonus kinds); books.rs and check.rs only word the refusal. The comparison of turnovers by account and month is as before; the planted defects are still caught	holds
+2026-12-29T08:24:59Z	takeover-all-or-nothing	sync	7cafea4	b956b277682793c3	The work folder is still removed on every error, also when the new books take the place of a company; the archive is written first	holds
+2026-12-29T08:25:00Z	takeover-rates	sync	7cafea4	d6043e1c77a39a1b	documents.rs reads more fields of the old documents; amounts in lei still come from amount and rate; the planted defect is caught	holds
+2026-12-29T08:25:00Z	statements-complete	sync	7cafea4	d215422bc08d187f	forms.rs, rules.rs and notes.rs follow order 2036/2025 with the formulas that a user can type; every account of classes 6 and 7 still reaches forms 20 and 30 once	holds
+2026-12-29T08:25:00Z	network-closed	sync	7cafea4	834a5dc72b6912ba	api.rs got new routes and one layer for the size of a body; the check of the name and the origin stands before all of them as before	holds
+2026-12-29T08:25:17Z	network-closed	sync	7cafea4	834a5dc72b6912ba	Correction of the note before this one: api.rs got new routes, a layer that remembers what other stations saved (stations.rs) and the signal that ends the program. The check of the name and the origin is as before and stands outside of them	holds
+2026-12-29T11:15:36Z	takeover-balances	run	4c3885f	904787ed03bf7a33	exit 0, 23.7 s	holds
+2026-12-29T11:16:00Z	takeover-all-or-nothing	run	4c3885f	9108678e3586057f	exit 0, 5.4 s	holds
+2026-12-29T11:16:05Z	takeover-rates	run	4c3885f	d6043e1c77a39a1b	exit 0, 11.6 s	holds
+2026-12-29T11:16:17Z	statements-complete	run	4c3885f	d215422bc08d187f	exit 0, 2.2 s	holds
+2026-12-29T11:16:19Z	network-closed	run	4c3885f	834a5dc72b6912ba	exit 0, 1.6 s	holds
+2026-12-29T11:16:21Z	declaration-tool	run	4c3885f	f54d7e3dbecab761	exit 0, 0.5 s	holds
+2026-12-29T11:16:21Z	takeover-balances	sync	4c3885f	904787ed03bf7a33	Read the change since 7cafea4: the report of a takeover is stored in societati.db in the same transaction-free step after the company is in place, a folder without config.fdb gives the fiscal code from the books, nothing in reading, counting or refusing changed. The check passed again.	holds
+2026-12-29T11:16:22Z	takeover-all-or-nothing	sync	4c3885f	9108678e3586057f	Read the change since 7cafea4: the report of a takeover is stored in societati.db in the same transaction-free step after the company is in place, a folder without config.fdb gives the fiscal code from the books, nothing in reading, counting or refusing changed. The check passed again.	holds
+2026-12-29T12:29:39Z	stock-books-equal	add	3962c0e	ebe71e6bf1ab6086	After any row of random stock movements, with costs by Fifo, Lifo, average or by hand, the stock of each place equals its accounts, and a booked month keeps its costs whatever is typed after it.	unchecked
+2026-12-29T12:29:39Z	vat-books-agree	add	3962c0e	90d7ea6469bef733	For random purchases, sales and payments, also with VAT at payment, the VAT journals, return 300 and the VAT accounts hold the same sums.	unchecked
+2026-12-29T12:29:40Z	recorded-in-reference	add	3962c0e	61a805f55cbd6db7	Each sequence of work that was recorded in the running reference program ends here with the same entries, to the ban.	unchecked
+2026-12-29T12:29:40Z	functions-tested	add	3962c0e	73c29480dea0c489	What the functions of the core write to the books, to files and on paper is what their tests hold, taken from SAGA, from the published structures of ANAF or from the law.	unchecked
+2026-12-29T12:29:40Z	rights-on-the-server	add	3962c0e	d604fed15b8f7863	Every address needs a session, and one that the user has no right for is refused by the server, not only hidden on the screen.	unchecked
+2026-12-29T12:29:40Z	screens-lead-to-books	add	3962c0e	434051ab7768d255	An accountant's path through the screens, with keys and mouse, ends in the entries and sums that the browser test expects, without a script error.	unchecked
+2026-12-29T12:29:41Z	waived-crates-core-examples	waive	3962c0e		Two tools of the makers that print what the reader of SAGA's files and the takeover return; those have their own properties.	waived
+2026-12-29T12:29:41Z	waived-crates-server-build-rs	waive	3962c0e		Writes the commit, the day and the icon into the program; no rule of the books.	waived
+2026-12-29T12:29:41Z	waived-installer-windows-licences-py	waive	3962c0e		Collects the licence texts of the libraries for the installer; it decides nothing.	waived
+2026-12-29T12:29:42Z	stock-books-equal	run	3962c0e	ebe71e6bf1ab6086	exit 0, 55.5 s	holds
+2026-12-29T12:30:38Z	vat-books-agree	run	3962c0e	90d7ea6469bef733	exit 0, 6.2 s	holds
+2026-12-29T12:30:44Z	recorded-in-reference	run	3962c0e	61a805f55cbd6db7	exit 0, 68.3 s	holds
+2026-12-29T12:31:53Z	rights-on-the-server	run	3962c0e	d604fed15b8f7863	exit 0, 256.3 s	holds
+2026-12-29T12:39:22Z	stock-books-equal	mutate	3962c0e	ebe71e6bf1ab6086	killed 0, survived 3, invalid 0. 3 planted. Report in verify/mutation/stock-books-equal.txt	killed 0 of 3
+2026-12-29T12:42:04Z	vat-books-agree	mutate	3962c0e	90d7ea6469bef733	killed 2, survived 0, invalid 0. 2 planted. Report in verify/mutation/vat-books-agree.txt	killed 2 of 2
+2026-12-29T12:36:11Z	functions-tested	run	3962c0e	73c29480dea0c489	timed out after 600 s, 600.2 s	broken
+2026-12-29T12:46:50Z	recorded-in-reference	mutate	3962c0e	61a805f55cbd6db7	killed 1, survived 1, invalid 0. 2 planted. Report in verify/mutation/recorded-in-reference.txt	killed 1 of 2
+2026-12-29T12:59:24Z	rights-on-the-server	mutate	3962c0e	d604fed15b8f7863	killed 2, survived 0, invalid 0. 2 planted. Report in verify/mutation/rights-on-the-server.txt	killed 2 of 2
+2026-12-29T13:06:32Z	stock-books-equal	amend	3962c0e	ebe71e6bf1ab6086	was {"property":"After any row of random stock movements, with costs by Fifo, Lifo, average or by hand, the stock of each place equals its accounts, and a booked month keeps its costs whatever is typed after it.","covers":"crates/core/src/stock.rs,crates/core/src/sale_take.rs,crates/core/src/lots.rs,crates/core/src/stock_doc.rs,crates/core/src/stock_rules.rs,crates/core/src/discharge.rs,crates/core/src/closing.rs","command":"verify/check.sh stock_random stock_books_equal","level":"sampled"} evidence: three planted defects passed the few seeds of the random test and were caught by the fixed tests of tests/stock.rs, so the check runs both	unchecked
+2026-12-29T13:35:12Z	stock-books-equal	run	3962c0e	ebe71e6bf1ab6086	exit 0, 60.5 s	holds
+2026-12-29T13:43:55Z	stock-books-equal	mutate	3962c0e	ebe71e6bf1ab6086	killed 3, survived 0, invalid 0. 3 planted. Report in verify/mutation/stock-books-equal.txt	killed 3 of 3
+2026-12-29T13:43:56Z	recorded-in-reference	run	3962c0e	61a805f55cbd6db7	exit 0, 14.3 s	holds
+2026-12-29T13:47:42Z	recorded-in-reference	mutate	3962c0e	61a805f55cbd6db7	killed 2, survived 0, invalid 0. 2 planted. Report in verify/mutation/recorded-in-reference.txt	killed 2 of 2
+2026-12-29T13:47:42Z	rights-on-the-server	run	3962c0e	d604fed15b8f7863	exit 0, 188.8 s	holds
+2026-12-29T14:03:41Z	rights-on-the-server	mutate	3962c0e	d604fed15b8f7863	killed 2, survived 0, invalid 0. 2 planted. Report in verify/mutation/rights-on-the-server.txt	killed 2 of 2
+2026-12-29T14:03:41Z	functions-tested	run	3962c0e	73c29480dea0c489	exit 0, 214.4 s	holds
+2026-12-29T14:26:24Z	functions-tested	mutate	3962c0e	73c29480dea0c489	killed 2, survived 1, invalid 0. 3 planted. Report in verify/mutation/functions-tested.txt	killed 2 of 3
+2026-12-29T14:27:17Z	functions-tested	run	34d48a7	73c29480dea0c489	exit 0, 231.7 s	holds
+2026-12-29T14:50:26Z	functions-tested	mutate	34d48a7	73c29480dea0c489	killed 3, survived 0, invalid 0. 3 planted. Report in verify/mutation/functions-tested.txt	killed 3 of 3
+2026-12-29T14:50:26Z	screens-lead-to-books	run	34d48a7	434051ab7768d255	exit 0, 341.3 s	holds
+2026-12-29T15:03:47Z	screens-lead-to-books	mutate	34d48a7	434051ab7768d255	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/screens-lead-to-books.txt	killed 1 of 1
+2026-12-29T18:38:07Z	takeover-balances	run	be3b310	904787ed03bf7a33	exit 0, 31.2 s	holds
+2026-12-29T18:38:39Z	takeover-all-or-nothing	run	be3b310	9108678e3586057f	exit 0, 5.1 s	holds
+2026-12-29T18:38:44Z	takeover-rates	run	be3b310	d6043e1c77a39a1b	exit 0, 11.7 s	holds
+2026-12-29T18:38:55Z	statements-complete	run	be3b310	d215422bc08d187f	exit 0, 2.9 s	holds
+2026-12-29T18:38:58Z	network-closed	run	be3b310	834a5dc72b6912ba	exit 0, 57.2 s	holds
+2026-12-29T18:39:55Z	declaration-tool	run	be3b310	f54d7e3dbecab761	exit 0, 0.5 s	holds
+2026-12-29T18:39:56Z	stock-books-equal	run	be3b310	c25a985fda197499	exit 0, 91.2 s	holds
+2026-12-29T18:41:27Z	vat-books-agree	run	be3b310	90d7ea6469bef733	exit 0, 5.7 s	holds
+2026-12-29T18:41:33Z	recorded-in-reference	run	be3b310	2ac1ef0009a97cc9	exit 0, 13.2 s	holds
+2026-12-29T18:41:46Z	functions-tested	run	be3b310	b5f9b5accf534f7c	exit 0, 209.1 s	holds
+2026-12-29T18:45:15Z	rights-on-the-server	run	be3b310	61d36af552585e40	exit 0, 199.2 s	holds
+2026-12-29T18:48:34Z	screens-lead-to-books	run	be3b310	19adada2954c10f6	exit 0, 335.6 s	holds
+2026-12-29T18:54:15Z	stock-books-equal	sync	be3b310	c25a985fda197499	Read the changes since 5e75283: rules of medical leave and work accidents, active days of the minimum base, benefits in kind through 421, questions on retentions, low salaries, CASS and expenses of non-profits, beneficial owners over 25 percent, Intrastat without articles, penalties of contracts, texts of invoices. The promise is the same and the check passed on this code.	holds
+2026-12-29T18:54:15Z	recorded-in-reference	sync	be3b310	2ac1ef0009a97cc9	Read the changes since 5e75283: rules of medical leave and work accidents, active days of the minimum base, benefits in kind through 421, questions on retentions, low salaries, CASS and expenses of non-profits, beneficial owners over 25 percent, Intrastat without articles, penalties of contracts, texts of invoices. The promise is the same and the check passed on this code.	holds
+2026-12-29T18:54:15Z	functions-tested	sync	be3b310	b5f9b5accf534f7c	Read the changes since 5e75283: rules of medical leave and work accidents, active days of the minimum base, benefits in kind through 421, questions on retentions, low salaries, CASS and expenses of non-profits, beneficial owners over 25 percent, Intrastat without articles, penalties of contracts, texts of invoices. The promise is the same and the check passed on this code.	holds
+2026-12-29T18:54:16Z	rights-on-the-server	sync	be3b310	61d36af552585e40	Read the changes since 5e75283: rules of medical leave and work accidents, active days of the minimum base, benefits in kind through 421, questions on retentions, low salaries, CASS and expenses of non-profits, beneficial owners over 25 percent, Intrastat without articles, penalties of contracts, texts of invoices. The promise is the same and the check passed on this code.	holds
+2026-12-29T18:54:16Z	screens-lead-to-books	sync	be3b310	19adada2954c10f6	Read the changes since 5e75283: rules of medical leave and work accidents, active days of the minimum base, benefits in kind through 421, questions on retentions, low salaries, CASS and expenses of non-profits, beneficial owners over 25 percent, Intrastat without articles, penalties of contracts, texts of invoices. The promise is the same and the check passed on this code.	holds
+2026-12-30T02:39:01Z	old-books-move	add	322c199	21d23810efa6ad68	The folder of books of TheOSAGA gets the new name as a whole, only when no program works in it and only when no books stand under the new name.	unchecked
+2026-12-30T02:39:01Z	window-keeps-files	add	322c199	60a2fcac4b97aaef	A file that the window saves is whole, stands in the downloads of the user and never over another one, and only a user of the program on the same computer can have it written.	unchecked
+2026-12-30T02:39:01Z	both-themes-readable	add	322c199	25bdb33c100e2b60	In both themes each text stands out from its ground at least 4.5 to 1 and each icon 3 to 1 on the screens that are measured, and paper has the same colours in both.	unchecked
+2026-12-30T02:39:01Z	old-books-move	run	322c199	21d23810efa6ad68	exit 0, 91.4 s	holds
+2026-12-30T02:43:08Z	old-books-move	mutate	322c199	21d23810efa6ad68	killed 2, survived 0, invalid 0. 2 planted. Report in verify/mutation/old-books-move.txt	killed 2 of 2
+2026-12-30T02:43:08Z	window-keeps-files	run	322c199	60a2fcac4b97aaef	exit 0, 1.5 s	holds
+2026-12-30T02:45:58Z	window-keeps-files	mutate	322c199	60a2fcac4b97aaef	killed 2, survived 0, invalid 0. 2 planted. Report in verify/mutation/window-keeps-files.txt	killed 2 of 2
+2026-12-30T02:45:59Z	takeover-balances	run	322c199	904787ed03bf7a33	exit 0, 82 s	holds
+2026-12-30T02:50:04Z	takeover-balances	mutate	322c199	904787ed03bf7a33	killed 2, survived 0, invalid 0. 2 planted. Report in verify/mutation/takeover-balances.txt	killed 2 of 2
+2026-12-30T02:50:04Z	takeover-all-or-nothing	run	322c199	9108678e3586057f	exit 1, 3.6 s	broken
+2026-12-30T02:51:45Z	takeover-all-or-nothing	mutate	322c199	9108678e3586057f	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/takeover-all-or-nothing.txt	killed 1 of 1
+2026-12-30T02:51:45Z	takeover-rates	run	322c199	d6043e1c77a39a1b	exit 0, 10 s	holds
+2026-12-30T02:53:41Z	takeover-rates	mutate	322c199	d6043e1c77a39a1b	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/takeover-rates.txt	killed 1 of 1
+2026-12-30T02:53:41Z	statements-complete	run	322c199	4f2e02aa86ce6e71	exit 0, 2 s	holds
+2026-12-30T02:56:11Z	statements-complete	mutate	322c199	4f2e02aa86ce6e71	killed 2, survived 0, invalid 0. 2 planted. Report in verify/mutation/statements-complete.txt	killed 2 of 2
+2026-12-30T02:56:12Z	network-closed	run	322c199	ea61c48505bae983	exit 0, 46.8 s	holds
+2026-12-30T02:59:53Z	network-closed	mutate	322c199	ea61c48505bae983	killed 2, survived 0, invalid 0. 2 planted. Report in verify/mutation/network-closed.txt	killed 2 of 2
+2026-12-30T02:59:53Z	declaration-tool	run	322c199	11e831bc0f495a5a	exit 0, 0.6 s	holds
+2026-12-30T03:02:08Z	declaration-tool	mutate	322c199	11e831bc0f495a5a	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/declaration-tool.txt	killed 1 of 1
+2026-12-30T03:02:08Z	vat-books-agree	run	322c199	e4dd5c8957962c7c	exit 0, 6.5 s	holds
+2026-12-30T03:05:00Z	vat-books-agree	mutate	322c199	e4dd5c8957962c7c	killed 2, survived 0, invalid 0. 2 planted. Report in verify/mutation/vat-books-agree.txt	killed 2 of 2
+2026-12-30T03:05:00Z	both-themes-readable	run	322c199	6032cafa85efef51	exit 1, 390.5 s	broken
+2026-12-30T04:19:14Z	statements-complete	sync	c5790bb	4f2e02aa86ce6e71	Read the change since the last sync: names (theosaga became libreconta, comments speak of the reference program), no rule of the books; the core's schema files are byte for byte the same; all 1,215 Rust tests and the 19 takeover tests pass.	holds
+2026-12-30T04:19:15Z	vat-books-agree	sync	c5790bb	e4dd5c8957962c7c	Read the change since the last sync: names (theosaga became libreconta, comments speak of the reference program), no rule of the books; the core's schema files are byte for byte the same; all 1,215 Rust tests and the 19 takeover tests pass.	holds
+2026-12-30T04:19:15Z	network-closed	sync	c5790bb	ea61c48505bae983	Read the change: the server became a library, /api/window and /api/window/file are new, with their own tests for login, near computer and content type; the guard of names and origins is as before; 161 server tests pass.	holds
+2026-12-30T04:19:16Z	declaration-tool	sync	c5790bb	11e831bc0f495a5a	Read the change: the server became a library, /api/window and /api/window/file are new, with their own tests for login, near computer and content type; the guard of names and origins is as before; 161 server tests pass.	holds
+2026-12-30T04:19:16Z	old-books-move	run	c5790bb	0ec875bb24dedf0e	exit 0, 45.5 s	holds
+2026-12-30T04:20:02Z	window-keeps-files	run	c5790bb	892d0b1f7e249811	exit 0, 1.6 s	holds
+2026-12-30T04:20:04Z	takeover-all-or-nothing	run	c5790bb	9108678e3586057f	exit 0, 5.2 s	holds
+2026-12-30T04:20:09Z	takeover-balances	run	c5790bb	904787ed03bf7a33	exit 0, 26.3 s	holds
+2026-12-30T04:20:36Z	takeover-rates	run	c5790bb	d6043e1c77a39a1b	exit 0, 10.3 s	holds
+2026-12-30T04:20:46Z	network-closed	run	c5790bb	ea61c48505bae983	exit 0, 1.4 s	holds
+2026-12-30T04:20:48Z	declaration-tool	run	c5790bb	11e831bc0f495a5a	exit 0, 0.5 s	holds
+2026-12-30T04:20:49Z	statements-complete	run	c5790bb	4f2e02aa86ce6e71	exit 0, 1.8 s	holds
+2026-12-30T04:20:51Z	vat-books-agree	run	c5790bb	e4dd5c8957962c7c	exit 0, 5.7 s	holds
+2026-12-30T04:21:07Z	rights-on-the-server	run	c5790bb	08798c701b8d8afb	exit 0, 226.3 s	holds
+2026-12-30T04:25:32Z	old-books-move	sync	c5790bb	0ec875bb24dedf0e	Read the change: the folder that stays behind is named to the user, the move is the same; saving answers 404 without a window; tests in start.rs and api/window.rs pass.	holds
+2026-12-30T04:25:32Z	window-keeps-files	sync	c5790bb	892d0b1f7e249811	Read the change: the folder that stays behind is named to the user, the move is the same; saving answers 404 without a window; tests in start.rs and api/window.rs pass.	holds
+2026-12-30T04:24:53Z	recorded-in-reference	run	c5790bb	ff20d67a2a43acaa	exit 0, 43 s	holds
+2026-12-30T04:25:37Z	stock-books-equal	run	c5790bb	e316bf7fb08a14ad	exit 0, 59.5 s	holds
+2026-12-30T04:26:36Z	functions-tested	run	c5790bb	93c5cb829c528105	exit 0, 220.6 s	holds
+2026-12-30T04:34:01Z	statements-complete	sync	14a8553	4f2e02aa86ce6e71	Read the change since the last sync: names (theosaga became libreconta, comments speak of the reference program), no rule of the books; the core's schema files are byte for byte the same; all 1,215 Rust tests and the 19 takeover tests pass.	holds
+2026-12-30T04:34:01Z	stock-books-equal	sync	14a8553	e316bf7fb08a14ad	Read the change since the last sync: names (theosaga became libreconta, comments speak of the reference program), no rule of the books; the core's schema files are byte for byte the same; all 1,215 Rust tests and the 19 takeover tests pass.	holds
+2026-12-30T04:34:02Z	vat-books-agree	sync	14a8553	e4dd5c8957962c7c	Read the change since the last sync: names (theosaga became libreconta, comments speak of the reference program), no rule of the books; the core's schema files are byte for byte the same; all 1,215 Rust tests and the 19 takeover tests pass.	holds
+2026-12-30T04:34:02Z	recorded-in-reference	sync	14a8553	ff20d67a2a43acaa	Read the change since the last sync: names (theosaga became libreconta, comments speak of the reference program), no rule of the books; the core's schema files are byte for byte the same; all 1,215 Rust tests and the 19 takeover tests pass.	holds
+2026-12-30T04:34:02Z	functions-tested	sync	14a8553	93c5cb829c528105	Read the change since the last sync: names (theosaga became libreconta, comments speak of the reference program), no rule of the books; the core's schema files are byte for byte the same; all 1,215 Rust tests and the 19 takeover tests pass.	holds
+2026-12-30T04:34:02Z	network-closed	sync	14a8553	ea61c48505bae983	Read the change: the server became a library, /api/window and /api/window/file are new, with their own tests for login, near computer and content type; the guard of names and origins is as before; 161 server tests pass.	holds
+2026-12-30T04:34:03Z	declaration-tool	sync	14a8553	11e831bc0f495a5a	Read the change: the server became a library, /api/window and /api/window/file are new, with their own tests for login, near computer and content type; the guard of names and origins is as before; 161 server tests pass.	holds
+2026-12-30T04:34:03Z	rights-on-the-server	sync	14a8553	08798c701b8d8afb	Read the change: the server became a library, /api/window and /api/window/file are new, with their own tests for login, near computer and content type; the guard of names and origins is as before; 161 server tests pass.	holds
+2026-12-30T04:34:03Z	window-keeps-files	sync	14a8553	892d0b1f7e249811	Read the change: the server became a library, /api/window and /api/window/file are new, with their own tests for login, near computer and content type; the guard of names and origins is as before; 161 server tests pass.	holds
+2026-12-30T04:34:03Z	old-books-move	sync	14a8553	0ec875bb24dedf0e	Read the change: the folder that stays behind is now named to the user, the move itself is the same; tests in start.rs pass.	holds
+2026-12-30T04:30:17Z	both-themes-readable	run	14a8553	0344e8cd33e88ddc	exit 1, 380.4 s	broken
+2026-12-30T04:37:23Z	recorded-in-reference	mutate	14a8553	ff20d67a2a43acaa	killed 2, survived 0, invalid 0. 2 planted. Report in verify/mutation/recorded-in-reference.txt	killed 2 of 2
+2026-12-30T04:36:38Z	screens-lead-to-books	run	14a8553	9f3fa35e38de1fdc	exit 0, 383.7 s	holds
+2026-12-30T04:43:02Z	statements-complete	sync	14a8553	4f2e02aa86ce6e71	Read the change since the last sync: names (theosaga became libreconta, comments speak of the reference program), no rule of the books; the core's schema files are byte for byte the same; all 1,215 Rust tests and the 19 takeover tests pass.	holds
+2026-12-30T04:43:02Z	stock-books-equal	sync	14a8553	e316bf7fb08a14ad	Read the change since the last sync: names (theosaga became libreconta, comments speak of the reference program), no rule of the books; the core's schema files are byte for byte the same; all 1,215 Rust tests and the 19 takeover tests pass.	holds
+2026-12-30T04:43:02Z	vat-books-agree	sync	14a8553	e4dd5c8957962c7c	Read the change since the last sync: names (theosaga became libreconta, comments speak of the reference program), no rule of the books; the core's schema files are byte for byte the same; all 1,215 Rust tests and the 19 takeover tests pass.	holds
+2026-12-30T04:43:02Z	recorded-in-reference	sync	14a8553	ff20d67a2a43acaa	Read the change since the last sync: names (theosaga became libreconta, comments speak of the reference program), no rule of the books; the core's schema files are byte for byte the same; all 1,215 Rust tests and the 19 takeover tests pass.	holds
+2026-12-30T04:43:03Z	functions-tested	sync	14a8553	93c5cb829c528105	Read the change since the last sync: names (theosaga became libreconta, comments speak of the reference program), no rule of the books; the core's schema files are byte for byte the same; all 1,215 Rust tests and the 19 takeover tests pass.	holds
+2026-12-30T04:43:03Z	network-closed	sync	14a8553	ea61c48505bae983	Read the change: the server became a library, /api/window and /api/window/file are new, with their own tests for login, near computer and content type; the guard of names and origins is as before; 161 server tests pass.	holds
+2026-12-30T04:43:03Z	declaration-tool	sync	14a8553	11e831bc0f495a5a	Read the change: the server became a library, /api/window and /api/window/file are new, with their own tests for login, near computer and content type; the guard of names and origins is as before; 161 server tests pass.	holds
+2026-12-30T04:43:03Z	rights-on-the-server	sync	14a8553	08798c701b8d8afb	Read the change: the server became a library, /api/window and /api/window/file are new, with their own tests for login, near computer and content type; the guard of names and origins is as before; 161 server tests pass.	holds
+2026-12-30T04:43:04Z	window-keeps-files	sync	14a8553	892d0b1f7e249811	Read the change: the server became a library, /api/window and /api/window/file are new, with their own tests for login, near computer and content type; the guard of names and origins is as before; 161 server tests pass.	holds
+2026-12-30T04:43:04Z	old-books-move	sync	14a8553	0ec875bb24dedf0e	Read the change: the folder that stays behind is now named to the user, the move itself is the same; tests in start.rs pass.	holds
+2026-12-30T04:43:04Z	screens-lead-to-books	sync	14a8553	9f3fa35e38de1fdc	Read the change: new look, two themes, one way to save files, the switch; menus, buttons, columns and fields have the order of before (91 screens compared); the browser suite passes in strict mode.	holds
+2026-12-30T04:39:59Z	both-themes-readable	run	14a8553	0344e8cd33e88ddc	exit 0, 301.8 s	holds
+2026-12-30T04:45:11Z	both-themes-readable	sync	14a8553	0344e8cd33e88ddc	Read the change: new colours, narrower cells, a page's margin on the screen only; 91 screens and 133 pages behind tabs measured at 4.5 to 1 or better.	holds
+2026-12-30T04:45:23Z	statements-complete	sync	6ec7cb0	4f2e02aa86ce6e71	Read the change since the last sync: names (theosaga became libreconta, comments speak of the reference program), no rule of the books; the core's schema files are byte for byte the same; all 1,215 Rust tests and the 19 takeover tests pass.	holds
+2026-12-30T04:45:23Z	stock-books-equal	sync	6ec7cb0	e316bf7fb08a14ad	Read the change since the last sync: names (theosaga became libreconta, comments speak of the reference program), no rule of the books; the core's schema files are byte for byte the same; all 1,215 Rust tests and the 19 takeover tests pass.	holds
+2026-12-30T04:45:23Z	vat-books-agree	sync	6ec7cb0	e4dd5c8957962c7c	Read the change since the last sync: names (theosaga became libreconta, comments speak of the reference program), no rule of the books; the core's schema files are byte for byte the same; all 1,215 Rust tests and the 19 takeover tests pass.	holds
+2026-12-30T04:45:24Z	recorded-in-reference	sync	6ec7cb0	ff20d67a2a43acaa	Read the change since the last sync: names (theosaga became libreconta, comments speak of the reference program), no rule of the books; the core's schema files are byte for byte the same; all 1,215 Rust tests and the 19 takeover tests pass.	holds
+2026-12-30T04:45:24Z	functions-tested	sync	6ec7cb0	93c5cb829c528105	Read the change since the last sync: names (theosaga became libreconta, comments speak of the reference program), no rule of the books; the core's schema files are byte for byte the same; all 1,215 Rust tests and the 19 takeover tests pass.	holds
+2026-12-30T04:45:24Z	network-closed	sync	6ec7cb0	ea61c48505bae983	Read the change: the server became a library, /api/window and /api/window/file are new, with their own tests for login, near computer and content type; the guard of names and origins is as before; 161 server tests pass.	holds
+2026-12-30T04:45:24Z	declaration-tool	sync	6ec7cb0	11e831bc0f495a5a	Read the change: the server became a library, /api/window and /api/window/file are new, with their own tests for login, near computer and content type; the guard of names and origins is as before; 161 server tests pass.	holds
+2026-12-30T04:45:25Z	rights-on-the-server	sync	6ec7cb0	08798c701b8d8afb	Read the change: the server became a library, /api/window and /api/window/file are new, with their own tests for login, near computer and content type; the guard of names and origins is as before; 161 server tests pass.	holds
+2026-12-30T04:45:25Z	window-keeps-files	sync	6ec7cb0	892d0b1f7e249811	Read the change: the server became a library, /api/window and /api/window/file are new, with their own tests for login, near computer and content type; the guard of names and origins is as before; 161 server tests pass.	holds
+2026-12-30T04:45:25Z	old-books-move	sync	6ec7cb0	0ec875bb24dedf0e	Read the change: the folder that stays behind is now named to the user, the move itself is the same; tests in start.rs pass.	holds
+2026-12-30T04:45:25Z	both-themes-readable	sync	6ec7cb0	0344e8cd33e88ddc	Read the change: new look, two themes, one way to save files, the switch; menus, buttons, columns and fields have the order of before (91 screens compared); the browser suite passes in strict mode.	holds
+2026-12-30T04:45:39Z	screens-lead-to-books	run	6ec7cb0	9f3fa35e38de1fdc	exit 0, 369.8 s	holds
+2026-12-30T04:51:49Z	screens-lead-to-books	sync	6ec7cb0	9f3fa35e38de1fdc	Read the change: new look, two themes, one way to save files, the switch; menus, buttons, columns and fields have the order of before (91 screens compared); the browser suite passes in strict mode.	holds
+2026-12-30T09:49:56Z	screens-lead-to-books	run	81617bc	d6654e43b0b1e7e3	exit 0, 324.1 s	holds
+2026-12-30T09:55:26Z	screens-lead-to-books	sync	81617bc	d6654e43b0b1e7e3	Only a comment in start.js changed: a path in it was broken by an earlier automatic renaming.	holds

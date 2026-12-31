@@ -1,0 +1,23 @@
+# March 2026 at average cost: a voucher, a production with a preset price and a stocktaking. Produced by the reference program. Do not change.
+# bought: item, type, quantity, price
+bought	PRODUS STOC	01	10	12.333
+bought	FAINA	02	100	3
+# voucher: quantity of FAINA, explanation
+voucher	5	CONSUM SECTIE
+# production: quantity, preset price, FAINA used; value, consumption
+production	10	2	5	20.00	15.00
+# count: item, found, value of the difference (6 KG missing of 90 here, of 70 in the session)
+count	PRODUS STOC	13	37.00
+count	FAINA	84	-18.00
+# tool: bought on 27.03 (type 06): item, quantity, price; put into use on 28.03: quantity, explanation; scrapped on 30.03: quantity
+tool	CIOCAN	4	40	3	SCULE	1
+# entry: the stock step: date, debit, credit, amount, explanation
+entry	2026-03-25	601	301	15.00	Bon consum - CONSUM SECTIE
+entry	2026-03-26	601	301	15.00	Cons. PAINE (00000003)
+entry	2026-03-26	345	711	20.00	Prod. PAINE (00000003)
+entry	2026-03-28	603	303	120.00	Dare în fol. - SCULE
+entry	2026-03-28	8035	999	120.00	Dare în folosință CIOCAN
+# The reference program books the scrapping when it is validated, LibreConta with the stock step.
+entry	2026-03-30	999	8035	40.00	Casare CIOCAN
+entry	2026-03-31	371	607	37.00	Diferențe la inventar
+entry	2026-03-31	601	301	18.00	Diferențe la inventar

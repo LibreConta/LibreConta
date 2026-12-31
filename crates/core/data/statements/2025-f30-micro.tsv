@@ -1,0 +1,296 @@
+# OMF nr. 2036 din 23.12.2025 (M.Of. 41/20.01.2026), anexa 4: „Date informative” (cod 30), S1005.
+# Coduri de rând: structura XML ANAF (structura_SC_1225_270126.pdf), consultată 28.12.2026. Denumiri și conturi: anexa 4.
+# „=” începe o pagină, cu titlurile coloanelor ei; „-” este un titlu de capitol, cu titlurile coloanelor lui.
+# Coloane: cod rând (din XML), număr rând, coloanele rândului, formulă, denumire.
+# Un rând cu „din ct.” nu are formulă: partea lui o alege contabilul.
+=	I. Date privind rezultatul înregistrat	Nr. unități	Sume (lei)
+001	1	12	@profit	Unități care au înregistrat profit
+002	2	12	@loss	Unități care au înregistrat pierdere
+003	3	12	@zero	Unități care nu au înregistrat nici profit, nici pierdere
+=	II. Date privind plățile restante	Total (col. 2 + 3)	Pentru activitatea curentă	Pentru activitatea de investiții
+004	4	123	r005 + r009 + r015 + r016 + r017 + r018	Plăți restante - total (rd. 05 + 09 + 15 + 16 + 17 + 18), din care:
+005	5	123	r006 + r007 + r008	Furnizori restanți - total (rd. 06 + 07 + 08), din care:
+006	6	123		- peste 30 de zile
+007	7	123		- peste 90 de zile
+008	8	123		- peste 1 an
+009	9	123	r010 + r011 + r012 + r013 + r014	Obligații restante față de bugetul asigurărilor sociale - total (rd. 10 la 14), din care:
+010	10	123		- contribuții pentru asigurări sociale de stat datorate de angajatori, salariați și alte persoane asimilate
+011	11	123		- contribuții pentru fondul asigurărilor sociale de sănătate
+012	12	123		- contribuția pentru pensia suplimentară
+013	13	123		- contribuții pentru bugetul asigurărilor pentru șomaj
+014	14	123		- alte datorii sociale
+015	15	123		Obligații restante față de bugetele fondurilor speciale și alte fonduri
+016	16	123		Obligații restante față de alți creditori
+017	17	123		Impozite, taxe și contribuții neplătite la termenul stabilit la bugetul de stat, din care:
+301	17a	123		- contribuția asiguratorie pentru muncă
+018	18	123		Impozite și taxe neplătite la termenul stabilit la bugetele locale
+=	III. Numărul mediu de salariați	{înainte}	{sfârșit}
+019	19	12		Număr mediu de salariați
+020	20	12		Numărul efectiv de salariați existenți la sfârșitul perioadei, respectiv la data de 31 decembrie
+=	IV.-V. Redevențe, subvenții, creanțe restante, tichete	Sume (lei)
+-	IV. Redevențe plătite în cursul perioadei de raportare, subvenții încasate și creanțe restante
+021	21	1		Redevențe plătite în cursul perioadei de raportare pentru bunurile din domeniul public, primite în concesiune, din care:
+022	22	1		- redevențe pentru bunurile din domeniul public plătite la bugetul de stat
+023	23	1		Redevență minieră plătită la bugetul de stat
+024	24	1		Redevență petrolieră plătită la bugetul de stat
+025	25	1		Chirii plătite în cursul perioadei de raportare pentru terenuri
+026	26	1		Venituri brute din servicii plătite către persoane nerezidente, din care:
+027	27	1		- impozitul datorat la bugetul de stat
+028	28	1		Venituri brute din servicii plătite către persoane nerezidente din statele membre ale Uniunii Europene, din care:
+029	29	1		- impozitul datorat la bugetul de stat
+030	30	1		Subvenții încasate în cursul perioadei de raportare, din care:
+031	31	1		- subvenții încasate în cursul perioadei de raportare aferente activelor
+032	32	1		- subvenții aferente veniturilor, din care:
+033	33	1		- subvenții pentru stimularea ocupării forței de muncă
+316	33a	1		- subvenții pentru energie din surse regenerabile
+317	33b	1		- subvenții pentru combustibili fosili
+034	34	1		Creanțe restante, care nu au fost încasate la termenele prevăzute în contractele comerciale și/sau în actele normative în vigoare, din care:
+035	35	1		- creanțe restante de la entități din sectorul majoritar sau integral de stat
+036	36	1		- creanțe restante de la entități din sectorul privat
+-	V. Tichete acordate salariaților
+037	37	1		Contravaloarea tichetelor acordate salariaților
+302	37a	1		Contravaloarea tichetelor acordate altor categorii de beneficiari, alții decât salariații
+=	VI.-XIX. Alte informații	{înainte}	{sfârșit}
+-	VI. Cheltuieli efectuate pentru activitatea de cercetare-dezvoltare
+038	38	12		Cheltuieli de cercetare-dezvoltare:
+318	38a	12		- din care, efectuate în scopul diminuării impactului activității entității asupra mediului sau al dezvoltării unor noi tehnologii sau a unor produse mai sustenabile
+039	39	12	r040 + r041	- după surse de finanțare (rd. 40 + 41), din care:
+040	40	12		- din fonduri publice
+041	41	12		- din fonduri private
+042	42	12	r043 + r044	- după natura cheltuielilor (rd. 43 + 44), din care:
+043	43	12		- cheltuieli curente
+044	44	12		- cheltuieli de capital
+-	VII. Cheltuieli de inovare
+045	45	12		Cheltuieli de inovare
+319	45a	12		- din care, efectuate în scopul diminuării impactului activității entității asupra mediului sau al dezvoltării unor noi tehnologii sau a unor produse mai sustenabile
+-	VIII. Alte informații
+046	46	12	4094,d	Avansuri acordate pentru imobilizări necorporale (ct. 4094)
+047	47	12	4093,d	Avansuri acordate pentru imobilizări corporale (ct. 4093)
+048	48	12	r049 + r054	Imobilizări financiare, în sume brute (rd. 49 + 54), din care:
+049	49	12	r050 + r051 + r052 + r053	Acțiuni deținute la entitățile afiliate, interese de participare, alte titluri imobilizate și obligațiuni, în sume brute (rd. 50 la 53), din care:
+050	50	12		- acțiuni necotate emise de rezidenți
+051	51	12		- părți sociale emise de rezidenți
+052	52	12		- acțiuni și părți sociale emise de nerezidenți, din care:
+303	52a	12		- dețineri de cel puțin 10%
+053	53	12		- obligațiuni emise de nerezidenți
+054	54	12	r055 + r056	Creanțe imobilizate, în sume brute (rd. 55 + 56), din care:
+055	55	12		- creanțe imobilizate în lei și exprimate în lei, a căror decontare se face în funcție de cursul unei valute (din ct. 267)
+056	56	12		- creanțe imobilizate în valută (din ct. 267)
+057	57	12	4091,d + 4092,d + 411,d + 413,d + 418,d	Creanțe comerciale, avansuri pentru cumpărări de bunuri de natura stocurilor și pentru prestări de servicii acordate furnizorilor și alte conturi asimilate, în sume brute (ct. 4091 + 4092 + 411 + 413 + 418), din care:
+058	58	12		- creanțe comerciale în relația cu nerezidenții, avansuri acordate furnizorilor nerezidenți și alte conturi asimilate, în sume brute (din ct. 4091 + din ct. 4092 + din ct. 411 + din ct. 413 + din ct. 418)
+059	59	12		Creanțe neîncasate la termenul stabilit (din ct. 4091 + din ct. 4092 + din ct. 411 + din ct. 413)
+060	60	12	425,d + 4282,d	Creanțe în legătură cu personalul și conturi asimilate (ct. 425 + 4282)
+061	61	12	r062 + r063 + r064 + r065 + r066	Creanțe în legătură cu bugetul asigurărilor sociale și bugetul de stat (rd. 62 la 66), din care:
+062	62	12	431,d + 437,d + 4382,d	- creanțe în legătură cu bugetul asigurărilor sociale (ct. 431 + 437 + 4382)
+063	63	12	436,d + 441,d + 4424,d + 4428,d + 444,d + 446,d	- creanțe fiscale în legătură cu bugetul de stat (ct. 436 + 441 + 4424 + 4428 + 444 + 446)
+064	64	12	445,d	- subvenții de încasat (ct. 445)
+065	65	12	447,d	- fonduri speciale - taxe și vărsăminte asimilate (ct. 447)
+066	66	12	4482,d	- alte creanțe în legătură cu bugetul de stat (ct. 4482)
+067	67	12	451,d	Creanțele entității în relațiile cu entitățile afiliate (ct. 451)
+068	68	12		Creanțe în legătură cu bugetul asigurărilor sociale și bugetul de stat neîncasate la termenul stabilit (din ct. 431 + din ct. 436 + din ct. 437 + din ct. 4382 + din ct. 441 + din ct. 4424 + din ct. 4428 + din ct. 444 + din ct. 445 + din ct. 446 + din ct. 447 + din ct. 4482)
+069	69	12	453,d + 456,d + 4582,d + 461,d + 4662,d + 471,d + 473,d	Alte creanțe (ct. 453 + 456 + 4582 + 461 + 4662 + 471 + 473), din care:
+070	70	12	453,d + 456,d + 4582,d	- decontări privind interesele de participare, decontări cu acționarii/asociații privind capitalul, decontări din operațiuni în participație (ct. 453 + 456 + 4582)
+071	71	12		- alte creanțe în legătură cu persoanele fizice și persoanele juridice, altele decât creanțele în legătură cu instituțiile publice (instituțiile statului) (din ct. 461 + din ct. 471 + din ct. 473 + 4662)
+072	72	12		- sumele preluate din contul 542 „Avansuri de trezorerie” reprezentând avansurile de trezorerie, acordate potrivit legii și nedecontate până la data de raportare (din ct. 461)
+073	73	12	5187,d	Dobânzi de încasat (ct. 5187), din care:
+074	74	12		- de la nerezidenți
+305	74a	12		Dobânzi de încasat de la nerezidenți (din ct. 4518 + din ct. 4538)
+075	75	12		Valoarea împrumuturilor acordate operatorilor economici
+076	76	12	501,d + 505,d + 506,d + 507,d + 508,d	Investiții pe termen scurt, în sume brute (ct. 501 + 505 + 506 + 507 + 508), din care:
+077	77	12		- acțiuni necotate emise de rezidenți
+078	78	12		- părți sociale emise de rezidenți
+079	79	12		- acțiuni emise de nerezidenți
+080	80	12		- obligațiuni emise de nerezidenți
+320	80a	12		- dețineri de obligațiuni verzi
+081	81	12	5113,d + 5114,d	Alte valori de încasat (ct. 5113 + 5114)
+082	82	12	r083 + r084	Casa în lei și în valută (rd. 83 + 84), din care:
+083	83	12	5311,d	- în lei (ct. 5311)
+084	84	12	5314,d	- în valută (ct. 5314)
+085	85	12	r086 + r088	Conturi curente la bănci în lei și în valută (rd. 86 + 88), din care:
+086	86	12	5121,d	- în lei (ct. 5121), din care:
+087	87	12		- conturi curente în lei deschise la bănci nerezidente
+088	88	12	5124,d	- în valută (ct. 5124), din care:
+089	89	12		- conturi curente în valută deschise la bănci nerezidente
+090	90	12	r091 + r092	Alte conturi curente la bănci și acreditive (rd. 91 + 92), din care:
+091	91	12	5112,d + 5125,d + 5411,d	- sume în curs de decontare, acreditive și alte valori de încasat, în lei (ct. 5112 + 5125 + 5411)
+092	92	12	5414,d	- sume în curs de decontare și acreditive în valută (din ct. 5125 + 5414)
+093	93	12	r094 + r097 + r100 + r101 + r104 + r106 + r108 + r109 + r114 + r115 + r118 + r124	Datorii (rd. 94 + 97 + 100 + 101 + 104 + 106 + 108 + 109 + 114 + 115 + 118 + 124), din care:
+094	94	12	r095 + r096	Credite bancare externe pe termen scurt, primite de la instituții financiare nerezidente (ct. 5193 + 5194 + 5195) (rd. 95 + 96), din care:
+095	95	12	5193,c + 5194,c + 5195,c	- în lei
+096	96	12		- în valută
+097	97	12	r098 + r099	Credite bancare externe pe termen lung, primite de la instituții financiare nerezidente (ct. 1623 + 1624 + 1625) (rd. 98 + 99), din care:
+098	98	12	1623,c + 1624,c + 1625,c	- în lei
+099	99	12		- în valută
+100	100	12	1626,c	Credite de la trezoreria statului și dobânzile aferente (ct. 1626 + din ct. 1682)
+101	101	12	r102 + r103	Alte împrumuturi și dobânzile aferente (ct. 166 + 1685 + 1686 + 1687) (rd. 102 + 103), din care:
+102	102	12	166,c + 1685,c + 1686,c + 1687,c	- în lei și exprimate în lei, a căror decontare se face în funcție de cursul unei valute
+103	103	12		- în valută
+104	104	12	167,c	Alte împrumuturi și datorii asimilate (ct. 167), din care:
+105	105	12		- valoarea concesiunilor primite (din ct. 167)
+321	105a	12		- valoarea obligațiunilor verzi emise de entitate
+106	106	12	401,c + 403,c + 404,c + 405,c + 408,c + 419,c	Datorii comerciale, avansuri primite de la clienți și alte conturi asimilate, în sume brute (ct. 401 + 403 + 404 + 405 + 408 + 419), din care:
+107	107	12		- datorii comerciale în relația cu nerezidenții, avansuri primite de la clienți nerezidenți și alte conturi asimilate, în sume brute (din ct. 401 + din ct. 403 + din ct. 404 + din ct. 405 + din ct. 408 + din ct. 419)
+108	108	12	421,c + 423,c + 424,c + 426,c + 427,c + 4281,c	Datorii în legătură cu personalul și conturi asimilate (ct. 421 + 423 + 424 + 426 + 427 + 4281)
+109	109	12	r110 + r111 + r112 + r113	Datorii în legătură cu bugetul asigurărilor sociale și bugetul de stat (rd. 110 la 113), din care:
+110	110	12	431,c + 437,c + 4381,c	- datorii în legătură cu bugetul asigurărilor sociale (ct. 431 + 437 + 4381)
+111	111	12	436,c + 441,c + 4423,c + 4428,c + 444,c + 446,c	- datorii fiscale în legătură cu bugetul de stat (ct. 436 + 441 + 4423 + 4428 + 444 + 446)
+112	112	12	447,c	- fonduri speciale - taxe și vărsăminte asimilate (ct. 447)
+113	113	12	4481,c	- alte datorii în legătură cu bugetul de stat (ct. 4481)
+114	114	12	451,c	Datoriile entității în relațiile cu entitățile afiliate (ct. 451)
+115	115	12	455,c	Sume datorate acționarilor/asociaților (ct. 455), din care:
+116	116	12		- sume datorate acționarilor/asociaților persoane fizice
+117	117	12		- sume datorate acționarilor/asociaților persoane juridice
+118	118	12	269,c + 453,c + 456,c + 457,c + 4581,c + 462,c + 4661,c + 467,c + 472,c + 473,c + 478,c + 509,c	Alte datorii (ct. 269 + 453 + 456 + 457 + 4581 + 462 + 4661 + 467 + 472 + 473 + 478 + 509), din care:
+119	119	12	453,c + 456,c + 457,c + 4581,c + 467,c	- decontări privind interesele de participare, decontări cu acționarii/asociații privind capitalul, dividende și decontări din operații în participație (ct. 453 + 456 + 457 + 4581 + 467)
+120	120	12		- alte datorii în legătură cu persoanele fizice și persoanele juridice, altele decât datoriile în legătură cu instituțiile publice (instituțiile statului) (din ct. 462 + 4661 + din ct. 472 + din ct. 473)
+121	121	12		- subvenții nereluate la venituri (din ct. 472)
+122	122	12	269,c + 509,c	- vărsăminte de efectuat pentru imobilizări financiare și investiții pe termen scurt (ct. 269 + 509)
+123	123	12	478,c	- venituri în avans aferente activelor primite prin transfer de la clienți (ct. 478)
+124	124	12	5186,c	Dobânzi de plătit (ct. 5186)
+306	124a	12		Dobânzi de plătit către nerezidenți (din ct. 4518 + din ct. 4538)
+125	125	12		Valoarea împrumuturilor primite de la operatorii economici
+126	126	12	1012,c	Capital subscris vărsat (ct. 1012), din care:
+127	127	12		- acțiuni cotate
+128	128	12		- acțiuni necotate
+129	129	12		- părți sociale
+130	130	12		- capital subscris vărsat de nerezidenți (din ct. 1012)
+131	131	12		Brevete și licențe (din ct. 205)
+-	IX. Informații privind cheltuielile cu colaboratorii
+132	132	12	621,ch	Cheltuieli cu colaboratorii (ct. 621)
+-	X. Informații privind bunurile din domeniul public al statului
+133	133	12		Valoarea bunurilor din domeniul public al statului aflate în administrare
+134	134	12		Valoarea bunurilor din domeniul public al statului aflate în concesiune
+135	135	12		Valoarea bunurilor din domeniul public al statului închiriate
+-	XI. Informații privind bunurile din proprietatea privată a statului supuse inventarierii (art. 356 din OUG nr. 57/2019, HG nr. 1176/2024)
+136	136	12		Valoarea contabilă netă a bunurilor
+-	XII. Capital social vărsat	Suma {înainte}	%	Suma {sfârșit}	%
+137	137	13	r138 + r141 + r145 + r146 + r147 + r148	Capital social vărsat (ct. 1012) (rd. 138 + 141 + 145 + 146 + 147 + 148), din care:
+138	138	1234	r139 + r140	- deținut de instituții publice (rd. 139 + 140), din care:
+139	139	1234		- deținut de instituții publice de subordonare centrală
+140	140	1234		- deținut de instituții publice de subordonare locală
+141	141	1234		- deținut de societățile cu capital de stat, din care:
+142	142	1234		- cu capital integral de stat
+143	143	1234		- cu capital majoritar de stat
+144	144	1234		- cu capital minoritar de stat
+145	145	1234		- deținut de regii autonome
+146	146	1234		- deținut de societățile cu capital privat
+147	147	1234	1012,c	- deținut de persoane fizice
+148	148	1234		- deținut de alte entități
+-	XIII. Dividende/vărsăminte cuvenite bugetului de stat sau local, de repartizat din profitul exercițiului financiar
+149	149	12		Dividende/vărsăminte cuvenite bugetului de stat sau local, de repartizat din profitul exercițiului financiar de către companiile naționale, societățile naționale, societățile și regiile autonome, din care:
+150	150	12		- către instituții publice centrale
+151	151	12		- către instituții publice locale
+152	152	12		- către alți acționari la care statul, unitățile administrativ-teritoriale sau instituțiile publice dețin direct sau indirect acțiuni ori participații, indiferent de ponderea acestora
+-	XIV. Dividende/vărsăminte cuvenite bugetului de stat sau local, virate în perioada de raportare
+153	153	12		Dividende/vărsăminte cuvenite bugetului de stat sau local și virate în perioada de raportare din profitul reportat al companiilor naționale, societăților naționale, societăților și al regiilor autonome, din care:
+154	154	12		- dividende/vărsăminte din profitul exercițiului financiar al anului precedent, din care virate:
+155	155	12		- către instituții publice centrale
+156	156	12		- către instituții publice locale
+157	157	12		- către alți acționari la care statul, unitățile administrativ-teritoriale sau instituțiile publice dețin direct sau indirect acțiuni ori participații, indiferent de ponderea acestora
+158	158	12		- dividende/vărsăminte din profitul exercițiilor financiare anterioare anului precedent, din care virate:
+159	159	12		- către instituții publice centrale
+160	160	12		- către instituții publice locale
+161	161	12		- către alți acționari la care statul, unitățile administrativ-teritoriale sau instituțiile publice dețin direct sau indirect acțiuni ori participații, indiferent de ponderea acestora
+-	XV. Dividende distribuite acționarilor/asociaților din profitul reportat
+304	161a	12		Dividende distribuite acționarilor/asociaților în perioada de raportare din profitul reportat
+-	XVI. Repartizări interimare de dividende potrivit Legii nr. 163/2018
+307	161b	2		- dividendele interimare repartizate
+-	XVII. Creanțe preluate prin cesionare de la persoane juridice
+162	162	12		Creanțe preluate prin cesionare de la persoane juridice (la valoarea nominală), din care:
+163	163	12		- creanțe preluate prin cesionare de la persoane juridice afiliate
+164	164	12		Creanțe preluate prin cesionare de la persoane juridice (la cost de achiziție), din care:
+165	165	12		- creanțe preluate prin cesionare de la persoane juridice afiliate
+-	XVIII. Venituri obținute din activități agricole
+166	166	12		Venituri obținute din activități agricole
+-	XIX. Situația veniturilor și cheltuielilor
+167	167	12	r168 + r169 - r170 + r172	1. Cifra de afaceri netă (rd. 168 + 169 - 170 + 172)
+325	167a	12		- din care, cifra de afaceri netă corespunzătoare activității preponderente efectiv desfășurate
+168	168	12	701,v + 702,v + 703,v + 704,v + 705,v + 706,v + 708,v	Producția vândută (ct. 701 + 702 + 703 + 704 + 705 + 706 + 708)
+169	169	12	707,v	Venituri din vânzarea mărfurilor (ct. 707)
+170	170	12	709,ch	Reduceri comerciale acordate (ct. 709)
+172	172	12	7411,v	Venituri din subvenții de exploatare aferente cifrei de afaceri nete (ct. 7411)
+173	173	12	max0 711,v + 712,v	2. Venituri aferente costului producției în curs de execuție (ct. 711 + 712): sold C
+174	174	12	max0 711,ch + 712,ch	2. Venituri aferente costului producției în curs de execuție (ct. 711 + 712): sold D
+175	175	12	721,v + 722,v	3. Venituri din producția de imobilizări necorporale și corporale (ct. 721 + 722)
+176	176	12	755,v	4. Venituri din reevaluarea imobilizărilor corporale (ct. 755)
+177	177	12	725,v	5. Venituri din producția de investiții imobiliare (ct. 725)
+178	178	12	7412,v + 7413,v + 7414,v + 7415,v + 7416,v + 7417,v + 7419,v	6. Venituri din subvenții de exploatare (ct. 7412 + 7413 + 7414 + 7415 + 7416 + 7417 + 7419)
+179	179	12	751,v + 758,v + 7815,v	7. Alte venituri din exploatare (ct. 751 + 758 + 7815), din care:
+180	180	12	7815,v	- venituri din fondul comercial negativ (ct. 7815)
+181	181	12	7584,v	- venituri din subvenții pentru investiții (ct. 7584)
+182	182	12	r167 + r173 - r174 + r175 + r176 + r177 + r178 + r179	VENITURI DIN EXPLOATARE - TOTAL (rd. 167 + 173 - 174 + 175 + 176 + 177 + 178 + 179)
+183	183	12	601,ch + 602,ch	8. a) Cheltuieli cu materiile prime și materialele consumabile (ct. 601 + 602)
+184	184	12	603,ch + 604,ch + 606,ch + 608,ch	Alte cheltuieli materiale (ct. 603 + 604 + 606 + 608)
+185	185	12	605,ch	b) Cheltuieli privind utilitățile (ct. 605), din care:
+326	185a	12	6051,ch	- cheltuieli privind consumul de energie (ct. 6051)
+327	185b	12	6053,ch	- cheltuieli privind consumul de gaze naturale (ct. 6053)
+186	186	12	607,ch	c) Cheltuieli privind mărfurile (ct. 607)
+187	187	12	609,v	Reduceri comerciale primite (ct. 609)
+188	188	12	r189 + r190	9. Cheltuieli cu personalul (rd. 189 + 190), din care:
+189	189	12	641,ch + 642,ch + 643,ch + 644,ch	a) Salarii și indemnizații (ct. 641 + 642 + 643 + 644)
+190	190	12	645,ch + 646,ch	b) Cheltuieli privind asigurările și protecția socială (ct. 645 + 646)
+191	191	12	r330 + r192 - r193	10. a) Ajustări de valoare privind imobilizările corporale și necorporale (rd. 191a + 192 - 193)
+330	191a	12	6811,ch	a.1) Cheltuieli de exploatare privind amortizarea imobilizărilor (ct. 6811)
+192	192	12	6813,ch + 6817,ch + 6818,ch	a.2) Alte cheltuieli (ct. 6813 + 6817 + 6818)
+193	193	12	7813,v + 7818,v	a.3) Venituri (ct. 7813 + 7818)
+194	194	12	r195 - r196	b) Ajustări de valoare privind activele circulante (rd. 195 - 196)
+195	195	12	654,ch + 6814,ch	b.1) Cheltuieli (ct. 654 + 6814)
+196	196	12	754,v + 7814,v	b.2) Venituri (ct. 754 + 7814)
+197	197	12	r198 + r199 + r200 + r201 + r202 + r203 + r331 + r335 + r337 + r339	11. Alte cheltuieli de exploatare (rd. 198 + 199 + 200 + 201 + 202 + 203 + 198a + 198e + 198g + 198i)
+198	198	12	611,ch + 613,ch + 614,ch + 615,ch + 621,ch + 622,ch + 623,ch + 624,ch + 625,ch + 626,ch + 627,ch + 628,ch	11.1. Cheltuieli privind prestațiile externe (ct. 611 + 613 + 614 + 615 + 621 + 622 + 623 + 624 + 625 + 626 + 627 + 628)
+331	198a	12	612,ch	11.2. Cheltuieli cu redevențele, locațiile de gestiune și chiriile (ct. 612), din care:
+332	198b	12	6121,ch	- cheltuieli cu redevențele (ct. 6121)
+333	198c	12	6122,ch	- cheltuieli cu locațiile de gestiune (ct. 6122)
+334	198d	12	6123,ch	- cheltuieli cu chiriile (ct. 6123)
+335	198e	12	616,ch	11.3. Cheltuieli aferente drepturilor de proprietate intelectuală (ct. 616)
+336	198f	12		- din care, cheltuielile în relația cu entitățile afiliate
+337	198g	12	617,ch	11.4. Cheltuieli de management (ct. 617)
+338	198h	12		- din care, cheltuielile în relația cu entitățile afiliate
+339	198i	12	618,ch	11.5. Cheltuieli de consultanță (ct. 618)
+340	198j	12		- din care, cheltuielile în relația cu entitățile afiliate
+199	199	12	635,ch + 6586,ch	11.6. Cheltuieli cu alte impozite, taxe și vărsăminte asimilate; cheltuieli reprezentând transferuri și contribuții datorate în baza unor acte normative speciale (ct. 635 + 6586)
+200	200	12	652,ch	11.7. Cheltuieli cu protecția mediului înconjurător (ct. 652)
+201	201	12	655,ch	11.8. Cheltuieli din reevaluarea imobilizărilor corporale (ct. 655)
+202	202	12	6587,ch	11.9. Cheltuieli privind calamitățile și alte evenimente similare (ct. 6587), din care:
+322	202a	12		- inundații
+323	202b	12		- secetă
+324	202c	12		- alunecări de teren
+203	203	12	651,ch + 6581,ch + 6582,ch + 6583,ch + 6584,ch + 6588,ch	11.10. Alte cheltuieli (ct. 651 + 6581 + 6582 + 6583 + 6584 + 6588)
+205	205	12	r206 - r207	12. Ajustări privind provizioanele (rd. 206 - 207)
+206	206	12	6812,ch	- Cheltuieli (ct. 6812)
+207	207	12	7812,v	- Venituri (ct. 7812)
+208	208	12	r183 + r184 + r185 + r186 - r187 + r188 + r191 + r194 + r197 + r205	CHELTUIELI DE EXPLOATARE - TOTAL (rd. 183 + 184 + 185 + 186 - 187 + 188 + 191 + 194 + 197 + 205)
+-	PROFITUL SAU PIERDEREA DIN EXPLOATARE
+209	209	12	max0 r182 - r208	- Profit (rd. 182 - 208)
+210	210	12	max0 r208 - r182	- Pierdere (rd. 208 - 182)
+211	211	12	7611,v + 7612,v + 7613,v	13. Venituri din interese de participare (ct. 7611 + 7612 + 7613)
+212	212	12		- din care, veniturile obținute de la entitățile afiliate
+213	213	12	766,v	14. Venituri din dobânzi (ct. 766)
+214	214	12		- din care, veniturile obținute de la entitățile afiliate
+215	215	12	7418,v	15. Venituri din subvenții de exploatare pentru dobânda datorată (ct. 7418)
+216	216	12	7615,v + 762,v + 764,v + 765,v + 767,v + 768,v	16. Alte venituri financiare (ct. 7615 + 762 + 764 + 765 + 767 + 768)
+217	217	12	7615,v	- din care, venituri din alte imobilizări financiare (ct. 7615)
+218	218	12	r211 + r213 + r215 + r216	VENITURI FINANCIARE - TOTAL (rd. 211 + 213 + 215 + 216)
+219	219	12	r220 - r221	17. Ajustări de valoare privind imobilizările financiare și investițiile financiare deținute ca active circulante (rd. 220 - 221)
+220	220	12	686,ch	- Cheltuieli (ct. 686)
+221	221	12	786,v	- Venituri (ct. 786)
+222	222	12	666,ch	18. Cheltuieli privind dobânzile (ct. 666)
+223	223	12		- din care, cheltuielile în relația cu entitățile afiliate
+224	224	12	663,ch + 664,ch + 665,ch + 667,ch + 668,ch	19. Alte cheltuieli financiare (ct. 663 + 664 + 665 + 667 + 668)
+225	225	12	r219 + r222 + r224	CHELTUIELI FINANCIARE - TOTAL (rd. 219 + 222 + 224)
+-	PROFITUL SAU PIERDEREA FINANCIAR(Ă)
+226	226	12	max0 r218 - r225	- Profit (rd. 218 - 225)
+227	227	12	max0 r225 - r218	- Pierdere (rd. 225 - 218)
+228	228	12	r182 + r218	VENITURI TOTALE (rd. 182 + 218)
+229	229	12	r208 + r225	CHELTUIELI TOTALE (rd. 208 + 225)
+-	PROFITUL SAU PIERDEREA BRUT(Ă)
+230	230	12	max0 r228 - r229	- Profit (rd. 228 - 229)
+231	231	12	max0 r229 - r228	- Pierdere (rd. 229 - 228)
+232	232	12	691,ch	20. Impozitul pe profit (ct. 691)
+328	232a	12	694,ch	21. Cheltuieli cu impozitul pe profit, respectiv impozitul pe profit la nivelul impozitului minim pe cifra de afaceri, rezultat din decontările în cadrul grupului fiscal (ct. 694)
+329	232b	12	794,v	22. Venituri din impozitul pe profit, respectiv impozitul pe profit la nivelul impozitului minim pe cifra de afaceri, rezultat din decontările în cadrul grupului fiscal (ct. 794)
+341	233a	12	697,ch	23. Cheltuieli cu impozitul pe profit la nivelul impozitului minim pe cifra de afaceri (ct. 697)
+234	234	12	698,ch	24. Alte impozite neprezentate la elementele de mai sus (ct. 698)
+-	PROFITUL SAU PIERDEREA NET(Ă) A PERIOADEI DE RAPORTARE
+235	235	12	max0 r230 + r329 - r231 - r232 - r328 - r341 - r234	- Profit (rd. 230 + 232b - 231 - 232 - 232a - 233a - 234)
+236	236	12	max0 r231 + r232 + r328 + r341 + r234 - r230 - r329	- Pierdere (rd. 231 + 232 + 232a + 233a + 234 - 230 - 232b)

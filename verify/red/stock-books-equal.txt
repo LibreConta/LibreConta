@@ -1,0 +1,11 @@
+# made by 100x verify mutate
+# command: verify/check.sh stock
+# defect: crates/core/src/stock.rs:605 edit: the value left without pieces is charged to a sale and stays in stock too
+# exit: 123
+# digest: eb7d8b4e2329bfb1
+FAIL  stock-books-equal. a planted defect made the check fail at crates/core/src/stock.rs:605: edit: the value left without pieces is charged to a sale and stays in stock too (exit 123)
+a_sale_keeps_the_value_without_pieces_that_it_took_with_the_last_ones --- FAILED
+thread 'a_sale_keeps_the_value_without_pieces_that_it_took_with_the_last_ones' (2439707) panicked at crates/core/tests/stock.rs:468:5:
+test result: FAILED. 36 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 38.44s
+38 passed, 1 failed in 2 programs
+FAIL stock

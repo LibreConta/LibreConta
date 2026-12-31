@@ -1,0 +1,18 @@
+# Nota 9, „Indicatori financiari”. Programul îi calculează din formularele 10 și 20.
+# „-” este un titlu de capitol. Coloane: cod rând, număr rând, coloanele rândului, formulă, denumire.
+-	1. Indicatori de lichiditate
+001	1	1		a) Indicatorul lichidității curente
+002	2	1		b) Indicatorul lichidității imediate
+-	2. Indicatori de risc
+003	3	1		a) Indicatorul gradului de îndatorare (%)
+004	4	1		b) Indicatorul privind acoperirea dobânzilor
+-	3. Indicatori de activitate (indicatori de gestiune)
+005	5	1		a) Viteza de rotație a stocurilor (număr de rotații)
+006	6	1		b) Viteza de rotație a stocurilor (număr de zile de stocare)
+007	7	1		c) Viteza de rotație a debitelor-clienți (zile)
+008	8	1		d) Viteza de rotație a creditelor-furnizor (zile)
+009	9	1		e) Viteza de rotație a activelor imobilizate
+010	10	1		f) Viteza de rotație a activelor totale
+-	4. Indicatori de profitabilitate
+011	11	1		a) Rentabilitatea capitalului angajat (%)
+012	12	1		b) Marja brută din vânzări (%)

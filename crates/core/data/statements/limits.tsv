@@ -1,0 +1,5 @@
+# Criteriile de mărime: OMFP 1802/2014 pct. 9, reluate în OMF 2036/2025 anexa 1 pct. 2.1 și 2.2.
+# O entitate depășește o categorie dacă trece peste cel puțin două din cele trei limite.
+# Coloane: primul an, categoria, total active (lei), cifra de afaceri netă (lei), număr mediu de salariați.
+2025	micro	2250000	4500000	10
+2025	small	25000000	50000000	50

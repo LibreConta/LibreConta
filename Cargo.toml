@@ -1,0 +1,49 @@
+[workspace]
+resolver = "3"
+members = ["crates/core", "crates/server"]
+
+[workspace.package]
+version = "0.2.0"
+edition = "2024"
+rust-version = "1.99"
+license = "AGPL-3.0-or-later"
+
+[workspace.dependencies]
+argon2 = "0.6"
+blake2 = { version = "0.11", default-features = false }
+chrono = { version = "0.4.45", default-features = false, features = ["clock", "serde", "std"] }
+futures-core = "0.3"
+getrandom = "0.4"
+quick-xml = "0.43"
+rusqlite = { version = "0.41", features = ["bundled", "chrono", "hooks"] }
+# The keys of the certificates, of the second step at sign-in and of the messages to others.
+ring = "0.17"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+# The mail client: the same TLS, provider and roots that ureq brings, so nothing new comes in.
+rustls = { version = "0.23", default-features = false, features = ["logging", "ring", "std", "tls12"] }
+thiserror = "2.0.21"
+# The requests to ANAF, over rustls. 3.4 builds with ring; 3.6 would need aws-lc and cmake.
+ureq = { version = "~3.4.2", default-features = false, features = ["rustls"] }
+webpki-roots = "1.0"
+zip = { version = "9.10", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = { level = "deny", priority = -1 }
+unwrap_used = "deny"
+
+# Password hashing is unusably slow without optimisation, also in the tests.
+[profile.dev.package.argon2]
+opt-level = 3
+
+[profile.dev.package.blake2]
+opt-level = 3
+
+[profile.release]
+# A sum that does not fit must stop the operation, not wrap into a wrong amount.
+overflow-checks = true
+lto = "thin"
+strip = "debuginfo"

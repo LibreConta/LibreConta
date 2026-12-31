@@ -1,0 +1,8 @@
+# March 2026 continued after reference-stock.tsv, with the stock method switched from FIFO to weighted average (CMP).
+# Produced by the reference program. Do not change. Opening stock: 5.000 of PRODUS STOC, 60.00.
+# receipt: document, date, quantity, price
+receipt	M1	2026-03-05	10	10.0000
+receipt	M2	2026-03-07	10	14.0000
+# sale: document, date, quantity, sale price, markup (sale value minus cost)
+sale	3	2026-03-06	5	20.0000	46.67
+sale	4	2026-03-08	5	20.0000	38.33

@@ -1,0 +1,14 @@
+[
+ {
+  "file": "crates/server/src/network.rs",
+  "find": "            || self.on\n",
+  "replace": "            || (self.on || true)\n",
+  "why": "other computers are answered without the choice of an Admin"
+ },
+ {
+  "file": "crates/server/src/api.rs",
+  "find": "if !network.answers(name) || !same_origin || foreign {",
+  "replace": "if !same_origin || foreign {",
+  "why": "any name is answered, so a page of another site can point its name here"
+ }
+]

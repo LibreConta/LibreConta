@@ -1,0 +1,9 @@
+{
+  "name": "libreconta-e2e",
+  "private": true,
+  "description": "The browser test of LibreConta",
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "scripts": { "test": "node ui.mjs" },
+  "dependencies": { "playwright-core": "1.59.1" }
+}

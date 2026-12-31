@@ -1,0 +1,8 @@
+[
+ {
+  "file": "crates/server/src/anaf_tool.rs",
+  "find": "let accepted = !refused && (remarks.is_some() || said.starts_with(\"A:\"));",
+  "replace": "let accepted = remarks.is_some() || !said.is_empty();",
+  "why": "a refused declaration is shown as accepted"
+ }
+]

@@ -1,0 +1,68 @@
+# February 2026 continued: reference-trade.tsv plus two stock receipts, one stock sale and the closing of the
+# month. All figures were produced by the reference program. Do not change them.
+#
+# Warehouse 0001 DEPOZIT, cantitativ-valorica, cost price, FIFO. Item 00000001 PRODUS STOC, BUC, 21%, type Marfuri,
+# sale price 20.0000 (24.2000 with VAT).
+# S1 17.02 10 x 10.0000; S2 18.02 10 x 12.0000 (supplier 00001); sale 2 on 19.02, 15 x 20.0000 (customer 00001).
+# entry: document, date, debit, credit, amount, explanation, type (only the new ones; closing entries have no document)
+# markup: sale document, amount (sale value minus FIFO cost)
+# stock: warehouse, item, final quantity, average price, final value
+# return: row of form 300, base, vat, after the VAT closing
+# unpaid: direction, document, unpaid amount
+# balance: as in reference-trade.tsv, at the end of February after the stock, VAT and result steps
+entry	S1	2026-02-17	371	401.00001	100.00	Intrare FURNIZOR UNU	Intrări
+entry	S1	2026-02-17	4426	401.00001	21.00	TVA 21 FURNIZOR UNU	Intrări
+entry	S2	2026-02-18	371	401.00001	120.00	Intrare FURNIZOR UNU	Intrări
+entry	S2	2026-02-18	4426	401.00001	25.20	TVA 21 FURNIZOR UNU	Intrări
+entry	2	2026-02-19	4111.00001	707	300.00	Ieșire CLIENT UNU	Ieșiri
+entry	2	2026-02-19	4111.00001	4427	63.00	TVA 21 CLIENT UNU	Ieșiri
+entry	2	2026-02-19	607	371	160.00	Ieșire - CLIENT UNU	-
+entry		2026-02-28	4427	4426	137.66	Închidere TVA luna Februarie 2026	Închidere
+entry		2026-02-28	4424	4426	45.04	Închidere TVA luna Februarie 2026	Închidere
+entry		2026-02-28	4423	4424	45.04	Compensare TVA Februarie 2026	Închidere
+entry		2026-02-28	121	6022	221.00	Închidere luna Februarie 2026	Închidere
+entry		2026-02-28	121	6028	100.00	Închidere luna Februarie 2026	Închidere
+entry		2026-02-28	121	607	160.00	Închidere luna Februarie 2026	Închidere
+entry		2026-02-28	121	628	400.00	Închidere luna Februarie 2026	Închidere
+entry		2026-02-28	707	121	555.50	Închidere luna Februarie 2026	Închidere
+markup	2	140.00
+stock	0001	00000001	5.000	12.0000	60.00
+return	9	556	117
+return	12	100	21
+return	12.1	100	21
+return	19	656	138
+return	24	870	183
+return	26	100	21
+return	26.1	100	21
+return	30	970	204
+return	31	-	183
+return	35	-	183
+return	36	-	45
+return	43	-	45
+return	45	-	45
+unpaid	in	S1	121.00
+unpaid	in	S2	145.20
+unpaid	out	2	363.00
+balance	1012	P	0.00	1500.50	0.00	1500.50	0.00	1500.50	0.00	0.00	0.00	0.00	0.00	1500.50	0.00	1500.50
+balance	121	B	0.00	0.00	0.00	500.00	1050.00	1550.00	881.00	555.50	1931.00	2105.50	1931.00	2105.50	0.00	174.50
+balance	371	A	0.00	0.00	0.00	0.00	1000.00	1000.00	420.00	160.00	1420.00	1160.00	1420.00	1160.00	260.00	0.00
+balance	401	P	0.00	0.00	0.00	1210.00	50.00	1260.00	160.50	1213.20	210.50	2473.20	210.50	2473.20	0.00	2262.70
+balance	401.00001	P	0.00	0.00	0.00	0.00	0.00	0.00	160.50	1213.20	160.50	1213.20	160.50	1213.20	0.00	1052.70
+balance	408	P	0.00	0.00	0.00	0.00	0.00	0.00	0.00	121.00	0.00	121.00	0.00	121.00	0.00	121.00
+balance	408.00001	P	0.00	0.00	0.00	0.00	0.00	0.00	0.00	121.00	0.00	121.00	0.00	121.00	0.00	121.00
+balance	4111	A	0.00	0.00	1815.00	0.00	1815.00	0.00	672.16	309.16	2487.16	309.16	2487.16	309.16	2178.00	0.00
+balance	4111.00001	A	0.00	0.00	0.00	0.00	0.00	0.00	672.16	309.16	672.16	309.16	672.16	309.16	363.00	0.00
+balance	4423	P	0.00	0.00	0.00	105.00	0.00	105.00	45.04	0.00	45.04	105.00	45.04	105.00	0.00	59.96
+balance	4424	A	0.00	0.00	0.00	0.00	0.00	0.00	45.04	45.04	45.04	45.04	45.04	45.04	0.00	0.00
+balance	4426	A	0.00	0.00	0.00	0.00	210.00	210.00	203.70	203.70	413.70	413.70	413.70	413.70	0.00	0.00
+balance	4427	P	0.00	0.00	0.00	0.00	315.00	315.00	137.66	137.66	452.66	452.66	452.66	452.66	0.00	0.00
+balance	4428	B	0.00	0.00	0.00	0.00	0.00	0.00	42.00	10.50	42.00	10.50	42.00	10.50	31.50	0.00
+balance	4428.TP	B	0.00	0.00	0.00	0.00	0.00	0.00	21.00	10.50	21.00	10.50	21.00	10.50	10.50	0.00
+balance	5121	B	1500.50	0.00	1500.50	0.00	1500.50	0.00	0.00	160.50	0.00	160.50	1500.50	160.50	1340.00	0.00
+balance	5311	A	0.00	0.00	0.00	0.00	0.00	0.00	309.16	0.00	309.16	0.00	309.16	0.00	309.16	0.00
+balance	6022	A	0.00	0.00	0.00	0.00	0.00	0.00	221.00	221.00	221.00	221.00	221.00	221.00	0.00	0.00
+balance	6028	A	0.00	0.00	0.00	0.00	0.00	0.00	100.00	100.00	100.00	100.00	100.00	100.00	0.00	0.00
+balance	607	A	0.00	0.00	0.00	0.00	1000.00	1000.00	160.00	160.00	1160.00	1160.00	1160.00	1160.00	0.00	0.00
+balance	609	P	0.00	0.00	0.00	0.00	50.00	50.00	0.00	0.00	50.00	50.00	50.00	50.00	0.00	0.00
+balance	628	A	0.00	0.00	0.00	0.00	50.00	50.00	400.00	400.00	450.00	450.00	450.00	450.00	0.00	0.00
+balance	707	P	0.00	0.00	0.00	0.00	1500.00	1500.00	555.50	555.50	2055.50	2055.50	2055.50	2055.50	0.00	0.00

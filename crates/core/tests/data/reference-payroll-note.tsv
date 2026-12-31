@@ -1,0 +1,16 @@
+# The note of a payroll with other persons, the reference program, seen on 27.12.2026: February
+# 2026. The employees are those of the recorded medical leave (POPESCU and IONESCU); the
+# others are a lease, a copyright contract and a day labourer of 1 000 lei each. One note on
+# the last day of the month with the number of the payroll: the entries of the employees as
+# recorded without tickets, then those of the other persons, and CAM closes the note.
+# debit	credit	amount
+641	421	5509.00
+421	444	177.00
+421	4315	1302.00
+421	4316	521.00
+6458	4315	432.00
+6458	4316	172.00
+621	401	3000.00
+401	4315	250.00
+401	444	215.00
+6461	436	117.00

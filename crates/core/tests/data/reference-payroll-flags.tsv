@@ -1,0 +1,9 @@
+# The flags of `Salariați - Detalii`, set one at a time on IONESCU ANA (4 hours, 2 025 lei)
+# beside POPESCU (4 050 lei), the reference program, seen on 27.12.2026: February 2026. Whole lei.
+# head: cas cass tax cam cas_difference cass_difference; then IONESCU's own line: cass
+# net_income base tax net (`-`: not noted).
+none	1444	578	214	130	432	172	-	-	-	-	-
+pensioner	1444	578	214	130	432	172	-	-	-	-	-
+no_cam	1444	578	214	84	432	172	-	-	-	-	-
+no_health	1444	375	234	130	432	0	0	1519	709	71	1448
+base_is_salary	1444	578	214	130	0	0	-	-	-	-	-

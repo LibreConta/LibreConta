@@ -1,0 +1,14 @@
+[
+ {
+  "file": "crates/server/src/api/access.rs",
+  "find": "        Ok(Err(error)) => return Failure(error).into_response(),\n        Err(_) => return StatusCode::INTERNAL_SERVER_ERROR.into_response(),\n    }\n    parts.extensions",
+  "replace": "        Ok(Err(_)) => {}\n        Err(_) => return StatusCode::INTERNAL_SERVER_ERROR.into_response(),\n    }\n    parts.extensions",
+  "why": "a request without the right for it is answered"
+ },
+ {
+  "file": "crates/server/src/api/access.rs",
+  "find": "            if blocked {\n",
+  "replace": "            if false && blocked {\n",
+  "why": "a blocked company is answered"
+ }
+]

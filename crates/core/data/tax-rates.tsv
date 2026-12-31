@@ -1,0 +1,37 @@
+# Impozit pe profit și pe veniturile microîntreprinderilor. Surse consultate la 27.12.2026:
+#   Codul fiscal art. 17, 25 (3) a) și (4) i), 26 (1) a), 31 (1), 53:
+#     https://static.anaf.ro/static/10/Anaf/legislatie/Cod_fiscal_norme_2023.htm
+#   Cota unică micro de 1% din 2026 (OUG 89/2025) și plafonul de 100.000 euro (OUG 156/2024):
+#     structura D100 ANAF 14.09.2026 pentru cotă; plafonul din surse secundare (avocatnet.ro).
+#   Bonificația OUG 153/2020 nu se calculează: se completează de utilizator.
+# <nume> <de la anul> <valoare>
+profit_rate	2005	16
+protocol_limit	2005	2
+sponsorship_turnover	2005	0.75
+sponsorship_tax	2005	20
+reserve_rate	2005	5
+# Pierderea se recuperează în cel mult acest procent din profitul impozabil.
+loss_limit	2005	100
+loss_limit	2024	70
+micro_rates	2025	1 3
+micro_rates	2026	1
+# Conturi de venituri care nu intră în baza micro (art. 53 (1), text actualizat cu L204/2026):
+# 711 lit. a), 712 b), 72 c), 74 (și 7411) și 7584 d), 781 și 786 e), 765 h), 761 n) și o).
+# 709 NU este aici: reducerile acordate se scad din venituri (lit. j). 7581 și 7588 intră în
+# bază; despăgubirile și penalitățile anulate (lit. f, g) le scrie utilizatorul ca neimpozabile.
+# Se adaugă 609 (art. 53 (2) a) și, în trimestrul IV, diferența favorabilă 765 - 665 (lit. b).
+micro_excluded	2025	711 712 72 74 7584 765 761 781 786
+# Venituri neimpozabile completate din oficiu la impozitul pe profit (art. 23 a, dividende).
+profit_untaxed	2025	761
+# Cheltuieli nedeductibile completate din oficiu (sponsorizări 6582, impozit pe venit 698).
+profit_nondeductible	2025	6582 698
+# Cursul euro publicat de BNR în ultima zi bancară a anului (curs.bnr.ro/files/xml/years), pentru
+# plafoanele din Codul fiscal. Se folosește când cursul zilei nu este în Cursuri valutare.
+euro_year_end	2021	4.9481
+euro_year_end	2022	4.9474
+euro_year_end	2023	4.9746
+euro_year_end	2024	4.9741
+euro_year_end	2025	5.0985
+# Luna scadenței declarației 101 (ziua 25 a anului următor): Codul fiscal art. 42 (1), actualizat
+# până la L204/2026; validatorul ANAF D101 J11.0.4 cere aceeași dată și pentru 2026.
+d101_due	2022	6

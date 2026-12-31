@@ -1,0 +1,10 @@
+# A production of March 2026 with a recipe, average cost. Produced by the reference program. Do not change.
+# purchase: item, type, quantity, price (301=401 300.00, 4426=401 63.00)
+purchase	FAINA	Materii prime	100	3
+# recipe: product, component, quantity for one piece
+recipe	PAINE	FAINA	0.5
+# production: quantity, preset price that the program proposed, value, consumption
+production	40	1.5000	60.00	60.00
+# entry: the stock step: debit, credit, amount, explanation
+entry	601	301	60.00	Cons. PAINE (00000003)
+entry	345	711	60.00	Prod. PAINE (00000003)

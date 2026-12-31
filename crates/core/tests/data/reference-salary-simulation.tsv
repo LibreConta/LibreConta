@@ -1,0 +1,13 @@
+# `Simulare calcul salariu` of the reference program (window `Simulări calcul salarii`), seen on
+# 27.12.2026 with the minimum wage of 4 325 lei. Whole lei; `-` was not noted.
+# persons `-`: no deduction. asked: which of gross and net was typed.
+# asked	persons	gross	cass	cas	deduction	tax	net	cam	total
+gross	-	5000	500	1250	0	325	2925	113	5113
+gross	0	5000	500	1250	562	269	2981	113	5113
+gross	1	5000	500	1250	779	247	3003	113	5113
+gross	2	5000	500	1250	995	226	3024	113	5113
+gross	3	5000	500	1250	1211	204	3046	113	5113
+gross	4	5000	500	1250	1644	161	3089	113	5113
+gross	0	3000	300	750	865	109	1841	68	3068
+gross	0	4325	433	1081	865	195	2616	97	4422
+net	0	5036	504	1259	541	273	3000	113	5149

@@ -1,0 +1,12 @@
+# made by 100x verify mutate
+# command: verify/check.sh server other_computers
+# defect: crates/server/src/network.rs:43 edit: other computers are answered without the choice of an Admin
+# exit: 1
+# digest: aabcae76f8da9497
+FAIL  network-closed. a planted defect made the check fail at crates/server/src/network.rs:43: edit: other computers are answered without the choice of an Admin (exit 1)
+thread 'api::security_tests::other_computers_wait_for_the_admin_and_open_no_folder' (1559527) panicked at crates/server/src/api/security_tests.rs:1481:5:
+  left: 200
+ right: 403
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 160 filtered out; finished in 0.98s
+error: test failed, to rerun pass `-p libreconta-server --lib`
+FAIL server other_computers

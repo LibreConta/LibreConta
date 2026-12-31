@@ -1,0 +1,10 @@
+# made by 100x verify mutate
+# command: verify/check.sh saga_takeover rates_fit
+# defect: crates/core/src/saga/read.rs:15 edit: exchange rates with four decimals, the bug of 28 December
+# exit: 1
+# digest: 1125683b6eb11dd4
+FAIL  takeover-rates. a planted defect made the check fail at crates/core/src/saga/read.rs:15: edit: exchange rates with four decimals, the bug of 28 December (exit 1)
+thread 'rates_fit_the_amounts' (1493846) panicked at crates/core/tests/saga_takeover.rs:257:13:
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 8 filtered out; finished in 9.87s
+error: test failed, to rerun pass `-p libreconta-core --test saga_takeover`
+FAIL saga_takeover rates_fit

@@ -1,0 +1,13 @@
+# made by 100x verify mutate
+# command: verify/check.sh saga_takeover balances_are
+# defect: crates/core/src/saga/books.rs:260 edit: every entry one ban more
+# exit: 1
+# digest: cc06e9343df77f49
+FAIL  takeover-balances. a planted defect made the check fail at crates/core/src/saga/books.rs:260: edit: every entry one ban more (exit 1)
+thread 'trial_balances_are_those_that_saga_c_exported' (1484198) panicked at crates/core/tests/saga_takeover.rs:85:75:
+called `Result::unwrap()` on an `Err` value: Rule("Preluarea s-a oprit: rulajele nu sunt egale cu cele din SAGA C\nContul 121 în 01.2026: în SAGA C debit 1050.00 credit 1550.00, aici debit 1050.02 credit 1550.02\nContul 371 în 01.2026: în SAGA C debit 1000.00 credit 1000.00, aici debit 1000.01 c
+thread 'balances_are_those_of_the_old_books' (1484197) panicked at crates/core/tests/saga_takeover.rs:85:75:
+called `Result::unwrap()` on an `Err` value: Rule("Preluarea s-a oprit: rulajele nu sunt egale cu cele din SAGA C\nContul 121 în 01.2026: în SAGA C debit 1050.00 credit 1550.00, aici debit 1050.02 credit 1550.02\nContul 371 în 01.2026: în SAGA C debit 1000.00 credit 1000.00, aici debit 1000.01 c
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 7 filtered out; finished in 1.60s
+error: test failed, to rerun pass `-p libreconta-core --test saga_takeover`
+FAIL saga_takeover balances_are

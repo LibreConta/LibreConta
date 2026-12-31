@@ -1,0 +1,8 @@
+# Permanent bonuses of POPESCU ION, 4 050 lei, February 2026, 160 hours. Produced by the reference program. Do not change.
+# base: bonuses on the base salary (percent or fixed amount); worked: on the salary for the worked time
+# case	base percent	base fixed	worked percent	hours	bonus	worked salary	leave pay	gross	cas	cass	tax
+unpaid	10	0	0	136	344	3443	0	3787	883	353	149
+unpaid	0	10	0	136	10	3443	0	3453	800	320	127
+annual	10	0	0	120	405	3038	1013	4456	1114	446	227
+annual	0	0	10	120	405	3038	1013	4456	1114	446	227
+sick	10	0	1	120	334	3038	0	3818	880	-	-

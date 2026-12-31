@@ -1,0 +1,6 @@
+# Hours of a line in the reference program, seen on 27.12.2026: salary 4 050 lei, February 2026
+# (160 hours). The percentage is the one typed on the line; the pay is in whole lei.
+# type	hours	percent	pay
+overtime_1	10	75	190
+overtime_1	10	0	0
+night	10	25	63

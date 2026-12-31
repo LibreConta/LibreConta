@@ -1,0 +1,20 @@
+[
+ {
+  "file": "crates/core/src/words.rs",
+  "find": "            let lei = number(whole, \"leu\", \"lei\");",
+  "replace": "            let lei = number(whole, \"lei\", \"leu\");",
+  "why": "the amount in words with the wrong form"
+ },
+ {
+  "file": "crates/core/src/d390.rs",
+  "find": "                if buying && !matches!(kind, \"T\" | \"L\") {",
+  "replace": "                if buying && matches!(kind, \"T\" | \"L\") {",
+  "why": "acquisitions with reverse charge are left out of declaration 390"
+ },
+ {
+  "file": "crates/core/src/salary.rs",
+  "find": "    share(base, CAS_PERCENT, 100)",
+  "replace": "    share(base, CAS_PERCENT + 1, 100)",
+  "why": "one percent more pension contribution on sick pay"
+ }
+]

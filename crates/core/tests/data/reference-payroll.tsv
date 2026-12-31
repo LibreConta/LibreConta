@@ -1,0 +1,19 @@
+# Payroll of February 2026, company 0002 NEPLATITOR SRL (county CLUJ), one employee without dependants:
+# 000001 POPESCU ION, permanent, main job, 8 hours a day, 160 hours worked, hired 01.02.2026, contract 1.
+# All figures were produced by the reference program. Do not change them. Whole lei.
+# pay: gross, cas, cass, net income, deduction, taxable base, tax, net pay, cam (employer)
+pay	5000	1250	500	3250	425	2825	283	2967	113
+pay	4500	1125	450	2925	628	2297	230	2695	-
+pay	4050	1013	405	2632	810	1822	182	2450	91
+# entry (for the gross pay of 5000): date, document, debit, credit, amount, explanation. The 421 = % entry is one compound entry.
+entry	2026-02-28	1	641	421	5000.00	Cheltuieli cu salariile
+entry	2026-02-28	1	421	444	283.00	Impozit - salarii
+entry	2026-02-28	1	421	4315	1250.00	CAS individuală - salariați
+entry	2026-02-28	1	421	4316	500.00	CASS individuală - salariați
+entry	2026-02-28	1	6461	436	113.00	CAM
+# payment proposal: date, document, account, amount
+payment	2026-03-01	PS1 2/2026	421	2967.00
+payment	2026-03-01	PS1 2/2026	444	283.00
+payment	2026-03-01	PS1 2/2026	4315	1250.00
+payment	2026-03-01	PS1 2/2026	4316	500.00
+payment	2026-03-01	PS1 2/2026	436	113.00

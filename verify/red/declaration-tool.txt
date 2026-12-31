@@ -1,0 +1,11 @@
+# made by 100x verify mutate
+# command: verify/check.sh server anaf_tool
+# defect: crates/server/src/anaf_tool.rs:174 edit: a refused declaration is shown as accepted
+# exit: 1
+# digest: 6346eee44b442ee1
+FAIL  declaration-tool. a planted defect made the check fail at crates/server/src/anaf_tool.rs:174: edit: a refused declaration is shown as accepted (exit 1)
+thread 'anaf_tool::tests::the_answers_of_the_tool_are_understood' (1567227) panicked at crates/server/src/anaf_tool.rs:309:13:
+thread 'anaf_tool::tests::a_declaration_is_checked_and_becomes_a_pdf' (1567225) panicked at crates/server/src/anaf_tool.rs:378:9:
+test result: FAILED. 1 passed; 2 failed; 0 ignored; 0 measured; 158 filtered out; finished in 0.21s
+error: test failed, to rerun pass `-p libreconta-server --lib`
+FAIL server anaf_tool

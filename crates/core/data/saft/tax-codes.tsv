@@ -1,0 +1,1096 @@
+# ANAF, RO_SAFT_SchemaDefCod_16.02.2026.xlsx (v4.1.16), descărcat 27.12.2026.
+# https://static.anaf.ro/static/10/Anaf/Informatii_R/RO_SAFT_SchemaDefCod_16.02.2026.xlsx
+# Coloane: cod de taxă, categorie (foaia din nomenclator), cota TVA, descriere.
+310301	Livrari		Livrări intracomunitare de bunuri, scutite
+310302	Livrari		Regularizări livrări intracomunitare scutite
+310303	Livrari		Livrări intracomunitare de bunuri, scutite conform art. 294 alin.(2) lit.b) şi c) din Codul Fiscal
+310304	Livrari		Livrare de bunuri pentru care locul livrarii este in afara Romaniei (in UE sau non-UE)
+310305	Livrari		Prestare de servicii pentru care locul prestarii este in afara UE
+310306	Livrari		Prestări de servicii intracomunitare care beneficiază de scutire in statul membru in care taxa este datorată
+310307	Livrari		Prestări de servicii intracomunitare care nu beneficiază de scutire in statul membru in care taxa este datorată (servicii cf reg B2B)
+310308	Livrari		Regularizări privind prestări de servicii intracomunitare care nu beneficiază de scutire in statul membru in care taxa este datorată (servicii cf reg B2B)
+310309	Livrari	19	Livrări de bunuri şi prestări de servicii taxabile cu cota 19%
+310310	Livrari	9	Livrări de bunuri şi prestări de servicii taxabile cu cota 9%
+310311	Livrari	5	Livrări de bunuri şi prestări de servicii taxabile cu cota 5%
+310312	Livrari		Livrari de bunuri si prestari de servicii supuse masurilor de simplificare (taxare inversa)
+310313	Livrari		Livrari de bunuri scutite cu drept de deducere cf Art. 294 alin (1) lit a) si b) din Codul Fiscal (Exporturi)
+310314	Livrari		Livrari de bunuri si /sau prestari de servicii scutite cu drept de deducere, altele decat Exporturile si operatiunile prevazute la art 294 alin (5) din Codul Fiscal
+310315	Livrari	24	Regularizari taxa colectata 24%
+310316	Livrari	20	Regularizari taxa colectata 20%
+310317	Livrari	19	Regularizări taxă colectată 19%
+310318	Livrari	9	Regularizări taxă colectată 9%
+310319	Livrari	5	Regularizări taxă colectată 5%
+310320	Livrari		Vânzări intracomunitare de bunuri la distanță și prestări de servicii de telecomunicaţii, de radiodifuziune şi televiziune, precum și servicii furnizate pe cale electronică către persoane neimpozabile dintr-un alt stat membru, pentru care locul livră
+310321	Livrari		Regularizări privind vânzările intracomunitare de bunuri la distanță și prestările de servicii de telecomunicaţii, de radiodifuziune şi televiziune, precum și servicii furnizate pe cale electronică către persoane neimpozabile dintr-un alt stat membru
+310322	Livrari	19	Facturi emise dupa inspectia fiscala 19%
+310323	Livrari		Facturi emise, conform art. 11 alin (6) si (8) din Codul Fiscal, dupa inregistrara in scopuri de TVA pentru operatiuni efectuate in perioada in care codul de inregistrare in scopuri de TVA a fost anulat
+310324	Livrari		Operatiuni care nu intra in sfera de aplicare a TVA
+310325	Livrari		Livrari de bunuri/ prestari de servicii care nu sunt raportabile in decontul de TVA din Romania si care se raporteaza in decontul de TVA din alte tari
+310326	Livrari		Livrări de bunuri și prestări de servicii scutite fără drept de deducere
+310327	Livrari		Livrări de bunuri și prestări servicii pentru care este evidențiată suma taxei colectate (*)
+310328	Livrari		Vânzări intracomunitare de bunuri la distanță și prestări de servicii de telecomunicaţii, de radiodifuziune şi televiziune, precum și servicii furnizate pe cale electronică către persoane neimpozabile dintr-un alt stat membru, pentru care locul livră
+310329	Livrari		Regularizări privind vânzările intracomunitare de bunuri la distanță și prestările de servicii de telecomunicaţii, de radiodifuziune şi televiziune, precum și servicii furnizate pe cale electronică către persoane neimpozabile dintr-un alt stat membru
+310330	Livrari		Facturi emise, conform art. 11 alin (6) si (8) din Codul Fiscal, dupa inregistrara in scopuri de TVA pentru operatiuni efectuate in perioada in care codul de inregistrare in scopuri de TVA a fost anulat
+310331	Livrari		Facturi emise, conform art. 11 alin (6) si (8) din Codul Fiscal, dupa inregistrara in scopuri de TVA pentru operatiuni efectuate in perioada in care codul de inregistrare in scopuri de TVA a fost anulat
+310332	Livrari		Facturi emise, conform art. 11 alin (6) si (8) din Codul Fiscal, dupa inregistrara in scopuri de TVA pentru operatiuni efectuate in perioada in care codul de inregistrare in scopuri de TVA a fost anulat
+310333	Livrari		Facturi emise, conform art. 11 alin (6) si (8) din Codul Fiscal, dupa inregistrara in scopuri de TVA pentru operatiuni efectuate in perioada in care codul de inregistrare in scopuri de TVA a fost anulat
+310334	Livrari		Facturi emise, conform art. 11 alin (6) si (8) din Codul Fiscal, dupa inregistrara in scopuri de TVA pentru operatiuni efectuate in perioada in care codul de inregistrare in scopuri de TVA a fost anulat
+310335	Livrari	19	Livrări/ prestări de către furnizorii care aplică TVA la încasare 19%
+310336	Livrari	9	Livrări/ prestări de către furnizorii care aplică TVA la încasare 9%
+310337	Livrari	5	Livrări/ prestări de către furnizorii care aplică TVA la încasare 5%
+310338	Livrari	9	Facturi emise dupa inspectia fiscala 9%
+310339	Livrari	5	Facturi emise dupa inspectia fiscala 5%
+310340	Livrari		Livrări de bunuri expediate/ transportate din RO sau servicii prestate din RO
+310341	Livrari		Livrari de bunuri scutite cu drept de deducere cf Art. 294 alin (5) lit a) si b) din Codul Fiscal
+310342	Livrari		Livrari de bunuri scutite cu drept de deducere cf Art. 294 alin (5) lit c) si d) din Codul Fiscal
+310343	Livrari		Vânzări intracomunitare de bunuri la distanță și prestări de servicii de telecomunicaţii, de radiodifuziune şi televiziune, precum și servicii furnizate pe cale electronică către persoane neimpozabile dintr-un alt stat membru, pentru care locul livră
+310344	Livrari	21	Livrări de bunuri şi prestări de servicii taxabile cu cota 21%
+310345	Livrari	21	Regularizări taxă colectată 21%
+310346	Livrari		Vânzări intracomunitare de bunuri la distanță și prestări de servicii de telecomunicaţii, de radiodifuziune şi televiziune, precum și servicii furnizate pe cale electronică către persoane neimpozabile dintr-un alt stat membru, pentru care locul livră
+310347	Livrari		Regularizări privind vânzările intracomunitare de bunuri la distanță și prestările de servicii de telecomunicaţii, de radiodifuziune şi televiziune, precum și servicii furnizate pe cale electronică către persoane neimpozabile dintr-un alt stat membru
+310348	Livrari	21	Facturi emise dupa inspectia fiscala 21%
+310349	Livrari		Facturi emise, conform art. 11 alin (6) si (8) din Codul Fiscal, dupa inregistrara in scopuri de TVA pentru operatiuni efectuate in perioada in care codul de inregistrare in scopuri de TVA a fost anulat
+310350	Livrari	21	Livrări/ prestări de către furnizorii care aplică TVA la încasare 21%
+310351	Livrari	11	Livrări de bunuri şi prestări de servicii taxabile cu cota 11%
+310352	Livrari	11	Regularizări taxă colectată 11%
+310353	Livrari		Facturi emise, conform art. 11 alin (6) si (8) din Codul Fiscal, dupa inregistrara in scopuri de TVA pentru operatiuni efectuate in perioada in care codul de inregistrare in scopuri de TVA a fost anulat
+310354	Livrari	11	Livrări/ prestări de către furnizorii care aplică TVA la încasare 11%
+310355	Livrari	11	Facturi emise dupa inspectia fiscala 11%
+310356	Livrari		Vânzări intracomunitare de bunuri la distanță și prestări de servicii de telecomunicaţii, de radiodifuziune şi televiziune, precum și servicii furnizate pe cale electronică către persoane neimpozabile dintr-un alt stat membru, pentru care locul livră
+310357	Livrari	9	Livrări de bunuri şi prestări de servicii taxabile cu cota 9% conform art.III din Legea nr.141/ 2025
+310358	Livrari	9	Livrări de bunuri şi prestări de servicii taxabile cu cota 9% conform art.III din Legea nr.141/ 2025 efectuate de către furnizorii care aplică TVA la încasare
+310359	Livrari		Regularizări privind vânzările intracomunitare de bunuri la distanță și prestările de servicii de telecomunicaţii, de radiodifuziune şi televiziune, precum și servicii furnizate pe cale electronică către persoane neimpozabile dintr-un alt stat membru
+300101	Achizitii ded 100%	19	Achiziţii intracomunitare de bunuri pentru care cumpărătorul este obligat la plata TVA (taxare inversă) 19% altele decat achiziţiile intracomunitare pentru care cumpărătorul este obligat la plata TVA (taxare inversă), iar furnizorul este înregistrat 
+300102	Achizitii ded 100%	9	Achiziţii intracomunitare de bunuri pentru care cumpărătorul este obligat la plata TVA (taxare inversă) 9% altele decat achiziţiile intracomunitare pentru care cumpărătorul este obligat la plata TVA (taxare inversă), iar furnizorul este înregistrat î
+300103	Achizitii ded 100%	5	Achiziţii intracomunitare de bunuri pentru care cumpărătorul este obligat la plata TVA (taxare inversă) 5% altele decat achiziţiile intracomunitare pentru care cumpărătorul este obligat la plata TVA (taxare inversă), iar furnizorul este înregistrat î
+300104	Achizitii ded 100%	21	Achiziţii intracomunitare de bunuri pentru care cumpărătorul este obligat la plata TVA (taxare inversă) 21% altele decat achiziţiile intracomunitare pentru care cumpărătorul este obligat la plata TVA (taxare inversă), iar furnizorul este înregistrat 
+300105	Achizitii ded 100%	11	Achiziţii intracomunitare de bunuri pentru care cumpărătorul este obligat la plata TVA (taxare inversă) 11% altele decat achiziţiile intracomunitare pentru care cumpărătorul este obligat la plata TVA (taxare inversă), iar furnizorul este înregistrat 
+300201	Achizitii ded 100%	19	Achiziţii intracomunitara de bunuri de la un furnizor înregistrat în scopuri de TVA în statul membru din care a avut loc livrarea intracomunitară 19%
+300202	Achizitii ded 100%	9	Achiziţii intracomunitara de bunuri de la un furnizor înregistrat în scopuri de TVA în statul membru din care a avut loc livrarea intracomunitară 9%
+300203	Achizitii ded 100%	5	Achiziţii intracomunitara de bunuri de la un furnizor înregistrat în scopuri de TVA în statul membru din care a avut loc livrarea intracomunitară 5%
+300204	Achizitii ded 100%	21	Achiziţii intracomunitara de bunuri de la un furnizor înregistrat în scopuri de TVA în statul membru din care a avut loc livrarea intracomunitară 21%
+300205	Achizitii ded 100%	11	Achiziţii intracomunitara de bunuri de la un furnizor înregistrat în scopuri de TVA în statul membru din care a avut loc livrarea intracomunitară 11%
+300401	Achizitii ded 100%	19	Regularizări privind achiziţiile intracomunitare de bunuri 19%
+300402	Achizitii ded 100%	9	Regularizări privind achiziţiile intracomunitare de bunuri 9%
+300403	Achizitii ded 100%	5	Regularizări privind achiziţiile intracomunitare de bunuri 5%
+300404	Achizitii ded 100%	21	Regularizări privind achiziţiile intracomunitare de bunuri 21%
+300405	Achizitii ded 100%	11	Regularizări privind achiziţiile intracomunitare de bunuri 11%
+300501	Achizitii ded 100%	19	Achizitii de bunuri (altele decat AIC de bunuri si importuri cu masuri de simplificare ) si achizitii de servicii (altele decat AIC de servicii cf reg B2B), pentru care care beneficiarul din Romania este obligat la plata TVA 19%
+300502	Achizitii ded 100%	9	Achizitii de bunuri (altele decat AIC de bunuri si importuri cu masuri de simplificare ) si achizitii de servicii (altele decat AIC de servicii cf reg B2B), pentru care care beneficiarul din Romania este obligat la plata TVA 9%
+300503	Achizitii ded 100%	5	Achizitii de bunuri (altele decat AIC de bunuri si importuri cu masuri de simplificare) si achizitii de servicii (altele decat AIC de servicii cf reg B2B), pentru care care beneficiarul din Romania este obligat la plata TVA 5%
+300504	Achizitii ded 100%	21	Achizitii de bunuri (altele decat AIC de bunuri si importuri cu masuri de simplificare ) si achizitii de servicii (altele decat AIC de servicii cf reg B2B), pentru care care beneficiarul din Romania este obligat la plata TVA 21%
+300505	Achizitii ded 100%	11	Achizitii de bunuri (altele decat AIC de bunuri si importuri cu masuri de simplificare ) si achizitii de servicii (altele decat AIC de servicii cf reg B2B), pentru care care beneficiarul din Romania este obligat la plata TVA 11%
+300601	Achizitii ded 100%	19	Import de bunuri 19% (TVA supusa masurilor de simplificare)
+300602	Achizitii ded 100%	9	Import de bunuri 9% (TVA supusa masurilor de simplificare)
+300603	Achizitii ded 100%	5	Import de bunuri 5% (TVA supusa masurilor de simplificare)
+300604	Achizitii ded 100%	21	Import de bunuri 21% (TVA supusa masurilor de simplificare)
+300605	Achizitii ded 100%	11	Import de bunuri 11% (TVA supusa masurilor de simplificare)
+300701	Achizitii ded 100%	19	Achiziţii de servicii intracomunitare (AIC de servicii cf reg B2B) 19%
+300702	Achizitii ded 100%	9	Achiziţii de servicii intracomunitare (AIC de servicii cf reg B2B) 9%
+300703	Achizitii ded 100%	5	Achiziţii de servicii intracomunitare (AIC de servicii cf reg B2B) 5%
+300704	Achizitii ded 100%	21	Achiziţii de servicii intracomunitare (AIC de servicii cf reg B2B) 21%
+300705	Achizitii ded 100%	11	Achiziţii de servicii intracomunitare (AIC de servicii cf reg B2B) 11%
+300801	Achizitii ded 100%	19	Regularizări privind achiziţii de servicii intracomunitare (AIC de servicii cf reg B2B) 19%
+300802	Achizitii ded 100%	9	Regularizări privind achiziţii de servicii intracomunitare (AIC de servicii cf reg B2B) 9%
+300803	Achizitii ded 100%	5	Regularizări privind achiziţii de servicii intracomunitare (AIC de servicii cf reg B2B) 5%
+300804	Achizitii ded 100%	21	Regularizări privind achiziţii de servicii intracomunitare (AIC de servicii cf reg B2B) 21%
+300805	Achizitii ded 100%	11	Regularizări privind achiziţii de servicii intracomunitare (AIC de servicii cf reg B2B) 11%
+300901	Achizitii ded 100%	19	Achiziţii de bunuri şi servicii supuse măsurilor de simplificare taxabile cu cota de 19 %
+300902	Achizitii ded 100%	9	Achiziţii de bunuri şi servicii supuse măsurilor de simplificare taxabile cu cota de 9 %
+300903	Achizitii ded 100%	5	Achiziţii de bunuri şi servicii supuse măsurilor de simplificare taxabile cu cota de 5 %
+300904	Achizitii ded 100%	20	Achiziţii de bunuri şi servicii supuse măsurilor de simplificare taxabile cu cota de 20 %
+300905	Achizitii ded 100%	24	Achiziţii de bunuri şi servicii supuse măsurilor de simplificare taxabile cu cota de 24 %
+300906	Achizitii ded 100%	21	Achiziţii de bunuri şi servicii supuse măsurilor de simplificare taxabile cu cota de 21%
+300907	Achizitii ded 100%	11	Achiziţii de bunuri şi servicii supuse măsurilor de simplificare taxabile cu cota de 11%
+301101	Achizitii ded 100%	19	Achiziţii de bunuri şi servicii taxabile cu cota de 19%, altele decât importurile si cele supuse masurilor de simplificare
+301102	Achizitii ded 100%	9	Achiziţii de bunuri şi servicii taxabile cu cota de 9% altele decât importurile si cele supuse masurilor de simplificare
+301103	Achizitii ded 100%	5	Achiziţii de bunuri și servicii, taxabile cu cota de 5% altele decât importurile si cele supuse masurilor de simplificare
+301104	Achizitii ded 100%	21	Achiziţii de bunuri şi servicii taxabile cu cota de 21%, altele decât importurile si cele supuse masurilor de simplificare
+301105	Achizitii ded 100%	11	Achiziţii de bunuri şi servicii taxabile cu cota de 11% altele decât importurile si cele supuse masurilor de simplificare
+301201	Achizitii ded 100%	19	Import de bunuri cota 19%
+301202	Achizitii ded 100%	9	Import de bunuri cota 9%
+301203	Achizitii ded 100%	5	Import de bunuri cota 5%
+301204	Achizitii ded 100%	21	Import de bunuri cota 21%
+301205	Achizitii ded 100%	11	Import de bunuri cota 11%
+301301	Achizitii ded 100%	19	Achizitii pentru care se aplica TVA la incasare 19%
+301302	Achizitii ded 100%	9	Achizitii pentru care se aplica TVA la incasare 9%
+301303	Achizitii ded 100%	5	Achizitii pentru care se aplica TVA la incasare 5%
+301304	Achizitii ded 100%		Achizitii de bunuri/servicii care nu sunt raportabile in decontul de TVA din Romania si care se raporteaza in decontul de TVA din alte tari
+301305	Achizitii ded 100%	21	Achizitii pentru care se aplica TVA la incasare 21%
+301306	Achizitii ded 100%	11	Achizitii pentru care se aplica TVA la incasare 11%
+306301	Achizitii ded 100%		Achizitii intra-comunitare de bunuri taxabile - altele decat mijloacele de transport noi si produsele accizabile
+306302	Achizitii ded 100%		Achizitii intra-comunitare de mijloacele de transport noi
+306303	Achizitii ded 100%		Achizitii intra-comunitare de produsele accizabile
+306304	Achizitii ded 100%		Operaţiuni prevăzute la art.307 alin. (3), (5) si (6) din Codul fiscal precum și operațiuni prevăzute la art 307, alin (2) din Codul fiscal altele decât achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 
+306306	Achizitii ded 100%		Achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 307 alin.(2) din Codul fiscal
+306307	Achizitii ded 100%		Achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 307 alin.(2) din Codul fiscal
+306308	Achizitii ded 100%		Achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 307 alin.(2) din Codul fiscal
+306309	Achizitii ded 100%		Operaţiuni prevăzute la art.307 alin. (3), (5) si (6) din Codul fiscal precum și operațiuni prevăzute la art 307, alin (2) din Codul fiscal altele decât achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 
+306310	Achizitii ded 100%		Operaţiuni prevăzute la art.307 alin. (3), (5) si (6) din Codul fiscal precum și operațiuni prevăzute la art 307, alin (2) din Codul fiscal altele decât achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 
+306311	Achizitii ded 100%		Achizitii intra-comunitare de bunuri taxabile - altele decat mijloacele de transport noi si produsele accizabile
+306312	Achizitii ded 100%		Achizitii intra-comunitare de bunuri taxabile - altele decat mijloacele de transport noi si produsele accizabile
+306313	Achizitii ded 100%		Achizitii intra-comunitare de bunuri taxabile - altele decat mijloacele de transport noi si produsele accizabile
+306314	Achizitii ded 100%		Achizitii intra-comunitare de bunuri taxabile - altele decat mijloacele de transport noi si produsele accizabile
+306315	Achizitii ded 100%		Achizitii intra-comunitare de mijloacele de transport noi
+306316	Achizitii ded 100%		Achizitii intra-comunitare de produsele accizabile
+306317	Achizitii ded 100%		Operaţiuni prevăzute la art.307 alin. (3), (5) si (6) din Codul fiscal precum și operațiuni prevăzute la art 307, alin (2) din Codul fiscal altele decât achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 
+306318	Achizitii ded 100%		Operaţiuni prevăzute la art.307 alin. (3), (5) si (6) din Codul fiscal precum și operațiuni prevăzute la art 307, alin (2) din Codul fiscal altele decât achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 
+306319	Achizitii ded 100%		Achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 307 alin.(2) din Codul fiscal
+306320	Achizitii ded 100%		Achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 307 alin.(2) din Codul fiscal
+307301	Achizitii ded 100%		Ajustări conform pro-rata
+307302	Achizitii ded 100%		Ajustări de taxă
+307303	Achizitii ded 100%	19	Facturi primite dupa inspectia fiscala 19%
+307304	Achizitii ded 100%	9	Facturi primite dupa inspectia fiscala 9%
+307305	Achizitii ded 100%	5	Facturi primite dupa inspectia fiscala 5%
+307311	Achizitii ded 100%		Ajustări conform pro-rata
+307312	Achizitii ded 100%		Ajustări conform pro-rata
+307313	Achizitii ded 100%		Ajustări conform pro-rata
+307314	Achizitii ded 100%		Ajustări conform pro-rata
+307321	Achizitii ded 100%		Ajustări de taxă
+307322	Achizitii ded 100%		Ajustări de taxă
+307323	Achizitii ded 100%		Ajustări de taxă
+307324	Achizitii ded 100%		Ajustări de taxă
+307325	Achizitii ded 100%	21	Facturi primite dupa inspectia fiscala 21%
+307326	Achizitii ded 100%	11	Facturi primite dupa inspectia fiscala 11%
+307327	Achizitii ded 100%		Ajustări conform pro-rata
+307328	Achizitii ded 100%		Ajustări conform pro-rata
+307329	Achizitii ded 100%		Ajustări de taxă
+307330	Achizitii ded 100%		Ajustări de taxă
+308301	Achizitii ded 100%		Achiziții de produse și servicii agricole de la furnizori care aplică regimul special pentru agricultori
+308302	Achizitii ded 100%		Achiziţii de bunuri şi servicii scutite de taxă sau neimpozabile altele decat AIC servicii scutite de taxa
+308303	Achizitii ded 100%		Achiziţii de servicii intracomunitare scutite de taxă
+308304	Achizitii ded 100%		TVA efectiv restituită cumpărătorilor străini, inclusiv comisionul unităţilor autorizate
+308305	Achizitii ded 100%		TVA efectiv restituită cumpărătorilor străini, inclusiv comisionul unităţilor autorizate
+308306	Achizitii ded 100%		TVA efectiv restituită cumpărătorilor străini, inclusiv comisionul unităţilor autorizate
+308307	Achizitii ded 100%		Regularizări privind compensaţia în cotă forfetară
+308308	Achizitii ded 100%		TVA efectiv restituită cumpărătorilor străini, inclusiv comisionul unităţilor autorizate
+308309	Achizitii ded 100%		TVA efectiv restituită cumpărătorilor străini, inclusiv comisionul unităţilor autorizate
+309101	Achizitii ded 100%	19	Regularizări taxă dedusă 19%
+309102	Achizitii ded 100%	9	Regularizări taxă dedusă 9%
+309103	Achizitii ded 100%	5	Regularizări taxă dedusă 5%
+309104	Achizitii ded 100%	20	Regularizări taxă dedusă 20%
+309105	Achizitii ded 100%	24	Regularizări taxă dedusă 24%
+309106	Achizitii ded 100%	21	Regularizări taxă dedusă 21%
+309107	Achizitii ded 100%	11	Regularizări taxă dedusă 11%
+350101	Achizitii neded	19	Achiziţii intracomunitare de bunuri pentru care cumpărătorul este obligat la plata TVA (taxare inversă) 19% altele decat achiziţiile intracomunitare pentru care cumpărătorul este obligat la plata TVA (taxare inversă), iar furnizorul este înregistrat 
+350102	Achizitii neded	9	Achiziţii intracomunitare de bunuri pentru care cumpărătorul este obligat la plata TVA (taxare inversă) 9% altele decat achiziţiile intracomunitare pentru care cumpărătorul este obligat la plata TVA (taxare inversă), iar furnizorul este înregistrat î
+350103	Achizitii neded	5	Achiziţii intracomunitare de bunuri pentru care cumpărătorul este obligat la plata TVA (taxare inversă) 5% altele decat achiziţiile intracomunitare pentru care cumpărătorul este obligat la plata TVA (taxare inversă), iar furnizorul este înregistrat î
+350104	Achizitii neded	21	Achiziţii intracomunitare de bunuri pentru care cumpărătorul este obligat la plata TVA (taxare inversă) 21% altele decat achiziţiile intracomunitare pentru care cumpărătorul este obligat la plata TVA (taxare inversă), iar furnizorul este înregistrat 
+350105	Achizitii neded	11	Achiziţii intracomunitare de bunuri pentru care cumpărătorul este obligat la plata TVA (taxare inversă) 11% altele decat achiziţiile intracomunitare pentru care cumpărătorul este obligat la plata TVA (taxare inversă), iar furnizorul este înregistrat 
+350201	Achizitii neded	19	Achiziţii intracomunitara de bunuri de la un furnizor înregistrat în scopuri de TVA în statul membru din care a avut loc livrarea intracomunitară 19%
+350202	Achizitii neded	9	Achiziţii intracomunitara de bunuri de la un furnizor înregistrat în scopuri de TVA în statul membru din care a avut loc livrarea intracomunitară 9%
+350203	Achizitii neded	5	Achiziţii intracomunitara de bunuri de la un furnizor înregistrat în scopuri de TVA în statul membru din care a avut loc livrarea intracomunitară 5%
+350204	Achizitii neded	21	Achiziţii intracomunitara de bunuri de la un furnizor înregistrat în scopuri de TVA în statul membru din care a avut loc livrarea intracomunitară 21%
+350205	Achizitii neded	11	Achiziţii intracomunitara de bunuri de la un furnizor înregistrat în scopuri de TVA în statul membru din care a avut loc livrarea intracomunitară 11%
+350401	Achizitii neded	19	Regularizări privind achiziţiile intracomunitare de bunuri 19%
+350402	Achizitii neded	9	Regularizări privind achiziţiile intracomunitare de bunuri 9%
+350403	Achizitii neded	5	Regularizări privind achiziţiile intracomunitare de bunuri 5%
+350404	Achizitii neded	21	Regularizări privind achiziţiile intracomunitare de bunuri 21%
+350405	Achizitii neded	11	Regularizări privind achiziţiile intracomunitare de bunuri 11%
+350501	Achizitii neded	19	Achizitii de bunuri (altele decat AIC de bunuri si importuri cu masuri de simplificare ) si achizitii de servicii (altele decat AIC de servicii cf reg B2B), pentru care care beneficiarul din Romania este obligat la plata TVA 19%
+350502	Achizitii neded	9	Achizitii de bunuri (altele decat AIC de bunuri si importuri cu masuri de simplificare ) si achizitii de servicii (altele decat AIC de servicii cf reg B2B), pentru care care beneficiarul din Romania este obligat la plata TVA 9%
+350503	Achizitii neded	5	Achizitii de bunuri (altele decat AIC de bunuri si importuri cu masuri de simplificare) si achizitii de servicii (altele decat AIC de servicii cf reg B2B), pentru care care beneficiarul din Romania este obligat la plata TVA 5%
+350504	Achizitii neded	21	Achizitii de bunuri (altele decat AIC de bunuri si importuri cu masuri de simplificare ) si achizitii de servicii (altele decat AIC de servicii cf reg B2B), pentru care care beneficiarul din Romania este obligat la plata TVA 21%
+350505	Achizitii neded	11	Achizitii de bunuri (altele decat AIC de bunuri si importuri cu masuri de simplificare ) si achizitii de servicii (altele decat AIC de servicii cf reg B2B), pentru care care beneficiarul din Romania este obligat la plata TVA 11%
+350601	Achizitii neded	19	Import de bunuri 19% (TVA supusa masurilor de simplificare)
+350602	Achizitii neded	9	Import de bunuri 9% (TVA supusa masurilor de simplificare)
+350603	Achizitii neded	5	Import de bunuri 5% (TVA supusa masurilor de simplificare)
+350604	Achizitii neded	21	Import de bunuri 21% (TVA supusa masurilor de simplificare)
+350605	Achizitii neded	11	Import de bunuri 11% (TVA supusa masurilor de simplificare)
+350701	Achizitii neded	19	Achiziţii de servicii intracomunitare (AIC de servicii cf reg B2B) 19%
+350702	Achizitii neded	9	Achiziţii de servicii intracomunitare (AIC de servicii cf reg B2B) 9%
+350703	Achizitii neded	5	Achiziţii de servicii intracomunitare (AIC de servicii cf reg B2B) 5%
+350704	Achizitii neded	21	Achiziţii de servicii intracomunitare (AIC de servicii cf reg B2B) 21%
+350705	Achizitii neded	11	Achiziţii de servicii intracomunitare (AIC de servicii cf reg B2B) 11%
+350801	Achizitii neded	19	Regularizări privind achiziţii de servicii intracomunitare (AIC de servicii cf reg B2B) 19%
+350802	Achizitii neded	9	Regularizări privind achiziţii de servicii intracomunitare (AIC de servicii cf reg B2B) 9%
+350803	Achizitii neded	5	Regularizări privind achiziţii de servicii intracomunitare (AIC de servicii cf reg B2B) 5%
+350804	Achizitii neded	21	Regularizări privind achiziţii de servicii intracomunitare (AIC de servicii cf reg B2B) 21%
+350805	Achizitii neded	11	Regularizări privind achiziţii de servicii intracomunitare (AIC de servicii cf reg B2B) 11%
+350901	Achizitii neded	19	Achiziţii de bunuri şi servicii supuse măsurilor de simplificare taxabile cu cota de 19 %
+350902	Achizitii neded	9	Achiziţii de bunuri şi servicii supuse măsurilor de simplificare taxabile cu cota de 9 %
+350903	Achizitii neded	5	Achiziţii de bunuri şi servicii supuse măsurilor de simplificare taxabile cu cota de 5 %
+350904	Achizitii neded	20	Achiziţii de bunuri şi servicii supuse măsurilor de simplificare taxabile cu cota de 20 %
+350905	Achizitii neded	24	Achiziţii de bunuri şi servicii supuse măsurilor de simplificare taxabile cu cota de 24 %
+350906	Achizitii neded	21	Achiziţii de bunuri şi servicii supuse măsurilor de simplificare taxabile cu cota de 21 %
+350907	Achizitii neded	11	Achiziţii de bunuri şi servicii supuse măsurilor de simplificare taxabile cu cota de 11 %
+351101	Achizitii neded	19	Achiziţii de bunuri şi servicii taxabile cu cota de 19%, altele decât importurile si cele supuse masurilor de simplificare
+351102	Achizitii neded	9	Achiziţii de bunuri şi servicii taxabile cu cota de 9% altele decât importurile si cele supuse masurilor de simplificare
+351103	Achizitii neded	5	Achiziţii de bunuri și servicii, taxabile cu cota de 5% altele decât importurile si cele supuse masurilor de simplificare
+351104	Achizitii neded	21	Achiziţii de bunuri şi servicii taxabile cu cota de 21%, altele decât importurile si cele supuse masurilor de simplificare
+351105	Achizitii neded	11	Achiziţii de bunuri şi servicii taxabile cu cota de 11% altele decât importurile si cele supuse masurilor de simplificare
+351201	Achizitii neded	19	Import de bunuri cota 19%
+351202	Achizitii neded	9	Import de bunuri cota 9%
+351203	Achizitii neded	5	Import de bunuri cota 5%
+351204	Achizitii neded	21	Import de bunuri cota 21%
+351205	Achizitii neded	11	Import de bunuri cota 11%
+351301	Achizitii neded	19	Achizitii pentru care se aplica TVA la incasare 19%
+351302	Achizitii neded	9	Achizitii pentru care se aplica TVA la incasare 9%
+351303	Achizitii neded	5	Achizitii pentru care se aplica TVA la incasare 5%
+351304	Achizitii neded		Achizitii de bunuri/servicii care nu sunt raportabile in decontul de TVA din Romania si care se raporteaza in decontul de TVA din alte tari
+351305	Achizitii neded	21	Achizitii pentru care se aplica TVA la incasare 21%
+351306	Achizitii neded	11	Achizitii pentru care se aplica TVA la incasare 11%
+356301	Achizitii neded		Achizitii intra-comunitare de bunuri taxabile - altele decat mijloacele de transport noi si produsele accizabile
+356302	Achizitii neded		Achizitii intra-comunitare de mijloacele de transport noi
+356303	Achizitii neded		Achizitii intra-comunitare de produsele accizabile
+356304	Achizitii neded		Operaţiuni prevăzute la art.307 alin. (3), (5) si (6) din Codul fiscal precum și operațiuni prevăzute la art 307, alin (2) din Codul fiscal altele decât achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 
+356306	Achizitii neded		Achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 307 alin.(2) din Codul fiscal
+356307	Achizitii neded		Achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 307 alin.(2) din Codul fiscal
+356308	Achizitii neded		Achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 307 alin.(2) din Codul fiscal
+356309	Achizitii neded		Operaţiuni prevăzute la art.307 alin. (3), (5) si (6) din Codul fiscal precum și operațiuni prevăzute la art 307, alin (2) din Codul fiscal altele decât achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 
+356310	Achizitii neded		Operaţiuni prevăzute la art.307 alin. (3), (5) si (6) din Codul fiscal precum și operațiuni prevăzute la art 307, alin (2) din Codul fiscal altele decât achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 
+356311	Achizitii neded		Achizitii intra-comunitare de bunuri taxabile - altele decat mijloacele de transport noi si produsele accizabile
+356312	Achizitii neded		Achizitii intra-comunitare de bunuri taxabile - altele decat mijloacele de transport noi si produsele accizabile
+356313	Achizitii neded		Achizitii intra-comunitare de bunuri taxabile - altele decat mijloacele de transport noi si produsele accizabile
+356314	Achizitii neded		Achizitii intra-comunitare de bunuri taxabile - altele decat mijloacele de transport noi si produsele accizabile
+356315	Achizitii neded		Achizitii intra-comunitare de mijloacele de transport noi
+356316	Achizitii neded		Achizitii intra-comunitare de produsele accizabile
+356317	Achizitii neded		Operaţiuni prevăzute la art.307 alin. (3), (5) si (6) din Codul fiscal precum și operațiuni prevăzute la art 307, alin (2) din Codul fiscal altele decât achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 
+356318	Achizitii neded		Operaţiuni prevăzute la art.307 alin. (3), (5) si (6) din Codul fiscal precum și operațiuni prevăzute la art 307, alin (2) din Codul fiscal altele decât achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 
+356319	Achizitii neded		Achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 307 alin.(2) din Codul fiscal
+356320	Achizitii neded		Achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 307 alin.(2) din Codul fiscal
+357301	Achizitii neded		Ajustări conform pro-rata
+357302	Achizitii neded		Ajustări de taxă
+357303	Achizitii neded	19	Facturi primite dupa inspectia fiscala 19%
+357304	Achizitii neded	9	Facturi primite dupa inspectia fiscala 9%
+357305	Achizitii neded	5	Facturi primite dupa inspectia fiscala 5%
+357306	Achizitii neded	21	Facturi primite dupa inspectia fiscala 21%
+357307	Achizitii neded	11	Facturi primite dupa inspectia fiscala 11%
+357311	Achizitii neded		Ajustări conform pro-rata
+357312	Achizitii neded		Ajustări conform pro-rata
+357313	Achizitii neded		Ajustări conform pro-rata
+357314	Achizitii neded		Ajustări conform pro-rata
+357315	Achizitii neded		Ajustări conform pro-rata
+357316	Achizitii neded		Ajustări conform pro-rata
+357321	Achizitii neded		Ajustări de taxă
+357322	Achizitii neded		Ajustări de taxă
+357323	Achizitii neded		Ajustări de taxă
+357324	Achizitii neded		Ajustări de taxă
+357325	Achizitii neded		Ajustări de taxă
+357326	Achizitii neded		Ajustări de taxă
+358301	Achizitii neded		Achiziții de produse și servicii agricole de la furnizori care aplică regimul special pentru agricultori
+358302	Achizitii neded		Achiziţii de bunuri şi servicii scutite de taxă sau neimpozabile altele decat AIC servicii scutite de taxa
+358303	Achizitii neded		Achiziţii de servicii intracomunitare scutite de taxă
+358304	Achizitii neded		TVA efectiv restituită cumpărătorilor străini, inclusiv comisionul unităţilor autorizate
+358305	Achizitii neded		TVA efectiv restituită cumpărătorilor străini, inclusiv comisionul unităţilor autorizate
+358306	Achizitii neded		TVA efectiv restituită cumpărătorilor străini, inclusiv comisionul unităţilor autorizate
+358307	Achizitii neded		TVA efectiv restituită cumpărătorilor străini, inclusiv comisionul unităţilor autorizate
+358308	Achizitii neded		TVA efectiv restituită cumpărătorilor străini, inclusiv comisionul unităţilor autorizate
+359101	Achizitii neded	19	Regularizări taxă dedusă 19%
+359102	Achizitii neded	9	Regularizări taxă dedusă 9%
+359103	Achizitii neded	5	Regularizări taxă dedusă 5%
+359104	Achizitii neded	20	Regularizări taxă dedusă 20%
+359105	Achizitii neded	24	Regularizări taxă dedusă 24%
+359106	Achizitii neded	21	Regularizări taxă dedusă 21%
+359107	Achizitii neded	11	Regularizări taxă dedusă 11%
+340201	Achizitii ded 50%	19	Achiziţii intracomunitara de bunuri de la un furnizor înregistrat în scopuri de TVA în statul membru din care a avut loc livrarea intracomunitară 19%
+340202	Achizitii ded 50%	9	Achiziţii intracomunitara de bunuri de la un furnizor înregistrat în scopuri de TVA în statul membru din care a avut loc livrarea intracomunitară 9%
+340203	Achizitii ded 50%	5	Achiziţii intracomunitara de bunuri de la un furnizor înregistrat în scopuri de TVA în statul membru din care a avut loc livrarea intracomunitară 5%
+340204	Achizitii ded 50%	21	Achiziţii intracomunitara de bunuri de la un furnizor înregistrat în scopuri de TVA în statul membru din care a avut loc livrarea intracomunitară 21%
+340205	Achizitii ded 50%	11	Achiziţii intracomunitara de bunuri de la un furnizor înregistrat în scopuri de TVA în statul membru din care a avut loc livrarea intracomunitară 11%
+340301	Achizitii ded 50%	19	Achiziţii intracomunitare de bunuri pentru care cumpărătorul este obligat la plata TVA (taxare inversă) 19% altele decat achiziţiile intracomunitare pentru care cumpărătorul este obligat la plata TVA (taxare inversă), iar furnizorul este înregistrat 
+340302	Achizitii ded 50%	9	Achiziţii intracomunitare de bunuri pentru care cumpărătorul este obligat la plata TVA (taxare inversă) 9% altele decat achiziţiile intracomunitare pentru care cumpărătorul este obligat la plata TVA (taxare inversă), iar furnizorul este înregistrat î
+340303	Achizitii ded 50%	5	Achiziţii intracomunitare de bunuri pentru care cumpărătorul este obligat la plata TVA (taxare inversă) 5% altele decat achiziţiile intracomunitare pentru care cumpărătorul este obligat la plata TVA (taxare inversă), iar furnizorul este înregistrat î
+340304	Achizitii ded 50%	21	Achiziţii intracomunitare de bunuri pentru care cumpărătorul este obligat la plata TVA (taxare inversă) 21% altele decat achiziţiile intracomunitare pentru care cumpărătorul este obligat la plata TVA (taxare inversă), iar furnizorul este înregistrat 
+340305	Achizitii ded 50%	11	Achiziţii intracomunitare de bunuri pentru care cumpărătorul este obligat la plata TVA (taxare inversă) 11% altele decat achiziţiile intracomunitare pentru care cumpărătorul este obligat la plata TVA (taxare inversă), iar furnizorul este înregistrat 
+340401	Achizitii ded 50%	19	Regularizări privind achiziţiile intracomunitare de bunuri 19%
+340402	Achizitii ded 50%	9	Regularizări privind achiziţiile intracomunitare de bunuri 9%
+340403	Achizitii ded 50%	5	Regularizări privind achiziţiile intracomunitare de bunuri 5%
+340404	Achizitii ded 50%	21	Regularizări privind achiziţiile intracomunitare de bunuri 21%
+340405	Achizitii ded 50%	11	Regularizări privind achiziţiile intracomunitare de bunuri 11%
+340501	Achizitii ded 50%	19	Achizitii de bunuri (altele decat AIC de bunuri si importuri cu masuri de simplificare ) si achizitii de servicii (altele decat AIC de servicii cf reg B2B), pentru care care beneficiarul din Romania este obligat la plata TVA 19%
+340502	Achizitii ded 50%	9	Achizitii de bunuri (altele decat AIC de bunuri si importuri cu masuri de simplificare ) si achizitii de servicii (altele decat AIC de servicii cf reg B2B), pentru care care beneficiarul din Romania este obligat la plata TVA 9%
+340503	Achizitii ded 50%	5	Achizitii de bunuri (altele decat AIC de bunuri si importuri cu masuri de simplificare) si achizitii de servicii (altele decat AIC de servicii cf reg B2B), pentru care care beneficiarul din Romania este obligat la plata TVA 5%
+340504	Achizitii ded 50%	21	Achizitii de bunuri (altele decat AIC de bunuri si importuri cu masuri de simplificare ) si achizitii de servicii (altele decat AIC de servicii cf reg B2B), pentru care care beneficiarul din Romania este obligat la plata TVA 21%
+340505	Achizitii ded 50%	11	Achizitii de bunuri (altele decat AIC de bunuri si importuri cu masuri de simplificare ) si achizitii de servicii (altele decat AIC de servicii cf reg B2B), pentru care care beneficiarul din Romania este obligat la plata TVA 11%
+340601	Achizitii ded 50%	19	Import de bunuri 19% (TVA supusa masurilor de simplificare)
+340602	Achizitii ded 50%	9	Import de bunuri 9% (TVA supusa masurilor de simplificare)
+340603	Achizitii ded 50%	5	Import de bunuri 5% (TVA supusa masurilor de simplificare)
+340604	Achizitii ded 50%	21	Import de bunuri 21% (TVA supusa masurilor de simplificare)
+340605	Achizitii ded 50%	11	Import de bunuri 11% (TVA supusa masurilor de simplificare)
+340701	Achizitii ded 50%	19	Achiziţii de servicii intracomunitare (AIC de servicii cf reg B2B) 19%
+340702	Achizitii ded 50%	9	Achiziţii de servicii intracomunitare (AIC de servicii cf reg B2B) 9%
+340703	Achizitii ded 50%	5	Achiziţii de servicii intracomunitare (AIC de servicii cf reg B2B) 5%
+340704	Achizitii ded 50%	21	Achiziţii de servicii intracomunitare (AIC de servicii cf reg B2B) 21%
+340705	Achizitii ded 50%	11	Achiziţii de servicii intracomunitare (AIC de servicii cf reg B2B) 11%
+340801	Achizitii ded 50%	19	Regularizări privind achiziţii de servicii intracomunitare (AIC de servicii cf reg B2B) 19%
+340802	Achizitii ded 50%	9	Regularizări privind achiziţii de servicii intracomunitare (AIC de servicii cf reg B2B) 9%
+340803	Achizitii ded 50%	5	Regularizări privind achiziţii de servicii intracomunitare (AIC de servicii cf reg B2B) 5%
+340804	Achizitii ded 50%	21	Regularizări privind achiziţii de servicii intracomunitare (AIC de servicii cf reg B2B) 21%
+340805	Achizitii ded 50%	11	Regularizări privind achiziţii de servicii intracomunitare (AIC de servicii cf reg B2B) 11%
+340901	Achizitii ded 50%	19	Achiziţii de bunuri şi servicii supuse măsurilor de simplificare taxabile cu cota de 19 %
+340902	Achizitii ded 50%	9	Achiziţii de bunuri şi servicii supuse măsurilor de simplificare taxabile cu cota de 9 %
+340903	Achizitii ded 50%	5	Achiziţii de bunuri şi servicii supuse măsurilor de simplificare taxabile cu cota de 5 %
+340904	Achizitii ded 50%	20	Achiziţii de bunuri şi servicii supuse măsurilor de simplificare taxabile cu cota de 20 %
+340905	Achizitii ded 50%	24	Achiziţii de bunuri şi servicii supuse măsurilor de simplificare taxabile cu cota de 24 %
+340906	Achizitii ded 50%	21	Achiziţii de bunuri şi servicii supuse măsurilor de simplificare taxabile cu cota de 21 %
+340907	Achizitii ded 50%	11	Achiziţii de bunuri şi servicii supuse măsurilor de simplificare taxabile cu cota de 11 %
+341101	Achizitii ded 50%	19	Achiziţii de bunuri şi servicii taxabile cu cota de 19%, altele decât importurile si cele supuse masurilor de simplificare
+341102	Achizitii ded 50%	9	Achiziţii de bunuri şi servicii taxabile cu cota de 9% altele decât importurile si cele supuse masurilor de simplificare
+341103	Achizitii ded 50%	5	Achiziţii de bunuri și servicii, taxabile cu cota de 5% altele decât importurile si cele supuse masurilor de simplificare
+341104	Achizitii ded 50%	21	Achiziţii de bunuri şi servicii taxabile cu cota de 21%, altele decât importurile si cele supuse masurilor de simplificare
+341105	Achizitii ded 50%	11	Achiziţii de bunuri şi servicii taxabile cu cota de 11% altele decât importurile si cele supuse masurilor de simplificare
+341201	Achizitii ded 50%	19	Import de bunuri cota 19%
+341202	Achizitii ded 50%	9	Import de bunuri cota 9%
+341203	Achizitii ded 50%	5	Import de bunuri cota 5%
+341204	Achizitii ded 50%	21	Import de bunuri cota 21%
+341205	Achizitii ded 50%	11	Import de bunuri cota 11%
+341301	Achizitii ded 50%	19	Achizitii pentru care se aplica TVA la incasare 19%
+341302	Achizitii ded 50%	9	Achizitii pentru care se aplica TVA la incasare 9%
+341303	Achizitii ded 50%	5	Achizitii pentru care se aplica TVA la incasare 5%
+341304	Achizitii ded 50%		Achizitii de bunuri/servicii care nu sunt raportabile in decontul de TVA din Romania si care se raporteaza in decontul de TVA din alte tari
+341305	Achizitii ded 50%	11	Achizitii pentru care se aplica TVA la incasare 11%
+341306	Achizitii ded 50%	21	Achizitii pentru care se aplica TVA la incasare 21%
+346301	Achizitii ded 50%		Achizitii intra-comunitare de bunuri taxabile - altele decat mijloacele de transport noi si produsele accizabile
+346302	Achizitii ded 50%		Achizitii intra-comunitare de mijloacele de transport noi
+346303	Achizitii ded 50%		Achizitii intra-comunitare de produsele accizabile
+346304	Achizitii ded 50%		Operaţiuni prevăzute la art.307 alin. (3), (5) si (6) din Codul fiscal precum și operațiuni prevăzute la art 307, alin (2) din Codul fiscal altele decât achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 
+346306	Achizitii ded 50%		Achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 307 alin.(2) din Codul fiscal
+346307	Achizitii ded 50%		Achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 307 alin.(2) din Codul fiscal
+346308	Achizitii ded 50%		Achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 307 alin.(2) din Codul fiscal
+346309	Achizitii ded 50%		Operaţiuni prevăzute la art.307 alin. (3), (5) si (6) din Codul fiscal precum și operațiuni prevăzute la art 307, alin (2) din Codul fiscal altele decât achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 
+346310	Achizitii ded 50%		Operaţiuni prevăzute la art.307 alin. (3), (5) si (6) din Codul fiscal precum și operațiuni prevăzute la art 307, alin (2) din Codul fiscal altele decât achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 
+346311	Achizitii ded 50%		Achizitii intra-comunitare de bunuri taxabile - altele decat mijloacele de transport noi si produsele accizabile
+346312	Achizitii ded 50%		Achizitii intra-comunitare de bunuri taxabile - altele decat mijloacele de transport noi si produsele accizabile
+346313	Achizitii ded 50%		Achizitii intra-comunitare de bunuri taxabile - altele decat mijloacele de transport noi si produsele accizabile
+346314	Achizitii ded 50%		Achizitii intra-comunitare de bunuri taxabile - altele decat mijloacele de transport noi si produsele accizabile
+346315	Achizitii ded 50%		Achizitii intra-comunitare de mijloacele de transport noi
+346316	Achizitii ded 50%		Achizitii intra-comunitare de produsele accizabile
+346317	Achizitii ded 50%		Operaţiuni prevăzute la art.307 alin. (3), (5) si (6) din Codul fiscal precum și operațiuni prevăzute la art 307, alin (2) din Codul fiscal altele decât achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 
+346318	Achizitii ded 50%		Operaţiuni prevăzute la art.307 alin. (3), (5) si (6) din Codul fiscal precum și operațiuni prevăzute la art 307, alin (2) din Codul fiscal altele decât achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 
+346319	Achizitii ded 50%		Achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 307 alin.(2) din Codul fiscal
+346320	Achizitii ded 50%		Achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 307 alin.(2) din Codul fiscal
+347301	Achizitii ded 50%		Ajustări conform pro-rata
+347302	Achizitii ded 50%		Ajustări de taxă
+347303	Achizitii ded 50%	19	Facturi primite dupa inspectia fiscala 19%
+347304	Achizitii ded 50%	9	Facturi primite dupa inspectia fiscala 9%
+347305	Achizitii ded 50%	5	Facturi primite dupa inspectia fiscala 5%
+347306	Achizitii ded 50%	21	Facturi primite dupa inspectia fiscala 21%
+347307	Achizitii ded 50%	11	Facturi primite dupa inspectia fiscala 11%
+347311	Achizitii ded 50%		Ajustări conform pro-rata
+347312	Achizitii ded 50%		Ajustări conform pro-rata
+347313	Achizitii ded 50%		Ajustări conform pro-rata
+347314	Achizitii ded 50%		Ajustări conform pro-rata
+347315	Achizitii ded 50%		Ajustări conform pro-rata
+347316	Achizitii ded 50%		Ajustări conform pro-rata
+347321	Achizitii ded 50%		Ajustări de taxă
+347322	Achizitii ded 50%		Ajustări de taxă
+347323	Achizitii ded 50%		Ajustări de taxă
+347324	Achizitii ded 50%		Ajustări de taxă
+347325	Achizitii ded 50%		Ajustări de taxă
+347326	Achizitii ded 50%		Ajustări de taxă
+348301	Achizitii ded 50%		Achiziții de produse și servicii agricole de la furnizori care aplică regimul special pentru agricultori
+348302	Achizitii ded 50%		Achiziţii de bunuri şi servicii scutite de taxă sau neimpozabile altele decat AIC servicii scutite de taxa
+348303	Achizitii ded 50%		Achiziţii de servicii intracomunitare scutite de taxă
+348304	Achizitii ded 50%		TVA efectiv restituită cumpărătorilor străini, inclusiv comisionul unităţilor autorizate
+348305	Achizitii ded 50%		TVA efectiv restituită cumpărătorilor străini, inclusiv comisionul unităţilor autorizate
+348306	Achizitii ded 50%		TVA efectiv restituită cumpărătorilor străini, inclusiv comisionul unităţilor autorizate
+348307	Achizitii ded 50%		TVA efectiv restituită cumpărătorilor străini, inclusiv comisionul unităţilor autorizate
+348308	Achizitii ded 50%		TVA efectiv restituită cumpărătorilor străini, inclusiv comisionul unităţilor autorizate
+349101	Achizitii ded 50%	19	Regularizări taxă dedusă 19%
+349102	Achizitii ded 50%	9	Regularizări taxă dedusă 9%
+349103	Achizitii ded 50%	5	Regularizări taxă dedusă 5%
+349104	Achizitii ded 50%	20	Regularizări taxă dedusă 20%
+349105	Achizitii ded 50%	24	Regularizări taxă dedusă 24%
+349106	Achizitii ded 50%	21	Regularizări taxă dedusă 21%
+349107	Achizitii ded 50%	11	Regularizări taxă dedusă 11%
+390201	Achizitii neded 50%	19	Achiziţii intracomunitara de bunuri de la un furnizor înregistrat în scopuri de TVA în statul membru din care a avut loc livrarea intracomunitară 19%
+390202	Achizitii neded 50%	9	Achiziţii intracomunitara de bunuri de la un furnizor înregistrat în scopuri de TVA în statul membru din care a avut loc livrarea intracomunitară 9%
+390203	Achizitii neded 50%	5	Achiziţii intracomunitara de bunuri de la un furnizor înregistrat în scopuri de TVA în statul membru din care a avut loc livrarea intracomunitară 5%
+390204	Achizitii neded 50%	21	Achiziţii intracomunitara de bunuri de la un furnizor înregistrat în scopuri de TVA în statul membru din care a avut loc livrarea intracomunitară 21%
+390205	Achizitii neded 50%	11	Achiziţii intracomunitara de bunuri de la un furnizor înregistrat în scopuri de TVA în statul membru din care a avut loc livrarea intracomunitară 11%
+390301	Achizitii neded 50%	19	Achiziţii intracomunitare de bunuri pentru care cumpărătorul este obligat la plata TVA (taxare inversă) 19% altele decat achiziţiile intracomunitare pentru care cumpărătorul este obligat la plata TVA (taxare inversă), iar furnizorul este înregistrat 
+390302	Achizitii neded 50%	9	Achiziţii intracomunitare de bunuri pentru care cumpărătorul este obligat la plata TVA (taxare inversă) 9% altele decat achiziţiile intracomunitare pentru care cumpărătorul este obligat la plata TVA (taxare inversă), iar furnizorul este înregistrat î
+390303	Achizitii neded 50%	5	Achiziţii intracomunitare de bunuri pentru care cumpărătorul este obligat la plata TVA (taxare inversă) 5% altele decat achiziţiile intracomunitare pentru care cumpărătorul este obligat la plata TVA (taxare inversă), iar furnizorul este înregistrat î
+390304	Achizitii neded 50%	21	Achiziţii intracomunitare de bunuri pentru care cumpărătorul este obligat la plata TVA (taxare inversă) 21% altele decat achiziţiile intracomunitare pentru care cumpărătorul este obligat la plata TVA (taxare inversă), iar furnizorul este înregistrat 
+390305	Achizitii neded 50%	11	Achiziţii intracomunitare de bunuri pentru care cumpărătorul este obligat la plata TVA (taxare inversă) 11% altele decat achiziţiile intracomunitare pentru care cumpărătorul este obligat la plata TVA (taxare inversă), iar furnizorul este înregistrat 
+390401	Achizitii neded 50%	19	Regularizări privind achiziţiile intracomunitare de bunuri 19%
+390402	Achizitii neded 50%	9	Regularizări privind achiziţiile intracomunitare de bunuri 9%
+390403	Achizitii neded 50%	5	Regularizări privind achiziţiile intracomunitare de bunuri 5%
+390404	Achizitii neded 50%	21	Regularizări privind achiziţiile intracomunitare de bunuri 21%
+390405	Achizitii neded 50%	11	Regularizări privind achiziţiile intracomunitare de bunuri 11%
+390501	Achizitii neded 50%	19	Achizitii de bunuri (altele decat AIC de bunuri si importuri cu masuri de simplificare ) si achizitii de servicii (altele decat AIC de servicii cf reg B2B), pentru care care beneficiarul din Romania este obligat la plata TVA 19%
+390502	Achizitii neded 50%	9	Achizitii de bunuri (altele decat AIC de bunuri si importuri cu masuri de simplificare ) si achizitii de servicii (altele decat AIC de servicii cf reg B2B), pentru care care beneficiarul din Romania este obligat la plata TVA 9%
+390503	Achizitii neded 50%	5	Achizitii de bunuri (altele decat AIC de bunuri si importuri cu masuri de simplificare) si achizitii de servicii (altele decat AIC de servicii cf reg B2B), pentru care care beneficiarul din Romania este obligat la plata TVA 5%
+390504	Achizitii neded 50%	21	Achizitii de bunuri (altele decat AIC de bunuri si importuri cu masuri de simplificare ) si achizitii de servicii (altele decat AIC de servicii cf reg B2B), pentru care care beneficiarul din Romania este obligat la plata TVA 21%
+390505	Achizitii neded 50%	11	Achizitii de bunuri (altele decat AIC de bunuri si importuri cu masuri de simplificare ) si achizitii de servicii (altele decat AIC de servicii cf reg B2B), pentru care care beneficiarul din Romania este obligat la plata TVA 11%
+390601	Achizitii neded 50%	19	Import de bunuri 19% (TVA supusa masurilor de simplificare)
+390602	Achizitii neded 50%	9	Import de bunuri 9% (TVA supusa masurilor de simplificare)
+390603	Achizitii neded 50%	5	Import de bunuri 5% (TVA supusa masurilor de simplificare)
+390604	Achizitii neded 50%	21	Import de bunuri 21% (TVA supusa masurilor de simplificare)
+390605	Achizitii neded 50%	11	Import de bunuri 11% (TVA supusa masurilor de simplificare)
+390701	Achizitii neded 50%	19	Achiziţii de servicii intracomunitare (AIC de servicii cf reg B2B) 19%
+390702	Achizitii neded 50%	9	Achiziţii de servicii intracomunitare (AIC de servicii cf reg B2B) 9%
+390703	Achizitii neded 50%	5	Achiziţii de servicii intracomunitare (AIC de servicii cf reg B2B) 5%
+390704	Achizitii neded 50%	21	Achiziţii de servicii intracomunitare (AIC de servicii cf reg B2B) 21%
+390705	Achizitii neded 50%	11	Achiziţii de servicii intracomunitare (AIC de servicii cf reg B2B) 11%
+390801	Achizitii neded 50%	19	Regularizări privind achiziţii de servicii intracomunitare (AIC de servicii cf reg B2B) 19%
+390802	Achizitii neded 50%	9	Regularizări privind achiziţii de servicii intracomunitare (AIC de servicii cf reg B2B) 9%
+390803	Achizitii neded 50%	5	Regularizări privind achiziţii de servicii intracomunitare (AIC de servicii cf reg B2B) 5%
+390804	Achizitii neded 50%	21	Regularizări privind achiziţii de servicii intracomunitare (AIC de servicii cf reg B2B) 21%
+390805	Achizitii neded 50%	11	Regularizări privind achiziţii de servicii intracomunitare (AIC de servicii cf reg B2B) 11%
+390901	Achizitii neded 50%	19	Achiziţii de bunuri şi servicii supuse măsurilor de simplificare taxabile cu cota de 19 %
+390902	Achizitii neded 50%	9	Achiziţii de bunuri şi servicii supuse măsurilor de simplificare taxabile cu cota de 9 %
+390903	Achizitii neded 50%	5	Achiziţii de bunuri şi servicii supuse măsurilor de simplificare taxabile cu cota de 5 %
+390904	Achizitii neded 50%	20	Achiziţii de bunuri şi servicii supuse măsurilor de simplificare taxabile cu cota de 20 %
+390905	Achizitii neded 50%	24	Achiziţii de bunuri şi servicii supuse măsurilor de simplificare taxabile cu cota de 24 %
+390906	Achizitii neded 50%	21	Achiziţii de bunuri şi servicii supuse măsurilor de simplificare taxabile cu cota de 21 %
+390907	Achizitii neded 50%	11	Achiziţii de bunuri şi servicii supuse măsurilor de simplificare taxabile cu cota de 11 %
+391101	Achizitii neded 50%	19	Achiziţii de bunuri şi servicii taxabile cu cota de 19%, altele decât importurile si cele supuse masurilor de simplificare
+391102	Achizitii neded 50%	9	Achiziţii de bunuri şi servicii taxabile cu cota de 9% altele decât importurile si cele supuse masurilor de simplificare
+391103	Achizitii neded 50%	5	Achiziţii de bunuri și servicii, taxabile cu cota de 5% altele decât importurile si cele supuse masurilor de simplificare
+391104	Achizitii neded 50%	21	Achiziţii de bunuri şi servicii taxabile cu cota de 21%, altele decât importurile si cele supuse masurilor de simplificare
+391105	Achizitii neded 50%	11	Achiziţii de bunuri şi servicii taxabile cu cota de 11% altele decât importurile si cele supuse masurilor de simplificare
+391201	Achizitii neded 50%	19	Import de bunuri cota 19%
+391202	Achizitii neded 50%	9	Import de bunuri cota 9%
+391203	Achizitii neded 50%	5	Import de bunuri cota 5%
+391204	Achizitii neded 50%	21	Import de bunuri cota 21%
+391205	Achizitii neded 50%	11	Import de bunuri cota 11%
+391301	Achizitii neded 50%	19	Achizitii pentru care se aplica TVA la incasare 19%
+391302	Achizitii neded 50%	9	Achizitii pentru care se aplica TVA la incasare 9%
+391303	Achizitii neded 50%	5	Achizitii pentru care se aplica TVA la incasare 5%
+391304	Achizitii neded 50%		Achizitii de bunuri/servicii care nu sunt raportabile in decontul de TVA din Romania si care se raporteaza in decontul de TVA din alte tari
+391305	Achizitii neded 50%	21	Achizitii pentru care se aplica TVA la incasare 21%
+391306	Achizitii neded 50%	11	Achizitii pentru care se aplica TVA la incasare 11%
+396301	Achizitii neded 50%		Achizitii intra-comunitare de bunuri taxabile - altele decat mijloacele de transport noi si produsele accizabile
+396302	Achizitii neded 50%		Achizitii intra-comunitare de mijloacele de transport noi
+396303	Achizitii neded 50%		Achizitii intra-comunitare de produsele accizabile
+396304	Achizitii neded 50%		Operaţiuni prevăzute la art.307 alin. (3), (5) si (6) din Codul fiscal precum și operațiuni prevăzute la art 307, alin (2) din Codul fiscal altele decât achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 
+396306	Achizitii neded 50%		Achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 307 alin.(2) din Codul fiscal
+396307	Achizitii neded 50%		Achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 307 alin.(2) din Codul fiscal
+396308	Achizitii neded 50%		Achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 307 alin.(2) din Codul fiscal
+396309	Achizitii neded 50%		Operaţiuni prevăzute la art.307 alin. (3), (5) si (6) din Codul fiscal precum și operațiuni prevăzute la art 307, alin (2) din Codul fiscal altele decât achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 
+396310	Achizitii neded 50%		Operaţiuni prevăzute la art.307 alin. (3), (5) si (6) din Codul fiscal precum și operațiuni prevăzute la art 307, alin (2) din Codul fiscal altele decât achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 
+396311	Achizitii neded 50%		Achizitii intra-comunitare de bunuri taxabile - altele decat mijloacele de transport noi si produsele accizabile
+396312	Achizitii neded 50%		Achizitii intra-comunitare de bunuri taxabile - altele decat mijloacele de transport noi si produsele accizabile
+396313	Achizitii neded 50%		Achizitii intra-comunitare de bunuri taxabile - altele decat mijloacele de transport noi si produsele accizabile
+396314	Achizitii neded 50%		Achizitii intra-comunitare de bunuri taxabile - altele decat mijloacele de transport noi si produsele accizabile
+396315	Achizitii neded 50%		Achizitii intra-comunitare de mijloacele de transport noi
+396316	Achizitii neded 50%		Achizitii intra-comunitare de produsele accizabile
+396317	Achizitii neded 50%		Operaţiuni prevăzute la art.307 alin. (3), (5) si (6) din Codul fiscal precum și operațiuni prevăzute la art 307, alin (2) din Codul fiscal altele decât achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 
+396318	Achizitii neded 50%		Operaţiuni prevăzute la art.307 alin. (3), (5) si (6) din Codul fiscal precum și operațiuni prevăzute la art 307, alin (2) din Codul fiscal altele decât achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 
+396319	Achizitii neded 50%		Achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 307 alin.(2) din Codul fiscal
+396320	Achizitii neded 50%		Achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 307 alin.(2) din Codul fiscal
+397301	Achizitii neded 50%		Ajustări conform pro-rata
+397302	Achizitii neded 50%		Ajustări de taxă
+397303	Achizitii neded 50%	19	Facturi primite dupa inspectia fiscala 19%
+397304	Achizitii neded 50%	9	Facturi primite dupa inspectia fiscala 9%
+397305	Achizitii neded 50%	5	Facturi primite dupa inspectia fiscala 5%
+397306	Achizitii neded 50%	21	Facturi primite dupa inspectia fiscala 21%
+397307	Achizitii neded 50%	11	Facturi primite dupa inspectia fiscala 11%
+397311	Achizitii neded 50%		Ajustări conform pro-rata
+397312	Achizitii neded 50%		Ajustări conform pro-rata
+397313	Achizitii neded 50%		Ajustări conform pro-rata
+397314	Achizitii neded 50%		Ajustări conform pro-rata
+397315	Achizitii neded 50%		Ajustări conform pro-rata
+397316	Achizitii neded 50%		Ajustări conform pro-rata
+397321	Achizitii neded 50%		Ajustări de taxă
+397322	Achizitii neded 50%		Ajustări de taxă
+397323	Achizitii neded 50%		Ajustări de taxă
+397324	Achizitii neded 50%		Ajustări de taxă
+397325	Achizitii neded 50%		Ajustări de taxă
+397326	Achizitii neded 50%		Ajustări de taxă
+398301	Achizitii neded 50%		Achiziții de produse și servicii agricole de la furnizori care aplică regimul special pentru agricultori
+398302	Achizitii neded 50%		Achiziţii de bunuri şi servicii scutite de taxă sau neimpozabile altele decat AIC servicii scutite de taxa
+398303	Achizitii neded 50%		Achiziţii de servicii intracomunitare scutite de taxă
+398304	Achizitii neded 50%		TVA efectiv restituită cumpărătorilor străini, inclusiv comisionul unităţilor autorizate
+398305	Achizitii neded 50%		TVA efectiv restituită cumpărătorilor străini, inclusiv comisionul unităţilor autorizate
+398306	Achizitii neded 50%		TVA efectiv restituită cumpărătorilor străini, inclusiv comisionul unităţilor autorizate
+398307	Achizitii neded 50%		TVA efectiv restituită cumpărătorilor străini, inclusiv comisionul unităţilor autorizate
+398308	Achizitii neded 50%		TVA efectiv restituită cumpărătorilor străini, inclusiv comisionul unităţilor autorizate
+399101	Achizitii neded 50%	19	Regularizări taxă dedusă 19%
+399102	Achizitii neded 50%	9	Regularizări taxă dedusă 9%
+399103	Achizitii neded 50%	5	Regularizări taxă dedusă 5%
+399104	Achizitii neded 50%	20	Regularizări taxă dedusă 20%
+399105	Achizitii neded 50%	24	Regularizări taxă dedusă 24%
+399106	Achizitii neded 50%	21	Regularizări taxă dedusă 21%
+399107	Achizitii neded 50%	11	Regularizări taxă dedusă 11%
+320101	Achizitii ded 50%_baserate	19	Achiziţii intracomunitare de bunuri pentru care cumpărătorul este obligat la plata TVA (taxare inversă) 19% altele decat achiziţiile intracomunitare pentru care cumpărătorul este obligat la plata TVA (taxare inversă), iar furnizorul este înregistrat 
+320102	Achizitii ded 50%_baserate	9	Achiziţii intracomunitare de bunuri pentru care cumpărătorul este obligat la plata TVA (taxare inversă) 9% altele decat achiziţiile intracomunitare pentru care cumpărătorul este obligat la plata TVA (taxare inversă), iar furnizorul este înregistrat î
+320103	Achizitii ded 50%_baserate	5	Achiziţii intracomunitare de bunuri pentru care cumpărătorul este obligat la plata TVA (taxare inversă) 5% altele decat achiziţiile intracomunitare pentru care cumpărătorul este obligat la plata TVA (taxare inversă), iar furnizorul este înregistrat î
+320104	Achizitii ded 50%_baserate	21	Achiziţii intracomunitare de bunuri pentru care cumpărătorul este obligat la plata TVA (taxare inversă) 21% altele decat achiziţiile intracomunitare pentru care cumpărătorul este obligat la plata TVA (taxare inversă), iar furnizorul este înregistrat 
+320105	Achizitii ded 50%_baserate	11	Achiziţii intracomunitare de bunuri pentru care cumpărătorul este obligat la plata TVA (taxare inversă) 11% altele decat achiziţiile intracomunitare pentru care cumpărătorul este obligat la plata TVA (taxare inversă), iar furnizorul este înregistrat 
+320201	Achizitii ded 50%_baserate	19	Achiziţii intracomunitara de bunuri de la un furnizor înregistrat în scopuri de TVA în statul membru din care a avut loc livrarea intracomunitară 19%
+320202	Achizitii ded 50%_baserate	9	Achiziţii intracomunitara de bunuri de la un furnizor înregistrat în scopuri de TVA în statul membru din care a avut loc livrarea intracomunitară 9%
+320203	Achizitii ded 50%_baserate	5	Achiziţii intracomunitara de bunuri de la un furnizor înregistrat în scopuri de TVA în statul membru din care a avut loc livrarea intracomunitară 5%
+320204	Achizitii ded 50%_baserate	21	Achiziţii intracomunitara de bunuri de la un furnizor înregistrat în scopuri de TVA în statul membru din care a avut loc livrarea intracomunitară 21%
+320205	Achizitii ded 50%_baserate	11	Achiziţii intracomunitara de bunuri de la un furnizor înregistrat în scopuri de TVA în statul membru din care a avut loc livrarea intracomunitară 11%
+320401	Achizitii ded 50%_baserate	19	Regularizări privind achiziţiile intracomunitare de bunuri 19%
+320402	Achizitii ded 50%_baserate	9	Regularizări privind achiziţiile intracomunitare de bunuri 9%
+320403	Achizitii ded 50%_baserate	5	Regularizări privind achiziţiile intracomunitare de bunuri 5%
+320404	Achizitii ded 50%_baserate	21	Regularizări privind achiziţiile intracomunitare de bunuri 21%
+320405	Achizitii ded 50%_baserate	11	Regularizări privind achiziţiile intracomunitare de bunuri 11%
+320501	Achizitii ded 50%_baserate	19	Achizitii de bunuri (altele decat AIC de bunuri si importuri cu masuri de simplificare) si achizitii de servicii (altele decat AIC de servicii cf reg B2B), pentru care care beneficiarul din Romania este obligat la plata TVA 19%
+320502	Achizitii ded 50%_baserate	9	Achizitii de bunuri (altele decat AIC de bunuri si importuri cu masuri de simplificare) si achizitii de servicii (altele decat AIC de servicii cf reg B2B), pentru care care beneficiarul din Romania este obligat la plata TVA 9%
+320503	Achizitii ded 50%_baserate	5	Achizitii de bunuri (altele decat AIC de bunuri si importuri cu masuri de simplificare) si achizitii de servicii (altele decat AIC de servicii cf reg B2B), pentru care care beneficiarul din Romania este obligat la plata TVA 5%
+320504	Achizitii ded 50%_baserate	21	Achizitii de bunuri (altele decat AIC de bunuri si importuri cu masuri de simplificare) si achizitii de servicii (altele decat AIC de servicii cf reg B2B), pentru care care beneficiarul din Romania este obligat la plata TVA 21%
+320505	Achizitii ded 50%_baserate	11	Achizitii de bunuri (altele decat AIC de bunuri si importuri cu masuri de simplificare) si achizitii de servicii (altele decat AIC de servicii cf reg B2B), pentru care care beneficiarul din Romania este obligat la plata TVA 11%
+320601	Achizitii ded 50%_baserate	19	Import de bunuri 19% (TVA supusa masurilor de simplificare)
+320602	Achizitii ded 50%_baserate	9	Import de bunuri 9% (TVA supusa masurilor de simplificare)
+320603	Achizitii ded 50%_baserate	5	Import de bunuri 5% (TVA supusa masurilor de simplificare)
+320604	Achizitii ded 50%_baserate	21	Import de bunuri 21% (TVA supusa masurilor de simplificare)
+320605	Achizitii ded 50%_baserate	11	Import de bunuri 11% (TVA supusa masurilor de simplificare)
+320701	Achizitii ded 50%_baserate	19	Achiziţii de servicii intracomunitare (AIC de servicii cf reg B2B) 19%
+320702	Achizitii ded 50%_baserate	9	Achiziţii de servicii intracomunitare (AIC de servicii cf reg B2B) 9%
+320703	Achizitii ded 50%_baserate	5	Achiziţii de servicii intracomunitare (AIC de servicii cf reg B2B) 5%
+320704	Achizitii ded 50%_baserate	21	Achiziţii de servicii intracomunitare (AIC de servicii cf reg B2B) 21%
+320705	Achizitii ded 50%_baserate	11	Achiziţii de servicii intracomunitare (AIC de servicii cf reg B2B) 11%
+320801	Achizitii ded 50%_baserate	19	Regularizări privind achiziţii de servicii intracomunitare (AIC de servicii cf reg B2B) 19%
+320802	Achizitii ded 50%_baserate	9	Regularizări privind achiziţii de servicii intracomunitare (AIC de servicii cf reg B2B) 9%
+320803	Achizitii ded 50%_baserate	5	Regularizări privind achiziţii de servicii intracomunitare (AIC de servicii cf reg B2B) 5%
+320804	Achizitii ded 50%_baserate	21	Regularizări privind achiziţii de servicii intracomunitare (AIC de servicii cf reg B2B) 21%
+320805	Achizitii ded 50%_baserate	11	Regularizări privind achiziţii de servicii intracomunitare (AIC de servicii cf reg B2B) 11%
+320901	Achizitii ded 50%_baserate	19	Achiziţii de bunuri şi servicii supuse măsurilor de simplificare taxabile cu cota de 19 %
+320902	Achizitii ded 50%_baserate	9	Achiziţii de bunuri şi servicii supuse măsurilor de simplificare taxabile cu cota de 9 %
+320903	Achizitii ded 50%_baserate	5	Achiziţii de bunuri şi servicii supuse măsurilor de simplificare taxabile cu cota de 5 %
+320904	Achizitii ded 50%_baserate	20	Achiziţii de bunuri şi servicii supuse măsurilor de simplificare taxabile cu cota de 20 %
+320905	Achizitii ded 50%_baserate	24	Achiziţii de bunuri şi servicii supuse măsurilor de simplificare taxabile cu cota de 24 %
+320906	Achizitii ded 50%_baserate	21	Achiziţii de bunuri şi servicii supuse măsurilor de simplificare taxabile cu cota de 21 %
+320907	Achizitii ded 50%_baserate	11	Achiziţii de bunuri şi servicii supuse măsurilor de simplificare taxabile cu cota de 11 %
+321101	Achizitii ded 50%_baserate	19	Achiziţii de bunuri şi servicii taxabile cu cota de 19%, altele decât importurile si cele supuse masurilor de simplificare
+321102	Achizitii ded 50%_baserate	9	Achiziţii de bunuri şi servicii taxabile cu cota de 9% altele decât importurile si cele supuse masurilor de simplificare
+321103	Achizitii ded 50%_baserate	5	Achiziţii de bunuri și servicii, taxabile cu cota de 5% altele decât importurile si cele supuse masurilor de simplificare
+321104	Achizitii ded 50%_baserate	21	Achiziţii de bunuri şi servicii taxabile cu cota de 21%, altele decât importurile si cele supuse masurilor de simplificare
+321105	Achizitii ded 50%_baserate	11	Achiziţii de bunuri şi servicii taxabile cu cota de 11% altele decât importurile si cele supuse masurilor de simplificare
+321201	Achizitii ded 50%_baserate	19	Import de bunuri cota 19%
+321202	Achizitii ded 50%_baserate	9	Import de bunuri cota 9%
+321203	Achizitii ded 50%_baserate	5	Import de bunuri cota 5%
+321204	Achizitii ded 50%_baserate	21	Import de bunuri cota 21%
+321205	Achizitii ded 50%_baserate	11	Import de bunuri cota 11%
+321301	Achizitii ded 50%_baserate	19	Achizitii pentru care se aplica TVA la incasare 19%
+321302	Achizitii ded 50%_baserate	9	Achizitii pentru care se aplica TVA la incasare 9%
+321303	Achizitii ded 50%_baserate	5	Achizitii pentru care se aplica TVA la incasare 5%
+321304	Achizitii ded 50%_baserate		Achizitii de bunuri/servicii care nu sunt raportabile in decontul de TVA din Romania si care se raporteaza in decontul de TVA din alte tari
+321305	Achizitii ded 50%_baserate	21	Achizitii pentru care se aplica TVA la incasare 21%
+321306	Achizitii ded 50%_baserate	11	Achizitii pentru care se aplica TVA la incasare 11%
+326301	Achizitii ded 50%_baserate		Achizitii intra-comunitare de bunuri taxabile - altele decat mijloacele de transport noi si produsele accizabile
+326302	Achizitii ded 50%_baserate		Achizitii intra-comunitare de mijloacele de transport noi
+326303	Achizitii ded 50%_baserate		Achizitii intra-comunitare de produsele accizabile
+326304	Achizitii ded 50%_baserate		Operaţiuni prevăzute la art.307 alin. (3), (5) si (6) din Codul fiscal precum și operațiuni prevăzute la art 307, alin (2) din Codul fiscal altele decât achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 
+326306	Achizitii ded 50%_baserate		Achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 307 alin.(2) din Codul fiscal
+326307	Achizitii ded 50%_baserate		Achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 307 alin.(2) din Codul fiscal
+326308	Achizitii ded 50%_baserate		Achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 307 alin.(2) din Codul fiscal
+326309	Achizitii ded 50%_baserate		Operaţiuni prevăzute la art.307 alin. (3), (5) si (6) din Codul fiscal precum și operațiuni prevăzute la art 307, alin (2) din Codul fiscal altele decât achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 
+326310	Achizitii ded 50%_baserate		Operaţiuni prevăzute la art.307 alin. (3), (5) si (6) din Codul fiscal precum și operațiuni prevăzute la art 307, alin (2) din Codul fiscal altele decât achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 
+326311	Achizitii ded 50%_baserate		Achizitii intra-comunitare de bunuri taxabile - altele decat mijloacele de transport noi si produsele accizabile
+326312	Achizitii ded 50%_baserate		Achizitii intra-comunitare de bunuri taxabile - altele decat mijloacele de transport noi si produsele accizabile
+326313	Achizitii ded 50%_baserate		Achizitii intra-comunitare de bunuri taxabile - altele decat mijloacele de transport noi si produsele accizabile
+326314	Achizitii ded 50%_baserate		Achizitii intra-comunitare de bunuri taxabile - altele decat mijloacele de transport noi si produsele accizabile
+326315	Achizitii ded 50%_baserate		Achizitii intra-comunitare de mijloacele de transport noi
+326316	Achizitii ded 50%_baserate		Achizitii intra-comunitare de produsele accizabile
+326317	Achizitii ded 50%_baserate		Operaţiuni prevăzute la art.307 alin. (3), (5) si (6) din Codul fiscal precum și operațiuni prevăzute la art 307, alin (2) din Codul fiscal altele decât achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 
+326318	Achizitii ded 50%_baserate		Operaţiuni prevăzute la art.307 alin. (3), (5) si (6) din Codul fiscal precum și operațiuni prevăzute la art 307, alin (2) din Codul fiscal altele decât achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 
+326319	Achizitii ded 50%_baserate		Achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 307 alin.(2) din Codul fiscal
+326320	Achizitii ded 50%_baserate		Achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 307 alin.(2) din Codul fiscal
+327301	Achizitii ded 50%_baserate		Ajustări conform pro-rata
+327302	Achizitii ded 50%_baserate		Ajustări de taxă
+327303	Achizitii ded 50%_baserate	19	Facturi primite dupa inspectia fiscala 19%
+327304	Achizitii ded 50%_baserate	9	Facturi primite dupa inspectia fiscala 9%
+327305	Achizitii ded 50%_baserate	5	Facturi primite dupa inspectia fiscala 5%
+327306	Achizitii ded 50%_baserate	21	Facturi primite dupa inspectia fiscala 21%
+327307	Achizitii ded 50%_baserate	11	Facturi primite dupa inspectia fiscala 11%
+327311	Achizitii ded 50%_baserate		Ajustări conform pro-rata
+327312	Achizitii ded 50%_baserate		Ajustări conform pro-rata
+327313	Achizitii ded 50%_baserate		Ajustări conform pro-rata
+327314	Achizitii ded 50%_baserate		Ajustări conform pro-rata
+327315	Achizitii ded 50%_baserate		Ajustări conform pro-rata
+327316	Achizitii ded 50%_baserate		Ajustări conform pro-rata
+327321	Achizitii ded 50%_baserate		Ajustări de taxă
+327322	Achizitii ded 50%_baserate		Ajustări de taxă
+327323	Achizitii ded 50%_baserate		Ajustări de taxă
+327324	Achizitii ded 50%_baserate		Ajustări de taxă
+327325	Achizitii ded 50%_baserate		Ajustări de taxă
+327326	Achizitii ded 50%_baserate		Ajustări de taxă
+328301	Achizitii ded 50%_baserate		Achiziții de produse și servicii agricole de la furnizori care aplică regimul special pentru agricultori (cota de TVA aplicabilă)
+328302	Achizitii ded 50%_baserate		Achiziţii de bunuri şi servicii scutite de taxă sau neimpozabile altele decat AIC servicii scutite de taxa
+328303	Achizitii ded 50%_baserate		Achiziţii de servicii intracomunitare scutite de taxă
+328304	Achizitii ded 50%_baserate		TVA efectiv restituită cumpărătorilor străini, inclusiv comisionul unităţilor autorizate (pentru suma globală)
+328305	Achizitii ded 50%_baserate		TVA efectiv restituită cumpărătorilor străini, inclusiv comisionul unităţilor autorizate (pentru suma globală)
+328306	Achizitii ded 50%_baserate		TVA efectiv restituită cumpărătorilor străini, inclusiv comisionul unităţilor autorizate (pentru suma globală)
+328307	Achizitii ded 50%_baserate		TVA efectiv restituită cumpărătorilor străini, inclusiv comisionul unităţilor autorizate (pentru suma globală)
+328308	Achizitii ded 50%_baserate		TVA efectiv restituită cumpărătorilor străini, inclusiv comisionul unităţilor autorizate (pentru suma globală)
+329101	Achizitii ded 50%_baserate	19	Regularizări taxă dedusă 19%
+329102	Achizitii ded 50%_baserate	9	Regularizări taxă dedusă 9%
+329103	Achizitii ded 50%_baserate	5	Regularizări taxă dedusă 5%
+329104	Achizitii ded 50%_baserate	20	Regularizări taxă dedusă 20%
+329105	Achizitii ded 50%_baserate	24	Regularizări taxă dedusă 24%
+329106	Achizitii ded 50%_baserate	21	Regularizări taxă dedusă 21%
+329107	Achizitii ded 50%_baserate	11	Regularizări taxă dedusă 11%
+330101	Achizitii ded 50%_not_known		A1_50_nedeterminat
+330102	Achizitii ded 50%_not_known	9	Achiziţii intracomunitare de bunuri pentru care cumpărătorul este obligat la plata TVA (taxare inversă) 9% altele decat achiziţiile intracomunitare pentru care cumpărătorul este obligat la plata TVA (taxare inversă), iar furnizorul este înregistrat î
+330103	Achizitii ded 50%_not_known	5	Achiziţii intracomunitare de bunuri pentru care cumpărătorul este obligat la plata TVA (taxare inversă) 5% altele decat achiziţiile intracomunitare pentru care cumpărătorul este obligat la plata TVA (taxare inversă), iar furnizorul este înregistrat î
+330104	Achizitii ded 50%_not_known		A1_50_nedeterminat
+330105	Achizitii ded 50%_not_known	11	Achiziţii intracomunitare de bunuri pentru care cumpărătorul este obligat la plata TVA (taxare inversă) 11% altele decat achiziţiile intracomunitare pentru care cumpărătorul este obligat la plata TVA (taxare inversă), iar furnizorul este înregistrat 
+330201	Achizitii ded 50%_not_known		A4_50_nedeterminat
+330202	Achizitii ded 50%_not_known	9	Achiziţii intracomunitara de bunuri de la un furnizor înregistrat în scopuri de TVA în statul membru din care a avut loc livrarea intracomunitară 9%
+330203	Achizitii ded 50%_not_known	5	Achiziţii intracomunitara de bunuri de la un furnizor înregistrat în scopuri de TVA în statul membru din care a avut loc livrarea intracomunitară 5%
+330204	Achizitii ded 50%_not_known		A4_50_nedeterminat
+330205	Achizitii ded 50%_not_known	11	Achiziţii intracomunitara de bunuri de la un furnizor înregistrat în scopuri de TVA în statul membru din care a avut loc livrarea intracomunitară 11%
+330401	Achizitii ded 50%_not_known		A7_50_nedeterminat
+330402	Achizitii ded 50%_not_known	9	Regularizări privind achiziţiile intracomunitare de bunuri 9%
+330403	Achizitii ded 50%_not_known	5	Regularizări privind achiziţiile intracomunitare de bunuri 5%
+330404	Achizitii ded 50%_not_known		A7_50_nedeterminat
+330405	Achizitii ded 50%_not_known	11	Regularizări privind achiziţiile intracomunitare de bunuri 11%
+330501	Achizitii ded 50%_not_known		A10_50_nedeterminat
+330502	Achizitii ded 50%_not_known	9	Achizitii de bunuri (altele decat AIC de bunuri si importuri cu masuri de simplificare ) si achizitii de servicii (altele decat AIC de servicii cf reg B2B), pentru care care beneficiarul din Romania este obligat la plata TVA 9%
+330503	Achizitii ded 50%_not_known	5	Achizitii de bunuri (altele decat AIC de bunuri si importuri cu masuri de simplificare) si achizitii de servicii (altele decat AIC de servicii cf reg B2B), pentru care care beneficiarul din Romania este obligat la plata TVA 5%
+330504	Achizitii ded 50%_not_known		A10_50_nedeterminat
+330505	Achizitii ded 50%_not_known	11	Achizitii de bunuri (altele decat AIC de bunuri si importuri cu masuri de simplificare ) si achizitii de servicii (altele decat AIC de servicii cf reg B2B), pentru care care beneficiarul din Romania este obligat la plata TVA 11%
+330601	Achizitii ded 50%_not_known		A13_50_nedeterminat
+330602	Achizitii ded 50%_not_known	9	Import de bunuri 9% (TVA supusa masurilor de simplificare)
+330603	Achizitii ded 50%_not_known	5	Import de bunuri 5% (TVA supusa masurilor de simplificare)
+330604	Achizitii ded 50%_not_known		A13_50_nedeterminat
+330605	Achizitii ded 50%_not_known	11	Import de bunuri 11% (TVA supusa masurilor de simplificare)
+330701	Achizitii ded 50%_not_known		A16_50_nedeterminat
+330702	Achizitii ded 50%_not_known	9	Achiziţii de servicii intracomunitare (AIC de servicii cf reg B2B) 9%
+330703	Achizitii ded 50%_not_known	5	Achiziţii de servicii intracomunitare (AIC de servicii cf reg B2B) 5%
+330704	Achizitii ded 50%_not_known		A16_50_nedeterminat
+330705	Achizitii ded 50%_not_known	11	Achiziţii de servicii intracomunitare (AIC de servicii cf reg B2B) 11%
+330801	Achizitii ded 50%_not_known		A19_50_nedeterminat
+330802	Achizitii ded 50%_not_known	9	Regularizări privind achiziţii de servicii intracomunitare (AIC de servicii cf reg B2B) 9%
+330803	Achizitii ded 50%_not_known	5	Regularizări privind achiziţii de servicii intracomunitare (AIC de servicii cf reg B2B) 5%
+330804	Achizitii ded 50%_not_known		A19_50_nedeterminat
+330805	Achizitii ded 50%_not_known	11	Regularizări privind achiziţii de servicii intracomunitare (AIC de servicii cf reg B2B) 11%
+330901	Achizitii ded 50%_not_known	19	Achiziţii de bunuri şi servicii supuse măsurilor de simplificare taxabile cu cota de 19 %
+330902	Achizitii ded 50%_not_known	9	Achiziţii de bunuri şi servicii supuse măsurilor de simplificare taxabile cu cota de 9 %
+330903	Achizitii ded 50%_not_known	5	Achiziţii de bunuri şi servicii supuse măsurilor de simplificare taxabile cu cota de 5 %
+330904	Achizitii ded 50%_not_known	20	Achiziţii de bunuri şi servicii supuse măsurilor de simplificare taxabile cu cota de 20 %
+330905	Achizitii ded 50%_not_known	24	Achiziţii de bunuri şi servicii supuse măsurilor de simplificare taxabile cu cota de 24 %
+330906	Achizitii ded 50%_not_known	21	Achiziţii de bunuri şi servicii supuse măsurilor de simplificare taxabile cu cota de 21 %
+330907	Achizitii ded 50%_not_known	11	Achiziţii de bunuri şi servicii supuse măsurilor de simplificare taxabile cu cota de 11 %
+331101	Achizitii ded 50%_not_known		A26_50_nedeterminat
+331102	Achizitii ded 50%_not_known	9	Achiziţii de bunuri şi servicii taxabile cu cota de 9% altele decât importurile si cele supuse masurilor de simplificare
+331103	Achizitii ded 50%_not_known	5	Achiziţii de bunuri și servicii, taxabile cu cota de 5% altele decât importurile si cele supuse masurilor de simplificare
+331104	Achizitii ded 50%_not_known		A26_50_nedeterminat
+331105	Achizitii ded 50%_not_known	11	Achiziţii de bunuri şi servicii taxabile cu cota de 11% altele decât importurile si cele supuse masurilor de simplificare
+331201	Achizitii ded 50%_not_known		A29_50_nedeterminat
+331202	Achizitii ded 50%_not_known	9	Import de bunuri cota 9%
+331203	Achizitii ded 50%_not_known	5	Import de bunuri cota 5%
+331204	Achizitii ded 50%_not_known		A29_50_nedeterminat
+331205	Achizitii ded 50%_not_known	11	Import de bunuri cota 11%
+331301	Achizitii ded 50%_not_known		A44_50_nedeterminat
+331302	Achizitii ded 50%_not_known	9	Achizitii pentru care se aplica TVA la incasare 9%
+331303	Achizitii ded 50%_not_known	5	Achizitii pentru care se aplica TVA la incasare 5%
+331304	Achizitii ded 50%_not_known		Achizitii de bunuri/servicii care nu sunt raportabile in decontul de TVA din Romania si care se raporteaza in decontul de TVA din alte tari
+331305	Achizitii ded 50%_not_known		A44_50_nedeterminat
+331306	Achizitii ded 50%_not_known	11	Achizitii pentru care se aplica TVA la incasare 11%
+336301	Achizitii ded 50%_not_known		Achizitii intra-comunitare de bunuri taxabile - altele decat mijloacele de transport noi si produsele accizabile
+336302	Achizitii ded 50%_not_known		Achizitii intra-comunitare de mijloacele de transport noi
+336303	Achizitii ded 50%_not_known		Achizitii intra-comunitare de produsele accizabile
+336304	Achizitii ded 50%_not_known		Operaţiuni prevăzute la art.307 alin. (3), (5) si (6) din Codul fiscal precum și operațiuni prevăzute la art 307, alin (2) din Codul fiscal altele decât achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 
+336306	Achizitii ded 50%_not_known		Achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 307 alin.(2) din Codul fiscal
+336307	Achizitii ded 50%_not_known		Achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 307 alin.(2) din Codul fiscal
+336308	Achizitii ded 50%_not_known		Achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 307 alin.(2) din Codul fiscal
+336309	Achizitii ded 50%_not_known		Operaţiuni prevăzute la art.307 alin. (3), (5) si (6) din Codul fiscal precum și operațiuni prevăzute la art 307, alin (2) din Codul fiscal altele decât achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 
+336310	Achizitii ded 50%_not_known		Operaţiuni prevăzute la art.307 alin. (3), (5) si (6) din Codul fiscal precum și operațiuni prevăzute la art 307, alin (2) din Codul fiscal altele decât achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 
+336311	Achizitii ded 50%_not_known		Achizitii intra-comunitare de bunuri taxabile - altele decat mijloacele de transport noi si produsele accizabile
+336312	Achizitii ded 50%_not_known		Achizitii intra-comunitare de bunuri taxabile - altele decat mijloacele de transport noi si produsele accizabile
+336313	Achizitii ded 50%_not_known		Achizitii intra-comunitare de bunuri taxabile - altele decat mijloacele de transport noi si produsele accizabile
+336314	Achizitii ded 50%_not_known		Achizitii intra-comunitare de bunuri taxabile - altele decat mijloacele de transport noi si produsele accizabile
+336315	Achizitii ded 50%_not_known		Achizitii intra-comunitare de mijloacele de transport noi
+336316	Achizitii ded 50%_not_known		Achizitii intra-comunitare de produsele accizabile
+336317	Achizitii ded 50%_not_known		Operaţiuni prevăzute la art.307 alin. (3), (5) si (6) din Codul fiscal precum și operațiuni prevăzute la art 307, alin (2) din Codul fiscal altele decât achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 
+336318	Achizitii ded 50%_not_known		Operaţiuni prevăzute la art.307 alin. (3), (5) si (6) din Codul fiscal precum și operațiuni prevăzute la art 307, alin (2) din Codul fiscal altele decât achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 
+336319	Achizitii ded 50%_not_known		Achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 307 alin.(2) din Codul fiscal
+336320	Achizitii ded 50%_not_known		Achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 307 alin.(2) din Codul fiscal
+337301	Achizitii ded 50%_not_known		Ajustări conform pro-rata
+337302	Achizitii ded 50%_not_known		Ajustări de taxă
+337303	Achizitii ded 50%_not_known		A43_50_nedeterminat
+337304	Achizitii ded 50%_not_known		A43_50_nedeterminat
+337305	Achizitii ded 50%_not_known		A43_50_nedeterminat
+337306	Achizitii ded 50%_not_known		A43_50_nedeterminat
+337307	Achizitii ded 50%_not_known		A43_50_nedeterminat
+337311	Achizitii ded 50%_not_known		Ajustări conform pro-rata
+337312	Achizitii ded 50%_not_known		Ajustări conform pro-rata
+337313	Achizitii ded 50%_not_known		Ajustări conform pro-rata
+337314	Achizitii ded 50%_not_known		Ajustări conform pro-rata
+337315	Achizitii ded 50%_not_known		Ajustări conform pro-rata
+337316	Achizitii ded 50%_not_known		Ajustări conform pro-rata
+337321	Achizitii ded 50%_not_known		Ajustări de taxă
+337322	Achizitii ded 50%_not_known		Ajustări de taxă
+337323	Achizitii ded 50%_not_known		Ajustări de taxă
+337324	Achizitii ded 50%_not_known		Ajustări de taxă
+337325	Achizitii ded 50%_not_known		Ajustări de taxă
+337326	Achizitii ded 50%_not_known		Ajustări de taxă
+338301	Achizitii ded 50%_not_known		Achiziții de produse și servicii agricole de la furnizori care aplică regimul special pentru agricultori
+338302	Achizitii ded 50%_not_known		Achiziţii de bunuri şi servicii scutite de taxă sau neimpozabile altele decat AIC servicii scutite de taxa
+338303	Achizitii ded 50%_not_known		Achiziţii de servicii intracomunitare scutite de taxă
+338304	Achizitii ded 50%_not_known		TVA efectiv restituită cumpărătorilor străini, inclusiv comisionul unităţilor autorizate
+338305	Achizitii ded 50%_not_known		TVA efectiv restituită cumpărătorilor străini, inclusiv comisionul unităţilor autorizate
+338306	Achizitii ded 50%_not_known		TVA efectiv restituită cumpărătorilor străini, inclusiv comisionul unităţilor autorizate
+338307	Achizitii ded 50%_not_known		TVA efectiv restituită cumpărătorilor străini, inclusiv comisionul unităţilor autorizate
+338308	Achizitii ded 50%_not_known		TVA efectiv restituită cumpărătorilor străini, inclusiv comisionul unităţilor autorizate
+339101	Achizitii ded 50%_not_known		A38_50_nedeterminat
+339102	Achizitii ded 50%_not_known	9	Regularizări taxă dedusă 9%
+339103	Achizitii ded 50%_not_known	5	Regularizări taxă dedusă 5%
+339104	Achizitii ded 50%_not_known		A37_50_nedeterminat
+339105	Achizitii ded 50%_not_known		A36_50_nedeterminat
+339106	Achizitii ded 50%_not_known		A38_50_nedeterminat
+339107	Achizitii ded 50%_not_known	11	Regularizări taxă dedusă 11%
+360101	Achizitii baserate	19	Achiziţii intracomunitare de bunuri pentru care cumpărătorul este obligat la plata TVA (taxare inversă) 19% altele decat achiziţiile intracomunitare pentru care cumpărătorul este obligat la plata TVA (taxare inversă), iar furnizorul este înregistrat 
+360102	Achizitii baserate	9	Achiziţii intracomunitare de bunuri pentru care cumpărătorul este obligat la plata TVA (taxare inversă) 9% altele decat achiziţiile intracomunitare pentru care cumpărătorul este obligat la plata TVA (taxare inversă), iar furnizorul este înregistrat î
+360103	Achizitii baserate	5	Achiziţii intracomunitare de bunuri pentru care cumpărătorul este obligat la plata TVA (taxare inversă) 5% altele decat achiziţiile intracomunitare pentru care cumpărătorul este obligat la plata TVA (taxare inversă), iar furnizorul este înregistrat î
+360104	Achizitii baserate	21	Achiziţii intracomunitare de bunuri pentru care cumpărătorul este obligat la plata TVA (taxare inversă) 21% altele decat achiziţiile intracomunitare pentru care cumpărătorul este obligat la plata TVA (taxare inversă), iar furnizorul este înregistrat 
+360105	Achizitii baserate	11	Achiziţii intracomunitare de bunuri pentru care cumpărătorul este obligat la plata TVA (taxare inversă) 11% altele decat achiziţiile intracomunitare pentru care cumpărătorul este obligat la plata TVA (taxare inversă), iar furnizorul este înregistrat 
+360201	Achizitii baserate	19	Achiziţii intracomunitara de bunuri de la un furnizor înregistrat în scopuri de TVA în statul membru din care a avut loc livrarea intracomunitară 19%
+360202	Achizitii baserate	9	Achiziţii intracomunitara de bunuri de la un furnizor înregistrat în scopuri de TVA în statul membru din care a avut loc livrarea intracomunitară 9%
+360203	Achizitii baserate	5	Achiziţii intracomunitara de bunuri de la un furnizor înregistrat în scopuri de TVA în statul membru din care a avut loc livrarea intracomunitară 5%
+360204	Achizitii baserate	21	Achiziţii intracomunitara de bunuri de la un furnizor înregistrat în scopuri de TVA în statul membru din care a avut loc livrarea intracomunitară 21%
+360205	Achizitii baserate	11	Achiziţii intracomunitara de bunuri de la un furnizor înregistrat în scopuri de TVA în statul membru din care a avut loc livrarea intracomunitară 11%
+360401	Achizitii baserate	19	Regularizări privind achiziţiile intracomunitare de bunuri 19%
+360402	Achizitii baserate	9	Regularizări privind achiziţiile intracomunitare de bunuri 9%
+360403	Achizitii baserate	5	Regularizări privind achiziţiile intracomunitare de bunuri 5%
+360404	Achizitii baserate	21	Regularizări privind achiziţiile intracomunitare de bunuri 21%
+360405	Achizitii baserate	11	Regularizări privind achiziţiile intracomunitare de bunuri 11%
+360501	Achizitii baserate	19	Achizitii de bunuri (altele decat AIC de bunuri si importuri cu masuri de simplificare ) si achizitii de servicii (altele decat AIC de servicii cf reg B2B), pentru care care beneficiarul din Romania este obligat la plata TVA 19%
+360502	Achizitii baserate	9	Achizitii de bunuri (altele decat AIC de bunuri si importuri cu masuri de simplificare ) si achizitii de servicii (altele decat AIC de servicii cf reg B2B), pentru care care beneficiarul din Romania este obligat la plata TVA 9%
+360503	Achizitii baserate	5	Achizitii de bunuri (altele decat AIC de bunuri si importuri cu masuri de simplificare) si achizitii de servicii (altele decat AIC de servicii cf reg B2B), pentru care care beneficiarul din Romania este obligat la plata TVA 5%
+360504	Achizitii baserate	21	Achizitii de bunuri (altele decat AIC de bunuri si importuri cu masuri de simplificare ) si achizitii de servicii (altele decat AIC de servicii cf reg B2B), pentru care care beneficiarul din Romania este obligat la plata TVA 21%
+360505	Achizitii baserate	11	Achizitii de bunuri (altele decat AIC de bunuri si importuri cu masuri de simplificare ) si achizitii de servicii (altele decat AIC de servicii cf reg B2B), pentru care care beneficiarul din Romania este obligat la plata TVA 11%
+360601	Achizitii baserate	19	Import de bunuri 19% (TVA supusa masurilor de simplificare)
+360602	Achizitii baserate	9	Import de bunuri 9% (TVA supusa masurilor de simplificare)
+360603	Achizitii baserate	5	Import de bunuri 5% (TVA supusa masurilor de simplificare)
+360604	Achizitii baserate	21	Import de bunuri 21% (TVA supusa masurilor de simplificare)
+360605	Achizitii baserate	11	Import de bunuri 11% (TVA supusa masurilor de simplificare)
+360701	Achizitii baserate	19	Achiziţii de servicii intracomunitare (AIC de servicii cf reg B2B) 19%
+360702	Achizitii baserate	9	Achiziţii de servicii intracomunitare (AIC de servicii cf reg B2B) 9%
+360703	Achizitii baserate	5	Achiziţii de servicii intracomunitare (AIC de servicii cf reg B2B) 5%
+360704	Achizitii baserate	21	Achiziţii de servicii intracomunitare (AIC de servicii cf reg B2B) 21%
+360705	Achizitii baserate	11	Achiziţii de servicii intracomunitare (AIC de servicii cf reg B2B) 11%
+360801	Achizitii baserate	19	Regularizări privind achiziţii de servicii intracomunitare (AIC de servicii cf reg B2B) 19%
+360802	Achizitii baserate	9	Regularizări privind achiziţii de servicii intracomunitare (AIC de servicii cf reg B2B) 9%
+360803	Achizitii baserate	5	Regularizări privind achiziţii de servicii intracomunitare (AIC de servicii cf reg B2B) 5%
+360804	Achizitii baserate	21	Regularizări privind achiziţii de servicii intracomunitare (AIC de servicii cf reg B2B) 21%
+360805	Achizitii baserate	11	Regularizări privind achiziţii de servicii intracomunitare (AIC de servicii cf reg B2B) 11%
+360901	Achizitii baserate	19	Achiziţii de bunuri şi servicii supuse măsurilor de simplificare taxabile cu cota de 19 %
+360902	Achizitii baserate	9	Achiziţii de bunuri şi servicii supuse măsurilor de simplificare taxabile cu cota de 9 %
+360903	Achizitii baserate	5	Achiziţii de bunuri şi servicii supuse măsurilor de simplificare taxabile cu cota de 5 %
+360904	Achizitii baserate	20	Achiziţii de bunuri şi servicii supuse măsurilor de simplificare taxabile cu cota de 20 %
+360905	Achizitii baserate	24	Achiziţii de bunuri şi servicii supuse măsurilor de simplificare taxabile cu cota de 24 %
+360906	Achizitii baserate	21	Achiziţii de bunuri şi servicii supuse măsurilor de simplificare taxabile cu cota de 21 %
+360907	Achizitii baserate	11	Achiziţii de bunuri şi servicii supuse măsurilor de simplificare taxabile cu cota de 11 %
+361101	Achizitii baserate	19	Achiziţii de bunuri şi servicii taxabile cu cota de 19%, altele decât importurile si cele supuse masurilor de simplificare
+361102	Achizitii baserate	9	Achiziţii de bunuri şi servicii taxabile cu cota de 9% altele decât importurile si cele supuse masurilor de simplificare
+361103	Achizitii baserate	5	Achiziţii de bunuri și servicii, taxabile cu cota de 5% altele decât importurile si cele supuse masurilor de simplificare
+361104	Achizitii baserate	21	Achiziţii de bunuri şi servicii taxabile cu cota de 21%, altele decât importurile si cele supuse masurilor de simplificare
+361105	Achizitii baserate	11	Achiziţii de bunuri şi servicii taxabile cu cota de 11% altele decât importurile si cele supuse masurilor de simplificare
+361201	Achizitii baserate	19	Import de bunuri cota 19%
+361202	Achizitii baserate	9	Import de bunuri cota 9%
+361203	Achizitii baserate	5	Import de bunuri cota 5%
+361204	Achizitii baserate	21	Import de bunuri cota 21%
+361205	Achizitii baserate	11	Import de bunuri cota 11%
+361301	Achizitii baserate	19	Achizitii pentru care se aplica TVA la incasare 19%
+361302	Achizitii baserate	9	Achizitii pentru care se aplica TVA la incasare 9%
+361303	Achizitii baserate	5	Achizitii pentru care se aplica TVA la incasare 5%
+361304	Achizitii baserate		Achizitii de bunuri/servicii care nu sunt raportabile in decontul de TVA din Romania si care se raporteaza in decontul de TVA din alte tari
+361305	Achizitii baserate	21	Achizitii pentru care se aplica TVA la incasare 21%
+361306	Achizitii baserate	11	Achizitii pentru care se aplica TVA la incasare 11%
+366301	Achizitii baserate		Achizitii intra-comunitare de bunuri taxabile - altele decat mijloacele de transport noi si produsele accizabile
+366302	Achizitii baserate		Achizitii intra-comunitare de mijloacele de transport noi
+366303	Achizitii baserate		Achizitii intra-comunitare de produsele accizabile
+366304	Achizitii baserate		Operaţiuni prevăzute la art.307 alin. (3), (5) si (6) din Codul fiscal precum și operațiuni prevăzute la art 307, alin (2) din Codul fiscal altele decât achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 
+366306	Achizitii baserate		Achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 307 alin.(2) din Codul fiscal
+366307	Achizitii baserate		Achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 307 alin.(2) din Codul fiscal
+366308	Achizitii baserate		Achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 307 alin.(2) din Codul fiscal
+366309	Achizitii baserate		Operaţiuni prevăzute la art.307 alin. (3), (5) si (6) din Codul fiscal precum și operațiuni prevăzute la art 307, alin (2) din Codul fiscal altele decât achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 
+366310	Achizitii baserate		Operaţiuni prevăzute la art.307 alin. (3), (5) si (6) din Codul fiscal precum și operațiuni prevăzute la art 307, alin (2) din Codul fiscal altele decât achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 
+366311	Achizitii baserate		Achizitii intra-comunitare de bunuri taxabile - altele decat mijloacele de transport noi si produsele accizabile
+366312	Achizitii baserate		Achizitii intra-comunitare de bunuri taxabile - altele decat mijloacele de transport noi si produsele accizabile
+366313	Achizitii baserate		Achizitii intra-comunitare de bunuri taxabile - altele decat mijloacele de transport noi si produsele accizabile
+366314	Achizitii baserate		Achizitii intra-comunitare de bunuri taxabile - altele decat mijloacele de transport noi si produsele accizabile
+366315	Achizitii baserate		Achizitii intra-comunitare de mijloacele de transport noi
+366316	Achizitii baserate		Achizitii intra-comunitare de produsele accizabile
+366317	Achizitii baserate		Operaţiuni prevăzute la art.307 alin. (3), (5) si (6) din Codul fiscal precum și operațiuni prevăzute la art 307, alin (2) din Codul fiscal altele decât achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 
+366318	Achizitii baserate		Operaţiuni prevăzute la art.307 alin. (3), (5) si (6) din Codul fiscal precum și operațiuni prevăzute la art 307, alin (2) din Codul fiscal altele decât achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 
+366319	Achizitii baserate		Achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 307 alin.(2) din Codul fiscal
+366320	Achizitii baserate		Achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 307 alin.(2) din Codul fiscal
+367301	Achizitii baserate		Ajustări conform pro-rata
+367302	Achizitii baserate		Ajustări de taxă
+367303	Achizitii baserate	19	Facturi primite dupa inspectia fiscala 19%
+367304	Achizitii baserate	9	Facturi primite dupa inspectia fiscala 9%
+367305	Achizitii baserate	5	Facturi primite dupa inspectia fiscala 5%
+367306	Achizitii baserate	21	Facturi primite dupa inspectia fiscala 21%
+367307	Achizitii baserate	11	Facturi primite dupa inspectia fiscala 11%
+367311	Achizitii baserate		Ajustări conform pro-rata
+367312	Achizitii baserate		Ajustări conform pro-rata
+367313	Achizitii baserate		Ajustări conform pro-rata
+367314	Achizitii baserate		Ajustări conform pro-rata
+367315	Achizitii baserate		Ajustări conform pro-rata
+367316	Achizitii baserate		Ajustări conform pro-rata
+367321	Achizitii baserate		Ajustări de taxă
+367322	Achizitii baserate		Ajustări de taxă
+367323	Achizitii baserate		Ajustări de taxă
+367324	Achizitii baserate		Ajustări de taxă
+367325	Achizitii baserate		Ajustări de taxă
+367326	Achizitii baserate		Ajustări de taxă
+368301	Achizitii baserate		Achiziții de produse și servicii agricole de la furnizori care aplică regimul special pentru agricultori
+368302	Achizitii baserate		Achiziţii de bunuri şi servicii scutite de taxă sau neimpozabile altele decat AIC servicii scutite de taxa
+368303	Achizitii baserate		Achiziţii de servicii intracomunitare scutite de taxă
+368304	Achizitii baserate		TVA efectiv restituită cumpărătorilor străini, inclusiv comisionul unităţilor autorizate
+368305	Achizitii baserate		TVA efectiv restituită cumpărătorilor străini, inclusiv comisionul unităţilor autorizate
+368306	Achizitii baserate		TVA efectiv restituită cumpărătorilor străini, inclusiv comisionul unităţilor autorizate
+368307	Achizitii baserate		TVA efectiv restituită cumpărătorilor străini, inclusiv comisionul unităţilor autorizate
+368308	Achizitii baserate		TVA efectiv restituită cumpărătorilor străini, inclusiv comisionul unităţilor autorizate
+369101	Achizitii baserate	19	Regularizări taxă dedusă 19%
+369102	Achizitii baserate	9	Regularizări taxă dedusă 9%
+369103	Achizitii baserate	5	Regularizări taxă dedusă 5%
+369104	Achizitii baserate	20	Regularizări taxă dedusă 20%
+369105	Achizitii baserate	24	Regularizări taxă dedusă 24%
+369106	Achizitii baserate	21	Regularizări taxă dedusă 21%
+369107	Achizitii baserate	11	Regularizări taxă dedusă 11%
+370101	Achizitii not known	19	Achiziţii intracomunitare de bunuri pentru care cumpărătorul este obligat la plata TVA (taxare inversă) 19% altele decat achiziţiile intracomunitare pentru care cumpărătorul este obligat la plata TVA (taxare inversă), iar furnizorul este înregistrat 
+370102	Achizitii not known	9	Achiziţii intracomunitare de bunuri pentru care cumpărătorul este obligat la plata TVA (taxare inversă) 9% altele decat achiziţiile intracomunitare pentru care cumpărătorul este obligat la plata TVA (taxare inversă), iar furnizorul este înregistrat î
+370103	Achizitii not known	5	Achiziţii intracomunitare de bunuri pentru care cumpărătorul este obligat la plata TVA (taxare inversă) 5% altele decat achiziţiile intracomunitare pentru care cumpărătorul este obligat la plata TVA (taxare inversă), iar furnizorul este înregistrat î
+370104	Achizitii not known	21	Achiziţii intracomunitare de bunuri pentru care cumpărătorul este obligat la plata TVA (taxare inversă) 21% altele decat achiziţiile intracomunitare pentru care cumpărătorul este obligat la plata TVA (taxare inversă), iar furnizorul este înregistrat 
+370105	Achizitii not known	11	Achiziţii intracomunitare de bunuri pentru care cumpărătorul este obligat la plata TVA (taxare inversă) 11% altele decat achiziţiile intracomunitare pentru care cumpărătorul este obligat la plata TVA (taxare inversă), iar furnizorul este înregistrat 
+370201	Achizitii not known	19	Achiziţii intracomunitara de bunuri de la un furnizor înregistrat în scopuri de TVA în statul membru din care a avut loc livrarea intracomunitară 19%
+370202	Achizitii not known	9	Achiziţii intracomunitara de bunuri de la un furnizor înregistrat în scopuri de TVA în statul membru din care a avut loc livrarea intracomunitară 9%
+370203	Achizitii not known	5	Achiziţii intracomunitara de bunuri de la un furnizor înregistrat în scopuri de TVA în statul membru din care a avut loc livrarea intracomunitară 5%
+370204	Achizitii not known	21	Achiziţii intracomunitara de bunuri de la un furnizor înregistrat în scopuri de TVA în statul membru din care a avut loc livrarea intracomunitară 21%
+370205	Achizitii not known	11	Achiziţii intracomunitara de bunuri de la un furnizor înregistrat în scopuri de TVA în statul membru din care a avut loc livrarea intracomunitară 11%
+370401	Achizitii not known	19	Regularizări privind achiziţiile intracomunitare de bunuri 19%
+370402	Achizitii not known	9	Regularizări privind achiziţiile intracomunitare de bunuri 9%
+370403	Achizitii not known	5	Regularizări privind achiziţiile intracomunitare de bunuri 5%
+370404	Achizitii not known	21	Regularizări privind achiziţiile intracomunitare de bunuri 21%
+370405	Achizitii not known	11	Regularizări privind achiziţiile intracomunitare de bunuri 11%
+370501	Achizitii not known		A10_nedeterminat
+370502	Achizitii not known		A11_nedeterminat
+370503	Achizitii not known		A12_nedeterminat
+370504	Achizitii not known		A10_nedeterminat
+370505	Achizitii not known		A11_nedeterminat
+370601	Achizitii not known		A13_nedeterminat
+370602	Achizitii not known		A14_nedeterminat
+370603	Achizitii not known		A15_nedeterminat
+370604	Achizitii not known		A13_nedeterminat
+370605	Achizitii not known		A14_nedeterminat
+370701	Achizitii not known		A16_nedeterminat
+370702	Achizitii not known		A17_nedeterminat
+370703	Achizitii not known		A18_nedeterminat
+370704	Achizitii not known		A16_nedeterminat
+370705	Achizitii not known		A17_nedeterminat
+370801	Achizitii not known		A19_nedeterminat
+370802	Achizitii not known		A20_nedeterminat
+370803	Achizitii not known		A21_nedeterminat
+370804	Achizitii not known		A19_nedeterminat
+370805	Achizitii not known		A20_nedeterminat
+370901	Achizitii not known		A22_nedeterminat
+370902	Achizitii not known		A23_nedeterminat
+370903	Achizitii not known		A24_nedeterminat
+370904	Achizitii not known	20	Achiziţii de bunuri şi servicii supuse măsurilor de simplificare taxabile cu cota de 20 %
+370905	Achizitii not known	24	Achiziţii de bunuri şi servicii supuse măsurilor de simplificare taxabile cu cota de 24 %
+370906	Achizitii not known		A22_nedeterminat
+370907	Achizitii not known		A23_nedeterminat
+371101	Achizitii not known		A26_nedeterminat
+371102	Achizitii not known		A27_nedeterminat
+371103	Achizitii not known		A28_nedeterminat
+371104	Achizitii not known		A26_nedeterminat
+371105	Achizitii not known		A27_nedeterminat
+371201	Achizitii not known		A29_nedeterminat
+371202	Achizitii not known		A30_nedeterminat
+371203	Achizitii not known		A31_nedeterminat
+371204	Achizitii not known		A29_nedeterminat
+371205	Achizitii not known		A30_nedeterminat
+371301	Achizitii not known		A42_nedeterminat
+371302	Achizitii not known		A43_nedeterminat
+371303	Achizitii not known		A44_nedeterminat
+371304	Achizitii not known		Achizitii de bunuri/servicii care nu sunt raportabile in decontul de TVA din Romania si care se raporteaza in decontul de TVA din alte tari
+371305	Achizitii not known		A42_nedeterminat
+371306	Achizitii not known		A43_nedeterminat
+376301	Achizitii not known		Achizitii intra-comunitare de bunuri taxabile - altele decat mijloacele de transport noi si produsele accizabile
+376302	Achizitii not known		Achizitii intra-comunitare de mijloacele de transport noi
+376303	Achizitii not known		Achizitii intra-comunitare de produsele accizabile
+376304	Achizitii not known		Operaţiuni prevăzute la art.307 alin. (3), (5) si (6) din Codul fiscal precum și operațiuni prevăzute la art 307, alin (2) din Codul fiscal altele decât achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 
+376306	Achizitii not known		Achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 307 alin.(2) din Codul fiscal
+376307	Achizitii not known		Achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 307 alin.(2) din Codul fiscal
+376308	Achizitii not known		Achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 307 alin.(2) din Codul fiscal
+376309	Achizitii not known		Operaţiuni prevăzute la art.307 alin. (3), (5) si (6) din Codul fiscal precum și operațiuni prevăzute la art 307, alin (2) din Codul fiscal altele decât achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 
+376310	Achizitii not known		Operaţiuni prevăzute la art.307 alin. (3), (5) si (6) din Codul fiscal precum și operațiuni prevăzute la art 307, alin (2) din Codul fiscal altele decât achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 
+376311	Achizitii not known		Achizitii intra-comunitare de bunuri taxabile - altele decat mijloacele de transport noi si produsele accizabile
+376312	Achizitii not known		Achizitii intra-comunitare de bunuri taxabile - altele decat mijloacele de transport noi si produsele accizabile
+376313	Achizitii not known		Achizitii intra-comunitare de bunuri taxabile - altele decat mijloacele de transport noi si produsele accizabile
+376314	Achizitii not known		Achizitii intra-comunitare de bunuri taxabile - altele decat mijloacele de transport noi si produsele accizabile
+376315	Achizitii not known		Achizitii intra-comunitare de mijloacele de transport noi
+376316	Achizitii not known		Achizitii intra-comunitare de produsele accizabile
+376317	Achizitii not known		Operaţiuni prevăzute la art.307 alin. (3), (5) si (6) din Codul fiscal precum și operațiuni prevăzute la art 307, alin (2) din Codul fiscal altele decât achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 
+376318	Achizitii not known		Operaţiuni prevăzute la art.307 alin. (3), (5) si (6) din Codul fiscal precum și operațiuni prevăzute la art 307, alin (2) din Codul fiscal altele decât achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 
+376319	Achizitii not known		Achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 307 alin.(2) din Codul fiscal
+376320	Achizitii not known		Achiziţii de servicii intracomunitare pentru care beneficiarul este obligat la plata TVA cf.art. 307 alin.(2) din Codul fiscal
+377301	Achizitii not known		Ajustări conform pro-rata
+377302	Achizitii not known		Ajustări de taxă
+377303	Achizitii not known		A41_nedeterminat
+377304	Achizitii not known		A41_nedeterminat
+377305	Achizitii not known		A41_nedeterminat
+377306	Achizitii not known		A41_nedeterminat
+377307	Achizitii not known		A41_nedeterminat
+377311	Achizitii not known		Ajustări conform pro-rata
+377312	Achizitii not known		Ajustări conform pro-rata
+377313	Achizitii not known		Ajustări conform pro-rata
+377314	Achizitii not known		Ajustări conform pro-rata
+377315	Achizitii not known		Ajustări conform pro-rata
+377316	Achizitii not known		Ajustări conform pro-rata
+377321	Achizitii not known		Ajustări de taxă
+377322	Achizitii not known		Ajustări de taxă
+377323	Achizitii not known		Ajustări de taxă
+377324	Achizitii not known		Ajustări de taxă
+377325	Achizitii not known		Ajustări de taxă
+377326	Achizitii not known		Ajustări de taxă
+378301	Achizitii not known		Achiziții de produse și servicii agricole de la furnizori care aplică regimul special pentru agricultori
+378302	Achizitii not known		Achiziţii de bunuri şi servicii scutite de taxă sau neimpozabile altele decat AIC servicii scutite de taxa
+378303	Achizitii not known		Achiziţii de servicii intracomunitare scutite de taxă
+378304	Achizitii not known		TVA efectiv restituită cumpărătorilor străini, inclusiv comisionul unităţilor autorizate
+378305	Achizitii not known		TVA efectiv restituită cumpărătorilor străini, inclusiv comisionul unităţilor autorizate
+378306	Achizitii not known		TVA efectiv restituită cumpărătorilor străini, inclusiv comisionul unităţilor autorizate
+378307	Achizitii not known		TVA efectiv restituită cumpărătorilor străini, inclusiv comisionul unităţilor autorizate
+378308	Achizitii not known		TVA efectiv restituită cumpărătorilor străini, inclusiv comisionul unităţilor autorizate
+379101	Achizitii not known		A38_nedeterminat
+379102	Achizitii not known		A39_nedeterminat
+379103	Achizitii not known		A40_nedeterminat
+379104	Achizitii not known		A37_nedeterminat
+379105	Achizitii not known		A36_nedeterminat
+379106	Achizitii not known		A38_nedeterminat
+379107	Achizitii not known		A39_nedeterminat
+380001	TVA_NoteContabile	19	Autocolectare TVA 19%
+380002	TVA_NoteContabile	9	Autocolectare TVA 9%
+380003	TVA_NoteContabile	5	Autocolectare TVA 5%
+380004	TVA_NoteContabile	20	Autocolectare TVA 20%
+380005	TVA_NoteContabile	24	Autocolectare TVA 24%
+380006	TVA_NoteContabile	21	Autocolectare TVA 21%
+380007	TVA_NoteContabile	11	Autocolectare TVA 11%
+380101	TVA_NoteContabile	19	TVA neexigibilă 19%(*)
+380102	TVA_NoteContabile	9	TVA neexigibilă 9% (*)
+380103	TVA_NoteContabile	5	TVA neexigibilă 5% (*)
+380104	TVA_NoteContabile	20	TVA neexigibilă 20%(*)
+380105	TVA_NoteContabile	24	TVA neexigibilă 24%(*)
+380200	TVA_NoteContabile		Notă închidere TVA (*)
+380301	TVA_NoteContabile	19	Livrări/ prestări pentru care nu există obligația emiterii facturii cu cotă de 19%, conform Art. 319 aliniat 10 din Cod Fiscal
+380302	TVA_NoteContabile	9	Livrări/ prestări pentru care nu există obligația emiterii facturii cu cotă de 9% conform Art. 319 aliniat 10 din Cod Fiscal
+380303	TVA_NoteContabile	5	Livrări/ prestări pentru care nu există obligația emiterii facturii cu cotă de 5% conform Art. 319 aliniat 10 din Cod Fiscal
+380304	TVA_NoteContabile		Livrări/ prestări pentru care nu există obligația emiterii facturii și nu sunt supuse TVA, conform Art. 319 aliniat 10 din Cod Fiscal
+380106	TVA_NoteContabile	21	TVA neexigibilă 21%(*)
+380107	TVA_NoteContabile	11	TVA neexigibilă 11% (*)
+380305	TVA_NoteContabile	21	Livrări/ prestări pentru care nu există obligația emiterii facturii cu cotă de 21%, conform Art. 319 aliniat 10 din Cod Fiscal
+380306	TVA_NoteContabile	11	Livrări/ prestări pentru care nu există obligația emiterii facturii cu cotă de 11% conform Art. 319 aliniat 10 din Cod Fiscal
+150010	WHT		Impozit pe dividende distribuite persoanelor juridice
+150020	WHT		Impozit pe dividende distribuite persoanelor juridice
+150030	WHT		Impozit pe dividende distribuite persoanelor juridice
+150040	WHT		Impozit pe dividende distribuite persoanelor juridice
+150050	WHT		Impozit pe dividende distribuite persoanelor juridice
+150060	WHT		Impozit pe dividende distribuite persoanelor juridice
+150070	WHT		Impozit pe dividende distribuite persoanelor juridice
+150080	WHT		Impozit pe dividende distribuite persoanelor juridice
+150090	WHT		Impozit pe dividende distribuite persoanelor juridice
+604010	WHT		Impozit pe veniturile din dividende distribuite persoanelor fizice
+604020	WHT		Impozit pe veniturile din dividende distribuite persoanelor fizice
+604030	WHT		Impozit pe veniturile din dividende distribuite persoanelor fizice
+604040	WHT		Impozit pe veniturile din dividende distribuite persoanelor fizice
+605010	WHT		Impozit pe veniturile din dobânzi
+606010	WHT		Impozit pe veniturile din lichidarea unei persoane juridice
+606020	WHT		Impozit pe veniturile din lichidarea unei persoane juridice
+607010	WHT		Impozit pe veniturile din pensii
+607020	WHT		Impozit pe veniturile din pensii
+607050	WHT		Impozit pe veniturile din pensii
+607060	WHT		Impozit pe veniturile din pensii
+607070	WHT		Impozit pe veniturile din pensii
+607080	WHT		Impozit pe veniturile din pensii
+607090	WHT		Impozit pe veniturile din pensii
+607100	WHT		Impozit pe veniturile din pensii
+607110	WHT		Impozit pe veniturile din pensii
+607120	WHT		Impozit pe veniturile din pensii
+607130	WHT		Impozit pe veniturile din pensii
+607140	WHT		Impozit pe veniturile din pensii
+607150	WHT		Impozit pe veniturile din pensii
+607160	WHT		Impozit pe veniturile din pensii
+608010	WHT		Impozit pe veniturile din premii
+608020	WHT		Impozit pe veniturile obținute de persoane fizice nerezidente din premii acordate la concursuri organizate în România. (cu suta majorată aplicată)
+621010	WHT		Impozit pe veniturile din jocuri de noroc
+621020	WHT		Impozit pe veniturile din jocuri de noroc
+621030	WHT		Impozit pe veniturile din jocuri de noroc
+621040	WHT		Impozit pe veniturile din jocuri de noroc
+621050	WHT		Impozit pe veniturile din jocuri de noroc
+621060	WHT		Impozit pe veniturile din jocuri de noroc
+628010	WHT		Impozit pe veniturile din cedarea folosintei bunurilor, altele decât cele din arendarea bunurilor agricole si din închirierea în scop turistic a camerelor situate în locuinte proprietate personală, re
+628020	WHT		Impozit pe veniturile din cedarea folosintei bunurilor, altele decât cele din arendarea bunurilor agricole si din închirierea în scop turistic a camerelor situate în locuinte proprietate personală, re
+631010	WHT		Impozit pe veniturile din dividende obţinute din România de persoane nerezidente
+631011	WHT		Impozit pe veniturile din dividende obţinute din România de persoane nerezidente
+631020	WHT		Impozit pe veniturile din dividende obţinute din România de persoane nerezidente
+631030	WHT		Impozit pe veniturile din dividende obţinute din România de persoane nerezidente
+631040	WHT		Impozit pe veniturile din dividende obţinute din România de persoane nerezidente
+631050	WHT		Impozit pe veniturile din dividende obţinute din România de persoane nerezidente
+631060	WHT		Impozit pe veniturile din dividende obţinute din România de persoane nerezidente
+631070	WHT		Impozit pe veniturile din dividende obţinute de persoane nerezidente
+631080	WHT		Impozit pe veniturile din dividende obţinute de persoane nerezidente
+631090	WHT		Impozit pe veniturile din dividende obţinute din România de persoane nerezidente
+631100	WHT		Impozit pe veniturile din dividende obţinute din România de persoane nerezidente
+632010	WHT		Impozit pe veniturile din dobânzi obţinute din România de persoane nerezidente
+632020	WHT		Impozit pe veniturile din dobânzi obţinute din România de persoane nerezidente
+632030	WHT		Impozit pe veniturile din dobânzi obţinute din România de persoane nerezidente
+632040	WHT		Impozit pe veniturile din dobânzi obţinute din România de persoane nerezidente
+632050	WHT		Impozit pe veniturile din dobânzi obţinute din România de persoane nerezidente
+632060	WHT		Impozit pe veniturile din dobânzi obţinute din România de persoane nerezidente
+632070	WHT		Impozit pe veniturile din dobânzi obţinute din România de persoane nerezidente
+632080	WHT		Impozit pe veniturile din dobânzi obţinute din România de persoane nerezidente
+632090	WHT		Impozit pe veniturile din dobânzi obţinute din România de persoane nerezidente
+632100	WHT		Impozit pe veniturile din dobânzi obţinute din România de persoane nerezidente
+632110	WHT		Impozit pe veniturile din dobânzi obţinute din România de persoane nerezidente
+632120	WHT		Impozit pe veniturile obținute de persoane nerezidente din dobânzi, pentru Cehia si Bosnia Hertegovina
+632130	WHT		Impozit pe veniturile obținute de persoane nerezidente din dobânzi, pentru Azerbaidjan si Iran
+632140	WHT		Impozit pe veniturile din dobânzi obţinute din România de persoane nerezidente - persoane fizice
+632150	WHT		Impozit pe veniturile din dobânzi obţinute din România de persoane nerezidente - persoane fizice
+633010	WHT		Impozit pe veniturile din redevenţe obţinute din România de persoane nerezidente
+633020	WHT		Impozit pe veniturile din redevenţe obţinute din România de persoane nerezidente
+633030	WHT		Impozit pe veniturile din redevenţe obţinute din România de persoane nerezidente
+633040	WHT		Impozit pe veniturile din redevenţe obţinute din România de persoane nerezidente
+633050	WHT		Impozit pe veniturile din redevenţe obţinute din România de persoane nerezidente
+633060	WHT		Impozit pe veniturile din redevenţe obţinute din România de persoane nerezidente
+633070	WHT		Impozit pe veniturile din redevenţe obţinute din România de persoane nerezidente
+633080	WHT		Impozit pe veniturile din redevenţe obţinute din România de persoane nerezidente
+633090	WHT		Impozit pe veniturile din redevenţe obţinute din România de persoane nerezidente
+633100	WHT		Impozit pe veniturile din redevenţe obţinute din România de persoane nerezidente
+633110	WHT		Impozit pe veniturile din redevenţe obţinute din România de persoane nerezidente
+633120	WHT		Impozit pe veniturile din redevenţe obţinute din România de persoane nerezidente
+633130	WHT		Impozit pe veniturile din redevenţe obţinute din România de persoane nerezidente - persoane fizice
+633140	WHT		Impozit pe veniturile din redevenţe obţinute din România de persoane nerezidente - persoane fizice
+634010	WHT		Impozit pe veniturile din comisioane obţinute din România de persoane nerezidente
+634020	WHT		Impozit pe veniturile din comisioane obţinute din România de persoane nerezidente
+634030	WHT		Impozit pe veniturile din comisioane obţinute din România de persoane nerezidente
+634040	WHT		Impozit pe veniturile din comisioane obţinute din România de persoane nerezidente
+634050	WHT		Impozit pe veniturile din comisioane obţinute din România de persoane nerezidente
+634060	WHT		Impozit pe veniturile din comisioane obţinute din România de persoane nerezidente
+634070	WHT		Impozit pe veniturile din comisioane obţinute din România de persoane nerezidente
+634080	WHT		Impozit pe veniturile din comisioane obţinute din România de persoane nerezidente
+634090	WHT		Impozit pe veniturile din comisioane obţinute din România de persoane nerezidente
+634100	WHT		Impozit pe veniturile din comisioane obţinute din România de persoane nerezidente
+634110	WHT		Impozit pe veniturile din comisioane obţinute din România de persoane nerezidente
+634120	WHT		Impozit pe veniturile din comisioane obţinute din România de persoane nerezidente - persoane fizice
+634130	WHT		Impozit pe veniturile din comisioane obţinute din România de persoane nerezidente - persoane fizice
+635010	WHT		Impozit pe veniturile obţinute din România de persoane nerezidente din activităţi sportive şi de divertisment
+635020	WHT		Impozit pe veniturile obţinute din România de persoane nerezidente din activităţi sportive şi de divertisment
+636010	WHT		Impozit pe veniturile din servicii prestate de persoane nerezidente
+636020	WHT		Impozit pe veniturile din servicii prestate de persoane nerezidente
+636030	WHT		Impozit pe veniturile din servicii prestate de persoane nerezidente
+636040	WHT		Impozit pe veniturile din servicii prestate de persoane nerezidente - persoane fizice
+636050	WHT		Impozit pe veniturile din servicii prestate de persoane nerezidente - persoane fizice
+637010	WHT		Impozit pe veniturile obţinute de persoane fizice nerezidente din premii acordate la concursuri organizate în România
+637020	WHT		Impozit pe veniturile obţinute de persoane fizice nerezidente din premii acordate la concursuri organizate în România
+637030	WHT		Impozit pe veniturile obţinute de persoane fizice nerezidente din premii acordate la concursuri organizate în România
+637040	WHT		Impozit pe veniturile obţinute de persoane fizice nerezidente din premii acordate la concursuri organizate în România
+639010	WHT		Impozit pe venituri din lichidarea unei persoane juridice române realizate de persoane nerezidente
+639020	WHT		Impozit pe venituri din lichidarea unei persoane juridice române realizate de persoane nerezidente
+639030	WHT		Impozit pe venituri din lichidarea unei persoane juridice române realizate de persoane nerezidente
+639040	WHT		Impozit pe venituri din lichidarea unei persoane juridice române realizate de persoane nerezidente - persoane fizice
+639050	WHT		Impozit pe venituri din lichidarea unei persoane juridice române realizate de persoane nerezidente - persoane fizice
+640010	WHT		Impozit pe veniturile reprezentând remuneraţii primite de persoane juridice nerezidente care actioneaza în calitate de administrator, fondator sau membru al consiliului de administraţie al unei persoa
+640020	WHT		Impozit pe veniturile reprezentând remuneraţii primite de persoane juridice nerezidente care actioneaza în calitate de administrator, fondator sau membru al consiliului de administraţie al unei persoa
+640030	WHT		Impozit pe veniturile reprezentând remuneraţii primite de persoane juridice nerezidente care actioneaza în calitate de administrator, fondator sau membru al consiliului de administraţie al unei persoa
+641010	WHT		Impozit pe veniturile realizate din transferul masei patrimoniale fiduciare de la fiduciar la beneficiarul nerezident - care este persoană fizică
+641020	WHT		Impozit pe veniturile realizate din transferul masei patrimoniale fiduciare de la fiduciar la beneficiarul nerezident - care este persoană fizică (cu suta majorată aplicată)
+641030	WHT		Impozit pe veniturile realizate din transferul masei patrimoniale fiduciare de la fiduciar la beneficiarul nerezident - care este persoană juridică
+641040	WHT		Impozit pe veniturile realizate din transferul masei patrimoniale fiduciare de la fiduciar la beneficiarul nerezident - care este persoană juridică (cu suta majorată aplicată)
+642010	WHT		Impozit pe veniturile din transferul titlurilor de valoare
+642020	WHT		Impozit pe veniturile din transferul titlurilor de valoare
+642030	WHT		Impozit pe veniturile din operațiuni cu instrumente financiare derivate
+642040	WHT		Impozit pe veniturile din operațiuni cu instrumente financiare derivate
+642050	WHT		Impozit pe veniturile din transferul titlurilor de valoare
+642060	WHT		Impozit pe veniturile din transferul titlurilor de valoare
+690010	WHT		Impozit pe veniturile din alte surse
+690020	WHT		Impozit pe veniturile din alte surse

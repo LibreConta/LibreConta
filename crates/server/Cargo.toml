@@ -1,0 +1,55 @@
+[package]
+name = "libreconta-server"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+default-run = "libreconta-server"
+
+[[bin]]
+name = "libreconta-server"
+path = "src/main.rs"
+
+# What the icon starts: the same program in its own window.
+[[bin]]
+name = "LibreConta"
+path = "src/bin/window.rs"
+
+[dependencies]
+axum = { version = "0.8.9", default-features = false, features = ["http1", "json", "matched-path", "query", "tokio"] }
+blake2.workspace = true
+chrono.workspace = true
+futures-core.workspace = true
+getrandom.workspace = true
+# Draws the square that the phone reads. It brings nothing else.
+qrcodegen = "1.8"
+# Only what a request for a certificate is written with; it brings nothing but `yasna`.
+rcgen = { version = "0.14", default-features = false, features = ["crypto", "pem", "ring"] }
+ring.workspace = true
+rustls.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+# Says in which field of a request a mistake is.
+serde_path_to_error = "0.1"
+libreconta-core = { path = "../core" }
+socket2 = "0.6"
+tokio = { version = "1.54.1", features = ["io-util", "macros", "net", "rt-multi-thread", "signal", "sync", "time"] }
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring", "tls12"] }
+tower = { version = "0.5.3", features = ["util"] }
+ureq.workspace = true
+webpki-roots.workspace = true
+
+# The window: a frame of Windows, its WebView2 component inside, and its message boxes.
+[target.'cfg(windows)'.dependencies]
+dirs = "7.0"
+rfd = { version = "0.18", default-features = false, features = ["common-controls-v6"] }
+# The program as a service of Windows. Its macro and its calls hold the unsafe part.
+windows-service = "0.8"
+tao = { version = "0.38", default-features = false, features = ["rwh_06"] }
+wry = { version = "0.58", default-features = false, features = ["os-webview"] }
+
+[dev-dependencies]
+tempfile = "3.27.0"
+
+[lints]
+workspace = true

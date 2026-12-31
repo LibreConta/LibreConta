@@ -1,0 +1,14 @@
+[
+ {
+  "file": "crates/core/src/saga/books.rs",
+  "find": "amount: r.money(\"SUMA\")?,",
+  "replace": "amount: r.money(\"SUMA\")? + crate::money::Money::from_bani(1),",
+  "why": "every entry one ban more"
+ },
+ {
+  "file": "crates/core/src/saga/books.rs",
+  "find": "r.money(\"DEB_PREC\")?,\n",
+  "replace": "r.money(\"CRED_PREC\")?,\n",
+  "why": "opening debit read from the credit column"
+ }
+]

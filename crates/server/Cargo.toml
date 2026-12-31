@@ -38,6 +38,8 @@ tokio-rustls = { version = "0.26", default-features = false, features = ["ring",
 tower = { version = "0.5.3", features = ["util"] }
 ureq.workspace = true
 webpki-roots.workspace = true
+# Java for Windows comes in a ZIP.
+zip.workspace = true
 
 # The window: a frame of Windows, its WebView2 component inside, and its message boxes.
 [target.'cfg(windows)'.dependencies]

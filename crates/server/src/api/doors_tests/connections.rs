@@ -1,6 +1,7 @@
 //! Real connections to this computer: how long one may be slow, and what becomes of it when its
 //! door is closed.
 
+use std::sync::atomic::{AtomicU16, Ordering};
 use std::time::Duration;
 
 use axum::middleware;
@@ -20,15 +21,25 @@ struct Heard {
     data: tempfile::TempDir,
 }
 
-async fn free() -> u16 {
-    let there = TcpListener::bind("127.0.0.1:0").await.unwrap();
-    there.local_addr().unwrap().port()
+/// A port that nobody else gets, also while its door is closed for a moment: each is given once,
+/// and they lie below those that the system gives to whoever asks for any.
+pub(super) async fn free() -> u16 {
+    static NEXT: AtomicU16 = AtomicU16::new(0);
+    let first = 20_000 + u16::try_from(std::process::id() % 100).unwrap() * 100;
+    loop {
+        let port = first + NEXT.fetch_add(1, Ordering::Relaxed);
+        if TcpListener::bind(("127.0.0.1", port)).await.is_ok() {
+            return port;
+        }
+    }
 }
 
 impl Heard {
     async fn new() -> Heard {
         let data = tempfile::tempdir().unwrap();
-        let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let listener = TcpListener::bind(("127.0.0.1", free().await))
+            .await
+            .unwrap();
         let main = listener.local_addr().unwrap().port();
         let network = Network::open(data.path(), main).unwrap();
         let doors = network.hear(listener, Door::Own).await.unwrap();

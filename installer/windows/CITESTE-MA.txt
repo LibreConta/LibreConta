@@ -80,10 +80,11 @@ arhiva cu sursa.
 
 DECLARAȚII
 „Generare XML” face fișierul. Ca să fie și verificat, și ca să meargă
-„Generare PDF”, instalați DUKIntegrator, programul gratuit al ANAF (are
-nevoie de Java), și alegeți dosarul lui în Administrare, Întreținere BD,
-pagina General. Semnarea se face în fereastra DUKIntegrator, depunerea din
-SPV.
+„Generare PDF”, apăsați „Pregătesc DUKIntegrator” când vi se propune, sau
+în Administrare, Întreținere BD, pagina General. LibreConta aduce atunci
+programul gratuit al ANAF, cu Java pentru el, cam 80 MB; nu aveți nimic de
+instalat. O declarație corectă se deschide apoi singură în fereastra lui,
+pentru semnare. Depunerea se face din SPV.
 
 OPRIRE
 Fișiere, Ieșire, sau închideți fereastra. Ce ați salvat rămâne salvat. Când

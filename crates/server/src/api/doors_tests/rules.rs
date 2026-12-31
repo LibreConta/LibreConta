@@ -136,14 +136,11 @@ async fn what_a_browser_says_of_its_origin_counts_only_through_the_proxy() {
 async fn the_door_of_the_proxy_hangs_up_on_everybody_else() {
     for (named, heard) in [("127.0.0.1", true), ("192.0.2.1", false)] {
         let data = tempfile::tempdir().unwrap();
-        let free = || async {
-            let there = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
-            there.local_addr().unwrap().port()
-        };
-        let main = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let main = ("127.0.0.1", super::connections::free().await);
+        let main = tokio::net::TcpListener::bind(main).await.unwrap();
         let network = Network::open(data.path(), main.local_addr().unwrap().port()).unwrap();
         let mut doors = network.hear(main, Door::Own).await.unwrap();
-        let port = free().await;
+        let port = super::connections::free().await;
         let settings = Settings {
             https: Https::Proxy,
             proxies: vec![named.parse().unwrap()],

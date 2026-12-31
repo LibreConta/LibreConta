@@ -226,8 +226,18 @@ wait for a person. No key opens the settings of the program. See [docs/api.md](d
 | Yearly financial statements for 2025 | S1002, S1003 and S1005, with their notes |
 
 The program writes the files. It does not sign and does not file them: a person signs them in DUKIntegrator, the free program of
-ANAF, and files them. If DUKIntegrator is installed (it needs Java), choose its folder in Administrare, "Întreținere BD", page
-"General". The program then checks each file with it and makes the official PDF.
+ANAF, and files them.
+
+**One button gets DUKIntegrator ready** (in versions after 0.6.0), at the first "Generare XML" or in Administrare, "Întreținere BD", page "General".
+LibreConta then fetches it from ANAF, with a Java for it alone, about 80 MB. There is nothing to install. From then on:
+
+- "Generare XML" checks the return and, when it has no errors or remarks, opens the signing window with it, and the folder in which
+  the signed PDF appears;
+- "Generare PDF" makes the official form;
+- at most once a day, at a check, new versions are looked for at ANAF. Without internet those that are there are used.
+
+The signing window opens only on the computer of the program, and not when it runs as a service. Otherwise download the file and sign
+it on your own computer. If you have DUKIntegrator and Java already, you can choose its folder.
 
 The rates, minimum wages and forms are those of the day on which the program was built, written in Ajutor, "Despre".
 
@@ -281,6 +291,7 @@ Nothing, until somebody asks for it. An administrator turns on the services in t
 | euPlătesc, Netopia | number, amount and customer of an invoice, for its payment link |
 | DPD | the request for the list of delivery slips |
 | BNR or the European Central Bank | only the request for the rates |
+| ANAF, for DUKIntegrator, and GitHub, for Java (Eclipse Temurin) | only the request for the files; the returns do not leave |
 | Let's Encrypt | the name of the server and, if you write it, an e-mail |
 | Addresses that an Admin set for messages | what happened: documents, payments, answers of ANAF, closed months |
 | An AI assistant that an Admin connected | what it reads; it goes to the company that makes it |
@@ -419,7 +430,7 @@ In another:
     cd e2e && npm ci && npx playwright-core install chromium && cd ..
     LIBRECONTA_URL=http://127.0.0.1:7340 node e2e/ui.mjs
 
-`PARTS=sales,theme` runs only these parts of the 53, and `SHOTS=<folder>` saves pictures.
+`PARTS=sales,theme` runs only these parts of the 54, and `SHOTS=<folder>` saves pictures.
 
 **Properties.** `verify/ledger.tsv` has 25 statements that must always be true, for example "after a takeover, each account has the
 same balance as in the old data", each with the code that it covers.

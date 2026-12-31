@@ -1,36 +1,56 @@
-//! DUKIntegrator, the free tool of ANAF, when it is installed on this computer. It checks a
-//! declaration and puts it in the official PDF, without the network; signing is done by a
-//! person in its own window.
+//! DUKIntegrator, the free tool of ANAF: the one that the program has made ready, or one that is
+//! installed on this computer. It checks a declaration and puts it in the official PDF, without
+//! the network; signing is done by a person in its own window.
 
 use std::fs;
 use std::io::ErrorKind;
 use std::path::{Path, PathBuf};
 use std::process::{Child, Command, Stdio};
+use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex, PoisonError};
 use std::time::{Duration, Instant};
 
+use libreconta_core::tool_list::PROGRAM;
 use libreconta_core::{Error, Result};
 use serde::Serialize;
 
-const PROGRAM: &str = "DUKIntegrator.jar";
+use crate::anaf_kit::{FOLDER, Kit, plain};
+
+/// Beside the tool: which Java runs it.
+pub(crate) const JAVA_PLACE: &str = "java.txt";
 const PATIENCE: Duration = Duration::from_secs(10 * 60);
 /// The tool asks ANAF for its updates only from its own window.
-const OFFLINE: [&str; 6] = [
+const OFFLINE: [&str; 5] = [
     "-Dhttp.proxyHost=127.0.0.1",
     "-Dhttp.proxyPort=9",
     "-Dhttps.proxyHost=127.0.0.1",
     "-Dhttps.proxyPort=9",
     "-Djava.awt.headless=true",
-    "-jar",
 ];
 
 #[derive(Clone)]
 pub(crate) struct AnafTool {
+    data: PathBuf,
     /// Holds the folder of the tool; the file is in the folder of the data.
     choice: PathBuf,
-    /// One run at a time: each takes much memory.
-    running: Arc<Mutex<()>>,
+    pub(crate) kit: Kit,
+    windows: Arc<Windows>,
 }
+
+/// The windows of the tool that this program has opened.
+#[derive(Default)]
+struct Windows {
+    open: AtomicUsize,
+    last: Mutex<Option<Instant>>,
+}
+
+/// More of them only take memory.
+const MOST_WINDOWS: usize = 5;
+/// In this time the tool has read its settings, which name the declaration.
+const READING: Duration = Duration::from_secs(if cfg!(test) { 0 } else { 3 });
+/// The start of the name of a folder with a declaration to sign.
+const SIGNING: &str = "semnare-";
+const KEPT_UNSIGNED: Duration = Duration::from_secs(2 * 24 * 60 * 60);
 
 /// What is asked of the tool.
 #[derive(Clone, Copy)]
@@ -46,27 +66,81 @@ pub(crate) struct Verdict {
     /// Can the file be sent in? It can also have remarks.
     pub(crate) accepted: bool,
     pub(crate) remarks: String,
+    /// Which validator of ANAF looked at it, as `J12.0.1`, when the tool says it.
+    pub(crate) validator: String,
+    /// A newer one that ANAF has and that could not be fetched.
+    pub(crate) newer: Option<String>,
     #[serde(skip)]
-    pub(crate) pdf: Option<PathBuf>,
+    pub(crate) pdf: Option<Vec<u8>>,
 }
 
 impl AnafTool {
     pub(crate) fn open(data: &Path) -> AnafTool {
+        AnafTool::with(data, Kit::open(data))
+    }
+
+    fn with(data: &Path, kit: Kit) -> AnafTool {
         AnafTool {
+            data: data.to_owned(),
             choice: data.join("dukintegrator"),
-            running: Arc::default(),
+            kit,
+            windows: Arc::default(),
         }
     }
 
     /// The folder of the tool, when one was chosen.
     pub(crate) fn folder(&self) -> Option<PathBuf> {
         let kept = fs::read_to_string(&self.choice).ok()?;
-        Some(PathBuf::from(kept.trim())).filter(|f| f.join(PROGRAM).is_file())
+        // That of the program is named from the folder of the data, which can move.
+        Some(self.data.join(kept.trim())).filter(|f| f.join(PROGRAM).is_file())
+    }
+
+    /// Is it the one that the program has made ready?
+    pub(crate) fn own(&self) -> bool {
+        self.folder()
+            .is_some_and(|folder| folder == self.kit.dist())
+    }
+
+    /// Gets the tool from ANAF, with a Java for it, and chooses it as soon as it can be used.
+    /// `first` is the declaration that somebody waits for.
+    pub(crate) fn prepare(&self, first: Option<String>) {
+        let choice = self.choice.clone();
+        self.kit.prepare(first, move || {
+            fs::write(choice, format!("{FOLDER}/dist"))?;
+            Ok(())
+        });
+    }
+
+    /// How a file is named for the tool. Java loses letters that the system does not have in its
+    /// old code page, as ș, so such a file is named from the folder in which the tool runs.
+    fn named(&self, file: &Path) -> PathBuf {
+        if !self.own() {
+            return file.to_owned();
+        }
+        let data = std::path::absolute(&self.data).unwrap_or_default();
+        match file.strip_prefix(data) {
+            Ok(rest) if !plain(file) && plain(rest) => {
+                let up = FOLDER.split('/').map(|_| "..").collect::<PathBuf>();
+                up.join(rest)
+            }
+            _ => file.to_owned(),
+        }
+    }
+
+    /// A run of the tool, up to its own arguments.
+    fn command(&self, tool: &Path, options: &[&str]) -> Result<Command> {
+        let program = std::path::absolute(tool.join(PROGRAM))?;
+        let mut command = run_java(&java(tool));
+        command.args(options).arg("-jar").arg(self.named(&program));
+        // It leaves a log where it runs, and one of the user may look there for its settings.
+        command.current_dir(if self.own() { self.kit.folder() } else { tool });
+        Ok(command)
     }
 
     /// Keeps the folder of the tool, or of its kit. An empty one leaves the tool out.
     pub(crate) fn choose(&self, folder: &str) -> Result<()> {
         if folder.trim().is_empty() {
+            self.kit.remove()?;
             return match fs::remove_file(&self.choice) {
                 Err(error) if error.kind() != ErrorKind::NotFound => Err(error.into()),
                 _ => Ok(()),
@@ -77,7 +151,7 @@ impl AnafTool {
             .into_iter()
             .find(|f| f.join(PROGRAM).is_file())
             .ok_or(Error::Refused("Dosarul nu conține DUKIntegrator.jar"))?;
-        let answers = quiet(Command::new(java(&tool)).arg("-version")).status();
+        let answers = quiet(run_java(&java(&tool)).arg("-version")).status();
         if !answers.is_ok_and(|status| status.success()) {
             return Err(Error::Refused(
                 "DUKIntegrator are nevoie de Java, care nu este instalat",
@@ -96,74 +170,221 @@ impl AnafTool {
         wish: Wish,
     ) -> Result<Verdict> {
         let tool = self.folder().ok_or(Error::Refused(
-            "Alegeți dosarul programului DUKIntegrator în Întreținere BD, pagina General",
+            "Un Admin pregătește întâi DUKIntegrator: Administrare, Întreținere BD, pagina General",
         ))?;
         let kind = kind(xml)?;
-        let file = keep(folder, name, xml)?;
-        let (remarks, made) = (file.with_extension("txt"), file.with_extension("pdf"));
-        let zip = file.with_extension("zip");
-        for old in [&remarks, &made, &zip] {
-            match fs::remove_file(old) {
-                Err(error) if error.kind() != ErrorKind::NotFound => return Err(error.into()),
+        if self.own() {
+            self.kit.ensure(&kind)?;
+        }
+        let stem = stem(name)?;
+        fs::create_dir_all(folder)?;
+        let folder = std::path::absolute(folder)?;
+        let _alone = self.kit.turn();
+        // No old PDF may stand beside the new answer. Some readers hold the file that they show.
+        for ending in ["xml", "pdf", "zip"] {
+            let kept = folder.join(format!("{stem}.{ending}"));
+            match fs::remove_file(kept) {
+                Err(error) if error.kind() != ErrorKind::NotFound => {
+                    return Err(Error::Invalid(format!(
+                        "Fișierul {stem}.{ending} din dosarul declarațiilor este deschis în alt program. Închideți-l și reluați"
+                    )));
+                }
                 _ => {}
             }
         }
+        // Two users can send the same name: each run has a folder of its own.
+        let work = Work::new(&folder)?;
+        let file = work.0.join(format!("{stem}.xml"));
+        fs::write(&file, xml)?;
+        let verdict = self.run(&tool, &kind, &file, wish)?;
+        for ending in ["xml", "pdf", "zip"] {
+            let new = file.with_extension(ending);
+            if new.is_file() && (ending != "pdf" || verdict.accepted) {
+                // What is kept is only a copy.
+                let _ = fs::rename(new, folder.join(format!("{stem}.{ending}")));
+            }
+        }
+        Ok(verdict)
+    }
 
-        let _alone = self.running.lock().unwrap_or_else(PoisonError::into_inner);
-        let mut command = Command::new(java(&tool));
-        command.args(OFFLINE).arg(tool.join(PROGRAM));
+    /// One run of the tool over a file.
+    fn run(&self, tool: &Path, kind: &str, file: &Path, wish: Wish) -> Result<Verdict> {
+        let (remarks, made) = (file.with_extension("txt"), file.with_extension("pdf"));
+        let mut command = self.command(tool, &OFFLINE)?;
         command.arg(match wish {
             Wish::Pdf(_) => "-p",
             Wish::Check => "-v",
         });
         // `+` keeps the remarks when the file is accepted.
         let mut said = std::ffi::OsString::from("+");
-        said.push(&remarks);
-        command.arg(&kind).arg(&file).arg(said).arg("0");
+        said.push(self.named(&remarks));
+        command.arg(kind).arg(self.named(file)).arg(said).arg("0");
         match wish {
             Wish::Check => {}
             Wish::Pdf(None) => {
-                command.arg("0").arg(&made);
+                command.arg("0").arg(self.named(&made));
             }
             Wish::Pdf(Some(archive)) => {
                 if !archive.starts_with(b"PK") {
                     return Err(Error::Refused("Fișierul atașat nu este o arhivă ZIP"));
                 }
+                let zip = file.with_extension("zip");
                 fs::write(&zip, archive)?;
-                command.arg(&zip).arg(&made);
+                command.arg(self.named(&zip)).arg(self.named(&made));
             }
         }
-        let child = quiet(command.current_dir(&tool)).spawn();
-        finished(child.map_err(|_| Error::Refused("Java nu pornește"))?)?;
-
+        let child = quiet(&mut command).spawn();
+        // It ends well also when it refuses a declaration.
+        if !finished(child.map_err(|_| Error::Refused("Java nu pornește"))?)? {
+            return Err(Error::Refused(
+                "DUKIntegrator s-a oprit înainte de a termina verificarea. Reluați",
+            ));
+        }
         let Ok(said) = fs::read(&remarks) else {
+            if !self.own() && !plain(file) {
+                return Err(Error::Refused(
+                    "DUKIntegrator nu a dat niciun răspuns, poate din cauza diacriticelor din numele dosarului cu date. Folosiți-l pe cel pregătit de program: Administrare, Întreținere BD, pagina General",
+                ));
+            }
             return Err(Error::Invalid(format!(
                 "DUKIntegrator nu are declarația {kind}. Actualizați-l din fereastra lui."
             )));
         };
-        let _ = fs::remove_file(&remarks);
-        Ok(verdict(&said, Some(made).filter(|f| f.is_file())))
+        Ok(Verdict {
+            validator: validator(tool, kind),
+            newer: self.own().then(|| self.kit.newer(kind)).flatten(),
+            ..verdict(&said, fs::read(&made).ok())
+        })
     }
 
     /// Opens the window of the tool with the declaration, for its signature.
-    pub(crate) fn sign(&self, folder: &Path, name: &str, xml: &str) -> Result<()> {
+    pub(crate) fn sign(
+        &self,
+        folder: &Path,
+        name: &str,
+        xml: &str,
+        archive: Option<&[u8]>,
+    ) -> Result<PathBuf> {
         let tool = self
             .folder()
-            .ok_or(Error::Refused("DUKIntegrator nu este ales"))?;
-        kind(xml)?;
-        let file = keep(folder, name, xml)?;
-        let mut command = Command::new(java(&tool));
-        command.arg("-jar").arg(tool.join(PROGRAM)).arg(file);
-        let mut window = quiet(command.current_dir(&tool))
+            .ok_or(Error::Refused("DUKIntegrator nu este pregătit"))?;
+        let kind = kind(xml)?;
+        let stem = stem(name)?;
+        if self.windows.open.load(Ordering::Relaxed) >= MOST_WINDOWS {
+            return Err(Error::Refused(
+                "Sunt deja deschise cinci ferestre DUKIntegrator. Închideți-le și reluați",
+            ));
+        }
+        // What is signed is what was shown: no later file with this name takes its place.
+        let place = signing_folder(&std::path::absolute(folder)?)?;
+        let file = place.join(format!("{stem}.xml"));
+        fs::write(&file, xml)?;
+        if let Some(archive) = archive.filter(|a| a.starts_with(b"PK")) {
+            // Where the window looks for it.
+            fs::write(file.with_extension("zip"), archive)?;
+        }
+        let mut command = self.command(&tool, &[])?;
+        let last = self.windows.last.lock();
+        let mut last = last.unwrap_or_else(PoisonError::into_inner);
+        if let Some(at) = *last {
+            std::thread::sleep(READING.saturating_sub(at.elapsed()));
+        }
+        if self.own() {
+            self.kit.choose_kind(&kind)?;
+            let settings = std::path::absolute(tool.join("config"))?;
+            // `-d`: the window does not look for new versions, the program does.
+            command.arg("-c").arg(self.named(&settings)).arg("-d");
+        }
+        command.arg(self.named(&file));
+        let mut window = quiet(&mut command)
             .spawn()
             .map_err(|_| Error::Refused("Java nu pornește"))?;
+        *last = Some(Instant::now());
+        self.windows.open.fetch_add(1, Ordering::Relaxed);
+        let windows = self.windows.clone();
         // Somebody has to wait for it, or its record stays until this program ends.
-        std::thread::spawn(move || window.wait());
-        Ok(())
+        std::thread::spawn(move || {
+            let _ = window.wait();
+            windows.open.fetch_sub(1, Ordering::Relaxed);
+        });
+        Ok(place)
     }
 }
 
-fn verdict(said: &[u8], pdf: Option<PathBuf>) -> Verdict {
+/// A folder for one run, which goes away with it.
+struct Work(PathBuf);
+
+const WORK: &str = ".lucru-";
+
+impl Work {
+    /// Only one run is at work, so the folders of others come from a program that was stopped.
+    fn new(folder: &Path) -> Result<Work> {
+        for entry in fs::read_dir(folder)?.flatten() {
+            if entry.file_name().to_string_lossy().starts_with(WORK) {
+                let _ = fs::remove_dir_all(entry.path());
+            }
+        }
+        let mut any = [0; 8];
+        getrandom::fill(&mut any).map_err(|_| Error::Refused("Sistemul nu dă numere aleatoare"))?;
+        let any: String = any.iter().map(|b| format!("{b:02x}")).collect();
+        let work = folder.join(format!("{WORK}{any}"));
+        fs::create_dir(&work)?;
+        Ok(Work(work))
+    }
+}
+
+impl Drop for Work {
+    fn drop(&mut self) {
+        let _ = fs::remove_dir_all(&self.0);
+    }
+}
+
+/// A new folder, in which the tool leaves the signed PDF beside the declaration. Those of days
+/// ago in which nothing was signed go away.
+fn signing_folder(folder: &Path) -> Result<PathBuf> {
+    fs::create_dir_all(folder)?;
+    for entry in fs::read_dir(folder)?.flatten() {
+        let ours = entry.file_name().to_string_lossy().starts_with(SIGNING);
+        let changed = entry.metadata().and_then(|m| m.modified()).ok();
+        let old = changed.and_then(|at| at.elapsed().ok());
+        let inside = fs::read_dir(entry.path()).into_iter().flatten().flatten();
+        let mut names = inside.map(|e| e.file_name().to_string_lossy().to_ascii_lowercase());
+        if ours && old.is_some_and(|age| age > KEPT_UNSIGNED) && !names.any(|n| n.ends_with(".pdf"))
+        {
+            let _ = fs::remove_dir_all(entry.path());
+        }
+    }
+    let now = chrono::Local::now().format("%Y%m%d-%H%M%S");
+    for at in 1..100 {
+        let place = folder.join(format!("{SIGNING}{now}-{at}"));
+        match fs::create_dir(&place) {
+            Err(error) if error.kind() == ErrorKind::AlreadyExists => {}
+            Err(error) => return Err(error.into()),
+            Ok(()) => return Ok(place),
+        }
+    }
+    Err(Error::Refused("Dosarul pentru semnare nu a putut fi făcut"))
+}
+
+/// Could somebody at this computer see a window that the program opens?
+pub(crate) fn has_screen() -> bool {
+    let desk = || {
+        ["DISPLAY", "WAYLAND_DISPLAY"]
+            .iter()
+            .any(|name| std::env::var_os(name).is_some_and(|value| !value.is_empty()))
+    };
+    !crate::service::runs() && (cfg!(any(windows, target_os = "macos")) || desk())
+}
+
+/// The version that the tool keeps beside its settings.
+fn validator(tool: &Path, kind: &str) -> String {
+    let kept = fs::read_to_string(tool.join("config/versiuniCurente.txt")).unwrap_or_default();
+    let mut lines = kept.lines().map(|line| line.trim().split(';'));
+    let version = lines.find_map(|mut line| (line.next() == Some(kind)).then(|| line.next())?);
+    version.unwrap_or_default().to_owned()
+}
+
+fn verdict(said: &[u8], pdf: Option<Vec<u8>>) -> Verdict {
     let said = String::from_utf8_lossy(said).replace('\0', "");
     let said = said.trim();
     let remarks = said.strip_suffix("ok").map(str::trim_end);
@@ -175,13 +396,24 @@ fn verdict(said: &[u8], pdf: Option<PathBuf>) -> Verdict {
     Verdict {
         accepted,
         remarks: remarks.unwrap_or(said).to_owned(),
+        validator: String::new(),
+        newer: None,
         pdf: pdf.filter(|_| accepted),
     }
 }
 
 /// The Java of the kit, or that of the computer.
-fn java(tool: &Path) -> PathBuf {
+pub(crate) fn java(tool: &Path) -> PathBuf {
     let name = if cfg!(windows) { "java.exe" } else { "java" };
+    if let Ok(kept) = fs::read_to_string(tool.join(JAVA_PLACE)) {
+        let named = tool.join(kept.trim());
+        if let Some(java) = std::path::absolute(named)
+            .ok()
+            .filter(|java| java.is_file())
+        {
+            return java;
+        }
+    }
     fs::read_dir(tool)
         .into_iter()
         .flatten()
@@ -192,18 +424,43 @@ fn java(tool: &Path) -> PathBuf {
         .unwrap_or_else(|| PathBuf::from(name))
 }
 
-fn quiet(command: &mut Command) -> &mut Command {
+/// Java on Linux reads the names of files in the letters of the system. A service has only the
+/// plain ones, and there a folder with ș in its name would not even let Java start.
+pub(crate) fn run_java(program: &Path) -> Command {
+    let mut command = Command::new(program);
+    if cfg!(target_os = "linux") && !utf8(|name| std::env::var(name).ok()) {
+        command.env("LC_ALL", "C.UTF-8");
+    }
+    command
+}
+
+/// Which letters a program of Linux takes: the first of these that says something.
+fn utf8(value: impl Fn(&str) -> Option<String>) -> bool {
+    let mut said = ["LC_ALL", "LC_CTYPE", "LANG"].into_iter().filter_map(value);
+    let said = said.find(|v| !v.is_empty()).unwrap_or_default();
+    let said = said.to_ascii_lowercase();
+    said.contains("utf-8") || said.contains("utf8")
+}
+
+pub(crate) fn quiet(command: &mut Command) -> &mut Command {
+    #[cfg(windows)]
+    {
+        /// No black window for a moment.
+        const CREATE_NO_WINDOW: u32 = 0x0800_0000;
+        std::os::windows::process::CommandExt::creation_flags(command, CREATE_NO_WINDOW);
+    }
     command
         .stdin(Stdio::null())
         .stdout(Stdio::null())
         .stderr(Stdio::null())
 }
 
-fn finished(mut child: Child) -> Result<()> {
+/// Whether it ended well.
+fn finished(mut child: Child) -> Result<bool> {
     let start = Instant::now();
     loop {
-        if child.try_wait()?.is_some() {
-            return Ok(());
+        if let Some(status) = child.try_wait()? {
+            return Ok(status.success());
         }
         if start.elapsed() > PATIENCE {
             let _ = child.kill();
@@ -221,7 +478,11 @@ fn kind(xml: &str) -> Result<String> {
         return Err(Error::Refused("Fișierul nu este o declarație"));
     }
     let schema = xml.split("mfp:anaf:dgti:").nth(1).unwrap_or_default();
-    let kind = schema.split(':').next().unwrap_or_default();
+    let kind = match schema.split(':').next().unwrap_or_default() {
+        // The one that does not have its number there.
+        "declaratie_unica" => "D112",
+        kind => kind,
+    };
     if (2..=8).contains(&kind.len()) && kind.chars().all(|c| c.is_ascii_alphanumeric()) {
         Ok(kind.to_ascii_uppercase())
     } else {
@@ -229,17 +490,14 @@ fn kind(xml: &str) -> Result<String> {
     }
 }
 
-fn keep(folder: &Path, name: &str, xml: &str) -> Result<PathBuf> {
+/// The name of a declaration without its ending: no path, and no option of the tool.
+fn stem(name: &str) -> Result<&str> {
     let stem = name.strip_suffix(".xml").unwrap_or(name);
     let plain = |c: char| c.is_ascii_alphanumeric() || matches!(c, '-' | '_');
     if stem.is_empty() || stem.len() > 100 || !stem.chars().all(plain) {
         return Err(Error::Refused("Numele fișierului nu este bun"));
     }
-    fs::create_dir_all(folder)?;
-    // An absolute path never reads as an option of the tool.
-    let file = std::path::absolute(folder)?.join(format!("{stem}.xml"));
-    fs::write(&file, xml)?;
-    Ok(file)
+    Ok(stem)
 }
 
 /// Folders where the kit usually lies.
@@ -296,7 +554,10 @@ mod tests {
     fn the_answers_of_the_tool_are_understood() {
         let clean = verdict(b"ok", None);
         assert!(clean.accepted && clean.remarks.is_empty());
-        let remarks = verdict(b"A: asigurat (1)\n mod de calcul\nok", Some("x.pdf".into()));
+        let remarks = verdict(
+            b"A: asigurat (1)\n mod de calcul\nok",
+            Some(b"%PDF".to_vec()),
+        );
         assert!(remarks.accepted && remarks.pdf.is_some());
         assert_eq!(remarks.remarks, "A: asigurat (1)\n mod de calcul");
         for refused in [
@@ -305,28 +566,40 @@ mod tests {
             "A: unu\nE: doi",
             "",
         ] {
-            let refused = verdict(refused.as_bytes(), Some("x.pdf".into()));
+            let refused = verdict(refused.as_bytes(), Some(b"%PDF".to_vec()));
             assert!(!refused.accepted && refused.pdf.is_none(), "{refused:?}");
         }
+    }
+
+    #[test]
+    fn java_gets_all_letters_where_the_system_has_only_the_plain_ones() {
+        let of = |all: &str, lang: &str| {
+            let (all, lang) = (all.to_owned(), lang.to_owned());
+            utf8(move |name| match name {
+                "LC_ALL" => Some(all.clone()),
+                "LANG" => Some(lang.clone()),
+                _ => None,
+            })
+        };
+        assert!(of("", "ro_RO.UTF-8") && of("en_US.utf8", "C"));
+        assert!(!of("", "") && !of("", "C") && !of("C", "ro_RO.UTF-8"));
+        assert!(!utf8(|_| None));
     }
 
     #[test]
     fn only_declarations_with_plain_names_reach_the_tool() {
         assert_eq!(kind(XML).unwrap(), "D300");
         assert_eq!(kind(&XML.replace("d300", "d406t")).unwrap(), "D406T");
+        let single = XML.replace("d300", "declaratie_unica");
+        assert_eq!(kind(&single).unwrap(), "D112");
         let named = format!(r#"<!DOCTYPE a [<!ENTITY x SYSTEM "file:///etc/passwd">]>{XML}"#);
         for wrong in ["", "<Invoice/>", named.as_str(), "mfp:anaf:dgti:-c x:"] {
             assert!(kind(wrong).is_err(), "{wrong}");
         }
-        let folder = tempfile::tempdir().unwrap();
         for wrong in ["../d300.xml", "a/b.xml", ".xml", "d300.pdf.xml", "-v x.xml"] {
-            assert!(keep(folder.path(), wrong, XML).is_err(), "{wrong}");
+            assert!(stem(wrong).is_err(), "{wrong}");
         }
-        assert!(
-            keep(folder.path(), "d300-2026-03.xml", XML)
-                .unwrap()
-                .is_file()
-        );
+        assert_eq!(stem("d300-2026-03.xml").unwrap(), "d300-2026-03");
     }
 
     /// A stand-in for Java writes what the tool would.
@@ -365,7 +638,8 @@ printf 'A: atentie\nok' > "$said"
         assert!(checked.accepted && checked.pdf.is_none());
         assert_eq!(checked.remarks, "A: atentie");
         let made = tool.check(&work, "d300.xml", XML, Wish::Pdf(None)).unwrap();
-        assert_eq!(made.pdf.unwrap(), work.join("d300.pdf"));
+        assert_eq!(made.pdf.unwrap(), XML.as_bytes());
+        assert!(work.join("d300.pdf").is_file(), "a copy is kept");
         let wish = Wish::Pdf(Some(b"PK\x03\x04"));
         let made = tool.check(&work, "d300.xml", XML, wish).unwrap();
         assert!(made.pdf.is_some() && work.join("d300.zip").is_file());
@@ -377,10 +651,169 @@ printf 'A: atentie\nok' > "$said"
             .unwrap();
         assert!(!refused.accepted && refused.pdf.is_none());
         assert!(!work.join("d300.pdf").exists(), "the PDF of before is gone");
+        // As when a reader on Windows holds it.
+        fs::create_dir(work.join("d300.pdf")).unwrap();
+        let held = tool.check(&work, "d300.xml", XML, Wish::Check);
+        assert!(held.unwrap_err().to_string().contains("d300.pdf"));
+        fs::remove_dir(work.join("d300.pdf")).unwrap();
         let unknown = tool.check(&work, "d107.xml", &XML.replace("d300", "d107"), Wish::Check);
         assert!(unknown.unwrap_err().to_string().contains("D107"));
 
         tool.choose("").unwrap();
         assert!(tool.folder().is_none());
+    }
+
+    /// The way of a declaration with the tool that the program has made ready, in a folder with a
+    /// name that Java does not read everywhere.
+    #[cfg(unix)]
+    #[test]
+    fn the_tool_of_the_program_checks_and_opens_with_the_declaration_chosen() {
+        use crate::anaf_kit::stand_in::{Makers, wait};
+        let top = tempfile::tempdir().unwrap();
+        let data = top.path().join("Ștefan Țone");
+        fs::create_dir(&data).unwrap();
+        let (makers, release) = Makers::new();
+        let tool = AnafTool::with(&data, Kit::with(&data, makers, Some(release)));
+        assert!(tool.folder().is_none() && !tool.own());
+        tool.prepare(Some("D112".to_owned()));
+        assert_eq!(wait(&tool.kit).error, "");
+        assert!(tool.own());
+
+        let work = data.join("0001/declaratii");
+        let single = XML.replace("d300", "declaratie_unica");
+        let made = tool
+            .check(&work, "d112.xml", &single, Wish::Pdf(None))
+            .unwrap();
+        assert!(made.accepted && made.pdf.is_some());
+        assert_eq!(made.validator, "J1");
+        let wrong = XML.replace(r#"luna="3""#, r#"luna="13""#);
+        let refused = tool.check(&work, "d300.xml", &wrong, Wish::Check).unwrap();
+        assert!(!refused.accepted && refused.remarks == "E: luna");
+
+        let zip = Some(b"PK\x03\x04".as_slice());
+        let place = tool.sign(&work, "d300.xml", XML, zip).unwrap();
+        let place = place.file_name().unwrap().to_str().unwrap().to_owned();
+        assert!(place.starts_with(SIGNING));
+        let log = tool.kit.dist().join("window.log");
+        let said = (0..250).find_map(|_| {
+            std::thread::sleep(Duration::from_millis(20));
+            fs::read_to_string(&log)
+                .ok()
+                .filter(|t| t.contains("tipDeclaratie"))
+        });
+        let said = said.unwrap();
+        let lines: Vec<&str> = said.lines().map(str::trim).collect();
+        assert!(lines[0].ends_with("Ștefan Țone/programe/dukintegrator"));
+        assert_eq!(
+            lines[1..],
+            [
+                "-c",
+                "../../programe/dukintegrator/dist/config",
+                "-d",
+                &format!("../../0001/declaratii/{place}/d300.xml"),
+                "tipDeclaratie=D300"
+            ]
+        );
+        assert!(work.join(&place).join("d300.zip").is_file());
+
+        // The folder of the data can move.
+        let moved = top.path().join("mutat");
+        fs::rename(&data, &moved).unwrap();
+        let tool = AnafTool::open(&moved);
+        assert!(tool.own());
+        tool.choose("").unwrap();
+        assert!(tool.folder().is_none() && !moved.join("programe/dukintegrator").exists());
+    }
+
+    /// A Java that follows a script, beside a kit of the user.
+    #[cfg(unix)]
+    fn with_script(data: &Path, script: &str) -> AnafTool {
+        use std::os::unix::fs::PermissionsExt;
+        let bin = data.join("kit/jre8/bin");
+        fs::create_dir_all(&bin).unwrap();
+        fs::write(data.join("kit").join(PROGRAM), "").unwrap();
+        fs::write(bin.join("java"), script).unwrap();
+        fs::set_permissions(bin.join("java"), fs::Permissions::from_mode(0o755)).unwrap();
+        let tool = AnafTool::open(data);
+        tool.choose(&data.join("kit").to_string_lossy()).unwrap();
+        tool
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn two_users_with_the_same_name_get_each_their_own_answer() {
+        let data = tempfile::tempdir().unwrap();
+        let script = r#"#!/bin/sh
+[ "$1" = "-version" ] && exit 0
+while [ "$1" != "-jar" ]; do shift; done
+shift 2
+sleep 0.3
+if grep -q 'luna="13"' "$3"; then printf 'E: luna' > "${4#+}"; exit 0; fi
+cp "$3" "$7"
+printf 'ok' > "${4#+}"
+"#;
+        let tool = with_script(data.path(), script);
+        let work = data.path().join("0001/declaratii");
+        // The program was stopped in the middle of a check.
+        fs::create_dir_all(work.join(".lucru-vechi")).unwrap();
+        fs::write(work.join(".lucru-vechi/d112.xml"), XML).unwrap();
+        let ask = |xml: String| {
+            let (tool, work) = (tool.clone(), work.clone());
+            std::thread::spawn(move || tool.check(&work, "d300.xml", &xml, Wish::Pdf(None)))
+        };
+        let first = ask(XML.to_owned());
+        std::thread::sleep(Duration::from_millis(100));
+        let wrong = ask(XML.replace(r#"luna="3""#, r#"luna="13""#));
+        std::thread::sleep(Duration::from_millis(50));
+        let good = ask(XML.replace(r#"luna="3""#, r#"luna="4""#));
+        assert!(first.join().unwrap().unwrap().accepted);
+        let wrong = wrong.join().unwrap().unwrap();
+        assert!(!wrong.accepted && wrong.pdf.is_none(), "{}", wrong.remarks);
+        let good = String::from_utf8(good.join().unwrap().unwrap().pdf.unwrap()).unwrap();
+        assert!(good.contains(r#"luna="4""#));
+        let left = fs::read_dir(&work).unwrap().flatten();
+        let left: Vec<_> = left.map(|e| e.file_name()).collect();
+        assert!(!left.iter().any(|n| n.to_string_lossy().starts_with('.')));
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn a_tool_that_breaks_down_accepts_nothing() {
+        let data = tempfile::tempdir().unwrap();
+        let script = r#"#!/bin/sh
+[ "$1" = "-version" ] && exit 0
+while [ "$1" != "-jar" ]; do shift; done
+shift 2
+printf 'A: atentie' > "${4#+}"
+exit 1
+"#;
+        let tool = with_script(data.path(), script);
+        let work = data.path().join("0001/declaratii");
+        let error = tool.check(&work, "d300.xml", XML, Wish::Check).unwrap_err();
+        assert!(error.to_string().contains("s-a oprit"), "{error}");
+    }
+
+    #[test]
+    fn folders_in_which_nothing_was_signed_go_away_after_days() {
+        let data = tempfile::tempdir().unwrap();
+        let (signed, unsigned) = (
+            data.path().join("semnare-20260101-101010-1"),
+            data.path().join("semnare-20260101-101011-1"),
+        );
+        let old = std::time::SystemTime::now() - 2 * KEPT_UNSIGNED;
+        for (folder, file) in [(&signed, "d300-semnat.PDF"), (&unsigned, "d300.xml")] {
+            fs::create_dir(folder).unwrap();
+            fs::write(folder.join(file), "").unwrap();
+        }
+        #[cfg(unix)]
+        for folder in [&signed, &unsigned] {
+            fs::File::open(folder).unwrap().set_modified(old).unwrap();
+        }
+        let new = signing_folder(data.path()).unwrap();
+        let next = signing_folder(data.path()).unwrap();
+        assert!(new != next && new.is_dir() && signed.is_dir());
+        #[cfg(unix)]
+        assert!(!unsigned.exists());
+        let _ = old;
     }
 }

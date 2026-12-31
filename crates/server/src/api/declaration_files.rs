@@ -11,7 +11,7 @@ use serde::Deserialize;
 use serde_json::json;
 
 use super::{Input, Shared, blocking, ok, with_ledger};
-use crate::anaf_tool::{AnafTool, Wish};
+use crate::anaf_tool::{AnafTool, Wish, has_screen};
 use crate::folder::Near;
 
 /// A SAF-T file can be large.
@@ -45,34 +45,46 @@ fn folder(shared: &Shared, code: &str) -> Result<PathBuf, Error> {
     Ok(companies.folder().join(company.code).join("declaratii"))
 }
 
+impl Wanted {
+    fn archive(&self) -> Result<Option<Vec<u8>>, Error> {
+        match self.archive.as_str() {
+            "" => Ok(None),
+            text => base64::decode(text)
+                .map(Some)
+                .ok_or(Error::Refused("Arhiva nu este bună")),
+        }
+    }
+}
+
 async fn check(
     State(shared): State<Shared>,
     Extension(tool): Extension<AnafTool>,
+    Extension(Near(near)): Extension<Near>,
     Path(code): Path<String>,
     Input(wanted): Input<Wanted>,
 ) -> Response {
-    // Without the tool the file is simply not checked, but a PDF cannot be made.
-    if tool.folder().is_none() && !wanted.pdf {
+    // Without the tool the file is simply not checked, and there is no PDF.
+    if tool.folder().is_none() {
         return with_ledger(shared, code, |_| ok(json!({ "tool": false }))).await;
     }
     blocking(move || {
-        let archive = match wanted.archive.as_str() {
-            "" => None,
-            text => Some(base64::decode(text).ok_or(Error::Refused("Arhiva nu este bună"))?),
-        };
+        let archive = wanted.archive()?;
         let wish = if wanted.pdf {
             Wish::Pdf(archive.as_deref())
         } else {
             Wish::Check
         };
         let verdict = tool.check(&folder(&shared, &code)?, &wanted.name, &wanted.xml, wish)?;
-        let pdf = verdict.pdf.as_ref().map(std::fs::read).transpose();
-        let pdf = pdf.map_err(Error::from)?;
         ok(json!({
             "tool": true,
             "accepted": verdict.accepted,
             "remarks": verdict.remarks,
-            "pdf": pdf.map(|bytes| base64::encode(&bytes)),
+            "validator": verdict.validator,
+            "newer": verdict.newer,
+            "looked": tool.own().then(|| tool.kit.looked()).flatten(),
+            // Whether the window of the tool can open before the eyes of the user.
+            "window": near && has_screen(),
+            "pdf": verdict.pdf.as_deref().map(base64::encode),
         }))
     })
     .await
@@ -86,13 +98,18 @@ async fn sign(
     Input(wanted): Input<Wanted>,
 ) -> Response {
     blocking(move || {
-        if !near {
+        if !near || !has_screen() {
             return Err(Error::Refused(
                 "Fereastra DUKIntegrator se deschide numai pe calculatorul programului. Semnați fișierul descărcat cu DUKIntegrator de pe calculatorul dvs.",
             )
             .into());
         }
-        ok(tool.sign(&folder(&shared, &code)?, &wanted.name, &wanted.xml)?)
+        let archive = wanted.archive()?;
+        let folder = folder(&shared, &code)?;
+        let place = tool.sign(&folder, &wanted.name, &wanted.xml, archive.as_deref())?;
+        // The signed PDF appears there, and the user needs it for SPV.
+        let _ = crate::folder::show(&place, Near(near));
+        ok(json!({ "folder": place }))
     })
     .await
 }

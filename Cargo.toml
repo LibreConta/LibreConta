@@ -3,7 +3,7 @@ resolver = "3"
 members = ["crates/core", "crates/server"]
 
 [workspace.package]
-version = "0.6.0"
+version = "0.6.1"
 edition = "2024"
 rust-version = "1.99"
 license = "AGPL-3.0-or-later"
@@ -12,6 +12,8 @@ license = "AGPL-3.0-or-later"
 argon2 = "0.6"
 blake2 = { version = "0.11", default-features = false }
 chrono = { version = "0.4.45", default-features = false, features = ["clock", "serde", "std"] }
+# What stands inside a PDF is packed; the ZIP files bring the same library.
+flate2 = { version = "1.1", default-features = false, features = ["zlib-rs"] }
 futures-core = "0.3"
 getrandom = "0.4"
 quick-xml = "0.43"

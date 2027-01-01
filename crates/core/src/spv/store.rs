@@ -12,7 +12,7 @@ use serde::{Deserialize, Serialize};
 
 use super::anaf::{
     Anaf, Http, Known, Tokens, authorize_url, check_application, exchange_code, refresh_tokens,
-    test_access,
+    revoke, test_access,
 };
 use crate::company::Company;
 use crate::fiscal::digits;
@@ -71,6 +71,29 @@ pub struct Status {
     pub refresh_expires: i64,
 }
 
+/// An access that this program has forgotten. Not `Debug`: it holds secrets.
+pub struct Forgotten {
+    client_id: String,
+    client_secret: String,
+    refresh_token: String,
+    access_token: String,
+    /// Until then ANAF would still take it, in seconds since 1970.
+    pub lasts: i64,
+}
+
+impl Forgotten {
+    /// Asks ANAF to cancel it. False when ANAF did not say that it did.
+    /// Both tokens count: the one for each call lasts months by itself.
+    pub fn cancel(&self, http: &dyn Http) -> bool {
+        let ask = |kind, token| revoke(http, &self.client_id, &self.client_secret, kind, token);
+        let Ok(renewal) = ask("refresh_token", &self.refresh_token) else {
+            return false;
+        };
+        let access = ask("access_token", &self.access_token).unwrap_or(false);
+        renewal && access
+    }
+}
+
 pub struct SpvStore {
     path: PathBuf,
     calls: Mutex<()>,
@@ -114,6 +137,23 @@ fn host_of(address: &str) -> String {
         .to_ascii_lowercase()
 }
 
+/// Why ANAF has sent the user back without a code, in the words of OAuth.
+fn refusal(error: &str) -> Error {
+    let known = |c: char| c.is_ascii_lowercase() || c == '_';
+    let error: String = error.chars().filter(|c| known(*c)).take(40).collect();
+    let why = match error.as_str() {
+        "access_denied" => "ANAF cunoaște aplicația, dar nu îi dă accesul",
+        "server_error" | "temporarily_unavailable" => "Serviciul ANAF are o problemă acum",
+        _ => "Comparați ID client și URL de callback cu cele de la ANAF",
+    };
+    let error = if error.is_empty() {
+        "fără motiv"
+    } else {
+        &error
+    };
+    Error::Rule(format!("ANAF a refuzat autorizarea ({error}). {why}"))
+}
+
 /// The code in the address that the authorisation page returned to. The address must be the
 /// one of the application and carry the `state` of the request that this program made, so
 /// that the code of somebody else's request is not taken.
@@ -133,13 +173,19 @@ fn code_of(typed: &str, data: &Data, now: i64) -> Result<String> {
             .find(|(key, _)| *key == name)
             .map(|(_, value)| value)
     };
-    if data.state.is_empty() || now >= data.state_expires {
-        return Err(Error::Refused(
-            "Cererea de autorizare a expirat. Deschideți din nou pagina ANAF",
-        ));
+    let expired = Error::Refused("Cererea de autorizare a expirat. Deschideți din nou pagina ANAF");
+    if data.state.is_empty() {
+        return Err(expired);
     }
     if host_of(address) != host_of(&data.redirect_uri) || value("state") != Some(&data.state) {
         return Err(other);
+    }
+    // It gives nothing, so it may also come late.
+    if let Some(error) = value("error") {
+        return Err(refusal(error));
+    }
+    if now >= data.state_expires {
+        return Err(expired);
     }
     let found = value("code").ok_or(Error::Refused("Adresa nu conține codul de autorizare"))?;
     let usable = !found.is_empty()
@@ -301,7 +347,7 @@ impl SpvStore {
         }
         if id == secret {
             return Err(Error::Refused(
-                "Ați lipit de două ori același cod. La ANAF sunt două: Client ID și Client Secret",
+                "Ați lipit de două ori același cod. La ANAF sunt două: ID client și Secret client",
             ));
         }
         for code in [&id, &secret] {
@@ -378,8 +424,8 @@ impl SpvStore {
             || data.redirect_uri.is_empty()
         {
             return Err(Error::Refused(
-                "Completați întâi datele aplicației înregistrate la ANAF (Client ID, Client \
-                 Secret, Callback URL)",
+                "Completați întâi datele aplicației înregistrate la ANAF (ID client, Secret \
+                 client, URL de callback)",
             ));
         }
         Ok(())
@@ -453,16 +499,23 @@ impl SpvStore {
         test_access(http, &self.read()?.access_token)
     }
 
-    /// Forgets the tokens. The application stays registered.
-    pub fn reset(&self, actor: &Actor) -> Result<()> {
+    /// Forgets the tokens and gives back what ANAF can be asked to cancel, if there was an
+    /// access. The application stays registered.
+    pub fn reset(&self, actor: &Actor) -> Result<Option<Forgotten>> {
         admin(actor)?;
         let _one = changing();
         let mut data = self.read()?;
-        data.access_token.clear();
-        data.refresh_token.clear();
+        let forgotten = Forgotten {
+            client_id: data.client_id.clone(),
+            client_secret: data.client_secret.clone(),
+            refresh_token: std::mem::take(&mut data.refresh_token),
+            access_token: std::mem::take(&mut data.access_token),
+            lasts: data.refresh_expires,
+        };
         data.state.clear();
         (data.access_expires, data.refresh_expires) = (0, 0);
-        self.write(&data)
+        self.write(&data)?;
+        Ok(Some(forgotten).filter(|access| !access.refresh_token.is_empty()))
     }
 
     /// The client for the calls of this company. The token stays inside it. Before every

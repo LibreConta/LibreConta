@@ -222,6 +222,40 @@ pub fn refresh_tokens(
     )
 }
 
+/// Asks ANAF to cancel a token. `kind` is `refresh_token` or `access_token`. True only when ANAF
+/// says that it did: without a certificate its door can also answer with the page that asks for
+/// one, and then the token is still good.
+pub fn revoke(
+    http: &dyn Http,
+    client_id: &str,
+    secret: &str,
+    kind: &str,
+    token: &str,
+) -> Result<bool> {
+    let password = base64::encode(format!("{client_id}:{secret}").as_bytes());
+    let answer = http.send(Request {
+        method: Method::Post,
+        url: format!("{OAUTH}/revoke"),
+        headers: vec![
+            ("Authorization", format!("Basic {password}")),
+            (
+                "Content-Type",
+                "application/x-www-form-urlencoded".to_owned(),
+            ),
+        ],
+        body: format!("token={}&token_type_hint={kind}", encoded(token)).into_bytes(),
+        limit: TEXT_LIMIT,
+    })?;
+    let text = String::from_utf8_lossy(&answer.body);
+    let complains = |value: &Value| {
+        let keys = ["error", "error_description", "eroare", "message"];
+        !value.is_object() || keys.iter().any(|key| value.get(*key).is_some())
+    };
+    let silent = text.trim().is_empty()
+        || serde_json::from_str::<Value>(text.trim()).is_ok_and(|value| !complains(&value));
+    Ok(answer.status == 200 && silent)
+}
+
 /// The service of ANAF that only says hello to a valid token.
 const HELLO: &str = "https://api.anaf.ro/TestOauth/jaxrs/hello?name=LibreConta";
 
@@ -239,9 +273,9 @@ pub fn test_access(http: &dyn Http, token: &str) -> Result<()> {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Known {
-    /// There is no such Client ID.
+    /// There is no such client.
     Unknown,
-    /// The Client ID exists, the secret is another one.
+    /// The client exists, the secret is another one.
     Secret,
     Good,
 }

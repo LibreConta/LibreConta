@@ -1,0 +1,38 @@
+[
+ {
+  "file": "crates/core/src/filing.rs",
+  "find": "            State::Waiting | State::Accepted => \"Declarația a fost deja depusă\",",
+  "replace": "            State::Waiting | State::Accepted if !again => \"Declarația a fost deja depusă\",",
+  "why": "a yes sends again what has arrived"
+ },
+ {
+  "file": "crates/server/src/api/filings.rs",
+  "find": "                known(&self.filing(id)?)?;\n                self.went_elsewhere(&filing)?;\n",
+  "replace": "                known(&self.filing(id)?)?;\n",
+  "why": "a company and its copy send at the same moment"
+ },
+ {
+  "file": "crates/server/src/api/filings.rs",
+  "find": "        if (&seen.digest, seen.signed, &seen.signer) != now {",
+  "replace": "        if seen.digest.is_empty() && !now.1 {",
+  "why": "the yes for one content sends another"
+ },
+ {
+  "file": "crates/server/src/api/filings.rs",
+  "find": "            if seen.sent != filing.sent {",
+  "replace": "            if seen.sent > filing.sent {",
+  "why": "a sending that came between is not seen"
+ },
+ {
+  "file": "crates/server/src/api/filings.rs",
+  "find": "        if !wanted.agreed {",
+  "replace": "        if wanted.certificate.is_empty() {",
+  "why": "nothing asks for the yes"
+ },
+ {
+  "file": "crates/core/src/filing.rs",
+  "find": "         VALUES (?1, ?2, datetime('now', 'localtime'), ?3, ?4, 'unsure',",
+  "replace": "         VALUES (?1, ?2, datetime('now', 'localtime'), ?3, ?4, 'invalid',",
+  "why": "a cut connection leaves no doubt"
+ }
+]

@@ -84,7 +84,11 @@ DECLARAȚII
 în Administrare, Întreținere BD, pagina General. LibreConta aduce atunci
 programul gratuit al ANAF, cu Java pentru el, cam 80 MB; nu aveți nimic de
 instalat. O declarație corectă se deschide apoi singură în fereastra lui,
-pentru semnare. Depunerea se face din SPV.
+pentru semnare.
+Le puteți semna și depune și din program: Diverse, Declarații ANAF. Vedeți
+lista înainte de depunere, iar programul aduce recipisele. PIN-ul îl cere
+Windows sau programul tokenului. Depunerea nu a fost încă încercată cu un
+certificat real.
 
 OPRIRE
 Fișiere, Ieșire, sau închideți fereastra. Ce ați salvat rămâne salvat. Când

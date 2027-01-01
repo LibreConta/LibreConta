@@ -385,8 +385,8 @@ impl Companies {
         };
         actor.confirm(format!(
             "{other}Datele societății {} vor fi înlocuite cu cele din arhivă. Ce s-a trimis \
-             după data arhivei (e-Factura, e-Transport, REGES) și comenzile preluate apoi din \
-             magazine nu mai apar ca trimise sau preluate: verificați înainte de a le trimite \
+             după data arhivei (e-Factura, e-Transport, REGES, declarații) și comenzile preluate \
+             apoi din magazine nu mai apar ca trimise sau preluate: verificați înainte de a le trimite \
              sau prelua din nou. Transmiterea automată e-Factura rămâne oprită. Continuați?",
             company.name
         ))?;

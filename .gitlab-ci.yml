@@ -95,7 +95,7 @@ windows:
     - apt-get update -q
     - apt-get install -y -q --no-install-recommends git $(cat installer/windows/packages.txt)
     - rustup target add x86_64-pc-windows-gnu
-    - mkdir -p target && git ls-files > target/sursa.txt
+    - mkdir -p target && git ls-files -- . ':!release' > target/sursa.txt
     - installer/windows/build.sh
   artifacts:
     paths:

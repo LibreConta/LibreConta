@@ -139,6 +139,9 @@ pub enum Error {
     /// Input that the program cannot accept, or a file it cannot make, with the reason.
     #[error("{0}")]
     Invalid(String),
+    /// What stops this work and every one like it: the token, the certificate, the network.
+    #[error("{0}")]
+    Halts(String),
     /// Everything that keeps a file from being written.
     #[error("{}\nFișierul nu s-a generat.", .0.join("\n"))]
     Checks(Vec<String>),
@@ -159,6 +162,13 @@ pub enum Error {
     Database(rusqlite::Error),
     #[error("Eroare la fișier: {0}")]
     Io(#[from] std::io::Error),
+}
+
+impl Error {
+    #[must_use]
+    pub fn halting(self) -> Error {
+        Error::Halts(self.to_string())
+    }
 }
 
 impl From<rusqlite::Error> for Error {

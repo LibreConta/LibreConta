@@ -106,14 +106,14 @@ phone.
 
 ## How far it is
 
-The program is measured against a list of 3,231 functions, in [docs/parity/parity.csv](docs/parity/parity.csv). They were
+The program is measured against a list of 3,243 functions, in [docs/parity/parity.csv](docs/parity/parity.csv). They were
 collected from the manual of an established program and from watching it at work; the documents call it the reference program.
 
 | State | Functions | What it means |
 |---|---|---|
 | done (`făcut`) | 2,984 | compared with the reference program, or simple enough not to need it |
-| done, to be confirmed (`făcut, de confirmat`) | 199 | built after the manual, not compared yet; the column `de_verificat` says what to look at |
-| partly done (`făcut în parte`) | 13 | the note says which part is missing |
+| done, to be confirmed (`făcut, de confirmat`) | 210 | built after the manual, not compared yet; the column `de_verificat` says what to look at |
+| partly done (`făcut în parte`) | 14 | the note says which part is missing |
 | not done (`nefăcut`) | 10 | mostly files whose format has no public description |
 | not applicable (`fără obiect`) | 25 | services of the maker, rules no longer in force, steps that the program does not need |
 
@@ -122,15 +122,15 @@ A test keeps the table of [README.md](README.md) equal to the list. Where LibreC
 
 ## Installation on Windows
 
-The files of each version are at https://gitlab.com/LibreConta/libreconta/-/releases: the installer for Windows, a program for
-Linux (x86_64 and aarch64) and one for macOS, not yet tried on a Mac. For the last two, the steps are in `CITESTE-MA.txt` in the
-archive, also in English; the screens open in the browser.
+The installer of each version is at https://gitlab.com/LibreConta/libreconta/-/releases. The programs for Linux (x86_64 and aarch64)
+and for macOS, not yet tried on a Mac, are not there yet: [installer/unix/build.sh](installer/README.md) builds them. Their steps are
+in `CITESTE-MA.txt` in the archive, also in English; the screens open in the browser.
 
 You need Windows 10 or later, 64-bit. No administrator rights are asked for.
 
 1. Take `LibreConta-<version>-instalare.exe` from the [releases](https://gitlab.com/LibreConta/libreconta/-/releases), or
    [build it](#building-the-windows-installer).
-2. Compare its checksum with the one in `SHA256SUMS.txt` beside it: `certutil -hashfile <file> SHA256`.
+2. Compare its checksum with the one in the text of the release or in [release/SHA256SUMS.txt](release/SHA256SUMS.txt): `certutil -hashfile <file> SHA256`.
 3. Start it. The installer has no digital signature, so Windows warns about an unknown publisher: "Mai multe informații" (more
    information), then "Rulați oricum" (run anyway).
 4. Start LibreConta from the Start menu.
@@ -225,10 +225,23 @@ wait for a person. No key opens the settings of the program. See [docs/api.md](d
 | Audit file | SAF-T D406 |
 | Yearly financial statements for 2025 | S1002, S1003 and S1005, with their notes |
 
-The program writes the files. It does not sign and does not file them: a person signs them in DUKIntegrator, the free program of
-ANAF, and files them.
+The program writes the files and checks them. Only a person decides what is signed and filed, with a certificate of their own: in the
+screen "Declarații ANAF" or, as before, in DUKIntegrator, the free program of ANAF, and on ANAF's site.
 
-**One button gets DUKIntegrator ready** (in versions after 0.6.0), at the first "Generare XML" or in Administrare, "Întreținere BD", page "General".
+**"Declarații ANAF"** (menu Diverse, from version 0.6.1) keeps the returns of each company in one place:
+
+- it finds all of them in the folder of the company and, if an Admin chooses one, in a folder where other programs write;
+- "Validez și semnez" (check and sign) and "Depun la ANAF" (file) work on several returns at once. Before filing you see the list and say yes;
+- after filing it fetches the state and the receipt. The receipt stays in the books of the company, so also in its archives;
+- the page "SPV" shows the messages of the taxpayer's mailbox;
+- no return goes twice without your knowing. If the connection breaks in the middle, the program says that the filing is unsure;
+- the name of the signer is read from the PDF. ANAF checks the signature when it is filed, the program does not.
+
+Signing and filing from the program work on Windows, on the computer that has LibreConta and the token. Windows or the token's own
+program asks for the PIN; LibreConta does not see it. In all other cases download the PDF, sign it and file it on ANAF's site, then type
+the ID that you got, and the program follows its state. Filing was not tried yet with a real certificate.
+
+**One button gets DUKIntegrator ready** (from version 0.6.1), at the first "Generare XML" or in Administrare, "Întreținere BD", page "General".
 LibreConta then fetches it from ANAF, with a Java for it alone, about 80 MB. There is nothing to install. From then on:
 
 - "Generare XML" checks the return and, when it has no errors or remarks, opens the signing window with it, and the folder in which
@@ -291,6 +304,7 @@ Nothing, until somebody asks for it. An administrator turns on the services in t
 | euPlătesc, Netopia | number, amount and customer of an invoice, for its payment link |
 | DPD | the request for the list of delivery slips |
 | BNR or the European Central Bank | only the request for the rates |
+| ANAF, from "Declarații ANAF" | the returns that you file, after a yes; for state and receipt, the ID and the tax code; for the SPV messages, the tax code |
 | ANAF, for DUKIntegrator, and GitHub, for Java (Eclipse Temurin) | only the request for the files; the returns do not leave |
 | Let's Encrypt | the name of the server and, if you write it, an e-mail |
 | Addresses that an Admin set for messages | what happened: documents, payments, answers of ANAF, closed months |
@@ -430,9 +444,9 @@ In another:
     cd e2e && npm ci && npx playwright-core install chromium && cd ..
     LIBRECONTA_URL=http://127.0.0.1:7340 node e2e/ui.mjs
 
-`PARTS=sales,theme` runs only these parts of the 54, and `SHOTS=<folder>` saves pictures.
+`PARTS=sales,theme` runs only these parts of the 55, and `SHOTS=<folder>` saves pictures.
 
-**Properties.** `verify/ledger.tsv` has 25 statements that must always be true, for example "after a takeover, each account has the
+**Properties.** `verify/ledger.tsv` has 26 statements that must always be true, for example "after a takeover, each account has the
 same balance as in the old data", each with the code that it covers.
 
 **The takeover.** `saga_sample.rs` tries it on a small company of our own. The tests of `saga_takeover.rs` need databases

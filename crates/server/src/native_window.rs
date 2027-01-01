@@ -539,6 +539,7 @@ mod shown {
     }
 
     /// The page of ANAF in a window of its own. The certificates are those of Windows, as in Edge.
+    /// Nothing of an earlier try is left in it: else ANAF goes on with the certificate of that one.
     fn anaf_window(
         events: &EventLoopWindowTarget<Told>,
         told: &EventLoopProxy<Told>,
@@ -554,6 +555,7 @@ mod shown {
         let told = told.clone();
         let view = WebViewBuilder::new_with_web_context(context)
             .with_url(page)
+            .with_incognito(true)
             .with_navigation_handler(move |url| {
                 if super::sent_back(&back, &url) {
                     let _ = told.send_event(Told::Anaf(url));
@@ -699,6 +701,8 @@ mod shown {
         fn page(&mut self, text: &str, events: &EventLoopWindowTarget<Told>) -> bool {
             match said(text) {
                 Some(Said::Anaf { page, back }) => {
+                    // The windows that are open at the same time share what they know.
+                    self.anaf = None;
                     self.anaf = anaf_window(events, &self.told, &mut self.context, &page, back);
                     if self.anaf.is_none() {
                         self.anaf_said(None);

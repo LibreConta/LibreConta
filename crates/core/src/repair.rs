@@ -334,7 +334,7 @@ impl Companies {
         actor.confirm(format!(
             "Repararea forțată a datelor societății {} poate pierde înregistrări din paginile \
              stricate. Se păstrează întâi o copie a fișierelor. Ce s-a trimis (e-Factura, \
-             e-Transport, REGES) și comenzile preluate din magazine pot să nu mai apară ca \
+             e-Transport, REGES, declarații) și comenzile preluate din magazine pot să nu mai apară ca \
              trimise sau preluate: verificați înainte de a le trimite sau prelua din nou. \
              Transmiterea automată e-Factura rămâne oprită. Continuați?",
             company.name

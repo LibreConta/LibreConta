@@ -106,6 +106,8 @@ export const layouts = {
   deferrals: { head: [...record, "Filtrare"], foot: ["Tipărire"] },
   workNorms: { head: record, foot: ["Pe salariați", "Pe norme", "Lista norme"] },
   perDiem: { head: [...record, "Atașamente", "Ordin de deplasare"], foot: ["Plata", "Situația diurnelor"] },
+  filings: { head: ["Actualizare", "Validez și semnez", "Depun la ANAF", "Recipisa", "-", "Căutare", "Export date"], right: ["Alege certificatul", "Setări"], foot: [] },
+  filingsSpv: { head: ["Actualizez mesajele"], right: ["Alege certificatul", "Setări"], foot: [] },
   saft: { under: true, head: table, foot: ["Coduri taxe și impozite", "Anulare coduri puse manual"] },
   d205: { under: true, head: record, foot: ["Generare PDF", "Generare XML"] },
   shareholders: { head: [...record, "Atașamente"], foot: ["Declarație beneficiari reali - online", "Declarație beneficiari reali - ghișeu"] },

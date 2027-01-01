@@ -10,11 +10,15 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex, PoisonError};
 use std::time::{Duration, Instant};
 
+use libreconta_core::filing::der::holder;
+use libreconta_core::filing::read::{inside_pdf, is_signed, kind_of, plain_name, signer};
+use libreconta_core::filing::{SENT, SIGNING};
 use libreconta_core::tool_list::PROGRAM;
 use libreconta_core::{Error, Result};
 use serde::Serialize;
 
 use crate::anaf_kit::{FOLDER, Kit, plain};
+use crate::certificate::Certificate;
 
 /// Beside the tool: which Java runs it.
 pub(crate) const JAVA_PLACE: &str = "java.txt";
@@ -48,17 +52,25 @@ struct Windows {
 const MOST_WINDOWS: usize = 5;
 /// In this time the tool has read its settings, which name the declaration.
 const READING: Duration = Duration::from_secs(if cfg!(test) { 0 } else { 3 });
-/// The start of the name of a folder with a declaration to sign.
-const SIGNING: &str = "semnare-";
 const KEPT_UNSIGNED: Duration = Duration::from_secs(2 * 24 * 60 * 60);
 
 /// What is asked of the tool.
 #[derive(Clone, Copy)]
 pub(crate) enum Wish<'a> {
-    Check,
+    /// With the ZIP that belongs to it, which only stays beside it.
+    Check(Option<&'a [u8]>),
     /// The official PDF, with a ZIP attached or without.
     Pdf(Option<&'a [u8]>),
+    /// The same, signed with a certificate of Windows. The tool asks for no PIN: Windows or the
+    /// program of the token does.
+    Signed(Option<&'a [u8]>, &'a Certificate),
 }
+
+/// The settings with which the tool signs from the store of Windows. It wants a library to be
+/// named, and does not open it.
+const CARD: &str = "libreconta";
+const CARD_SETTINGS: &str =
+    "name=Windows\r\nlibrary=C:\\WINDOWS\\system32\\crypt32.dll\r\nalgorithm=mscapi\r\n";
 
 /// What the tool says about a declaration.
 #[derive(Debug, Serialize)]
@@ -79,7 +91,7 @@ impl AnafTool {
         AnafTool::with(data, Kit::open(data))
     }
 
-    fn with(data: &Path, kit: Kit) -> AnafTool {
+    pub(crate) fn with(data: &Path, kit: Kit) -> AnafTool {
         AnafTool {
             data: data.to_owned(),
             choice: data.join("dukintegrator"),
@@ -180,28 +192,71 @@ impl AnafTool {
         fs::create_dir_all(folder)?;
         let folder = std::path::absolute(folder)?;
         let _alone = self.kit.turn();
-        // No old PDF may stand beside the new answer. Some readers hold the file that they show.
-        for ending in ["xml", "pdf", "zip"] {
+        let signs = matches!(wish, Wish::Signed(..));
+        // A check does not cost the signature of the same declaration.
+        let keeps = !signs && {
+            let kept = folder.join(format!("{stem}.pdf"));
+            signed_pdf(&kept) && holds(&kept, xml)
+        };
+        let mut endings = vec!["xml", "zip"];
+        if !keeps {
+            endings.push("pdf");
+        }
+        // Some readers hold the file that they show, and then no new one can take its place.
+        for ending in &endings {
             let kept = folder.join(format!("{stem}.{ending}"));
-            match fs::remove_file(kept) {
+            match fs::OpenOptions::new().append(true).open(kept) {
                 Err(error) if error.kind() != ErrorKind::NotFound => {
-                    return Err(Error::Invalid(format!(
-                        "Fișierul {stem}.{ending} din dosarul declarațiilor este deschis în alt program. Închideți-l și reluați"
-                    )));
+                    return Err(in_the_way(stem, ending));
                 }
                 _ => {}
             }
         }
-        // Two users can send the same name: each run has a folder of its own.
+        // Two users can send the same name: each run has a folder of its own. What stands in the
+        // folder can be the only copy of a declaration, so it stays until there is an answer.
         let work = Work::new(&folder)?;
-        let file = work.0.join(format!("{stem}.xml"));
+        let before = |ending: &str| fs::read(folder.join(format!("{stem}.{ending}"))).ok();
+        let first = ["xml", "zip"].map(before);
+        let file = work.0.join(format!("{}.xml", plain_name(stem)));
         fs::write(&file, xml)?;
+        let (Wish::Check(archive) | Wish::Pdf(archive) | Wish::Signed(archive, _)) = wish;
+        if let Some(archive) = archive {
+            if !archive.starts_with(b"PK") {
+                return Err(Error::Refused("Fișierul atașat nu este o arhivă ZIP"));
+            }
+            fs::write(file.with_extension("zip"), archive)?;
+        }
         let verdict = self.run(&tool, &kind, &file, wish)?;
-        for ending in ["xml", "pdf", "zip"] {
+        // Somebody can make the declaration anew while a PIN is waited for: that one stays.
+        for (ending, first) in ["xml", "zip"].into_iter().zip(first) {
             let new = file.with_extension(ending);
-            if new.is_file() && (ending != "pdf" || verdict.accepted) {
-                // What is kept is only a copy.
-                let _ = fs::rename(new, folder.join(format!("{stem}.{ending}")));
+            let kept = folder.join(format!("{stem}.{ending}"));
+            if before(ending) != first || fs::read(&new).ok() == first {
+                continue;
+            }
+            if new.is_file() {
+                // In one step: there is no moment without a file.
+                fs::rename(&new, &kept).map_err(|_| in_the_way(stem, ending))?;
+            } else {
+                let _ = fs::remove_file(&kept);
+            }
+        }
+        if !keeps {
+            let kept = folder.join(format!("{stem}.pdf"));
+            let new = file.with_extension("pdf");
+            // Only the holder of the token can make a signature again: it goes aside, where the
+            // list still finds it.
+            let good = signs && verdict.accepted && holds(&new, xml);
+            let lost = signed_pdf(&kept) && !(good && holds(&kept, xml));
+            if lost && !was_sent(&folder, &kept) {
+                let aside = signing_folder(&folder)?.join(format!("{stem}.pdf"));
+                fs::rename(&kept, aside).map_err(|_| in_the_way(stem, "pdf"))?;
+            }
+            if verdict.accepted && new.is_file() {
+                fs::rename(&new, &kept).map_err(|_| in_the_way(stem, "pdf"))?;
+            } else {
+                // No old PDF may stand beside the new answer.
+                let _ = fs::remove_file(&kept);
             }
         }
         Ok(verdict)
@@ -211,31 +266,46 @@ impl AnafTool {
     fn run(&self, tool: &Path, kind: &str, file: &Path, wish: Wish) -> Result<Verdict> {
         let (remarks, made) = (file.with_extension("txt"), file.with_extension("pdf"));
         let mut command = self.command(tool, &OFFLINE)?;
+        if let Wish::Signed(..) = wish {
+            if !self.own() {
+                return Err(Error::Refused(
+                    "Semnarea din program are nevoie de DUKIntegrator pregătit de program: Administrare, Întreținere BD, pagina General",
+                ));
+            }
+            let settings = std::path::absolute(tool.join("config"))?;
+            fs::write(settings.join(format!("{CARD}.cfg")), CARD_SETTINGS)?;
+            command.arg("-c").arg(self.named(&settings));
+        }
         command.arg(match wish {
+            Wish::Signed(..) => "-s",
             Wish::Pdf(_) => "-p",
-            Wish::Check => "-v",
+            Wish::Check(_) => "-v",
         });
         // `+` keeps the remarks when the file is accepted.
         let mut said = std::ffi::OsString::from("+");
         said.push(self.named(&remarks));
         command.arg(kind).arg(self.named(file)).arg(said).arg("0");
         match wish {
-            Wish::Check => {}
-            Wish::Pdf(None) => {
+            Wish::Check(_) => {}
+            Wish::Pdf(None) | Wish::Signed(None, _) => {
                 command.arg("0").arg(self.named(&made));
             }
-            Wish::Pdf(Some(archive)) => {
-                if !archive.starts_with(b"PK") {
-                    return Err(Error::Refused("Fișierul atașat nu este o arhivă ZIP"));
-                }
-                let zip = file.with_extension("zip");
-                fs::write(&zip, archive)?;
-                command.arg(self.named(&zip)).arg(self.named(&made));
+            Wish::Pdf(Some(_)) | Wish::Signed(Some(_), _) => {
+                command
+                    .arg(self.named(&file.with_extension("zip")))
+                    .arg(self.named(&made));
             }
+        }
+        if let Wish::Signed(_, certificate) = wish {
+            // Where a PIN would stand.
+            command
+                .arg("0")
+                .arg(CARD)
+                .arg(certificate.number.to_string());
         }
         let child = quiet(&mut command).spawn();
         // It ends well also when it refuses a declaration.
-        if !finished(child.map_err(|_| Error::Refused("Java nu pornește"))?)? {
+        if !finished(child.map_err(|_| Error::Halts("Java nu pornește".into()))?)? {
             return Err(Error::Refused(
                 "DUKIntegrator s-a oprit înainte de a termina verificarea. Reluați",
             ));
@@ -250,10 +320,14 @@ impl AnafTool {
                 "DUKIntegrator nu are declarația {kind}. Actualizați-l din fereastra lui."
             )));
         };
+        let made = fs::read(&made).ok();
+        if let Wish::Signed(_, certificate) = wish {
+            signed(&said, made.as_deref(), certificate)?;
+        }
         Ok(Verdict {
             validator: validator(tool, kind),
             newer: self.own().then(|| self.kit.newer(kind)).flatten(),
-            ..verdict(&said, fs::read(&made).ok())
+            ..verdict(&said, made)
         })
     }
 
@@ -277,7 +351,7 @@ impl AnafTool {
         }
         // What is signed is what was shown: no later file with this name takes its place.
         let place = signing_folder(&std::path::absolute(folder)?)?;
-        let file = place.join(format!("{stem}.xml"));
+        let file = place.join(format!("{}.xml", plain_name(stem)));
         fs::write(&file, xml)?;
         if let Some(archive) = archive.filter(|a| a.starts_with(b"PK")) {
             // Where the window looks for it.
@@ -308,6 +382,53 @@ impl AnafTool {
             windows.open.fetch_sub(1, Ordering::Relaxed);
         });
         Ok(place)
+    }
+}
+
+/// Is there a copy of this file among those that were sent?
+fn was_sent(folder: &Path, pdf: &Path) -> bool {
+    let size = |path: &Path| fs::metadata(path).map(|data| data.len()).ok();
+    let copies = fs::read_dir(folder.join(SENT)).into_iter().flatten();
+    let mut copies = copies.flatten().map(|entry| entry.path());
+    copies.any(|copy| {
+        size(&copy) == size(pdf)
+            && fs::read(copy).is_ok_and(|copy| fs::read(pdf).ok() == Some(copy))
+    })
+}
+
+fn signed_pdf(pdf: &Path) -> bool {
+    fs::read(pdf).is_ok_and(|pdf| is_signed(&pdf))
+}
+
+/// Has this PDF exactly this declaration inside?
+fn holds(pdf: &Path, xml: &str) -> bool {
+    let inside = fs::read(pdf).ok().and_then(|pdf| inside_pdf(&pdf));
+    inside.is_some_and(|(inside, _)| inside == xml.as_bytes())
+}
+
+/// Whether the tool has signed with this certificate. One that it refused is no fault of the
+/// signature and comes back as a verdict.
+fn signed(said: &[u8], pdf: Option<&[u8]>, certificate: &Certificate) -> Result<()> {
+    let said = String::from_utf8_lossy(said);
+    if let Some((_, why)) = said.split_once("Eroare semnare PDF!") {
+        let why = why.trim().lines().next().unwrap_or_default().trim();
+        return Err(Error::Halts(format!(
+            "Declarația este bună, dar nu a putut fi semnată ({why}). Introduceți tokenul și reluați, sau semnați în fereastra DUKIntegrator"
+        )));
+    }
+    let Some(pdf) = pdf else {
+        return Ok(());
+    };
+    match signer(pdf) {
+        Some(der) if der == certificate.der => Ok(()),
+        // Never sent in the name of somebody else.
+        other => {
+            let who = other.and_then(|der| holder(&der)).map(|h| h.name);
+            Err(Error::Halts(format!(
+                "DUKIntegrator a semnat cu alt certificat ({}). Fișierul nu a fost păstrat; semnați în fereastra DUKIntegrator",
+                who.as_deref().unwrap_or("necunoscut")
+            )))
+        }
     }
 }
 
@@ -465,7 +586,8 @@ fn finished(mut child: Child) -> Result<bool> {
         if start.elapsed() > PATIENCE {
             let _ = child.kill();
             let _ = child.wait();
-            return Err(Error::Refused("DUKIntegrator nu a răspuns în zece minute"));
+            let said = "DUKIntegrator nu a răspuns în zece minute";
+            return Err(Error::Halts(said.into()));
         }
         std::thread::sleep(Duration::from_millis(50));
     }
@@ -473,28 +595,29 @@ fn finished(mut child: Child) -> Result<bool> {
 
 /// The kind that the tool knows, as D300, from the name of the schema in the file.
 fn kind(xml: &str) -> Result<String> {
-    // The files of the program have no such part, and one could name files of this computer.
-    if xml.contains("<!") {
-        return Err(Error::Refused("Fișierul nu este o declarație"));
+    // A definition could name files of this computer. Remarks are allowed.
+    let defines = |part: &str| !part.starts_with("--") && !part.starts_with("[CDATA[");
+    if xml.split("<!").skip(1).any(defines) {
+        return Err(Error::Refused(
+            "Fișierul are o definiție DOCTYPE, pe care o declarație nu o poate avea",
+        ));
     }
-    let schema = xml.split("mfp:anaf:dgti:").nth(1).unwrap_or_default();
-    let kind = match schema.split(':').next().unwrap_or_default() {
-        // The one that does not have its number there.
-        "declaratie_unica" => "D112",
-        kind => kind,
-    };
-    if (2..=8).contains(&kind.len()) && kind.chars().all(|c| c.is_ascii_alphanumeric()) {
-        Ok(kind.to_ascii_uppercase())
-    } else {
-        Err(Error::Refused("Fișierul nu este o declarație"))
-    }
+    kind_of(xml).ok_or(Error::Refused("Fișierul nu este o declarație"))
 }
 
-/// The name of a declaration without its ending: no path, and no option of the tool.
+/// Some readers hold the file that they show.
+fn in_the_way(stem: &str, ending: &str) -> Error {
+    Error::Invalid(format!(
+        "Fișierul {stem}.{ending} din dosarul declarațiilor este deschis în alt program. Închideți-l și reluați"
+    ))
+}
+
+/// The name of a declaration without its ending: a file of one folder, and no option of the tool.
 fn stem(name: &str) -> Result<&str> {
     let stem = name.strip_suffix(".xml").unwrap_or(name);
-    let plain = |c: char| c.is_ascii_alphanumeric() || matches!(c, '-' | '_');
-    if stem.is_empty() || stem.len() > 100 || !stem.chars().all(plain) {
+    let inside = |c: char| !c.is_control() && !r#"<>:"/\|?*"#.contains(c);
+    let ends = stem.starts_with(['.', '-', ' ']) || stem.ends_with(['.', ' ']);
+    if stem.is_empty() || stem.len() > 200 || ends || !stem.chars().all(inside) {
         return Err(Error::Refused("Numele fișierului nu este bun"));
     }
     Ok(stem)
@@ -592,13 +715,25 @@ mod tests {
         assert_eq!(kind(&XML.replace("d300", "d406t")).unwrap(), "D406T");
         let single = XML.replace("d300", "declaratie_unica");
         assert_eq!(kind(&single).unwrap(), "D112");
+        let remarked = format!("<!-- facut de alt program --><![CDATA[x]]>{XML}");
+        assert_eq!(kind(&remarked).unwrap(), "D300");
         let named = format!(r#"<!DOCTYPE a [<!ENTITY x SYSTEM "file:///etc/passwd">]>{XML}"#);
         for wrong in ["", "<Invoice/>", named.as_str(), "mfp:anaf:dgti:-c x:"] {
             assert!(kind(wrong).is_err(), "{wrong}");
         }
-        for wrong in ["../d300.xml", "a/b.xml", ".xml", "d300.pdf.xml", "-v x.xml"] {
+        for wrong in [
+            "../d300.xml",
+            "a/b.xml",
+            "a\\b.xml",
+            "C:d300.xml",
+            ".xml",
+            "...xml",
+            "-v x.xml",
+            "d300 .xml",
+        ] {
             assert!(stem(wrong).is_err(), "{wrong}");
         }
+        assert_eq!(stem("Decont martie (2).xml").unwrap(), "Decont martie (2)");
         assert_eq!(stem("d300-2026-03.xml").unwrap(), "d300-2026-03");
     }
 
@@ -611,7 +746,10 @@ mod tests {
         let tool = AnafTool::open(data.path());
         let work = data.path().join("0001/declaratii");
         assert!(tool.folder().is_none());
-        assert!(tool.check(&work, "d300.xml", XML, Wish::Check).is_err());
+        assert!(
+            tool.check(&work, "d300.xml", XML, Wish::Check(None))
+                .is_err()
+        );
         assert!(tool.choose(&data.path().to_string_lossy()).is_err());
 
         let dist = data.path().join("kit/dist");
@@ -634,7 +772,9 @@ printf 'A: atentie\nok' > "$said"
             .unwrap();
         assert_eq!(tool.folder().unwrap(), dist);
 
-        let checked = tool.check(&work, "d300.xml", XML, Wish::Check).unwrap();
+        let checked = tool
+            .check(&work, "d300.xml", XML, Wish::Check(None))
+            .unwrap();
         assert!(checked.accepted && checked.pdf.is_none());
         assert_eq!(checked.remarks, "A: atentie");
         let made = tool.check(&work, "d300.xml", XML, Wish::Pdf(None)).unwrap();
@@ -653,10 +793,15 @@ printf 'A: atentie\nok' > "$said"
         assert!(!work.join("d300.pdf").exists(), "the PDF of before is gone");
         // As when a reader on Windows holds it.
         fs::create_dir(work.join("d300.pdf")).unwrap();
-        let held = tool.check(&work, "d300.xml", XML, Wish::Check);
+        let held = tool.check(&work, "d300.xml", XML, Wish::Check(None));
         assert!(held.unwrap_err().to_string().contains("d300.pdf"));
         fs::remove_dir(work.join("d300.pdf")).unwrap();
-        let unknown = tool.check(&work, "d107.xml", &XML.replace("d300", "d107"), Wish::Check);
+        let unknown = tool.check(
+            &work,
+            "d107.xml",
+            &XML.replace("d300", "d107"),
+            Wish::Check(None),
+        );
         assert!(unknown.unwrap_err().to_string().contains("D107"));
 
         tool.choose("").unwrap();
@@ -687,7 +832,9 @@ printf 'A: atentie\nok' > "$said"
         assert!(made.accepted && made.pdf.is_some());
         assert_eq!(made.validator, "J1");
         let wrong = XML.replace(r#"luna="3""#, r#"luna="13""#);
-        let refused = tool.check(&work, "d300.xml", &wrong, Wish::Check).unwrap();
+        let refused = tool
+            .check(&work, "d300.xml", &wrong, Wish::Check(None))
+            .unwrap();
         assert!(!refused.accepted && refused.remarks == "E: luna");
 
         let zip = Some(b"PK\x03\x04".as_slice());
@@ -789,7 +936,9 @@ exit 1
 "#;
         let tool = with_script(data.path(), script);
         let work = data.path().join("0001/declaratii");
-        let error = tool.check(&work, "d300.xml", XML, Wish::Check).unwrap_err();
+        let error = tool
+            .check(&work, "d300.xml", XML, Wish::Check(None))
+            .unwrap_err();
         assert!(error.to_string().contains("s-a oprit"), "{error}");
     }
 

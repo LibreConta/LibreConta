@@ -267,7 +267,7 @@ browser și de când. „Închid sesiunea aleasă” o încheie. O sesiune se î
 ANAF trimite utilizatorul înapoi numai la o adresă pe care ați înregistrat-o. Cu HTTPS, adresa este
 `https://conta.firma.ro/anaf/callback`, cu portul în ea dacă nu este 443. Pagina „Client-Server” o arată, cu butonul „Copiez”.
 
-1. În contul ANAF, la aplicația LibreConta, puneți acea adresă la „Callback URL”.
+1. În contul ANAF, la aplicația LibreConta, puneți acea adresă la „URL de callback”.
 2. Dacă schimbați numele sau portul, adăugați și adresa nouă.
 
 Fără HTTPS adresa este `https://localhost:9002/callback`. Atunci copiați din bara browserului adresa la care v-a trimis ANAF.
@@ -372,3 +372,5 @@ HTTPS, cheia trece necriptată. O cheie se oprește din Administrare, „Acces A
   încercate pe un Windows adevărat.
 - Nimeni nu a parcurs încă ghidul de la cap la coadă pe un server real.
 - Conectarea la ANAF nu a fost încercată cu un certificat real.
+- „Declarații ANAF” nu semnează și nu depune când LibreConta rulează ca serviciu: serviciul nu vede tokenul utilizatorului. De
+  acolo descărcați PDF-ul, îl semnați și îl depuneți pe site-ul ANAF, apoi scrieți ID-ul primit.

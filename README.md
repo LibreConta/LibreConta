@@ -103,14 +103,14 @@ altcineva este întrebat întâi. Un utilizator nou se adaugă într-un singur f
 
 ## Cât este gata
 
-Programul se măsoară după o listă de 3.231 de funcții, în [docs/parity/parity.csv](docs/parity/parity.csv). Ele au fost
+Programul se măsoară după o listă de 3.243 de funcții, în [docs/parity/parity.csv](docs/parity/parity.csv). Ele au fost
 adunate din manualul unui program consacrat și din urmărirea lui la lucru; documentele îi spun programul de referință.
 
 | Stare | Funcții | Ce înseamnă |
 |---|---|---|
 | făcut | 2.984 | comparat cu programul de referință, sau destul de simplu ca să nu fie nevoie |
-| făcut, de confirmat | 199 | făcut după manual, încă necomparat; coloana `de_verificat` spune la ce trebuie privit |
-| făcut în parte | 13 | nota spune ce parte lipsește |
+| făcut, de confirmat | 210 | făcut după manual, încă necomparat; coloana `de_verificat` spune la ce trebuie privit |
+| făcut în parte | 14 | nota spune ce parte lipsește |
 | nefăcut | 10 | mai ales fișiere al căror format nu are o descriere publică |
 | fără obiect | 25 | servicii ale producătorului, reguli care nu mai sunt în vigoare, pași de care programul nu are nevoie |
 
@@ -119,15 +119,15 @@ spune cum și de ce.
 
 ## Instalare pe Windows
 
-Fișierele fiecărei versiuni stau la https://gitlab.com/LibreConta/libreconta/-/releases: instalatorul pentru Windows, câte un
-program pentru Linux (x86_64 și aarch64) și unul pentru macOS, neîncercat încă pe un Mac. Pentru ultimele două, pașii sunt în
-`CITESTE-MA.txt` din arhivă; ecranele se deschid în browser.
+Instalatorul fiecărei versiuni este la https://gitlab.com/LibreConta/libreconta/-/releases. Programele pentru Linux (x86_64 și
+aarch64) și pentru macOS, neîncercat încă pe un Mac, nu stau încă acolo: se construiesc cu
+[installer/unix/build.sh](installer/README.md). Pașii lor sunt în `CITESTE-MA.txt` din arhivă; ecranele se deschid în browser.
 
 Aveți nevoie de Windows 10 sau mai nou, pe 64 de biți. Nu se cer drepturi de administrator.
 
 1. Luați `LibreConta-<versiune>-instalare.exe` din [versiuni](https://gitlab.com/LibreConta/libreconta/-/releases), sau
    [construiți-l](#construirea-instalatorului-de-windows).
-2. Comparați suma lui de control cu cea din `SHA256SUMS.txt`, care stă lângă el: `certutil -hashfile <fișier> SHA256`.
+2. Comparați suma lui de control cu cea din textul versiunii sau din [release/SHA256SUMS.txt](release/SHA256SUMS.txt): `certutil -hashfile <fișier> SHA256`.
 3. Porniți-l. Instalatorul nu are semnătură digitală, așa că Windows avertizează despre un editor necunoscut: „Mai multe
    informații”, apoi „Rulați oricum”.
 4. Porniți LibreConta din meniul Start.
@@ -222,10 +222,23 @@ trimiterea la ANAF așteaptă hotărârea unei persoane. Nicio cheie nu deschide
 | Fișier de audit | SAF-T D406 |
 | Situații financiare anuale pe 2025 | S1002, S1003 și S1005, cu notele lor explicative |
 
-Programul scrie fișierele. Declarațiile nu le semnează și nu le depune: o persoană le semnează în DUKIntegrator, programul
-gratuit al ANAF, și le depune.
+Programul scrie fișierele și le verifică. De semnat și de depus hotărăște numai o persoană, cu certificatul ei: din ecranul
+„Declarații ANAF” sau, ca până acum, în DUKIntegrator, programul gratuit al ANAF, și pe site-ul ANAF.
 
-**DUKIntegrator se pregătește dintr-un buton** (în versiunile de după 0.6.0), la prima „Generare XML” sau în Administrare, „Întreținere BD”, pagina „General”.
+**„Declarații ANAF”** (meniul Diverse, din versiunea 0.6.1) ține la un loc declarațiile fiecărei societăți:
+
+- le vede pe toate din dosarul societății și, dacă un Admin îl alege, dintr-un dosar în care scriu alte programe;
+- „Validez și semnez” și „Depun la ANAF” lucrează cu mai multe declarații odată. Înainte de depunere vedeți lista lor și spuneți da;
+- după depunere aduce starea și recipisa. Recipisa rămâne în contabilitatea societății, deci și în arhivele ei;
+- pagina „SPV” arată mesajele din Spațiul Privat Virtual;
+- o declarație nu pleacă de două ori fără să știți. Dacă legătura se rupe la mijloc, programul spune că depunerea este nesigură;
+- numele semnatarului este citit din PDF. Semnătura o verifică ANAF la depunere, nu programul.
+
+Semnarea și depunerea din program merg pe Windows, pe calculatorul cu LibreConta și cu tokenul. PIN-ul îl cere Windows sau programul
+tokenului; LibreConta nu îl vede. În celelalte cazuri descărcați PDF-ul, îl semnați și îl depuneți pe site-ul ANAF, apoi scrieți ID-ul
+primit, iar programul urmărește starea. Depunerea nu a fost încercată încă cu un certificat real.
+
+**DUKIntegrator se pregătește dintr-un buton** (din versiunea 0.6.1), la prima „Generare XML” sau în Administrare, „Întreținere BD”, pagina „General”.
 LibreConta îl aduce atunci de la ANAF, împreună cu un Java numai pentru el, cam 80 MB. Nu aveți nimic de instalat. De atunci:
 
 - „Generare XML” verifică declarația și, dacă nu are erori sau atenționări, deschide fereastra de semnare cu ea și dosarul în care
@@ -289,6 +302,7 @@ Nimic, până când nu o cere cineva. Serviciile din listă le pornește un admi
 | euPlătesc, Netopia | numărul, suma și clientul unei facturi, pentru linkul ei de plată |
 | DPD | cererea listei de borderouri |
 | BNR sau Banca Centrală Europeană | numai cererea cursurilor |
+| ANAF, din „Declarații ANAF” | declarațiile pe care le depuneți, după un da; pentru stare și recipisă, ID-ul și codul fiscal; pentru mesajele SPV, codul fiscal |
 | ANAF, pentru DUKIntegrator, și GitHub, pentru Java (Eclipse Temurin) | numai cererea fișierelor; declarațiile nu pleacă |
 | Let's Encrypt | numele serverului și, dacă îl scrieți, un e-mail |
 | Adresele puse de un Admin pentru mesaje | ce s-a întâmplat: documente, plăți, răspunsuri ANAF, închideri de lună |
@@ -429,9 +443,9 @@ articolele contabile, jurnalele de TVA, decontul 300, sumele neachitate, adaosul
     cd e2e && npm ci && npx playwright-core install chromium && cd ..
     LIBRECONTA_URL=http://127.0.0.1:7340 node e2e/ui.mjs
 
-`PARTS=sales,theme` rulează numai aceste părți din cele 54, iar `SHOTS=<dosar>` salvează imagini.
+`PARTS=sales,theme` rulează numai aceste părți din cele 55, iar `SHOTS=<dosar>` salvează imagini.
 
-**Proprietăți.** `verify/ledger.tsv` are 25 de afirmații care trebuie să fie adevărate mereu, de exemplu „după o preluare, fiecare cont
+**Proprietăți.** `verify/ledger.tsv` are 26 de afirmații care trebuie să fie adevărate mereu, de exemplu „după o preluare, fiecare cont
 are același sold ca în datele vechi”, fiecare cu codul pe care îl acoperă.
 
 **Preluarea.** `saga_sample.rs` o încearcă pe o societate mică, făcută de noi. Testele din `saga_takeover.rs` au nevoie de baze de

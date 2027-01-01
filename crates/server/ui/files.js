@@ -1,6 +1,6 @@
 // Saving a generated file, its check with the tool of ANAF, and the typed fields of declarations.
 import { api } from "./auth.js";
-import { app, book, button, check, choice, el, field, open, say, values } from "./ui.js";
+import { allowed, app, book, button, check, choice, el, field, open, say, values } from "./ui.js";
 import { preferences } from "./general.js";
 import { keepFile } from "./saving.js";
 
@@ -30,7 +30,8 @@ function verdict(file, answer) {
     ...(answer.newer ? [el("p", { class: "bad" }, `ANAF are un validator mai nou, ${answer.newer}, care nu a putut fi descărcat. Verificați din nou înainte de depunere.`)] : []),
     el("div", { class: "bar" },
       ...(answer.accepted ? [...(answer.pdf ? [] : [button("Generare PDF", async () => { leave(); await makePdf(file); })]),
-        ...(answer.window ? [button("Semnare în DUKIntegrator", () => sign(file))] : [])] : []),
+        ...(answer.window ? [button("Semnare în DUKIntegrator", () => sign(file))] : []),
+        ...(allowed("filings") ? [button("Declarații ANAF", async () => { leave(); await open("filings"); })] : [])] : []),
       button("Închid", leave, { class: "main" })));
   document.body.append(dialog);
   dialog.showModal();
@@ -39,6 +40,7 @@ function verdict(file, answer) {
 const TOOL = "/api/maintenance/anaf-tool";
 /** The kind of a declaration, by the name of its schema; that of 112 has none in it. */
 const kindOf = (file) => {
+  if (file.kind) return file.kind;
   const kind = /mfp:anaf:dgti:(\w+)/.exec(file.xml)?.[1] ?? "";
   return kind === "declaratie_unica" ? "D112" : kind.toUpperCase();
 };
@@ -103,7 +105,7 @@ function offerTool(file, next) {
 }
 
 /** Without the tool an Admin can get it here; the others are told whom to ask. */
-function withoutTool(file, next, wanted) {
+export function withoutTool(file, next, wanted) {
   if (app.user.admin && (wanted || !refused)) return offerTool(file, next);
   say(`${wanted ? "PDF-ul oficial cere DUKIntegrator" : `Fișier generat: ${file.name}. Nu a fost verificat`}: un Admin îl pregătește în Administrare, Întreținere BD, General`, wanted);
 }

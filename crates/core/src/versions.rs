@@ -19,6 +19,7 @@ pub(crate) const FIRST: i64 = 25;
 pub(crate) const STEPS: &[&str] = &[
     include_str!("schema/to-26.sql"),
     include_str!("schema/to-27.sql"),
+    include_str!("schema/to-28.sql"),
 ];
 
 /// Makes the tables of a version in an empty database.

@@ -1,5 +1,6 @@
 # Builds LibreConta for Windows, Linux and macOS. A tag `vX.Y.Z` also makes a release with the files;
 # Build, Pipelines, New pipeline tries the builds without a release. See installer/README.md.
+# .github/workflows/build.yml has the same jobs for the copy on GitHub: change both together.
 
 workflow:
   rules:

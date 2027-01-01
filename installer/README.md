@@ -50,6 +50,17 @@ Pe calculatorul dumneavoastră, cu Docker (fișierele din `target` vor fi ale lu
 
     docker run --rm -v "$PWD:$PWD" -w "$PWD" rust:1.99.1-slim-trixie installer/unix/build.sh macos
 
+### Pe GitHub
+
+https://github.com/LibreConta/LibreConta este o copie a proiectului de pe GitLab: aceleași ramuri, etichete, cereri și versiuni.
+Se lucrează numai pe GitLab; ce se schimbă numai pe GitHub nu ajunge înapoi.
+
+[.github/workflows/build.yml](../.github/workflows/build.yml) are aceleași joburi ca `.gitlab-ci.yml`, în aceleași imagini:
+schimbați-le împreună. Încercarea fără versiune se pornește din Actions, LibreConta, Run workflow, iar fișierele stau o săptămână
+la „Artifacts”. La o etichetă, `release` face versiunea pe GitHub, dacă nu este acolo deja. Fișierele ei sunt construite separat,
+deci sumele lor pot fi altele decât pe GitLab; când versiunea este pe GitLab, copia o înlocuiește cu aceea. Un `[skip ci]` în
+mesajul commitului oprește ambele. La un proiect public, minutele de pe GitHub nu se plătesc.
+
 ### Cât costă
 
 O rulare întreagă ia cam 100 de minute din cele 400 pe care GitLab le dă gratuit pe lună; a doua, cu același `Cargo.lock`, mai
@@ -58,7 +69,8 @@ puțin. Runnerele macOS ale GitLab cer un abonament, de aceea programul de macOS
 nimic: [CoreFoundation.tbd](macos/CoreFoundation.framework/CoreFoundation.tbd) numește cele câteva funcții de care are nevoie
 programul, iar [check.py](macos/check.py) verifică rezultatul.
 
-Versiunea de Rust stă în `rust-toolchain.toml` și, ca imagine, în `.gitlab-ci.yml`: schimbați-le împreună.
+Versiunea de Rust stă în `rust-toolchain.toml` și, ca imagine, în `.gitlab-ci.yml` și în `.github/workflows/build.yml`:
+schimbați-le împreună.
 
 ## English
 
@@ -108,6 +120,17 @@ On your computer, with Docker (the files in `target` will belong to root):
 
     docker run --rm -v "$PWD:$PWD" -w "$PWD" rust:1.99.1-slim-trixie installer/unix/build.sh macos
 
+### On GitHub
+
+https://github.com/LibreConta/LibreConta is a copy of the project on GitLab: the same branches, tags, requests and releases. The work
+is done only on GitLab; what is changed only on GitHub does not come back.
+
+[.github/workflows/build.yml](../.github/workflows/build.yml) has the jobs of `.gitlab-ci.yml`, in the same images: change them
+together. A try without a release starts from Actions, LibreConta, Run workflow, and the files stay for a week under "Artifacts". For
+a tag, `release` makes the release on GitHub, unless it is there already. Its files are built separately, so their checksums can
+differ from those on GitLab; once the release is on GitLab, the copy puts that one in its place. A `[skip ci]` in the message of the
+commit stops both. For a public project the minutes on GitHub cost nothing.
+
 ### What it costs
 
 A whole run takes about 100 of the 400 minutes that GitLab gives each month at no cost; the next one with the same `Cargo.lock`
@@ -116,4 +139,5 @@ takes less. The macOS runners of GitLab need a subscription, so the program for 
 [CoreFoundation.tbd](macos/CoreFoundation.framework/CoreFoundation.tbd) names the few functions that the program needs, and
 [check.py](macos/check.py) checks the result.
 
-The version of Rust stands in `rust-toolchain.toml` and, as an image, in `.gitlab-ci.yml`: change them together.
+The version of Rust stands in `rust-toolchain.toml` and, as an image, in `.gitlab-ci.yml` and `.github/workflows/build.yml`: change
+them together.

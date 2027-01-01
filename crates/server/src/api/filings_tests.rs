@@ -645,7 +645,9 @@ fn a_copy_of_the_company_does_not_close_the_way_of_an_unsure_declaration() {
     copy.scan().unwrap();
     let row = copy.ledger.filings().unwrap()[0].clone();
     assert_eq!(row.state, Stage::Unsure);
-    // Both hold the same sending. The person has looked in SPV: it is not there.
+    // Both hold the same sending. The person has looked in SPV: it is not there. Sendings are told
+    // apart by their second, and a fast computer would do the next one in the same.
+    std::thread::sleep(std::time::Duration::from_millis(1100));
     let filing = send_again(&mut desk, ids[0]).unwrap();
     assert_eq!((filing.state, office.sent()), (Stage::Waiting, 2));
     // That one is new for the copy, and it has arrived.

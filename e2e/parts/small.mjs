@@ -31,7 +31,7 @@ export default async ({ page, screen, go, title, row, fill, click, said, range, 
   const diverse = page.locator("nav > details").filter({ has: page.locator("summary", { hasText: /^Diverse$/ }) });
   await diverse.locator("> summary").click();
   assert.deepEqual((await diverse.locator("button").allTextContents()).map((t) => t.trim()), ["Comenzi", "Situație comenzi", "Contracte", "Cheltuieli / venituri în avans", "Import date", "Normare", "Diurne",
-    "Situații manageriale", "Acționari", "Mașini", "e-Transport", "Declarația Intrastat", "Declarația 205, 101, 710", "e-Facturi", "Zilieri, drepturi de autor, arendă", "REGES", "Operare rapidă (POS)", "Raport fiscal Z", "Etichete"]);
+    "Situații manageriale", "Acționari", "Mașini", "e-Transport", "Declarația Intrastat", "Declarația 205, 101, 710", "Declarații ANAF", "e-Facturi", "Zilieri, drepturi de autor, arendă", "REGES", "Operare rapidă (POS)", "Raport fiscal Z", "Etichete"]);
   await diverse.locator("> summary").click();
 
   // A sale to the company's own tax code, and a plain sale.

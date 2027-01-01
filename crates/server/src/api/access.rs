@@ -130,6 +130,7 @@ pub(super) const SCREENS: &[&str] = &[
     "workNorms",
     "perDiem",
     "vehicles",
+    "filings",
     "dashboards",
     "orders",
     "contracts",
@@ -2220,6 +2221,21 @@ fn company_needs(route: &str, asked: &Asked, ledger: &Ledger) -> Result<Option<V
             ],
             Read,
         ),
+        // Which of them a user sees follows from the screens that make them (see `filings`).
+        "/filings"
+        | "/filings/scan"
+        | "/filings/certificates"
+        | "/filings/messages"
+        | "/filings/messages/{message}"
+        | "/filings/{id}/receipt"
+        | "/filings/{id}/file/{what}"
+        | "/filings/{id}/show" => one("filings", Read),
+        "/filings/{id}"
+        | "/filings/{id}/check"
+        | "/filings/{id}/sign"
+        | "/filings/{id}/window"
+        | "/filings/{id}/send"
+        | "/filings/{id}/state" => one("filings", Operation::Modify),
         "/payrolls/{id}/declaration/xml" => payroll_note(Read)?,
         "/d300/{month}/saved" => one("vat", op),
         "/d300/{month}" | "/d300/{month}/xml" | "/d394/{month}" | "/d394/{month}/xml"

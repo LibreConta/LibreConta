@@ -255,7 +255,8 @@ afterShow.push((root) => {
 // A click in the top left corner of a table shows the numbers of the lines.
 document.addEventListener("click", (event) => {
   const corner = event.target.closest?.(".grid thead tr:last-child th:first-child");
-  if (!corner || event.offsetX > 14 || event.offsetY > 14) return;
+  // A tick that stands in that corner keeps its own click.
+  if (!corner || event.target.matches("input") || event.offsetX > 14 || event.offsetY > 14) return;
   event.stopPropagation();
   corner.closest(".grid").classList.toggle("numbered");
 }, true);

@@ -5,7 +5,7 @@ import { $, allowed, app, call, choose, el, guarded, hooks, open, say } from "./
 import { rules } from "./windows.js";
 
 const KEY = "libreconta.general";
-const usual = { links: false, sorted: false, size: "", font: "", backup_on_exit: true, quiet: true, remember: true, maximized: false, buttons: false, interval: false, print_window: true, sign_after: true };
+const usual = { links: false, sorted: false, size: "", font: "", backup_on_exit: true, quiet: true, remember: true, maximized: false, buttons: false, interval: false, print_window: true, sign_after: true, filing_counter: false, filing_receipts: true };
 export function preferences() {
   try {
     return { ...usual, ...JSON.parse(localStorage.getItem(KEY) ?? "{}") };

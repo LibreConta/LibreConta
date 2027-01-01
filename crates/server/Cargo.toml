@@ -47,6 +47,8 @@ dirs = "7.0"
 rfd = { version = "0.18", default-features = false, features = ["common-controls-v6"] }
 # The program as a service of Windows. Its macro and its calls hold the unsafe part.
 windows-service = "0.8"
+# Lists the certificates of Windows. Its calls hold the unsafe part.
+schannel = "0.1.31"
 tao = { version = "0.38", default-features = false, features = ["rwh_06"] }
 wry = { version = "0.58", default-features = false, features = ["os-webview"] }
 

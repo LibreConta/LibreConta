@@ -416,9 +416,23 @@ async fn reset(
     User(user): User,
 ) -> Response {
     with_company(shared, code, move |company, l| {
-        spv.store.reset(&user)?;
+        // It is gone here first, whatever ANAF says about it.
+        let forgotten = spv.store.reset(&user)?;
         l.note(&user, "cod de acces SPV", "șters")?;
-        ok(spv.store.status(company)?)
+        let cancelled = forgotten.as_ref().map(|access| {
+            let _turn = spv.store.turn();
+            access.cancel(spv.http.as_ref())
+        });
+        match cancelled {
+            Some(true) => l.note(&user, "cod de acces SPV", "anulat la ANAF")?,
+            Some(false) => l.note(&user, "cod de acces SPV", "ANAF nu a confirmat anularea")?,
+            None => {}
+        }
+        let mut status = serde_json::to_value(spv.store.status(company)?)
+            .map_err(|_| Error::Refused("Starea conexiunii nu poate fi citită"))?;
+        status["cancelled"] = json!(cancelled);
+        status["lasted"] = json!(forgotten.map(|access| access.lasts));
+        ok(status)
     })
     .await
 }

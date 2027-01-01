@@ -20,7 +20,7 @@ export default async ({ page, screen, title, row, click, settled, questions, pro
     // A tab or a panel that an earlier window was left on would hide the list of this one.
     await page.evaluate(async () => {
       const { app } = await import("/ui.js");
-      for (const key of ["assetTab", "holderTab", "setupTab", "employeeList", "vehicleTab", "leaves", "contracts", "maintenanceTab", "efactura", "orders", "deferral", "declarationForm"]) delete app[key];
+      for (const key of ["assetTab", "holderTab", "setupTab", "employeeList", "vehicleTab", "leaves", "contracts", "maintenanceTab", "efactura", "orders", "deferral", "declarationForm", "declarationTab", "numberingYear", "numberingKind"]) delete app[key];
     });
     await page.evaluate((n) => { import("/ui.js").then((m) => m.open(n)); }, name);
     await settled();

@@ -538,3 +538,11 @@ Coloanele și butoanele a 60 de ecrane au fost scrise la 27 decembrie 2026.
      instalat pe calculator; fără Java nu spune nimic. LibreConta îl aduce de la ANAF la cerere, cu toate declarațiile pe care le scrie,
      cu un Java numai pentru el, și caută versiuni noi cel mult o dată pe zi. Ordinea este aceeași: verificarea, mesajul, apoi, când nu
      sunt erori sau atenționări, dosarul și fereastra cu declarația aleasă. Deschiderea se poate opri din Întreținere BD, General.
+138. „Declarații ANAF”: la programul de referință este o aplicație separată, descărcată din meniul Diverse. Aplicația nu a fost
+     văzută: ecranul de aici urmează manualul ei public. Diferă intenționat: PIN-ul nu trece prin program, îl cere Windows sau
+     programul tokenului; înainte de depunere apare lista declarațiilor; o depunere întreruptă rămâne „nesigură” și nu se repetă
+     singură; aceeași declarație nu pleacă a doua oară dintr-un alt dosar sau din copia societății; recipisele stau în contabilitate;
+     cine nu vede salariile nu vede nici declarația 112. Lipsesc: potrivirea recipiselor care stau deja în dosar (scrieți ID-ul, iar
+     programul aduce recipisa), tipărirea lor direct din program (se salvează ca PDF), transferul în FGO, pentru care nu există un
+     document public, asistența la distanță a producătorului și ce este în „Operații speciale”, pe care manualul nu îl descrie.
+     Numele semnatarului este citit din PDF; semnătura o verifică ANAF, nu programul.

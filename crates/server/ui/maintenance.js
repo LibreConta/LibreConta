@@ -193,7 +193,7 @@ const panes = {
       choice("Mărimea literei", "size", [["", "Implicită (12)"], ["11", "11"], ["13", "13"], ["14", "14"], ["15", "15"], ["16", "16"], ["18", "18"]], p.size),
       choice("Fontul", "font", [["", "Implicit"], ["serif", "Cu serife"], ["monospace", "Cu lățime fixă"]], p.font));
     form.append(el("div", { class: "bar" }, button("Salvez preferințele", async () => {
-      savePreferences(values(form));
+      savePreferences({ ...preferences(), ...values(form) });
       await open("maintenance");
       say("Preferințele au fost salvate pe acest calculator");
     }, { class: "main" }),

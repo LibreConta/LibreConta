@@ -815,7 +815,7 @@ fn a_renewal_of_the_access_keeps_what_changed_meanwhile() {
 
     let folder = tempfile::tempdir().unwrap();
     let store = connected(folder.path(), &company());
-    let gone = |s: &SpvStore, _: &Company| s.reset(&user()).unwrap();
+    let gone = |s: &SpvStore, _: &Company| drop(s.reset(&user()).unwrap());
     let anaf = renewing(folder.path(), gone, &other);
     let _ = store.client(&company(), &anaf, late);
     assert!(!store.status(&company()).unwrap().connected);

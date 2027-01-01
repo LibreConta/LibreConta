@@ -14,6 +14,7 @@ import { commerce } from "./commerce.js";
 import { currency } from "./currency.js";
 import { efacturaScreens } from "./efactura.js";
 import { etransportScreens } from "./etransport.js";
+import { filingsScreens } from "./filings.js";
 import { logisticsScreens } from "./logistics.js";
 import { trade } from "./documents.js";
 import { fleetScreens } from "./fleet.js";
@@ -37,7 +38,7 @@ import "./frame.js";
 import { tell } from "./shell.js";
 
 Object.assign(screens, books, accountReports, master, trade, treasury, reports, stock, payrollScreens, leaveScreens, assetScreens, account, helpScreens, companyScreens, maintenanceScreens, importScreens, officeScreens);
-Object.assign(screens, statementScreens, saftScreens, holderScreens, fleetScreens, commerce, currency, retail, efacturaScreens, etransportScreens, logisticsScreens, peopleScreens, sagaScreens, automationScreens);
+Object.assign(screens, statementScreens, saftScreens, holderScreens, fleetScreens, commerce, currency, retail, efacturaScreens, etransportScreens, logisticsScreens, peopleScreens, sagaScreens, automationScreens, filingsScreens);
 extendSettings();
 extendOffice();
 

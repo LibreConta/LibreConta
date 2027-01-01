@@ -39,6 +39,9 @@ sterse/
 SHA256SUMS.txt
 LICENTE-BIBLIOTECI.txt
 !/crates/core/tests/data/*.zip
+# What a version offers for download.
+!/release/*.exe
+!/release/SHA256SUMS.txt
 
 # Notes of agents and local tools.
 .100x/

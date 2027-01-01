@@ -503,9 +503,86 @@ fn the_connection_is_off_until_an_admin_turns_it_on() {
     store.forget(&company.code).unwrap();
     let status = store.status(&company).unwrap();
     assert!(status.connected && !status.enabled);
-    store.reset(&user()).unwrap();
+    assert!(store.reset(&user()).unwrap().is_some());
     assert!(!store.status(&company).unwrap().connected);
     assert!(store.client(&company, &double, NOW).is_err());
+    assert!(store.reset(&user()).unwrap().is_none(), "nothing is left");
+}
+
+#[test]
+fn the_reason_of_anaf_is_told_when_it_gives_no_code() {
+    let double = Double::default();
+    let (_folder, store) = connected(&double);
+    open_page(&store, &company());
+    let calls = double.lock().calls.len();
+    let said = |rest: &str, at: i64| {
+        let address = format!("https://exemplu.ro/anaf?{rest}");
+        let answer = store.connect(&user(), &company(), &address, &double, at);
+        answer.unwrap_err().to_string()
+    };
+    let denied = said(&format!("error=access_denied&state={STATE}"), NOW + 3_600);
+    assert!(
+        denied.starts_with("ANAF a refuzat autorizarea (access_denied)"),
+        "{denied}"
+    );
+    let other = said(&format!("state={STATE}&error=invalid_request"), NOW);
+    assert!(other.contains("ID client"), "{other}");
+    // What stands in the address is not repeated as it is.
+    let odd = said(&format!("error=<b>%0ARău&state={STATE}"), NOW);
+    assert!(odd.contains("(bu)") && !odd.contains('<'), "{odd}");
+    // The answer to the request of somebody else says nothing here.
+    let foreign = said("error=access_denied&state=alta", NOW);
+    assert!(!foreign.contains("refuzat"), "{foreign}");
+    assert_eq!(double.lock().calls.len(), calls, "ANAF is not asked");
+    assert!(store.status(&company()).unwrap().connected);
+}
+
+#[test]
+fn an_access_counts_as_cancelled_only_when_anaf_says_so() {
+    /// The status and the text for the one token and for the other.
+    struct Door((u16, &'static str), (u16, &'static str));
+    impl Http for Door {
+        fn send(&self, request: Request) -> Result<Response> {
+            assert_eq!(request.url, format!("{OAUTH}/revoke"));
+            assert!(request.headers.contains(&("Authorization", BASIC.into())));
+            let body = String::from_utf8(request.body).unwrap();
+            let (status, text) = match body.as_str() {
+                "token=refresh-1&token_type_hint=refresh_token" => self.0,
+                "token=access-1&token_type_hint=access_token" => self.1,
+                other => panic!("{other}"),
+            };
+            match status {
+                0 => Err(Error::Unanswered("timp depășit".into())),
+                status => answer(status, text),
+            }
+        }
+    }
+    let good = (200, "");
+    for (door, cancelled) in [
+        (Door(good, good), true),
+        (Door((200, "{}"), good), true),
+        // The page that asks for the certificate, with and without a move to it.
+        (Door((302, ""), good), false),
+        (Door((200, "<html>Autentificare</html>"), good), false),
+        (Door((200, r#"{"error":"invalid_client"}"#), good), false),
+        (Door((200, r#"{"eroare":"Nu aveti drept"}"#), good), false),
+        (Door((200, "[]"), good), false),
+        (
+            Door((400, r#"{"error":"unsupported_token_type"}"#), good),
+            false,
+        ),
+        (Door((0, ""), good), false),
+        // The other token would still open the door for months.
+        (Door(good, (302, "")), false),
+        (Door(good, (0, "")), false),
+    ] {
+        let (_folder, store) = connected(&Double::default());
+        let forgotten = store.reset(&user()).unwrap().unwrap();
+        assert_eq!(forgotten.lasts, NOW + 365 * DAY);
+        let (one, other) = (door.0, door.1);
+        assert_eq!(forgotten.cancel(&door), cancelled, "{one:?} {other:?}");
+        assert!(!store.status(&company()).unwrap().connected);
+    }
 }
 
 #[test]

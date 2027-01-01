@@ -72,7 +72,7 @@ async fn check(
         let wish = if wanted.pdf {
             Wish::Pdf(archive.as_deref())
         } else {
-            Wish::Check
+            Wish::Check(archive.as_deref())
         };
         let verdict = tool.check(&folder(&shared, &code)?, &wanted.name, &wanted.xml, wish)?;
         ok(json!({

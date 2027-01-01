@@ -26,6 +26,7 @@ use tokio::sync::Notify;
 
 use super::access::{Auth, Identity};
 use super::documents::Nothing;
+use super::filings::Filings;
 use super::mail::Mail;
 use super::saga::Turn;
 use super::{Answer, Failure, Input, Shared, User, blocking, ok, with_companies, with_ledger};
@@ -96,6 +97,10 @@ pub fn routes(auth: Arc<Auth>) -> Router<Shared> {
         .route(
             "/api/maintenance/anaf-tool/prepare",
             post(prepare_anaf_tool),
+        )
+        .route(
+            "/api/maintenance/filings-folder",
+            get(filings_folder).put(choose_filings_folder),
         )
         .route("/api/maintenance/{code}/archives", get(archives))
         .route("/api/maintenance/{code}/folder", post(archive_folder))
@@ -374,6 +379,25 @@ async fn choose_anaf_tool(
         tool.choose(&choice.folder)?;
         auth.record(&user.name, "dosar DUKIntegrator", choice.folder.trim());
         tool_state(&tool)
+    })
+    .await
+}
+
+async fn filings_folder(Extension(filings): Extension<Arc<Filings>>) -> Response {
+    blocking(move || ok(json!({ "folder": filings.extra() }))).await
+}
+
+/// The other folder in which declarations are looked for.
+async fn choose_filings_folder(
+    Extension(filings): Extension<Arc<Filings>>,
+    Extension(auth): Extension<Arc<Auth>>,
+    User(user): User,
+    Input(choice): Input<ToolChoice>,
+) -> Response {
+    blocking(move || {
+        filings.choose_extra(&choice.folder)?;
+        auth.record(&user.name, "dosar declarații", choice.folder.trim());
+        ok(json!({ "folder": filings.extra() }))
     })
     .await
 }

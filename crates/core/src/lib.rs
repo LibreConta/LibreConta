@@ -64,6 +64,7 @@ pub mod excise;
 pub mod expense_report;
 pub mod export;
 pub mod feed;
+pub mod filing;
 pub mod firebird;
 pub mod fiscal;
 pub mod fiscal_change;

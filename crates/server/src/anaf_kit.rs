@@ -910,11 +910,20 @@ pub(crate) mod stand_in {
 while [ "$1" != "-jar" ]; do shift; done
 tool=$(dirname "$2")
 shift 2
+card=
+if [ "$1$3" = "-c-s" ]; then card="$2"; shift 2; fi
 if [ "$1" = "-c" ]; then printf '%s\n' "$(pwd)" "$@" "$(grep tipDeclaratie "$2/config.properties")" > "$tool/window.log"; exit 0; fi
 [ -f "$tool/lib/$2Validator.jar" ] || exit 0
 said="${4#+}"
 if grep -q 'luna="13"' "$3"; then printf 'E: luna' > "$said"; exit 0; fi
-[ "$1" = "-p" ] && cp "$3" "$7"
+inside() {
+  printf '%%PDF-1.4\n3 0 obj<</F(%s)>>endobj\n4 0 obj<</Type/EmbeddedFile>>stream\n' "$(basename "$1")"; cat "$1"; printf '\nendstream endobj\n'
+}
+[ "$1" = "-p" ] && inside "$3" > "$7"
+if [ "$1" = "-s" ]; then
+  [ -f "$card/$9.cfg" ] && [ -f "$tool/${10}.hex" ] || { printf 'Eroare semnare PDF!\n   java.util.NoSuchElementException' > "$said"; exit 0; }
+  { inside "$3"; printf '5 0 obj<</Type/Sig/Cert<%s>/ByteRange[0 1 2 3]>>endobj' "$(cat "$tool/${10}.hex")"; } > "$7"
+fi
 printf 'ok' > "$said"
 "#;
 

@@ -10,7 +10,8 @@ const byHand = setTimeout(() => {
 channel.addEventListener("message", ({ data }) => {
   if (data !== "taken") return;
   clearTimeout(byHand);
-  $("said").textContent = "Gata. Puteți închide această filă și vă întoarceți la LibreConta.";
+  $("said").textContent = /[?&]error=/.test(location.search) ? "ANAF a refuzat autorizarea. Motivul și ce puteți face sunt în LibreConta; puteți închide această filă."
+    : "Gata. Puteți închide această filă și vă întoarceți la LibreConta.";
 });
 $("copy").addEventListener("click", async () => {
   await navigator.clipboard?.writeText(location.href).catch(() => {});

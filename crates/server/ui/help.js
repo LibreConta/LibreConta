@@ -101,6 +101,17 @@ const pages = [
     "Bilanț: butonul „...” al unui rând arată formula lui, de exemplu (5121, d) + (531, d) - r9. O formulă modificată rămâne la societate; „Actualizare formule” le readuce pe cele standard și șterge sumele scrise de mână.",
     "Bilanțul are nevoie de o arhivă ZIP cu documentele scanate: alegeți-o înainte de „Generare PDF”.",
   ]],
+  ["filings", "Declarații ANAF", ["filings"], [
+    "Din „Diverse”, „Declarații ANAF”, vedeți într-o singură listă declarațiile societății: cele făcute cu „Generare XML” și cele din dosarul urmărit, ales în „Setări”.",
+    "1. Apăsați „Actualizare” dacă declarația nu apare. Cu „Toate societățile” vedeți declarațiile tuturor societăților.",
+    "2. Bifați declarațiile și apăsați „Validez și semnez”. Fără bifă se lucrează cu rândul ales. Windows sau programul tokenului vă cere PIN-ul; LibreConta nu îl vede.",
+    "3. Apăsați „Depun la ANAF”, citiți lista și confirmați. Depunerea este un act oficial și nu se poate lua înapoi din program.",
+    "4. Apăsați „Recipisa” după ce ANAF o dă. Cele în așteptare se descarcă și singure la deschiderea ecranului.",
+    "La „Depunere nesigură” verificați întâi în pagina „SPV” dacă declarația a ajuns și depuneți din nou numai dacă lipsește.",
+    "„Respinsă” înseamnă că ANAF nu a primit-o: citiți motivul în „Stare document”, îndreptați-l și depuneți din nou.",
+    "Semnarea și depunerea din program merg numai pe Windows, la calculatorul programului. În rest: „Validez fără semnătură”, semnați și depuneți la ANAF, apoi „Scriu ID-ul recipisei”.",
+    "Celelalte acțiuni sunt în „Mai multe” și la clic dreapta pe rând. Mesajele din SPV se citesc numai când apăsați „Actualizez mesajele”.",
+  ]],
   ["network", "Mai multe calculatoare", [], [
     "Programul se instalează pe un singur calculator. În Întreținere BD, pagina Client-Server, alegeți „Rețeaua firmei”.",
     "Celelalte calculatoare deschid în browser adresa din acea pagină. Fiecare om are utilizatorul lui.",

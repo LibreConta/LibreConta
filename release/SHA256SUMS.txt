@@ -1,0 +1,2 @@
+cd0fcbe679ce88563bd26cae04f0d652d543afb9bed01e540d327cfc08cda788  LibreConta-0.6.0-instalare.exe
+07ad120e4d9a1b90f6117803b31151e4cba51b9fd12c2677e10b902768dceff9  LibreConta-0.6.1-instalare.exe

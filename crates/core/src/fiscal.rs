@@ -82,7 +82,7 @@ pub(crate) fn sector(texts: &[&str]) -> Option<u8> {
 }
 
 /// The digits of a tax code, without the country.
-pub(crate) fn digits(tax_code: &str) -> String {
+pub fn digits(tax_code: &str) -> String {
     tax_code.chars().filter(char::is_ascii_digit).collect()
 }
 

@@ -76,7 +76,7 @@ const sizes = { payroll: full(662), assets: full(612), shareholders: full(612), 
   salesReport: full(662), orderStatus: full(612), importData: full(612), chequeReport: full(536), suppliers: full(488), customers: full(488), agents: full(396), accounts: [520, 476], warehouses: full(452), items: full(480), itemTypes: full(536), employees: full(662), leaves: full(662), groups: [656, 480], branches: [656, 480],
   cash: middle, bank: middle, advances: middle, cashFx: middle, bankFx: middle, advancesFx: middle, transfers: small, consumption: [810, 572], closing: [848, 606],
   ledger: [536, 522], sheet: [848, 584], supplierStatement: small, customerStatement: small, journal: middle, inventory: small, vat: middle, sgr: middle, management: [660, 532], productionReport: middle,
-  deferrals: full(536), dashboards: middle, vehicles: middle, intrastat: middle, payrollSetup: middle, numbering: small };
+  deferrals: full(536), filings: full(612), dashboards: middle, vehicles: middle, intrastat: middle, payrollSetup: middle, numbering: small };
 function firstPlace(key) {
   const area = place().getBoundingClientRect();
   const kept = rules.remember ? read()[key] : null;

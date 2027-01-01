@@ -7,6 +7,7 @@ mod documents;
 #[cfg(test)]
 mod doors_tests;
 mod einvoice;
+mod filings;
 mod fiscal;
 mod goods;
 mod import;
@@ -122,7 +123,12 @@ impl IntoResponse for Failure {
             }
             error => error.to_string(),
         };
-        (status, Json(json!({ "error": said }))).into_response()
+        let mut body = json!({ "error": said });
+        if let Error::Halts(_) = self.0 {
+            // The next one would end the same way.
+            body["halts"] = true.into();
+        }
+        (status, Json(body)).into_response()
     }
 }
 
@@ -396,6 +402,7 @@ const SCRIPTS: &[(&str, &str)] = &[
     ("api-docs.js", include_str!("../ui/api-docs.js")),
     ("anaf.js", include_str!("../ui/anaf.js")),
     ("server.js", include_str!("../ui/server.js")),
+    ("filings.js", include_str!("../ui/filings.js")),
     ("anaf-links.js", include_str!("../ui/anaf-links.js")),
     ("anaf-return.js", include_str!("../ui/anaf-return.js")),
     ("sayings.js", include_str!("../ui/sayings.js")),
@@ -629,6 +636,7 @@ fn whole(
         .merge(currency::routes())
         .merge(fiscal::routes())
         .merge(declaration_files::routes())
+        .merge(filings::routes())
         .merge(einvoice::routes())
         .merge(people::routes())
         .merge(staff::routes())
@@ -736,6 +744,9 @@ fn whole(
         .layer(Extension(network.clone()))
         .layer(Extension(stop))
         .layer(Extension(AnafTool::open(&companies_folder)))
+        .layer(Extension(Arc::new(filings::Filings::new(
+            &companies_folder,
+        ))))
         .with_state(companies);
     gateway.stands_before(inner.clone());
     let app = v1::routes(gateway.clone())

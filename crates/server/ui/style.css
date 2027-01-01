@@ -23,6 +23,7 @@
   --same: #d9f3f1; --yellow: #fdf3bf; --typed: #fff4d6; --foreign: #fdf5e4; --mint: #e6fff3;
   --red: #fbdcd9; --red-more: #f6c3bf; --red-full: #f08a80; --pink: #f6c3d6; --blue: #dbe8fb; --blue-more: #cfe0fb; --grey: #e4e9ea; --gone: #dfe5e5;
   --desk-paper: #dde5e5; --marked: #9fdcd2;
+  --state-blue: #1b5fa8; --state-green: #1e6b2f;
 }
 @media screen {
   :root[data-theme="dark"] {
@@ -39,6 +40,7 @@
     --same: #14494c; --yellow: #4a4014; --typed: #493d17; --foreign: #28281c; --mint: #17463c;
     --red: #51292a; --red-more: #6b3230; --red-full: #8d3a33; --pink: #5f2f45; --blue: #1c3f5e; --blue-more: #23507a; --grey: #2a444b; --gone: #243b42;
     --desk-paper: #0a1e25; --marked: #1f7a70;
+    --state-blue: #9ccaff; --state-green: #86dd9e;
   }
 }
 *, .form.inline::before { box-sizing: border-box; }
@@ -440,6 +442,8 @@ input.date.wrong { outline: 1px solid var(--bad); }
 .steps .number { position: absolute; left: -13px; top: 3px; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; border: 2px solid var(--edge); background: var(--panel); font-size: 12px; color: var(--ink); }
 .steps .done .number { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .steps .now .number { border-color: var(--accent); }
+.steps .refusal { margin: 8px 0; padding: 4px 10px 8px; border: 1px solid var(--box-edge); border-left: 3px solid var(--bad); border-radius: 6px; background: var(--soft); }
+.steps .refusal ol { margin: 4px 0 8px; padding-left: 20px; line-height: 1.5; }
 .steps p { margin: 5px 0; line-height: 1.5; }
 .steps .codes { display: grid; gap: 7px; max-width: 560px; }
 .asked { border: 1px solid var(--box-edge); border-left: 3px solid var(--accent); border-radius: 7px; padding: 8px 12px; background: var(--panel); grid-column: 1 / -1; }
@@ -512,6 +516,34 @@ dialog.secret-key { width: 760px; max-width: 96vw; }
 .tried .bad .mark { color: var(--bad); }
 .tried .bad { color: inherit; }
 dialog.account { width: 520px; }
+/* "Declarații ANAF": the state of each declaration, its long reason and the menu of a row. */
+.filing-state { display: inline-flex; align-items: center; gap: 5px; vertical-align: bottom; white-space: nowrap; }
+.filing-state .icon { color: inherit; }
+.filing-state.red { color: var(--bad); }
+.filing-state.blue { color: var(--state-blue); }
+.filing-state.green { color: var(--state-green); }
+.filing-text { display: block; max-width: clamp(180px, 22vw, 420px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.filing-detail { margin: 0; max-height: 5.5em; overflow: auto; white-space: pre-line; padding: 4px 8px; background: var(--soft); border: 1px solid var(--box-edge); border-radius: 6px; }
+.filing-progress { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.filing-certificate { align-self: center; max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.filing-certificate:empty { display: none; }
+.grid input[data-row] { vertical-align: middle; }
+.context-menu { position: fixed; inset: auto; margin: 0; padding: 5px; background: var(--pop); color: var(--ink); border: 1px solid var(--box-edge); border-radius: 8px; box-shadow: 0 10px 28px var(--shade); }
+.context-menu > button { display: flex; justify-content: flex-start; width: 100%; min-width: 200px; min-height: 23px; padding: 2px 10px; border: 0; border-radius: 5px; background: none; font-weight: 400; }
+.context-menu > button:is(:hover, :focus-visible):enabled { background: var(--select); outline: none; }
+.filing-lines { margin: 0 0 8px; padding-left: 18px; line-height: 1.6; }
+.filing-unsure { border-left: 3px solid var(--bad); padding-left: 8px; margin: 8px 0; }
+.filing-send label.check { flex-wrap: wrap; }
+.filing-send .fault { flex-basis: 100%; max-width: none; }
+.filing-steps { padding-left: 20px; line-height: 1.5; }
+.filing-steps > li { margin-bottom: 8px; }
+.filing-steps .bar { justify-content: flex-start; margin-top: 4px; }
+.filing-certificates fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 8px; }
+.filing-certificates label.check { align-items: flex-start; gap: 8px; }
+.filing-certificates label.check > span { display: grid; }
+.filing-setting { display: flex; align-items: flex-end; gap: 8px; margin-bottom: 8px; }
+.filing-setting > label { flex: 1; }
+.filing-settings label.check { display: flex; }
 dialog.account h3 { margin: 12px 0 4px; }
 .phone { margin: 4px 0 8px; padding-left: 20px; display: grid; gap: 8px; }
 .square { display: block; width: 190px; height: 190px; margin: 8px 0; background: #fff; fill: #000; border-radius: 6px; }

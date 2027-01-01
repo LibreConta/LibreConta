@@ -190,7 +190,7 @@ function stateOf(state, reload) {
       await api("POST", "/api/maintenance/network/again", {});
       await reload();
     }) : null),
-    state.callback.startsWith("https://localhost") ? "" : el("p", {}, "Pentru ANAF, la aplicația LibreConta din contul dumneavoastră, Callback URL este:", toCopy(state.callback)));
+    state.callback.startsWith("https://localhost") ? "" : el("p", {}, "Pentru ANAF, la aplicația LibreConta din contul dumneavoastră, URL de callback este:", toCopy(state.callback)));
 }
 
 /** The browser as a person would call it. */

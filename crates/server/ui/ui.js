@@ -36,7 +36,7 @@ export const digitsOnly = (e) => { e.target.value = e.target.value.replace(/\D/g
 const remembered = () => ({
   documents: { in: {}, out: {} }, registers: {}, stock: {}, status: {}, card: {},
   ...Object.fromEntries(["assetDraft", "assetId", "chequeFilter", "contracts", "deferral", "financials", "fx", "imports",
-    "incomeId", "instrumentAccount", "labels", "leaves", "lotFor", "mailTo", "managed", "normFilter", "opening", "openingDocument",
+    "filings", "incomeId", "instrumentAccount", "labels", "leaves", "lotFor", "mailTo", "managed", "normFilter", "opening", "openingDocument",
     "orders", "packages", "payrollId", "pos", "purchaseAccount", "regesEmployee", "registerFilter", "reports", "saft", "sheetRow",
     "statement", "transportId", "tripFilter", "vehicleId"].map((name) => [name, null])),
 });
@@ -161,7 +161,8 @@ export async function call(method, path, body, agreed = [], amend) {
     // `amend` puts a further answer of the user into the body.
     return call(method, path, amend ? await amend(data.question, body) : body, answers, amend);
   }
-  if (!response.ok) throw new Error(data?.error || `Eroare ${response.status}`);
+  // `halts`: whatever comes after it would end the same way.
+  if (!response.ok) throw Object.assign(new Error(data?.error || `Eroare ${response.status}`), { halts: data?.halts });
   if (method !== "GET") app.changes += 1;
   return data;
 }
@@ -580,6 +581,7 @@ export const menu = [
     ["dashboards", "_Situații manageriale"], ["shareholders", "_Acționari"], null,
     ["vehicles", "_Mașini"], ["etransport", "e-T_ransport"], null,
     ["intrastat", "Declarația Intrastat"], ["declarations", "Declarația 205, 101, 710"], null,
+    ["filings", "D_eclarații ANAF"],
     ["group", "Altele", [["efactura", "e-Facturi"], ["incomes", "Zilieri, drepturi de autor, arendă"], ["reges", "REGES"],
       ["pos", "Operare rapidă (POS)"], ["zReport", "Raport fiscal Z"], ["labels", "Etichete"]]]]],
   ["_Administrare", [["firms", "_Configurare societăți"], ["payrollSetup", "Configurare salarii"], null,

@@ -4,7 +4,7 @@
 # CARGO_TARGET_DIR, when it is set, is the build folder; it can stand outside the code.
 set -eu
 here=$(cd "$(dirname "$0")/../.." && pwd)
-mkdir -p "$here/target" && git -C "$here" ls-files > "$here/target/sursa.txt"
+mkdir -p "$here/target" && git -C "$here" ls-files -- . ':!release' > "$here/target/sursa.txt"
 build=()
 if [ -n "${CARGO_TARGET_DIR:-}" ]; then
   mkdir -p "$CARGO_TARGET_DIR"

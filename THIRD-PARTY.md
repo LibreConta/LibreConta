@@ -36,6 +36,7 @@ under their terms. The head of each file in `crates/core/data` names the exact s
 | Nomenclatura combinată 2026 / Combined Nomenclature 2026 | `nc-2026.tsv`, `nc-units-2026.tsv` | Regulamentul de punere în aplicare (UE) 2025/1926 / Implementing Regulation | UE |
 | Coduri de bancă din IBAN / bank codes of an IBAN | `banks.tsv` | liste BIC publice / public BIC lists (curs-valutar-bnr.ro, validatefin.com) | Fapte: cod și nume / facts: code and name |
 | Tipurile de articole predefinite / predefined article types | `item-types.tsv` | observate în programul de referință / observed in the reference program | Denumiri scurte și conturi / short names and accounts |
+| Pașii depunerii la ANAF și ai mesajelor SPV / the steps of filing at ANAF and of the SPV messages | `crates/core/src/filing/anaf.rs` | paginile și documentele ANAF; notele proiectului / notes of the project [anafpy](https://github.com/robert-malai/anafpy) (Apache-2.0) | Fapte: adrese, nume de câmpuri; niciun cod preluat / facts: addresses, field names; no code taken |
 | Textul licenței / licence text | `LICENSE` | Free Software Foundation, GNU AGPL 3 | Se copiază fără modificări / copy it unchanged |
 
 Numele de bănci, curieri, magazine online și programe din formatele de fișiere sunt mărcile proprietarilor lor.

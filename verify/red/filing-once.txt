@@ -1,0 +1,10 @@
+# made by 100x verify mutate
+# command: verify/check.sh server filings
+# defect: crates/core/src/filing.rs:159 edit: a yes sends again what has arrived
+# exit: 1
+# digest: 33d44106b249f81a
+FAIL  filing-once. a planted defect made the check fail at crates/core/src/filing.rs:159: edit: a yes sends again what has arrived (exit 1)
+thread 'api::filings::tests::a_declaration_goes_the_whole_way_with_one_certificate' (4013786) panicked at crates/server/src/api/filings_tests.rs:317:5:
+test result: FAILED. 19 passed; 1 failed; 0 ignored; 0 measured; 345 filtered out; finished in 25.99s
+error: test failed, to rerun pass `-p libreconta-server --lib`
+FAIL server filings

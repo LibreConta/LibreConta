@@ -85,6 +85,8 @@ fn every_route_is_an_operation_or_is_left_out_on_purpose() {
     // The connection to ANAF, what belongs to a screen, and the settings of the firm.
     let left_out = [
         "/spv/",
+        // Signing and sending are acts of the person who holds the certificate.
+        "/filings",
         "/online/services",
         "/vies",
         "/reges/connection",

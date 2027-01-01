@@ -1,0 +1,21 @@
+$ verify/check.sh server filings
+mutate filing-once
+files crates/core/src/filing.rs, crates/server/src/api/filings.rs
+planted 6 edits from the list you wrote.
+killed    6. The check failed on a planted defect.
+survived  0. The check passed with the defect in place.
+invalid   0. The edit left code that does not parse, so it was not run.
+score     6 of 6 caught of the defects that ran, 100%.
+
+What this cannot show. A survivor is a defect the check did not notice, or an edit that changes nothing a person could see (an equivalent defect). Only a reader can tell which.
+A count is about the defects planted and says nothing about the ones that were not.
+Edits are single and come from a fixed list, so a defect that needs two is not measured.
+The automatic edits read JavaScript and TypeScript. --edits takes a list of edits for any other language.
+
+every defect
+  killed    crates/core/src/filing.rs:159  edit: a yes sends again what has arrived. exit 1
+  killed    crates/server/src/api/filings.rs:358  edit: a company and its copy send at the same moment. exit 1
+  killed    crates/server/src/api/filings.rs:305  edit: the yes for one content sends another. exit 1
+  killed    crates/server/src/api/filings.rs:309  edit: a sending that came between is not seen. exit 1
+  killed    crates/server/src/api/filings.rs:296  edit: nothing asks for the yes. exit 1
+  killed    crates/core/src/filing.rs:590  edit: a cut connection leaves no doubt. exit 1

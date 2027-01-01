@@ -18,8 +18,10 @@ work=target/unix/$name
 
 apt-get update -q
 apt-get install -y -q --no-install-recommends binutils ca-certificates python3 python3-pip
-pip install --quiet --break-system-packages --root-user-action=ignore --require-hashes -r $here/requirements.txt
+# Before pip, which asks `rustc` for its version and kills it after half a second: in a new container that
+# would be in the middle of what rustup fetches for it, and rustup refuses to go on from there.
 rustup target add $parts
+pip install --quiet --break-system-packages --root-user-action=ignore --require-hashes -r $here/requirements.txt
 
 # The folders of the building computer stay out of the program.
 export RUSTFLAGS="--remap-path-prefix=$PWD=/libreconta --remap-path-prefix=$CARGO_HOME=/cargo"

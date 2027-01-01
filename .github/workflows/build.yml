@@ -1,0 +1,163 @@
+# The pipeline of .gitlab-ci.yml for the copy of the project on GitHub: the same jobs in the same images.
+# Change both together. A tag `vX.Y.Z` also makes a release with the files; Actions, LibreConta, Run workflow
+# tries the builds without a release. See installer/README.md.
+name: LibreConta
+
+on:
+  push:
+    tags: ["v[0-9]*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref_type == 'branch' }}
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  CARGO_INCREMENTAL: "0"
+  CARGO_PROFILE_DEV_DEBUG: "0"
+
+jobs:
+  format:
+    runs-on: ubuntu-24.04
+    # The version of rust-toolchain.toml. With another one here, rustup fetches the right one each time.
+    container: rust:1.99.1-slim-trixie
+    timeout-minutes: 10
+    outputs:
+      # The release job gets its version from it.
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - id: version
+        run: |
+          version=$(sed -n 's/^version = "\(.*\)"$/\1/p' Cargo.toml | head -1)
+          if [ "$GITHUB_REF_TYPE" = tag ] && [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "The tag is $GITHUB_REF_NAME, but Cargo.toml says $version. Raise the version there, merge, and make the tag v<version>."
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - run: cargo fmt --all --check
+
+  test:
+    runs-on: ubuntu-24.04
+    container: rust:1.99.1-slim-trixie
+    timeout-minutes: 90
+    steps:
+      # Without eatmydata every entry of the tests waits for the disk, and a busy one fails those that measure time.
+      - run: apt-get update -q && apt-get install -y -q --no-install-recommends eatmydata
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - &home
+        # Only what stands in the folder of the project is kept. `github.workspace` is another path in a container.
+        run: echo "CARGO_HOME=$GITHUB_WORKSPACE/target/cargo" >> "$GITHUB_ENV"
+      - &kept
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          key: ${{ github.job }}-${{ env.SYSTEM }}-${{ hashFiles('Cargo.lock') }}
+          path: |
+            target/cargo/registry/cache
+            target/cargo/registry/index
+            target/*/.fingerprint
+            target/*/build
+            target/*/deps
+            target/*/release/.fingerprint
+            target/*/release/build
+            target/*/release/deps
+      - env:
+          # The tests spend much of their time in SQLite: optimised, it takes a third off.
+          SQLITE: --config=profile.dev.package.libsqlite3-sys.opt-level=2
+        run: |
+          # The tests of the server hold more files open at once than the 1024 that a container may start with.
+          ulimit -n "$(ulimit -Hn)"
+          cargo clippy $SQLITE --workspace --all-targets --locked -- -D warnings
+          eatmydata cargo test $SQLITE --workspace --locked
+      - &clean
+        # Our own code is built anew each time, as a checkout is always newer: only the libraries are kept.
+        run: |
+          find target -path "*/deps/*" -name "*libreconta*" -delete
+          cargo clean -p libreconta-core -p libreconta-server
+
+  windows:
+    needs: [format, test]
+    runs-on: ubuntu-24.04
+    container: rust:1.99.1-slim-trixie
+    timeout-minutes: 90
+    steps:
+      # Before the checkout: without git there would be no list of the files of the repository.
+      - run: apt-get update -q && apt-get install -y -q --no-install-recommends ca-certificates git
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - *home
+      - *kept
+      - run: |
+          apt-get install -y -q --no-install-recommends $(cat installer/windows/packages.txt)
+          rustup target add x86_64-pc-windows-gnu
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          mkdir -p target && git ls-files -- . ':!release' > target/sursa.txt
+          installer/windows/build.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: windows
+          path: |
+            target/windows/LibreConta-*/*.exe
+            target/windows/*.zip
+          if-no-files-found: error
+          retention-days: 7
+      - *clean
+
+  unix:
+    name: ${{ matrix.system }}
+    needs: [format, test]
+    strategy:
+      fail-fast: false
+      matrix:
+        system: [linux-x86_64, linux-aarch64, macos]
+    runs-on: ubuntu-24.04
+    container: rust:1.99.1-slim-trixie
+    timeout-minutes: 90
+    env:
+      SYSTEM: ${{ matrix.system }}
+    steps:
+      # With git the checkout has its history, and the program can tell from which commit it is.
+      - run: apt-get update -q && apt-get install -y -q --no-install-recommends ca-certificates git
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - *home
+      - *kept
+      - run: installer/unix/build.sh "$SYSTEM"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ matrix.system }}
+          path: target/unix/*.tar.gz
+          if-no-files-found: error
+          retention-days: 7
+      - *clean
+
+  release:
+    if: github.ref_type == 'tag'
+    needs: [format, windows, unix]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ needs.format.outputs.version }}
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { name: windows, path: target/windows }
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { pattern: "*-*", path: target/unix, merge-multiple: true }
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { name: macos, path: target/unix }
+      - run: installer/release.sh

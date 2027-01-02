@@ -1,0 +1,21 @@
+# The forms of ANAF that Adobe Reader fills in: declaration, first and last month that the form is for,
+# its place at static.anaf.ro, its size and its SHA-256. Read from ANAF's pages on 1 January 2027.
+D100	2026-01		https://static.anaf.ro/static/10/Anaf/Declaratii_R/AplicatiiDec/D100_710_XML_0126_271126.pdf	166130	cb8fdd660ea904ddd3b2d92330bf633074735c8a038c6e6838655586ebf44e1f
+D101	2025-01		https://static.anaf.ro/static/10/Anaf/Declaratii_R/AplicatiiDec/D101_XML_2025_091026.pdf	167757	3c6136af3e10ff405c624623f62fc079a7a7c28a9ebb8eeb44b6eddce4dfcbd0
+D107	2024-01		https://static.anaf.ro/static/10/Anaf/Declaratii_R/AplicatiiDec/D107_XML_2024_010726.pdf	125529	f1b41f3c6f2d4a4309c356bb899e865c20edca376f972135457f5826a08fadbc
+D112	2025-08	2025-12	https://static.anaf.ro/static/10/Anaf/Declaratii_R/AplicatiiDec/D112_XML_2025_0825_191125.pdf	312253	75a0fe634d7b780dba5f39ac9b0228e494564675caf45fc3f23f3b4b3326c89d
+D112	2026-01	2026-06	https://static.anaf.ro/static/10/Anaf/Declaratii_R/AplicatiiDec/D112_XML_2026_0126_250526.pdf	315829	29c6102161e1f7282f23aefa10ae064fa23838654fd90551b5c4e04b31de6d8a
+D112	2026-07	2026-12	https://static.anaf.ro/static/10/Anaf/Declaratii_R/AplicatiiDec/D112_XML_2026_0726_070926.pdf	318864	8e6337759133e50bf10608434eb10c293515859a07ecff3aa4e8bb0fb50462a4
+D177	2023-05		https://static.anaf.ro/static/10/Anaf/Declaratii_R/AplicatiiDec/D177_v.1.0.9_03072025.pdf	104558	a357ba7445ca7b930b66a9e5cf7dfaa28bd2a6c5e9134470de3ee3afa5fa567a
+D205	2025-12	2026-12	https://static.anaf.ro/static/10/Anaf/Declaratii_R/AplicatiiDec/D205_XML_2025_120226.pdf	141502	90229920b346ae23aa305e2d5e7989a3dbd6e4d39bc1aaa4534a650a0fbf7ea0
+D300	2026-01		https://static.anaf.ro/static/10/Anaf/Declaratii_R/AplicatiiDec/D300_v12.0.2_12022026.pdf	175525	12c9f29f080816878574b8a56aea45169ede466d091d830ca3c03330b9e21aa0
+D301	2016-01		https://static.anaf.ro/static/10/Anaf/Declaratii_R/AplicatiiDec/D301_XML_2026_041226.pdf	121849	594703119aeaed7e6691e739eb8f62e9a92e874f5396345a6886058d7284d646
+D390	2020-02		https://static.anaf.ro/static/10/Anaf/Declaratii_R/AplicatiiDec/D390_XML_2020_300424.pdf	126130	731cbcf903fd5f80beb0f098d932eaaff0146797224cf844d131fecc6d81adbc
+D392	2019-12		https://static.anaf.ro/static/10/Anaf/Declaratii_R/AplicatiiDec/D392_XML_2019_230120.pdf	109957	a03a6bd5c8ea3c9c5f892afa62333519cdca799ed41c8040c787cd2a92fc9297
+D394	2025-08		https://static.anaf.ro/static/10/Anaf/Declaratii_R/AplicatiiDec/D394_26092025.pdf	249782	cd0bef66155b2961f55b04dc9a72436cf2bc0446fcc715d8f21662f9ed27b331
+D398	2021-07		https://static.anaf.ro/static/10/Anaf/Declaratii_R/AplicatiiDec/D398_v1.0.11_28042025.pdf	173349	bc3dc2d50facedcc22d937d38ea9b26c8c6a5bf52ab579493401162b77e87a93
+D700	2023-01		https://static.anaf.ro/static/10/Anaf/Declaratii_R/AplicatiiDec/D700_XML_0126_110326.pdf	334317	71ef0f8c3b425e3e2842dcecf01efd82b240145dc632e313a8d457f134a79470
+D710	2026-01		https://static.anaf.ro/static/10/Anaf/Declaratii_R/AplicatiiDec/D100_710_XML_0126_271126.pdf	166130	cb8fdd660ea904ddd3b2d92330bf633074735c8a038c6e6838655586ebf44e1f
+S1002	2025-12	2025-12	https://static.anaf.ro/static/10/Anaf/Declaratii_R/AplicatiiDec/bilant_SC_1225_XML_270326.pdf	434082	c175c785efaa49d68444f60a3ca9cb7998b2486808bec3e5528fe99036097463
+S1003	2025-12	2025-12	https://static.anaf.ro/static/10/Anaf/Declaratii_R/AplicatiiDec/bilant_SC_1225_XML_270326.pdf	434082	c175c785efaa49d68444f60a3ca9cb7998b2486808bec3e5528fe99036097463
+S1005	2025-12	2025-12	https://static.anaf.ro/static/10/Anaf/Declaratii_R/AplicatiiDec/bilant_SC_1225_XML_270326.pdf	434082	c175c785efaa49d68444f60a3ca9cb7998b2486808bec3e5528fe99036097463

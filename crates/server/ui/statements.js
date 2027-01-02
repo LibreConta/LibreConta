@@ -1,6 +1,6 @@
 // Financial statements: forms 10, 20, 30 and 40 with their correlations and versions.
 import { fileField } from "./file-field.js";
-import { declarationButtons, fieldsForm } from "./files.js";
+import { declarationButtons, fieldsForm, hasReader } from "./files.js";
 import { notesPages, printNotes } from "./statement-notes.js";
 import { group, sheet } from "./statement-table.js";
 import { app, ask, book, button, check, choice, counted, date, el, field, grid, guarded, open, query, roDate, say, show, text, until, values, flag } from "./ui.js";
@@ -139,7 +139,8 @@ async function statements(root) {
     field("Data situațiilor", "end", s.end, { type: "date" }),
     choice("Formulare pentru", "entity", entities, s.entity),
     check("Situații financiare interimare", "interim", statement.interim, { disabled: true, title: "O dată diferită de 31 decembrie face situațiile interimare" }),
-    el("label", {}, "Arhiva ZIP de atașat la PDF", fileField(archive)),
+    // The form of ANAF has a button of its own for it.
+    ...(hasReader() ? [] : [el("label", {}, "Arhiva ZIP de atașat la PDF", fileField(archive))]),
     el("span", { class: "next-line" }),
     button("_Actualizare date", async () => {
       const held = statement.forms.some((form) => form.rows.some((row) => row.typed.includes(true)));
@@ -158,7 +159,7 @@ async function statements(root) {
       const file = await book("GET", `/statements/xml${query({ end: s.end, ...(s.entity ? { entity: s.entity } : {}) })}`);
       const zip = archive.files[0];
       return { ...file, archive: zip ? await base64(zip) : "" };
-    }),
+    }, { xml: false, form: () => ["/statements/form", { end: s.end, entity: s.entity || null }] }),
     button("Tipărire note explicative", () => printNotes(statement), { disabled: statement.entity === "micro", title: "Tipărește cele zece note ca un singur document" }));
   bar.addEventListener("change", guarded(async (event) => {
     if (event.target === archive) return;

@@ -11,6 +11,7 @@ use tokio::net::{TcpListener, TcpStream};
 use tokio::time::{Instant, sleep, timeout};
 
 use super::*;
+use crate::net::doors::bind;
 
 const LONG: Duration = Duration::from_secs(30);
 
@@ -37,9 +38,8 @@ pub(super) async fn free() -> u16 {
 impl Heard {
     async fn new() -> Heard {
         let data = tempfile::tempdir().unwrap();
-        let listener = TcpListener::bind(("127.0.0.1", free().await))
-            .await
-            .unwrap();
+        let place = ([127, 0, 0, 1], free().await).into();
+        let listener = bind(place).await.unwrap();
         let main = listener.local_addr().unwrap().port();
         let network = Network::open(data.path(), main).unwrap();
         let doors = network.hear(listener, Door::Own).await.unwrap();

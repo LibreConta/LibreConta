@@ -247,3 +247,112 @@ fn a_late_invoice_is_declared_in_the_month_of_its_date() {
         (Some(0), Some(300), Some(300))
     );
 }
+
+#[test]
+fn the_form_of_301_holds_each_purchase_in_its_table() {
+    let mut ledger = common::books();
+    // A VAT payer gets no 301, as on the page.
+    let error = ledger.form_301(&company(), month()).unwrap_err();
+    assert!(error.to_string().contains("neplătitoare"), "{error}");
+    let settings = Settings {
+        vat: VatMode::None,
+        ..Settings::default()
+    };
+    ledger.save_settings(&user(), &settings).unwrap();
+    let mut supplier = |name: &str, code: &str, country: &str| {
+        partner(&mut ledger, PartnerKind::Supplier, name, code, country)
+    };
+    let german = supplier("LIEFERANT GMBH", "DE136695976", "DE");
+    let american = supplier("CLOUD INC", "", "US");
+    let mut buy = |number: &str, partner, lines: &[_]| {
+        document(
+            &mut ledger,
+            Direction::In,
+            "T",
+            number,
+            partner,
+            "2026-03-12",
+            lines,
+        );
+    };
+    buy(
+        "EU1",
+        german,
+        &[rated("500.40", "371", "21"), rated("100", "628", "21")],
+    );
+    buy("EU2", german, &[rated("70", "371", "11")]);
+    buy("US1", american, &[rated("200", "628", "21")]);
+
+    // Without who signs, a telephone, a bank or an account the form opens all the same.
+    let mut lacking = company();
+    lacking.bank_1.clear();
+    lacking.iban_1.clear();
+    assert!(ledger.declaration_301_xml(&lacking, month()).is_err());
+    let filled = ledger.form_301(&lacking, month()).unwrap();
+    assert!(
+        filled
+            .packet
+            .contains("<banca>Fara banca</banca><cont>Fara cont</cont>")
+    );
+    assert!(filled.packet.contains("<text_telefon></text_telefon>"));
+    assert!(filled.packet.contains("<nume></nume>"));
+
+    let declarant = libreconta_core::fiscal::Declarant {
+        last_name: "Popescu".into(),
+        first_name: "Ion".into(),
+        function: "Administrator".into(),
+        phone: "0264000000".into(),
+        email: "ion&co@exemplu.ro".into(),
+    };
+    ledger.save_declarant(&user(), &declarant).unwrap();
+    let filled = ledger.form_301(&company(), month()).unwrap();
+    let packet = &filled.packet;
+    assert_eq!(filled.form_name, "D301_98765438_2026_03.pdf");
+    assert!(filled.form.url.ends_with("D301_XML_2026_041226.pdf"));
+    let row = |table: u8, place: u8, number: &str, value: &str, base: &str, vat: &str| {
+        format!(
+            "<rx{table}><TextField7>{place}</TextField7><NR_DOCUMENT>{number}</NR_DOCUMENT>\
+             <DATA_DOCUMENT>12/03/2026</DATA_DOCUMENT><VALOARE_VALUTA>{value}</VALOARE_VALUTA>\
+             <TIP_VALUTA>RON</TIP_VALUTA><CURS_VALUTAR>1.0000</CURS_VALUTAR>\
+             <BAZA_IMPOZITARE>{base}</BAZA_IMPOZITARE><TVA_DATORAT>{vat}</TVA_DATORAT></rx{table}>"
+        )
+    };
+    // Goods of the Union in the first table, services from outside it in the fourth, and
+    // intra-Community services in the fourth and again in the fifth, its part.
+    let tables = [
+        format!(
+            "<Table1>{}{}</Table1>",
+            row(1, 1, "EU1", "500.40", "500", "105"),
+            row(1, 2, "EU2", "70.00", "70", "8")
+        ),
+        "<Table2></Table2><Table3></Table3>".to_owned(),
+        format!(
+            "<Table4>{}{}</Table4>",
+            row(4, 1, "US1", "200.00", "200", "42"),
+            row(4, 2, "EU1", "100.00", "100", "21")
+        ),
+        format!(
+            "<Table5>{}</Table5>",
+            row(5, 1, "EU1", "100.00", "100", "21")
+        ),
+    ];
+    assert!(packet.contains(&tables.concat()), "{packet}");
+    for part in [
+        "<mtn>0</mtn><d_rec>0</d_rec><d_recN>0</d_recN>",
+        "<text_telefon>0264000000</text_telefon>",
+        "<text_email>ion&amp;co@exemplu.ro</text_email>",
+        "<TIP_PERSOANA>2</TIP_PERSOANA>",
+        "<nume>Popescu</nume><prenume>Ion</prenume><functie>Administrator</functie>",
+        // The form adds up its summary itself.
+        "<rezumat></rezumat>",
+    ] {
+        assert!(packet.contains(part), "{part}: {packet}");
+    }
+    keep(
+        "d301-form",
+        &libreconta_core::declaration::XmlFile {
+            name: filled.packet_name.clone(),
+            xml: packet.clone(),
+        },
+    );
+}

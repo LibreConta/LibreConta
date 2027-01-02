@@ -12,7 +12,7 @@ use serde::Serialize;
 use crate::company::Company;
 use crate::company::has_valid_control_digit;
 use crate::decimal::Percent;
-use crate::declaration::{Fields, XmlFile, header_caen, refuse_if};
+use crate::declaration::{Draft, Fields, XmlFile, header_caen};
 use crate::document::{Direction, Document, DocumentFilter, Line};
 use crate::fiscal::{county, digits};
 use crate::ledger::{Ledger, VatMode};
@@ -518,6 +518,10 @@ impl Ledger {
     }
 
     pub fn declaration_394_xml(&self, company: &Company, month: Month) -> Result<XmlFile> {
+        self.declaration_394_draft(company, month)?.finished()
+    }
+
+    pub(crate) fn declaration_394_draft(&self, company: &Company, month: Month) -> Result<Draft> {
         let data = self.declaration_394(month)?;
         let months = self.declaration_period(month)?.2;
         let field = |name: &str| data.fields.get(name).map_or("", String::as_str);
@@ -541,6 +545,8 @@ impl Ledger {
         let mut bought_receipts: BTreeMap<u32, (Money, Money)> = BTreeMap::new();
         let mut cash_system = field("cash_vat") == "1" || self.options()?.cash_vat;
         let mut issued: Vec<i64> = Vec::new();
+        // Also those whose number is not one, which the file refuses.
+        let mut invoices = 0;
         for row in &data.partners {
             let selling = row.direction == Direction::Out;
             // Self-invoices are listed on their own, not with the partners.
@@ -642,6 +648,7 @@ impl Ledger {
                 "A" | "n" | "B" | "C" => {}
                 "L" => by_customers.push(document),
                 _ => {
+                    invoices += 1;
                     if let Ok(number) = document.header.number.parse::<i64>() {
                         issued.push(number);
                     } else {
@@ -812,7 +819,7 @@ impl Ledger {
         add("incasari_i2", "0".to_owned());
         add("nrFacturi_terti", "0".to_owned());
         add("nrFacturi_benef", benefit_invoices.to_string());
-        add("nrFacturi", issued.len().to_string());
+        add("nrFacturi", invoices.to_string());
         add("nrFacturiL_PF", "0".to_owned());
         add("nrFacturiLS_PF", "0".to_owned());
         add("val_LS_PF", "0".to_owned());
@@ -1161,10 +1168,12 @@ impl Ledger {
             }
             w.empty("op2", &attributes);
         }
-        refuse_if(problems)?;
-        Ok(XmlFile {
-            name: format!("D394_{}_{month}.xml", payer.cui),
-            xml: w.finish(),
+        Ok(Draft {
+            file: XmlFile {
+                name: format!("D394_{}_{month}.xml", payer.cui),
+                xml: w.finish(),
+            },
+            problems,
         })
     }
 }

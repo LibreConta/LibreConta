@@ -11,8 +11,9 @@ use rusqlite::{Row, params};
 use serde::{Deserialize, Serialize};
 
 use crate::company::{Company, has_valid_control_digit};
+use crate::declaration::full_address;
 use crate::employee::whole_lei;
-use crate::ledger::{Actor, Ledger, log};
+use crate::ledger::{Actor, Ledger, VatMode, log};
 use crate::money::Money;
 use crate::payroll_setup::Representative;
 use crate::salary::share;
@@ -492,6 +493,36 @@ impl Ledger {
         Ok(())
     }
 
+    /// Declaration 205 for ANAF's form, which takes it with its gaps, and beside it what the
+    /// official XML says of them. The form also shows the prefix of a company registered for
+    /// VAT, and how to reach who signs.
+    pub(crate) fn d205_for_form(
+        &self,
+        company: &Company,
+        year: i32,
+        rectifying: bool,
+        chosen: Option<&[i64]>,
+    ) -> Result<(String, Result<Vec<u8>>)> {
+        let mut rows = self.d205_rows(year)?;
+        if let Some(chosen) = chosen.filter(|_| rectifying) {
+            rows.retain(|r| chosen.contains(&r.id));
+        }
+        let signer = self.payroll_settings()?.representative;
+        let official = d205_xml_of(company, &signer, year, &rows, rectifying);
+        let contact = self.declarant()?;
+        let prefix = match self.settings()?.vat {
+            VatMode::None => "",
+            _ => "RO",
+        };
+        let more = [
+            ("RO", prefix),
+            ("telefon", contact.phone.as_str()),
+            ("mail", contact.email.as_str()),
+        ];
+        let (xml, _) = d205_draft(company, &signer, year, &rows, rectifying, &more)?;
+        Ok((xml, official))
+    }
+
     /// `Actualizare date`: builds the year again and drops the changes made by hand.
     pub fn refresh_d205(&mut self, actor: &Actor, year: i32) -> Result<Vec<D205Row>> {
         let tx = self.write()?;
@@ -531,10 +562,15 @@ pub fn d205_xml_of(
     rows: &[D205Row],
     rectifying: bool,
 ) -> Result<Vec<u8>> {
-    let (address, signer) = declarant(company, signer)?;
-    if rows.is_empty() {
-        return Err(Error::Refused("Declarația 205 nu are poziții"));
-    }
+    // Who signs and where the company is come first among the refusals.
+    declarant(company, signer)?;
+    let (xml, complete) = d205_draft(company, signer, year, rows, rectifying, &[])?;
+    complete?;
+    Ok(xml.into_bytes())
+}
+
+/// Each row is right in itself, and no person stands twice with one kind of income.
+fn check_rows(rows: &[D205Row]) -> Result<()> {
     for r in rows {
         check(r)?;
     }
@@ -547,6 +583,24 @@ pub fn d205_xml_of(
             )]));
         }
     }
+    Ok(())
+}
+
+/// Declaration 205 as far as its rows give it, and what keeps it from being filed. `more` are
+/// attributes of the head that only ANAF's form shows.
+fn d205_draft(
+    company: &Company,
+    signer: &Representative,
+    year: i32,
+    rows: &[D205Row],
+    rectifying: bool,
+    more: &[(&str, &str)],
+) -> Result<(String, Result<()>)> {
+    if rows.is_empty() {
+        return Err(Error::Refused("Declarația 205 nu are poziții"));
+    }
+    let complete = check_rows(rows);
+    let address = full_address(company);
     let number = |m: Money| (m.bani() / 100).to_string();
     let kinds: BTreeSet<&str> = rows.iter().map(|r| r.kind.as_str()).collect();
     let mut sections = Vec::new();
@@ -570,24 +624,23 @@ pub fn d205_xml_of(
     }
     let year = year.to_string();
     let control = control.to_string();
+    let mut head = vec![
+        ("xmlns", "mfp:anaf:dgti:d205:declaratie:v3"),
+        ("luna", "12"),
+        ("an", &year),
+        ("d_rec", if rectifying { "1" } else { "0" }),
+        ("d_succ", "0"),
+        ("nume_declar", &signer.name),
+        ("prenume_declar", &signer.first_name),
+        ("functie_declar", &signer.function),
+        ("cui", &company.tax_code),
+        ("den", &company.name),
+        ("adresa", &address),
+        ("totalPlata_A", &control),
+    ];
+    head.extend_from_slice(more);
     let mut xml = Writer::new();
-    xml.open(
-        "declaratie205",
-        &[
-            ("xmlns", "mfp:anaf:dgti:d205:declaratie:v3"),
-            ("luna", "12"),
-            ("an", &year),
-            ("d_rec", if rectifying { "1" } else { "0" }),
-            ("d_succ", "0"),
-            ("nume_declar", &signer.name),
-            ("prenume_declar", &signer.first_name),
-            ("functie_declar", &signer.function),
-            ("cui", &company.tax_code),
-            ("den", &company.name),
-            ("adresa", &address),
-            ("totalPlata_A", &control),
-        ],
-    );
+    xml.open("declaratie205", &head);
     for (kind, count, [gain, loss, base, tax, in_kind, guarantee]) in &sections {
         xml.empty(
             "sect_II",
@@ -649,7 +702,7 @@ pub fn d205_xml_of(
         }
         xml.empty("benef", &attributes);
     }
-    Ok(xml.finish().into_bytes())
+    Ok((xml.finish(), complete))
 }
 
 /// The address and the person who signs, both mandatory on the declarations.
@@ -666,12 +719,7 @@ pub(crate) fn declarant(
             return Err(Error::MissingField(field));
         }
     }
-    let address = [&company.address, &company.city, &company.county]
-        .into_iter()
-        .filter(|p| !p.trim().is_empty())
-        .cloned()
-        .collect::<Vec<_>>()
-        .join(", ");
+    let address = full_address(company);
     if address.is_empty() {
         return Err(Error::MissingField("Adresa societății"));
     }

@@ -179,7 +179,10 @@ export async function d112Screen(slot, payroll, { reload, further = [] }) {
         await reload();
         say("Datele au fost actualizate");
       }),
-      ...declarationButtons(make),
+      ...declarationButtons(make, { pdfFirst: true, form: async () => {
+        if (await store()) await reload();
+        return [`/payrolls/${payroll.id}/declaration/form`];
+      } }),
       button("OP-FV...", async () => {
         const { claims } = (await store()) ? await book("GET", address) : data;
         const lines = claims.filter((c) => taken.includes(c.code)).map((c) => ({ code: c.code, amount: c.fields.find((f) => f.name === "A_plata").value }));

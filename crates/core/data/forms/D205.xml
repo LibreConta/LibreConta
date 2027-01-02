@@ -1,0 +1,73 @@
+<form1>
+  <ID0>
+    <d_rec>@d_rec</d_rec>
+    <an_r>@an</an_r>
+    <luna_r>@luna</luna_r>
+  </ID0>
+  <ID1>
+    <cif>@cui</cif>
+    <RO>@RO</RO>
+    <den>@den</den>
+    <adresa>@adresa</adresa>
+    <telefon>@telefon</telefon>
+    <fax />
+    <mail>@mail</mail>
+  </ID1>
+  <ID4>
+    <FUNCTIA>@functie_declar</FUNCTIA>
+    <PRENUME>@prenume_declar</PRENUME>
+    <NUME>@nume_declar</NUME>
+  </ID4>
+  <T2>
+    <calc_aut>0</calc_aut>
+  </T2>
+  <CATEGORII>
+    <V04 each="sect_II tip_venit=04">1</V04>
+    <V08 each="sect_II tip_venit=08">1</V08>
+    <V09 each="sect_II tip_venit=09">1</V09>
+    <V11 each="sect_II tip_venit=11">1</V11>
+    <V12 each="sect_II tip_venit=12">1</V12>
+    <V16 each="sect_II tip_venit=16">1</V16>
+    <V18 each="sect_II tip_venit=18">1</V18>
+    <V25 each="sect_II tip_venit=25">1</V25>
+    <V26 each="sect_II tip_venit=26">1</V26>
+    <V27 each="sect_II tip_venit=27">1</V27>
+    <V28 each="sect_II tip_venit=28">1</V28>
+    <V29 each="sect_II tip_venit=29">1</V29>
+    <V30 each="sect_II tip_venit=30">1</V30>
+  </CATEGORII>
+  <T3 each="sect_II">
+    <repet>
+      <CATEG when="@tip_venit=04">04. Venituri din activitati independente si venituri din alte surse (art.68^2 si art.114, alin.(2), lit.k^1 din Codul fiscal )</CATEG>
+      <CATEG when="@tip_venit=08">08. Venituri din dividende</CATEG>
+      <CATEG when="@tip_venit=09">09. Venituri din dobanzi</CATEG>
+      <CATEG when="@tip_venit=11">11. Venituri din lichidarea persoanei juridice</CATEG>
+      <CATEG when="@tip_venit=12">12. Venituri din premii</CATEG>
+      <CATEG when="@tip_venit=16">16. Venituri din alte surse (altele decat 1.h) si 1.j))</CATEG>
+      <CATEG when="@tip_venit=18">18. Venituri din jocuri de noroc</CATEG>
+      <CATEG when="@tip_venit=25">25. Castiguri/ pierderi din transferul aurului de investitii</CATEG>
+      <CATEG when="@tip_venit=26">26. Venituri sub forma castigurilor din transferul titlurilor de valoare și instrumente financiare derivate detinute o perioada &gt;= 365 zile</CATEG>
+      <CATEG when="@tip_venit=27">27. Venituri sub forma castigurilor din transferul titlurilor de valoare si instrumente financiare derivate detinute o perioada &lt; 365 zile</CATEG>
+      <CATEG when="@tip_venit=28">28. Venituri provenite din incasarea bacsisului de catre salariati</CATEG>
+      <CATEG when="@tip_venit=29">29. Venituri din cedarea folosintei bunurilor, altele decat cele din arendarea bunurilor agricole si din inchirierea in scop turistic a camerelor situate in locuinte proprietate personala, platite de PJ sau alte entitati care au obligatia de a conduce evidenta contabila</CATEG>
+      <CATEG when="@tip_venit=30">30. Venituri din transferul dezmembramintelor dreptului de proprietate sub conditie suspensiva, platite de PJ sau alte entitati care au obligatia de a conduce evidenta contabila</CATEG>
+    </repet>
+    <repet1 each="/benef tip_venit1=@tip_venit">
+      <seq1>#</seq1>
+      <NUME_BENEF>@den1</NUME_BENEF>
+      <Rezid>@Rezid</Rezid>
+      <Stat_R>@Stat_R</Stat_R>
+      <CNP_BENEF>@cifR</CNP_BENEF>
+      <CNP_BENEF_S>@cifS</CNP_BENEF_S>
+      <NATURA>@tip_plata</NATURA>
+      <CASTIG when="@tip_venit1=08">@divid_D</CASTIG>
+      <CASTIG when="@tip_venit1=25">@castig1</CASTIG>
+      <CASTIG when="@tip_venit1=29">@VB</CASTIG>
+      <PIERDERE when="@tip_venit1=08">@divid_P</PIERDERE>
+      <PIERDERE when="@tip_venit1=25">@pierdere1</PIERDERE>
+      <PIERDERE when="@tip_venit1=29">@GAR</PIERDERE>
+      <BAZA>@baza1</BAZA>
+      <IMPOZIT>@imp1</IMPOZIT>
+    </repet1>
+  </T3>
+</form1>

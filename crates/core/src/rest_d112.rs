@@ -10,7 +10,7 @@ use chrono::NaiveDate;
 use serde::Serialize;
 
 use crate::company::Company;
-use crate::declaration::{Fields, XmlFile};
+use crate::declaration::{Draft, Fields, XmlFile, refuse_if};
 use crate::ledger::{Actor, Ledger, log, put_setting};
 use crate::period::Month;
 use crate::xml::{self, Node, Writer};
@@ -385,8 +385,28 @@ impl Ledger {
         company: &Company,
         payroll: i64,
     ) -> Result<(XmlFile, Month, bool)> {
-        let XmlFile { name, xml } = self.declaration_112_xml(company, payroll)?;
+        let file = self.declaration_112_xml(company, payroll)?;
         let month = self.payroll(payroll)?.month;
+        let (file, rectifying) = self.typed_over(file, month)?;
+        Ok((file, month, rectifying))
+    }
+
+    /// What the editable form of ANAF takes: the declaration with what was typed over it,
+    /// also while something is still missing in it.
+    pub(crate) fn declaration_112_form_data(
+        &self,
+        company: &Company,
+        payroll: i64,
+    ) -> Result<XmlFile> {
+        let (draft, none) = self.declaration_112_draft(company, payroll)?;
+        refuse_if(none)?;
+        let month = self.payroll(payroll)?.month;
+        Ok(self.typed_over(draft.file, month)?.0)
+    }
+
+    /// The file with what was typed over it, and whether it rectifies.
+    fn typed_over(&self, file: XmlFile, month: Month) -> Result<(XmlFile, bool)> {
+        let XmlFile { name, xml } = file;
         let mut root = xml::parse(xml.as_bytes())?;
         let typed = self.d112_typed(month)?;
         apply(&mut root, &typed);
@@ -401,7 +421,7 @@ impl Ledger {
             name,
             xml: w.finish(),
         };
-        Ok((file, month, rectifying))
+        Ok((file, rectifying))
     }
 
     /// The declaration as a file. A rectifying one on the day of the initial one is
@@ -432,7 +452,7 @@ impl Ledger {
     }
 
     pub fn declaration_112_screen(&self, company: &Company, payroll: i64) -> Result<D112Screen> {
-        let (file, problems) = self.declaration_112_draft(company, payroll)?;
+        let (Draft { file, problems }, _) = self.declaration_112_draft(company, payroll)?;
         let month = self.payroll(payroll)?.month;
         let mut root = xml::parse(file.xml.as_bytes())?;
         let typed = self.d112_typed(month)?;

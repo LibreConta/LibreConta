@@ -99,7 +99,10 @@ export async function declaration100(content, month) {
     el("div", { class: "bar" }, ...declarationButtons(async () => {
       await save();
       return made("/d100/xml", { month, rows: lines.map((l) => l.read()) });
-    }, { class: "main" }),
+    }, { class: "main", pdf: "Generare PDF 100", xml: false, form: async () => {
+      await save();
+      return ["/d100/form", { month, rows: lines.map((l) => l.read()) }];
+    } }),
     button("OP-FV...", async () => {
       await save();
       await taxOrderWindow("100", month, lines.filter((l) => l.taken.checked).map((l) => {
@@ -108,7 +111,7 @@ export async function declaration100(content, month) {
         return { code: String(o.code), due: o.due, amount: ((cents(o.due_amount) - cents(o.deductible) - cents(o.bonus)) / 100).toFixed(2) };
       }).filter((o) => cents(o.amount) > 0));
     }),
-    button("Declarația 710", async () => {
+    button("Generare PDF 710", async () => {
       app.declarationTab = "d710";
       await open("declarations");
     })));
@@ -132,9 +135,11 @@ export async function declaration710(content, given) {
     table = next;
   };
   when.addEventListener("change", guarded(load));
-  content.append(el("div", { class: "bar" }, when, quickSearch(() => table), ...declarationButtons(() => made("/d710/xml", {
+  const corrected = () => ({
     month: period(),
     rows: lines.filter((l) => Object.values(l.inputs).some((i) => i.value)).map((l) => ({ code: l.row.code, rate: l.row.rate, ...Object.fromEntries(Object.entries(l.inputs).map(([key, input]) => [key, typed(input.value)])) })),
-  }), { class: "main" })), table);
+  });
+  content.append(el("div", { class: "bar" }, when, quickSearch(() => table), ...declarationButtons(() => made("/d710/xml", corrected()),
+    { class: "main", pdf: "Generare PDF 710", xml: false, form: () => ["/d710/form", corrected()] })), table);
   await load();
 }

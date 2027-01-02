@@ -64,23 +64,23 @@ pub struct StockImport {
 
 /// One row of stock to take in.
 #[derive(Debug, Clone, Default)]
-struct Incoming {
-    row: usize,
-    code: String,
-    name: String,
-    unit: String,
-    barcode: String,
-    quantity: Quantity,
-    price: Price,
+pub(crate) struct Incoming {
+    pub row: usize,
+    pub code: String,
+    pub name: String,
+    pub unit: String,
+    pub barcode: String,
+    pub quantity: Quantity,
+    pub price: Price,
     /// The value of the pieces, when it is known more exactly than quantity by price.
-    value: Option<Money>,
-    sale_price: Option<Price>,
-    item_type: String,
-    warehouse_code: String,
-    warehouse_name: String,
-    group: String,
-    lot: String,
-    expiry: Option<NaiveDate>,
+    pub value: Option<Money>,
+    pub sale_price: Option<Price>,
+    pub item_type: String,
+    pub warehouse_code: String,
+    pub warehouse_name: String,
+    pub group: String,
+    pub lot: String,
+    pub expiry: Option<NaiveDate>,
 }
 
 /// Small letters without diacritics, spaces and punctuation, to compare names.
@@ -214,7 +214,7 @@ impl Ledger {
         self.add_opening(actor, &rows, options)
     }
 
-    fn add_opening(
+    pub(crate) fn add_opening(
         &mut self,
         actor: &Actor,
         rows: &[Incoming],

@@ -1,0 +1,48 @@
+<form1>
+  <codF1 />
+  <body1>
+    <header />
+    <dd1>
+      <d_rec>@d_rec</d_rec>
+    </dd1>
+    <dd2>
+      <luna_r>@luna | two</luna_r>
+      <an_r>@an</an_r>
+    </dd2>
+    <dd3>
+      <cif>@cui</cif>
+      <denumire>@den</denumire>
+      <adresa>@adresa</adresa>
+      <telefon>@telefon</telefon>
+      <fax>@fax</fax>
+      <eMail>@mail</eMail>
+    </dd3>
+    <dd4>
+      <TOTAL_PAGINI>@rezumat/nr_pag</TOTAL_PAGINI>
+      <TOTAL_OPERATORI>@rezumat/nrOPI</TOTAL_OPERATORI>
+      <SUMA_L>@rezumat/bazaL | else 0</SUMA_L>
+      <SUMA_T>@rezumat/bazaT | else 0</SUMA_T>
+      <SUMA_A>@rezumat/bazaA | else 0</SUMA_A>
+      <SUMA_P>@rezumat/bazaP | else 0</SUMA_P>
+      <SUMA_S>@rezumat/bazaS | else 0</SUMA_S>
+    </dd4>
+    <dd5>
+      <numeP>@nume_declar</numeP>
+      <prenP>@prenume_declar</prenP>
+      <functiaP>@functie_declar</functiaP>
+    </dd5>
+  </body1>
+  <body2>
+    <dd1>
+      <OP1 each="operatie">
+        <OP2>
+          <TIP_OP>@tip</TIP_OP>
+          <TARA>@tara</TARA>
+          <COD_OP>@codO</COD_OP>
+          <DEN_OP>@denO</DEN_OP>
+          <BAZA>@baza</BAZA>
+        </OP2>
+      </OP1>
+    </dd1>
+  </body2>
+</form1>

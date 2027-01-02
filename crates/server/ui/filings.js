@@ -23,7 +23,8 @@ const UNSENT = ["xml", "errors", "valid", "signed", "invalid"];
 /** One with errors goes again as it is only when the fault was not in it: a right that was missing. */
 const canSign = (row) => row.changed || UNSENT.includes(row.state) || row.state === "faulty";
 const canSend = (row) => row.state === "unsure" || (canSign(row) && row.state !== "errors" && !row.conflict);
-const wasSent = (row) => row.changed || ["unsure", "faulty"].includes(row.state);
+/** The server takes these only with `again`. `twin`: another row of the same declaration and period. */
+const wasSent = (row) => row.changed || Boolean(row.twin) || ["unsure", "faulty"].includes(row.state);
 const GROUPS = {
   due: (row) => UNSENT.includes(row.state),
   sent: (row) => ARRIVED.includes(row.state),
@@ -383,8 +384,10 @@ async function validate(signed) {
 /** The dialog that lists what goes to ANAF. False means: nothing is sent. */
 function confirmSending(rows, left, used) {
   const unsure = rows.filter((row) => row.state === "unsure");
+  const twins = rows.filter((row) => row.twin);
   const line = (row) => el("li", {}, [`${row.kind}${row.rectifying ? " rectificativă" : ""}`, periodText(row.period) || "perioadă necunoscută", row.firm.name,
     `CUI ${row.firm.tax_code}`, row.signed ? `semnată de ${row.signer || "un semnatar al cărui nume nu poate fi citit"}` : "va fi semnată acum",
+    ...(row.twin ? [`în listă mai este ${row.twin}, pentru aceeași perioadă`] : []),
     ...(row.changed && row.sent ? [`înlocuiește depunerea din ${roDate(row.sent.slice(0, 10))}`] : []),
     ...(row.newer ? ["în dosar este și un PDF mai nou, nesemnat, cu alt conținut"] : []),
     ...(row.state === "faulty" ? [`depusă cu erori la ${roDate(row.sent.slice(0, 10))}`] : []),
@@ -392,10 +395,14 @@ function confirmSending(rows, left, used) {
   return new Promise((resolve) => {
     let agreed = false;
     const sure = check("Verificați întâi în SPV dacă a ajuns. Depuneți din nou numai dacă lipsește.", "checked");
-    const plain = rows.filter((row) => row.state !== "unsure");
+    const beside = check("Am verificat care este declarația bună și o depun, deși mai este una pentru aceeași perioadă.", "checked_beside");
+    const plain = rows.filter((row) => row.state !== "unsure" && !row.twin);
+    const doubled = twins.filter((row) => row.state !== "unsure");
     const send = button(`Depun ${counted(rows.length, "o declarație", "declarații")}`, () => {
       const box = sure.querySelector("input");
       if (unsure.length && !box.checked) throw wrong(box, "Bifați după ce ați verificat în SPV");
+      const other = beside.querySelector("input");
+      if (twins.length && !other.checked) throw wrong(other, "Bifați după ce ați verificat în listă");
       agreed = true;
       dialog.close();
     }, { class: "main" });
@@ -403,6 +410,7 @@ function confirmSending(rows, left, used) {
     const dialog = panel("Depunere la ANAF",
       plain.length ? el("ul", { class: "filing-lines" }, ...plain.map(line)) : null,
       unsure.length ? el("div", { class: "filing-unsure" }, el("ul", { class: "filing-lines" }, ...unsure.map(line)), sure) : null,
+      twins.length ? el("div", { class: "filing-unsure" }, doubled.length ? el("ul", { class: "filing-lines" }, ...doubled.map(line)) : null, beside) : null,
       left ? el("p", { class: "note" }, `${counted(left, "O declarație depusă deja, cu erori sau cu două variante nu este", "declarații depuse deja, cu erori sau cu două variante nu sunt")} în listă.`) : null,
       el("p", { class: "bad" }, "Depunerea este un act oficial și nu se poate lua înapoi din program."),
       el("p", { class: "note" }, `Certificat: ${used.name}. ${PIN}`),
@@ -884,9 +892,12 @@ function listPage(state) {
   const line = el("div", { class: "filing-progress", hidden: true }, el("span", { role: "status" }), stop);
   const reason = el("p", { class: "filing-detail", hidden: true });
   const chooser = chooserButton(byHand);
+  // A file that cannot be read has no row, so it is named here.
+  const unread = (state.flags?.unread ?? []).map(({ file, why }) => `${file}: ${why}.`);
   return {
     ...made, progress: line, detail: reason, chooser,
-    content: [filters, state.error ? el("p", { class: "bad", role: "alert" }, state.error) : null, line, made.table, reason],
+    content: [filters, state.error ? el("p", { class: "bad", role: "alert" }, state.error) : null,
+      unread.length ? el("p", { class: "filing-detail bad", role: "alert" }, unread.join("\n")) : null, line, made.table, reason],
     buttons: [
       button("Actualizare", async () => {
         if (running) return free();

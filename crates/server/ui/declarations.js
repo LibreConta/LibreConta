@@ -134,7 +134,7 @@ async function return300(root, heading) {
   const chosen = el("label", {}, "Modific rândul", el("select", { name: "row", onchange: guarded((e) => e.target.value && edit(data.rows.find((r) => r.row === e.target.value))) },
     el("option", { value: "" }, ""), ...data.rows.map((r) => el("option", { value: r.row }, r.row))));
   show(root, ...heading,
-    monthBar(button("_Actualizare date", reload), ...(pages.active === "rows" ? [chosen] : []), ...declarationButtons(() => book("GET", `/d300/${month}/xml`)),
+    monthBar(button("_Actualizare date", reload), ...(pages.active === "rows" ? [chosen] : []), ...declarationButtons(() => book("GET", `/d300/${month}/xml`), { form: () => [`/d300/${month}/form`], xml: false }),
       button("Verific conturile de TVA", turnovers),
       button("Salvez decontul", async () => { await book("POST", `/d300/${month}/saved`, {}); await reload(); say("Decontul a fost salvat"); }),
       payVat("300", !data.rows.some((r) => r.row === "44" && r.vat > 0)),
@@ -252,7 +252,7 @@ async function declaration394(root, heading) {
     page = [filter, el("div", { class: "pair d394" }, holder, el("div", {}, documents, ...(checks.length ? [el("div", { class: "bar stay checks" }, ...checks)] : []))), answer,
       ...verifyAllBar("suppliers", "Verificare furnizori"), ...verifyAllBar("customers", "Verificare clienți")];
   } else page = [pages.active === "info" ? information394(data, month, await book("GET", "/declarant")) : addresses()];
-  show(root, ...heading, monthBar(button("Actualizare date", update), ...declarationButtons(() => book("GET", `/d394/${month}/xml`))), pages.bar, ...notices(data.notices), ...page);
+  show(root, ...heading, monthBar(button("Actualizare date", update), ...declarationButtons(() => book("GET", `/d394/${month}/xml`), { form: () => [`/d394/${month}/form`] })), pages.bar, ...notices(data.notices), ...page);
 }
 
 /** `Alte informații` of return 394, with the blocks of the reference program. */
@@ -288,7 +288,7 @@ async function declaration390(root, heading) {
   const totalOf = (type) => () => lei(data.operators.filter((o) => o.operation === type && o.included).reduce((sum, o) => sum + o.amount, 0));
   const column = (type) => ({ title: operationNames[type], num: true, show: (o) => (o.operation === type ? lei(o.amount) : ""), total: totalOf(type) });
   let chosen = null;
-  show(root, ...heading, monthBar(button("Actualizare date", reload), ...declarationButtons(() => book("GET", `/d390/${month}/xml`))), ...notices(data.notices),
+  show(root, ...heading, monthBar(button("Actualizare date", reload), ...declarationButtons(() => book("GET", `/d390/${month}/xml`), { form: () => [`/d390/${month}/form`] })), ...notices(data.notices),
     grid([text("Țara", "country"), text("Cod operator", "code"), text("Denumire", "name"), ...["A", "L", "T", "P", "S"].map(column),
       { title: "Preluat", show: (o) => tick(`Preluat ${o.name} ${o.operation}`, o.included, (e) => save({ [o.key]: e.target.checked ? "0" : "1" })) }], data.operators,
     { remember: (o) => { chosen = o; }, total: data.operators }),
@@ -344,7 +344,7 @@ async function declaration301(root, heading) {
     await book("PUT", `/declarations/301/${month}`, { [`section:${a.document}`]: e.target.value });
     await reload();
   }) }, ...sections.map(([value, label]) => el("option", { value, selected: (data.fields[`section:${a.document}`] ?? "") === value }, value ? label : `${label} (${a.section})`)));
-  show(root, ...heading, monthBar(button("Actualizare date", reload), ...declarationButtons(() => book("GET", `/d301/${month}/xml`)), ...(data.acquisitions.length ? [payVat("301")] : [])),
+  show(root, ...heading, monthBar(button("Actualizare date", reload), ...declarationButtons(() => book("GET", `/d301/${month}/xml`), { form: () => [`/d301/${month}/form`], xml: false }), ...(data.acquisitions.length ? [payVat("301")] : [])),
     ...(data.acquisitions.length ? [] : [el("p", { class: "note" }, "Nu există achiziții de la parteneri din alte state în luna aleasă.")]),
     grid([{ title: "Nr. crt.", num: true, show: (a) => numberOf.get(a) }, { title: "Tip operațiune", show: section }, text("Nr. document", "number"), date("Data", "date"),
       text("Furnizor", "partner"), amount("Valoare (valută)", (a) => a.value), text("Tip valută", "currency"), { title: "Curs", num: true, show: (a) => short(a.rate) },
@@ -368,7 +368,7 @@ async function declaration398(root, heading) {
   const [year, month] = app.quarterMonth.split("-").map(Number);
   // As the reference program, the list of months has the last month of each quarter.
   const when = el("div", { class: "bar" }, choice("Trimestrul", "quarter", [3, 6, 9, 12].map((m) => [String(m), monthNames[m - 1]]), String(Math.ceil(month / 3) * 3)),
-    field("Anul", "year", String(year), { inputmode: "numeric", size: 5, maxlength: 4 }), button("Actualizare date", reload), ...declarationButtons(() => book("GET", `/d398/${app.quarterMonth}/xml`)));
+    field("Anul", "year", String(year), { inputmode: "numeric", size: 5, maxlength: 4 }), button("Actualizare date", reload), ...declarationButtons(() => book("GET", `/d398/${app.quarterMonth}/xml`), { form: () => [`/d398/${app.quarterMonth}/form`], xml: false }));
   when.addEventListener("change", guarded(async () => {
     const read = values(when);
     if (!/^20\d\d$/.test(read.year)) return say("Anul are patru cifre", true);

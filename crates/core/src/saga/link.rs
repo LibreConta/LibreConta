@@ -818,7 +818,7 @@ fn has_mark(conn: &Connection, mark: &str) -> Result<bool> {
 }
 
 /// How far the books have come: it changes with everything that is done in them.
-fn progress(conn: &Connection) -> Result<(i64, i64)> {
+pub(super) fn progress(conn: &Connection) -> Result<(i64, i64)> {
     Ok(conn.query_row(
         "SELECT (SELECT coalesce(max(id), 0) FROM operation_log),
              (SELECT coalesce(max(id), 0) FROM record_history)",

@@ -9,9 +9,10 @@ use serde::Deserialize;
 
 use crate::company::{Company, has_valid_control_digit};
 use crate::decimal::Percent;
-use crate::declaration::{XmlFile, refuse_if};
+use crate::declaration::{Draft, XmlFile};
 use crate::document::Direction;
 use crate::fiscal::digits;
+use crate::fiscal_change::FiscalChange;
 use crate::ledger::Ledger;
 use crate::money::Money;
 use crate::period::Month;
@@ -102,11 +103,33 @@ fn dotted(date: NaiveDate) -> String {
 impl Ledger {
     /// `an` and `luna` are those of the request, not of the change.
     pub fn declaration_700_xml(&self, company: &Company, request: &Request700) -> Result<XmlFile> {
+        self.declaration_700_draft(company, request, false)?
+            .finished()
+    }
+
+    /// For ANAF's form it also says the day of the request, which the XML does not carry.
+    pub(crate) fn declaration_700_draft(
+        &self,
+        company: &Company,
+        request: &Request700,
+        for_form: bool,
+    ) -> Result<Draft> {
         let change = self
             .fiscal_changes()?
             .into_iter()
             .find(|c| c.id == request.change)
             .ok_or(Error::UnknownRecord("Modificarea"))?;
+        self.draft_700(company, &change, request, for_form)
+    }
+
+    /// For a change that need not be recorded, as the quarter that stays for another year.
+    pub(crate) fn draft_700(
+        &self,
+        company: &Company,
+        change: &FiscalChange,
+        request: &Request700,
+        for_form: bool,
+    ) -> Result<Draft> {
         let known = reasons(&change.kind, &change.value);
         let reason = request.reason.as_str();
         if !known.iter().any(|(key, _)| *key == reason) {
@@ -230,7 +253,6 @@ impl Ledger {
             }
             problems.append(&mut days);
         }
-        refuse_if(problems)?;
 
         let date = request.date.unwrap_or(start);
         let on = |name: &str| if name == section { "1" } else { "0" }.to_owned();
@@ -259,12 +281,16 @@ impl Ledger {
             head.push((name, if name == part { "1" } else { "0" }.to_owned()));
         }
         head.extend(boxes);
+        if for_form {
+            head.push(("data1", dotted(date)));
+        }
         let mut xml = Writer::new();
         xml.empty("D700", &head);
-        Ok(XmlFile {
+        let file = XmlFile {
             name: format!("D700_{}_{}.xml", payer.cui, date.format("%Y-%m-%d")),
             xml: xml.finish(),
-        })
+        };
+        Ok(Draft { file, problems })
     }
 
     /// The turnover for VAT of a period, in whole lei, from the sales journal.
@@ -281,6 +307,10 @@ impl Ledger {
 
     /// The return of the quarter that holds the month. What the user left out stays out.
     pub fn declaration_398_xml(&self, company: &Company, month: Month) -> Result<XmlFile> {
+        self.declaration_398_draft(company, month)?.finished()
+    }
+
+    pub(crate) fn declaration_398_draft(&self, company: &Company, month: Month) -> Result<Draft> {
         let data = self.declaration_398(month)?;
         let mut problems = Vec::new();
         let payer = self.payer(company, &mut problems)?;
@@ -338,7 +368,6 @@ impl Ledger {
             problems.push("Codul de înregistrare TVA nu este corect".to_owned());
         }
         let interface = data.fields.get("e_int").is_some_and(|v| v == "1");
-        refuse_if(problems)?;
 
         let corrected = |state: &str| -> Money {
             let own = corrections.iter().filter(|((s, _, _), _)| s == state);
@@ -424,21 +453,34 @@ impl Ledger {
             );
         }
         xml.close();
-        Ok(XmlFile {
+        let file = XmlFile {
             name: format!("D398_{}_{}.xml", payer.cui, data.to.format("%Y-%m")),
             xml: xml.finish(),
-        })
+        };
+        Ok(Draft { file, problems })
     }
 
     /// Declaration 392 A or B of the year that is being closed.
     pub fn declaration_392_xml(&self, company: &Company, year: Option<i32>) -> Result<XmlFile> {
+        self.declaration_392_draft(company, year, &[])?.finished()
+    }
+
+    /// `more` are attributes that only ANAF's form shows.
+    pub(crate) fn declaration_392_draft(
+        &self,
+        company: &Company,
+        year: Option<i32>,
+        more: &[(&str, &str)],
+    ) -> Result<Draft> {
         let data = self.year_values(year)?;
         let mut problems = Vec::new();
         let payer = self.payer(company, &mut problems)?;
         if company.caen.trim().len() != 4 {
             problems.push("Completați codul CAEN (4 cifre) al societății".to_owned());
         }
-        let mut values: HashMap<&str, i64> = HashMap::new();
+        // What is not a number stays as it was typed: the XML refuses it, and ANAF's form shows
+        // it for what it is.
+        let mut values: HashMap<&str, String> = HashMap::new();
         for field in data
             .fields
             .iter()
@@ -446,16 +488,18 @@ impl Ledger {
         {
             match field.value.trim() {
                 "" => {}
-                value => match value.replace(' ', "").parse() {
-                    Ok(value) => {
-                        values.insert(field.key, value);
+                typed => match typed.replace(' ', "").parse::<i64>() {
+                    Ok(number) => {
+                        values.insert(field.key, number.to_string());
                     }
-                    Err(_) => problems.push(format!("„{}” nu este un număr întreg", field.label)),
+                    Err(_) => {
+                        problems.push(format!("„{}” nu este un număr întreg", field.label));
+                        values.insert(field.key, typed.to_owned());
+                    }
                 },
             }
         }
-        refuse_if(problems)?;
-        let value = |key: &str| values.get(key).copied().unwrap_or(0).to_string();
+        let value = |key: &str| values.get(key).map_or_else(|| "0".to_owned(), Clone::clone);
         let registered = data.form == "392A";
         let mut head = vec![
             ("xmlns", "mfp:anaf:dgti:d392:declaratie:v1".to_owned()),
@@ -487,12 +531,17 @@ impl Ledger {
                 ("val2_A", value("in_others_base")),
             ]
         });
+        head.extend(
+            more.iter()
+                .map(|(name, value)| (*name, (*value).to_owned())),
+        );
         let mut xml = Writer::new();
         xml.empty("d392", &head);
-        Ok(XmlFile {
+        let file = XmlFile {
             name: format!("D392_{}_{}-12.xml", payer.cui, data.year),
             xml: xml.finish(),
-        })
+        };
+        Ok(Draft { file, problems })
     }
 }
 

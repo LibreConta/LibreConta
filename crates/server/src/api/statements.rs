@@ -3,13 +3,14 @@
 use axum::Router;
 use axum::extract::{Path, Query, State};
 use axum::response::Response;
-use axum::routing::{delete, get, put};
+use axum::routing::{delete, get, post, put};
 use chrono::NaiveDate;
 use libreconta_core::statement_documents::Paper;
 use libreconta_core::statements::{Edit, EntityType, FormulaEdit, GeneralData};
 use serde::Deserialize;
 use serde_json::json;
 
+use super::forms::{Desk, fill};
 use super::{Input, Shared, User, ok, with_company, with_ledger};
 
 #[derive(Deserialize)]
@@ -37,6 +38,7 @@ pub fn routes() -> Router<Shared> {
         .route("/statements/paper", get(paper))
         .route("/statements/notes", get(notes).put(save_note))
         .route("/statements/xml", get(file))
+        .route("/statements/form", post(form))
         .route("/statements/versions", get(versions).post(save_version))
         .route(
             "/statements/versions/{id}",
@@ -96,6 +98,13 @@ async fn save_note(
 }
 
 /// The file for ANAF.
+async fn form(desk: Desk, Path(code): Path<String>, Input(q): Input<Choice>) -> Response {
+    fill(desk, code, move |company, l| {
+        l.form_statements(company, q.end, q.entity)
+    })
+    .await
+}
+
 async fn file(
     State(shared): State<Shared>,
     Path(code): Path<String>,

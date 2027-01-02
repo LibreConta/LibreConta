@@ -9,6 +9,7 @@ mod doors_tests;
 mod einvoice;
 mod filings;
 mod fiscal;
+mod forms;
 mod goods;
 mod import;
 mod limits;
@@ -28,6 +29,9 @@ mod route;
 mod saga;
 #[cfg(test)]
 mod saga_tests;
+mod saga_web;
+#[cfg(test)]
+mod saga_web_tests;
 mod sales;
 mod second;
 #[cfg(test)]
@@ -77,6 +81,7 @@ use serde_json::{Value, json};
 
 use tokio::sync::Notify;
 
+use crate::anaf_forms::Shelf;
 use crate::anaf_tool::AnafTool;
 use crate::folder::Near;
 use crate::net::doors::{Peer, Work};
@@ -430,6 +435,7 @@ const SCRIPTS: &[(&str, &str)] = &[
     ("icons.js", include_str!("../ui/icons.js")),
     ("start.js", include_str!("../ui/start.js")),
     ("saga.js", include_str!("../ui/saga.js")),
+    ("saga-web.js", include_str!("../ui/saga-web.js")),
     ("saft.js", include_str!("../ui/saft.js")),
     ("sales-print.js", include_str!("../ui/sales-print.js")),
     ("sales-tools.js", include_str!("../ui/sales-tools.js")),
@@ -636,6 +642,7 @@ fn whole(
         .merge(currency::routes())
         .merge(fiscal::routes())
         .merge(declaration_files::routes())
+        .merge(forms::routes())
         .merge(filings::routes())
         .merge(einvoice::routes())
         .merge(people::routes())
@@ -727,6 +734,7 @@ fn whole(
         .merge(second::routes(auth.clone()))
         .merge(v1::admin_routes(gateway.clone()))
         .merge(saga::routes(auth.clone()))
+        .merge(saga_web::routes())
         .merge(maintenance::routes(auth))
         .merge(mail::admin_routes())
         .merge(window::routes())
@@ -744,6 +752,7 @@ fn whole(
         .layer(Extension(network.clone()))
         .layer(Extension(stop))
         .layer(Extension(AnafTool::open(&companies_folder)))
+        .layer(Extension(Shelf::open(&companies_folder)))
         .layer(Extension(Arc::new(filings::Filings::new(
             &companies_folder,
         ))))

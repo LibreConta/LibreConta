@@ -1036,3 +1036,99 @@ fn signer() -> Representative {
         function: "Administrator".into(),
     }
 }
+
+/// ANAF's form takes the return also without the CAEN code, the address and the names of who
+/// signs, which are typed there. Each amount stands in the field of its row.
+#[test]
+fn the_form_of_declaration_101_has_each_amount_in_its_row() {
+    let mut ledger = year_from_december();
+    for (debit, credit, amount) in [
+        ("4111", "707", "10000"),
+        ("5121", "766", "200"),
+        ("607", "371", "4000"),
+        ("665", "5121", "50"),
+        ("6581", "5121", "500"),
+        ("6231", "5121", "1000"),
+        ("6582", "5121", "100"),
+        ("6811", "2813", "300"),
+    ] {
+        post(&mut ledger, "2026-12-10", "D", debit, credit, amount);
+    }
+    let lacking = Company {
+        caen: String::new(),
+        address: String::new(),
+        city: String::new(),
+        county: String::new(),
+        ..filer()
+    };
+    let annual = ledger.declaration_101().unwrap();
+    assert!(declaration_101_xml(&lacking, &Representative::default(), &annual).is_err());
+
+    let filled = ledger.form_101(&lacking, None, false).unwrap();
+    dump("d101.xdp", filled.packet.as_bytes());
+    assert_eq!(filled.form_name, "D101_1234567897_2026_12.pdf");
+    let packet = &filled.packet;
+    let mut amounts = 0;
+    for row in annual.rows.iter().filter(|r| !r.value.is_zero()) {
+        let number = &row.key[1..];
+        let zero = if number.len() == 1 { "0" } else { "" };
+        let value = row.value.bani() / 100;
+        let field = format!("<R{zero}{number}><C1>{value}</C1></R{zero}{number}>");
+        assert!(packet.contains(&field), "{field}\n{packet}");
+        amounts += 1;
+    }
+    assert!(amounts >= 20, "{amounts}");
+    for field in [
+        "<R01><C1>10000</C1></R01>",
+        "<R04><C1>200</C1></R04>",
+        // Without a loss the three rows of the loss hold a zero, and other rows nothing.
+        "<R38><C1>0</C1></R38><R38a>",
+        "<oblig1>103</oblig1>",
+        "<scadenta>25.06.2027</scadenta>",
+        "<luna_i>1</luna_i>",
+        "<d_micro>0</d_micro><d_trim></d_trim>",
+        "<Data_I>01.01.2026</Data_I>",
+        "<CAEN></CAEN>",
+    ] {
+        assert!(packet.contains(field), "{field}\n{packet}");
+    }
+    assert!(!packet.contains("<R08>"), "{packet}");
+
+    ledger.save_tax_settings(&user(), &micro()).unwrap();
+    let micro = ledger.form_101(&lacking, None, false).unwrap_err();
+    assert!(micro.to_string().contains("impozit pe profit"), "{micro}");
+}
+
+/// A company that passes to the profit tax inside the year has a tax year from that day.
+#[test]
+fn the_form_of_declaration_101_says_from_when_the_tax_year_is() {
+    let mut ledger = year_from_december();
+    let mut profit = TaxSettings {
+        regime: Regime::Profit,
+        micro_rate: 1,
+        since: Some(day("2026-10-01")),
+    };
+    ledger.save_tax_settings(&user(), &profit).unwrap();
+    let filled = ledger.form_101(&filer(), None, true).unwrap();
+    for field in [
+        "<d_rec>1</d_rec>",
+        "<luna_i>10</luna_i>",
+        "<d_micro>1</d_micro><d_trim>4</d_trim>",
+        "<Data_S>31.12.2026</Data_S><Data_I>01.10.2026</Data_I>",
+    ] {
+        assert!(filled.packet.contains(field), "{field}\n{}", filled.packet);
+    }
+
+    // The official file does not take a start inside a quarter; the form shows it.
+    profit.since = Some(day("2026-11-15"));
+    ledger.save_tax_settings(&user(), &profit).unwrap();
+    let annual = ledger.declaration_101().unwrap();
+    assert!(declaration_101_xml(&filer(), &signer(), &annual).is_err());
+    let filled = ledger.form_101(&filer(), None, false).unwrap();
+    assert!(filled.packet.contains("<Data_I>15.11.2026</Data_I>"));
+    assert!(
+        filled
+            .packet
+            .contains("<d_micro>0</d_micro><d_trim></d_trim>")
+    );
+}

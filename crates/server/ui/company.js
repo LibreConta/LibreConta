@@ -74,13 +74,14 @@ async function declaration700(change, editor) {
       field("Cifra de afaceri (lei)", "turnover", "", { inputmode: "numeric" }),
       ...(change.kind === "vat" ? [field("Cifra de afaceri a anului în curs (pentru 1.34)", "turnover_now", "", { inputmode: "numeric" }), field("Data depășirii plafonului sau a achiziției intracomunitare", "event", "", { type: "date" })] : [])]));
   const input = (name) => form.querySelector(`[name="${name}"]`);
-  const file = () => {
+  const asked = () => {
     const v = values(form);
     const whole = (text) => (text ? Number(typed(text)) : null);
-    return book("POST", path, { reason: v.reason, date: v.date || null, from: v.from || null, to: v.to || null, event: v.event || null,
-      turnover: whole(v.turnover), turnover_now: whole(v.turnover_now), profit_period: v.profit_period ?? "" });
+    return { reason: v.reason, date: v.date || null, from: v.from || null, to: v.to || null, event: v.event || null,
+      turnover: whole(v.turnover), turnover_now: whole(v.turnover_now), profit_period: v.profit_period ?? "" };
   };
-  form.append(el("div", { class: "bar" }, ...declarationButtons(file, { class: "main" }),
+  const file = () => book("POST", path, asked());
+  form.append(el("div", { class: "bar" }, ...declarationButtons(file, { class: "main", pdf: "Generare PDF 700", xml: false, form: () => [`${path}/form`, asked()] }),
     ...(input("turnover") ? [button("Calculez din jurnalul de vânzări", async () => {
       const v = values(form);
       input("turnover").value = String((await book("GET", `${path}${query({ from: v.from, to: v.to })}`)).turnover ?? "");

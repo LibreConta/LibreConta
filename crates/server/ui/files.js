@@ -130,16 +130,81 @@ async function makePdf(file) {
   verdict(file, answer);
 }
 
-/** The two buttons of a declaration: the XML, checked when the tool is there, and the PDF. */
-export const declarationButtons = (make, { label = "Generare XML", pdf = "Generare PDF", ...options } = {}) => [
-  button(label, async () => {
-    const file = await make();
-    if (!file) return;
-    download(file);
-    await checkXml(file);
-  }, options),
-  button(pdf, async () => { const file = await make(); if (file) await makePdf(file); }),
-];
+/** Adobe Reader for Windows and macOS alone opens the forms of ANAF; an iPad says that it is a Mac. */
+export const hasReader = () => /^(Win|Mac)/.test(navigator.platform) && !(/^Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1);
+
+async function makeXml(make) {
+  const file = await make();
+  if (!file) return;
+  download(file);
+  await checkXml(file);
+}
+
+/**
+ * Writes the declaration into the form of ANAF and opens it, still open to changes. `hidden`: the
+ * screen has no button for the XML, so the message has it, for a computer without Adobe Reader.
+ */
+async function openForm(path, body, make = null, hidden = false) {
+  say("Se completează formularul…");
+  const answer = await book("POST", path, body ?? {});
+  document.querySelector("dialog.official-form")?.remove();
+  const leave = () => dialog.remove();
+  if (answer.missing) {
+    if (!make) throw new Error(answer.missing);
+    const dialog = el("dialog", { class: "panel official-form", onclose: () => dialog.remove() },
+      el("h2", {}, "Formularul nu se poate deschide"), el("p", {}, `${answer.missing}.`),
+      el("p", {}, "Puteți face fișierul XML al declarației. El se verifică, se semnează și se depune fără formular."),
+      el("div", { class: "bar" }, button("Generare XML", async () => { dialog.remove(); await makeXml(make); }, { class: "main" }), button("Renunț", () => dialog.remove())));
+    document.body.append(dialog);
+    return dialog.showModal();
+  }
+  const go = button("OK", async () => {
+    leave();
+    if (answer.near) return book("POST", `/form-open/${answer.place}`, {});
+    keep(answer.name, Uint8Array.from(atob(answer.zip), (c) => c.charCodeAt(0)), "application/zip");
+    say(`Fișier generat: ${answer.name}`);
+  }, { class: "main" });
+  const dialog = el("dialog", { class: "panel official-form", onclose: leave },
+    el("h2", {}, "Încărcare declarație în formularul oficial"),
+    el("p", {}, answer.near ? "Declarația se deschide completată în formularul PDF al ANAF, cu Adobe Reader. Acolo puteți modifica sumele, apoi validați formularul."
+      : "Primiți o arhivă cu două fișiere. Scoateți-le în același dosar și deschideți cu Adobe Reader fișierul .xdp: declarația apare completată în formularul ANAF, unde puteți modifica sumele."),
+    el("p", {}, "Dacă Adobe Reader arată sus o bară galbenă, alegeți „Trust this document always”."),
+    ...(answer.open.length ? [el("p", { class: "bad" }, "De completat sau de verificat în formular:"), el("ul", { class: "bad" }, ...answer.open.map((line) => el("li", {}, line)))] : []),
+    ...(answer.folder ? [el("p", { class: "note" }, `Dosarul: ${answer.folder}`)] : []),
+    ...(hidden ? [el("p", { class: "note" }, "Nu aveți Adobe Reader sau formularul nu se deschide? „Generare XML” face fișierul declarației, care se verifică, se semnează și se depune fără formular.")] : []),
+    el("div", { class: "bar" }, go, ...(hidden ? [button("Generare XML", async () => { leave(); await makeXml(make); })] : [])));
+  document.body.append(dialog);
+  dialog.showModal();
+  go.focus();
+}
+
+/** A button for a form that has no XML of its own on its screen. */
+export const formButton = (label, form) => (hasReader() ? [button(label, async () => {
+  const wanted = await form();
+  if (wanted) await openForm(...wanted);
+})] : []);
+
+/**
+ * The buttons of a declaration. `form` gives the address of its editable form and what is sent
+ * there; then "Generare PDF" opens that form. With `xml: false` the XML has no button of its own,
+ * as in the reference program; the message before the form has it.
+ */
+export const declarationButtons = (make, { label = "Generare XML", pdf = "Generare PDF", form = null, xml = true, pdfFirst = false, ...options } = {}) => {
+  const fills = form && hasReader();
+  const buttons = [
+    ...(xml || !fills ? [button(label, () => makeXml(make), options)] : []),
+    button(pdf, async () => {
+      if (fills) {
+        const wanted = await form();
+        if (wanted) await openForm(wanted[0], wanted[1], make, !xml);
+        return;
+      }
+      const file = await make();
+      if (file) await makePdf(file);
+    }, xml || !fills ? {} : options),
+  ];
+  return pdfFirst ? buttons.reverse() : buttons;
+};
 
 /**
  * A form of typed fields, saved under a declaration and a period (`-` for all periods).

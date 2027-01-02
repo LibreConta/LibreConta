@@ -513,13 +513,14 @@ fn the_same_declaration_does_not_go_from_a_second_folder_or_a_copy_of_the_compan
     office.filings.choose_extra(&extra).unwrap();
     office.copy();
     let (mut desk, ids) = office.with(&[3]);
-    assert_eq!(ids.len(), 2);
+    // The two files are one declaration, and so one row.
+    assert_eq!(ids.len(), 1, "{ids:?}");
     let mut copy = office.desk_of("0002", true, &[]);
     copy.scan().unwrap();
     let row = copy.ledger.filings().unwrap()[0].id;
     send(&mut desk, ids[0], "POPESCU").unwrap();
     for error in [
-        send(&mut desk, ids[1], "POPESCU").unwrap_err(),
+        send(&mut desk, ids[0], "POPESCU").unwrap_err(),
         send(&mut copy, row, "POPESCU").unwrap_err(),
     ] {
         assert!(error.to_string().contains("deja depusă"), "{error}");
@@ -537,7 +538,7 @@ fn the_same_declaration_does_not_go_from_a_second_folder_or_a_copy_of_the_compan
     fs::write(own, other_variant).unwrap();
     let _ = fs::remove_file(desk.folder.join(format!("{first}.pdf")));
     desk.scan().unwrap();
-    let error = send(&mut desk, ids[1], "POPESCU").unwrap_err();
+    let error = send(&mut desk, ids[0], "POPESCU").unwrap_err();
     assert!(error.to_string().contains("deja depusă"), "{error}");
     assert_eq!(office.sent(), 1);
     // Another declaration of the copy goes.
@@ -980,4 +981,353 @@ fn the_pdf_signed_in_the_window_goes_when_the_xml_is_removed() {
         "{:?}",
         rows[0]
     );
+}
+
+/// A form of ANAF as Reader saves it after "Validare": a cross-reference, and the attached files.
+fn form(attached: &[(&str, &str)]) -> Vec<u8> {
+    let mut out = b"%PDF-1.7\n%\xe2\xe3\xcf\xd3\n".to_vec();
+    let mut places = Vec::new();
+    let mut put = |out: &mut Vec<u8>, body: String| {
+        places.push(out.len());
+        out.extend(format!("{} 0 obj\n{body}\nendobj\n", places.len()).bytes());
+    };
+    put(&mut out, "<</Type/Catalog/Names 2 0 R>>".into());
+    put(&mut out, "<</EmbeddedFiles 3 0 R>>".into());
+    let names: Vec<String> = (0..attached.len())
+        .map(|at| format!("({at}) {} 0 R", 4 + 2 * at))
+        .collect();
+    put(&mut out, format!("<</Names[{}]>>", names.join(" ")));
+    for (at, (name, content)) in attached.iter().enumerate() {
+        let stream = 5 + 2 * at;
+        put(&mut out, format!("<</F({name})/EF<</F {stream} 0 R>>>>"));
+        let length = content.len();
+        put(
+            &mut out,
+            format!("<</Length {length}>>stream\n{content}\nendstream"),
+        );
+    }
+    let start = out.len();
+    out.extend(format!("xref\n0 {}\n0000000000 65535 f \n", places.len() + 1).bytes());
+    for place in &places {
+        out.extend(format!("{place:010} 00000 n \n").bytes());
+    }
+    let size = places.len() + 1;
+    out.extend(
+        format!("trailer\n<</Size {size}/Root 1 0 R>>\nstartxref\n{start}\n%%EOF\n").bytes(),
+    );
+    out
+}
+
+impl Office {
+    /// Where "Generare PDF" lays out the form of a month, here with this content, written some
+    /// seconds from now.
+    fn form(&self, bytes: &[u8], seconds: u64) -> PathBuf {
+        let folder = self
+            .data
+            .path()
+            .join("0001/declaratii/formulare/D300/Martie2026");
+        fs::create_dir_all(&folder).unwrap();
+        let path = folder.join("D300_98765438_2026_03.pdf");
+        fs::write(&path, bytes).unwrap();
+        let at = std::time::SystemTime::now() + std::time::Duration::from_secs(seconds);
+        let file = fs::File::options().append(true).open(&path).unwrap();
+        file.set_modified(at).unwrap();
+        path
+    }
+}
+
+#[test]
+fn a_form_is_signed_from_its_attachment_and_stays_as_it_is() {
+    let office = Office::new();
+    let typed = d300(3).replace("luna=\"3\"", "luna=\"3\" x=\"form\"");
+    let bytes = form(&[("D300.xml", &typed), ("acte.zip", "PK\u{3}\u{4} acte")]);
+    let path = office.form(&bytes, 0);
+    let mut desk = office.desk(true, &[]);
+    desk.scan().unwrap();
+    let row = desk.ledger.filings().unwrap().remove(0);
+    assert_eq!(
+        (row.name.as_str(), row.state, row.signed),
+        ("D300_98765438_2026-03", Stage::Valid, false)
+    );
+    desk.checked(&row, Some(&certificate())).unwrap();
+    // The result stands where that of any declaration does.
+    let made = desk.folder.join("D300_98765438_2026-03.pdf");
+    let signed = fs::read(&made).unwrap();
+    assert!(is_signed(&signed) && String::from_utf8_lossy(&signed).contains("x=\"form\""));
+    let zip = fs::read(made.with_extension("zip")).unwrap();
+    assert_eq!(zip, b"PK\x03\x04 acte");
+    assert_eq!(fs::read(&path).unwrap(), bytes, "the form is not touched");
+    let rows = desk.ledger.filings().unwrap();
+    assert!(
+        rows.len() == 1 && rows[0].signed && rows[0].pdf_path == made,
+        "{rows:?}"
+    );
+    let went = send(&mut desk, row.id, "POPESCU").unwrap();
+    assert_eq!(went.state, Stage::Waiting);
+    assert!(office.seen.sent.lock().unwrap()[0].contains("x=\"form\""));
+}
+
+#[test]
+fn the_amounts_that_go_are_those_of_the_form_as_it_is_now() {
+    let office = Office::new();
+    let of = |sum: &str| d300(3).replace("luna=\"3\"", &format!("luna=\"3\" x=\"{sum}\""));
+    office.form(&form(&[("D300.xml", &of("vechi"))]), 0);
+    let mut desk = office.desk(true, &[]);
+    desk.scan().unwrap();
+    let row = desk.ledger.filings().unwrap().remove(0);
+    desk.checked(&row, Some(&certificate())).unwrap();
+    // Unlocked in Reader, changed and validated again, after it was signed here.
+    office.form(&form(&[("D300.xml", &of("nou"))]), 60);
+    desk.scan().unwrap();
+    let row = desk.filing(row.id).unwrap();
+    assert!(!row.signed && !row.conflict, "{row:?}");
+    let went = send(&mut desk, row.id, "POPESCU").unwrap();
+    assert_eq!(went.state, Stage::Waiting);
+    let sent = office.seen.sent.lock().unwrap().clone();
+    assert!(
+        sent.len() == 1 && sent[0].contains("x=\"nou\"") && !sent[0].contains("vechi"),
+        "{sent:?}"
+    );
+}
+
+#[test]
+fn a_form_that_somebody_works_on_or_that_cannot_be_read_holds_back_the_older_copy() {
+    let office = Office::new();
+    office.form(&form(&[("D300.xml", &d300(3))]), 0);
+    let mut desk = office.desk(true, &[]);
+    desk.scan().unwrap();
+    let id = desk.ledger.filings().unwrap()[0].id;
+    let row = desk.filing(id).unwrap();
+    desk.checked(&row, Some(&certificate())).unwrap();
+
+    // Saved over, with nothing attached any more.
+    office.form(&unlocked(), 60);
+    let error = send(&mut desk, id, "POPESCU").unwrap_err().to_string();
+    assert!(error.contains("nu este validat"), "{error}");
+    let row = desk.filing(id).unwrap();
+    assert!(desk.checked(&row, None).is_err());
+    assert!(
+        desk.listing().unwrap()["unread"]
+            .as_array()
+            .unwrap()
+            .is_empty()
+    );
+
+    // Cut off while it was saved.
+    let whole = form(&[("D300.xml", &d300(3))]);
+    office.form(&whole[..whole.len() - 30], 120);
+    let error = send(&mut desk, id, "POPESCU").unwrap_err().to_string();
+    assert!(error.contains("nu poate fi citit"), "{error}");
+    let unread = desk.listing().unwrap()["unread"].clone();
+    assert_eq!(unread[0]["file"], "D300_98765438_2026_03.pdf", "{unread}");
+    assert_eq!(office.sent(), 0);
+
+    // Taken out of the folder, what was signed goes.
+    fs::remove_dir_all(desk.folder.join("formulare")).unwrap();
+    let went = send(&mut desk, id, "POPESCU").unwrap();
+    assert_eq!((went.state, office.sent()), (Stage::Waiting, 1));
+}
+
+/// A form that somebody has unlocked and saved: one more revision, and nothing attached.
+fn unlocked() -> Vec<u8> {
+    let mut out = form(&[]);
+    let previous = out.windows(5).position(|w| w == b"xref\n").unwrap();
+    let start = out.len();
+    let trailer = format!("<</Size 4/Root 1 0 R/Prev {previous}>>");
+    out.extend(format!("xref\n0 0\ntrailer\n{trailer}\nstartxref\n{start}\n%%EOF\n").bytes());
+    out
+}
+
+/// The yearly ones and the correction of 100: their rows and their forms are not named by the
+/// month of a file.
+#[test]
+fn an_unlocked_form_holds_back_the_older_copy_of_every_kind() {
+    let office = Office::new();
+    let cases = [
+        ("D101", "2026", "D101_2026", "Decembrie", 12),
+        ("D107", "2026", "D107_2026", "Decembrie", 12),
+        ("D177", "2026", "D177_2026", "Decembrie", 12),
+        ("D205", "2026", "D205_2026", "Decembrie", 12),
+        ("D392", "2026", "D392_98765438_2026-12", "Decembrie", 12),
+        ("S1005", "2026", "S1005_98765438_2026-12", "Decembrie", 12),
+        ("D710", "2026-03", "D710_2026-03", "Martie", 3),
+    ];
+    let xml = |kind: &str, month: u32| {
+        let schema = kind.to_ascii_lowercase();
+        format!(
+            r#"<a xmlns="mfp:anaf:dgti:{schema}:declaratie:v1" luna="{month}" an="2026" cui="98765438"/>"#
+        )
+    };
+    let later = std::time::SystemTime::now() + std::time::Duration::from_secs(60);
+    for (kind, _, name, month, number) in cases {
+        office.put(name, &xml(kind, number));
+        let folder = format!("0001/declaratii/formulare/{kind}/{month}2026");
+        let folder = office.data.path().join(folder);
+        fs::create_dir_all(&folder).unwrap();
+        // The correction fills the form of 100, and goes by its name.
+        let shown = if kind == "D710" { "D100" } else { kind };
+        let path = folder.join(format!("{shown}_98765438_2026_{number:02}.pdf"));
+        fs::write(&path, unlocked()).unwrap();
+        let file = fs::File::options().append(true).open(&path).unwrap();
+        file.set_modified(later).unwrap();
+    }
+    office.put("D100_2026-03", &xml("D100", 3));
+    let mut desk = office.desk(true, &[]);
+    desk.scan().unwrap();
+    let rows = desk.ledger.filings().unwrap();
+    assert_eq!(rows.len(), cases.len() + 1, "{rows:?}");
+    for (kind, period, ..) in cases {
+        let row = rows.iter().find(|f| f.kind == kind).unwrap();
+        assert_eq!(row.period, period, "{kind}");
+        let error = send(&mut desk, row.id, "POPESCU").unwrap_err().to_string();
+        assert!(error.contains("nu este validat"), "{kind}: {error}");
+    }
+    // The form of the correction is not that of the declaration which it corrects.
+    let corrected = rows.iter().find(|f| f.kind == "D100").unwrap();
+    assert!(desk.form_in_the_way(corrected).is_ok());
+    assert_eq!(office.sent(), 0);
+}
+
+/// The form, signed in Reader: one more revision, with a signature of all before it.
+fn signed_in_reader(form: &[u8]) -> Vec<u8> {
+    let previous = form.windows(5).position(|w| w == b"xref\n").unwrap();
+    let hex: String = POPESCU.iter().map(|b| format!("{b:02x}")).collect();
+    let empty = "0000000000";
+    let mut out = form.to_vec();
+    let mut places = Vec::new();
+    for (number, body) in [
+        (
+            20,
+            format!("<</Type/Sig/Cert<{hex}>/Contents<00>/ByteRange[0 {empty} {empty} {empty}]>>"),
+        ),
+        (21, "<</FT/Sig/T(s)/V 20 0 R>>".to_owned()),
+        (
+            1,
+            "<</Type/Catalog/Names 2 0 R/AcroForm<</Fields[21 0 R]>>>>".to_owned(),
+        ),
+    ] {
+        places.push((number, out.len()));
+        out.extend(format!("{number} 0 obj\n{body}\nendobj\n").bytes());
+    }
+    let start = out.len();
+    out.extend(b"xref\n");
+    for (number, place) in places {
+        out.extend(format!("{number} 1\n{place:010} 00000 n \n").bytes());
+    }
+    out.extend(
+        format!("trailer\n<</Size 22/Root 1 0 R/Prev {previous}>>\nstartxref\n{start}\n%%EOF\n")
+            .bytes(),
+    );
+    let find = |out: &[u8], what: &[u8]| out.windows(what.len()).position(|w| w == what).unwrap();
+    let gap = find(&out, b"/Contents<00>") + "/Contents".len();
+    let after = gap + "<00>".len();
+    let range = find(&out, b"/ByteRange[0 ") + "/ByteRange[0 ".len();
+    let filled = format!("{gap:010} {after:010} {:010}", out.len() - after);
+    out[range..range + filled.len()].copy_from_slice(filled.as_bytes());
+    out
+}
+
+#[test]
+fn a_form_signed_in_reader_goes_as_it_is() {
+    let office = Office::new();
+    let bytes = signed_in_reader(&form(&[("D300.xml", &d300(3))]));
+    let path = office.form(&bytes, 0);
+    let mut desk = office.desk(true, &[]);
+    desk.scan().unwrap();
+    let row = desk.ledger.filings().unwrap().remove(0);
+    assert_eq!(
+        (row.state, row.signer.as_str()),
+        (Stage::Signed, "Popescu Ana")
+    );
+    let went = send(&mut desk, row.id, "POPESCU").unwrap();
+    assert_eq!(went.state, Stage::Waiting);
+    let sent = office.seen.sent.lock().unwrap()[0].clone();
+    assert!(sent.contains("/Fields[21 0 R]") && sent.contains("D300_98765438_2026-03.pdf"));
+    assert_eq!(fs::read(&path).unwrap(), bytes, "the form is not touched");
+    assert_eq!(
+        fs::read(desk.folder.join("depuse/1100000001.pdf")).unwrap(),
+        bytes
+    );
+    desk.scan().unwrap();
+    assert_eq!(desk.ledger.filings().unwrap().len(), 1);
+}
+
+#[test]
+fn the_form_of_a_month_that_went_as_xml_does_not_go_as_a_second_declaration() {
+    let office = Office::new();
+    office.put("d300 martie", &d300(3));
+    let mut desk = office.desk(true, &[]);
+    desk.scan().unwrap();
+    let id = desk.ledger.filings().unwrap()[0].id;
+    send(&mut desk, id, "POPESCU").unwrap();
+    let typed = d300(3).replace("luna=\"3\"", "luna=\"3\" x=\"form\"");
+    office.form(&form(&[("D300.xml", &typed)]), 60);
+    desk.scan().unwrap();
+    let rows = desk.listing().unwrap()["rows"].clone();
+    let rows = rows.as_array().unwrap();
+    assert_eq!(rows.len(), 1, "{rows:?}");
+    assert_eq!(
+        (
+            rows[0]["id"].as_i64(),
+            rows[0]["changed"].as_bool(),
+            rows[0]["receipt_id"].as_str(),
+            rows[0]["twin"].as_str(),
+        ),
+        (Some(id), Some(true), Some("1100000001"), Some(""))
+    );
+    let error = send(&mut desk, id, "POPESCU").unwrap_err().to_string();
+    assert!(error.contains("altă variantă"), "{error}");
+    assert_eq!(office.sent(), 1);
+}
+
+#[test]
+fn a_second_declaration_of_a_month_goes_only_with_again() {
+    let office = Office::new();
+    // Two declarations 700 of one month, which change different things.
+    let of = |boxes: &str| {
+        format!(
+            r#"<D700 xmlns="mfp:anaf:dgti:d700:declaratie:v4" an="2026" luna="3" cif="98765438" {boxes}/>"#
+        )
+    };
+    office.put("D700_98765438_2026-03-02", &of(r#"Bifa_B="1" Bifa_B1="1""#));
+    office.put("D700_98765438_2026-03-09", &of(r#"Bifa_B="1" Bifa_B4="1""#));
+    let mut desk = office.desk(true, &[]);
+    desk.scan().unwrap();
+    let rows = desk.listing().unwrap()["rows"].clone();
+    let rows = rows.as_array().unwrap();
+    assert_eq!(rows.len(), 2, "{rows:?}");
+    // The screen knows before it asks.
+    assert_eq!(rows[0]["twin"], rows[1]["name"]);
+    assert_eq!(rows[1]["twin"], rows[0]["name"]);
+    let id = rows[0]["id"].as_i64().unwrap();
+    let error = send(&mut desk, id, "POPESCU").unwrap_err().to_string();
+    assert!(error.contains("mai este o declarație"), "{error}");
+    // With `again` it passes this wall, and comes to the tool, which here has no 700.
+    let error = send_again(&mut desk, id).unwrap_err().to_string();
+    assert!(!error.contains("mai este o declarație"), "{error}");
+    assert_eq!(office.sent(), 0);
+}
+
+#[test]
+fn another_content_of_the_same_month_from_a_copy_of_the_company_is_a_question() {
+    let office = Office::new();
+    office.copy();
+    let (mut desk, ids) = office.with(&[3]);
+    send(&mut desk, ids[0], "POPESCU").unwrap();
+    let folder = office.data.path().join("0002/declaratii");
+    fs::create_dir_all(&folder).unwrap();
+    let other = d300(3).replace("luna=\"3\"", "luna=\"3\" x=\"copie\"");
+    fs::write(folder.join("D300_98765438_2026-03.xml"), other).unwrap();
+    let mut copy = office.desk_of("0002", true, &[]);
+    copy.scan().unwrap();
+    let row = copy.ledger.filings().unwrap()[0].id;
+    let error = send(&mut copy, row, "POPESCU").unwrap_err();
+    assert!(
+        matches!(&error, Error::Confirm(question) if question.contains("cu alt conținut")),
+        "{error:?}"
+    );
+    assert_eq!(office.sent(), 1);
+    copy.actor.confirmed = true;
+    send(&mut copy, row, "POPESCU").unwrap();
+    assert_eq!(office.sent(), 2);
 }

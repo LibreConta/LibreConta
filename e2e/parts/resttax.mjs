@@ -404,7 +404,7 @@ export default async function resttax({ page, screen, go, title, row, fill, clic
   await click("Preiau în Valoare bonificație");
   await said("Apăsați Recalculez");
 
-  await click("Declarația 107");
+  await click("Date pentru 107");
   await heading("Declarația 107, anul 2025");
   const rows = screen.locator(".sponsorships .row");
   if (!(await rows.count())) await click("Adaug rând");
@@ -418,7 +418,7 @@ export default async function resttax({ page, screen, go, title, row, fill, clic
   const d107 = await saved(() => click("Generare XML 107"));
   assert.match(d107.text, /<d107 /);
 
-  await click("Declarația 177");
+  await click("Date pentru 177");
   await heading("Declarația 177, anul 2025");
   await click("Adaug rând");
   const beneficiary = rows.last();
@@ -491,7 +491,7 @@ export default async function resttax({ page, screen, go, title, row, fill, clic
   asked(/sumele scrise de dvs/);
   await said(/Verificați sumele/);
   assert.equal(await amountOf("2").inputValue(), expenses);
-  await click("Declarația 107");
+  await click("Date pentru 107");
   await heading("Declarația 107, anul 2025");
   await go("Operații", "Închidere lună");
   await title("Închidere lună Decembrie 2025");

@@ -17,6 +17,7 @@ use serde::Deserialize;
 use serde_json::json;
 
 use super::documents::Nothing;
+use super::forms::{Desk, fill};
 use super::{Input, Shared, User, ok, with_company, with_ledger};
 
 #[derive(Deserialize)]
@@ -47,6 +48,7 @@ pub fn routes() -> Router<Shared> {
             axum::routing::put(modify_change).delete(delete_change),
         )
         .route("/fiscal-changes/{id}/d700", get(offer_700).post(file_700))
+        .route("/fiscal-changes/{id}/d700/form", post(form_700))
         .merge(upload)
 }
 
@@ -232,6 +234,18 @@ async fn offer_700(
         ok(json!({ "reasons": reasons(&change.kind, &change.value), "turnover": turnover }))
     })
     .await
+}
+
+async fn form_700(
+    desk: Desk,
+    Path((code, id)): Path<(String, i64)>,
+    Input(request): Input<Request700>,
+) -> Response {
+    let request = Request700 {
+        change: id,
+        ..request
+    };
+    fill(desk, code, move |company, l| l.form_700(company, &request)).await
 }
 
 async fn file_700(

@@ -1,0 +1,124 @@
+<form1>
+  <subform1>
+    <d_rec>@d_rec</d_rec>
+    <d_reg>@d_reg</d_reg>
+    <luna_i>@luna_i</luna_i>
+    <an_r1>@an</an_r1>
+    <d_modif>0</d_modif>
+    <d_micro>@trim_micro | flag</d_micro>
+    <d_trim>@trim_micro</d_trim>
+    <nrevid>@nr_evid</nrevid>
+    <scadenta>@scadenta | dmy</scadenta>
+    <d_anulare>@d_anulare</d_anulare>
+    <an_r>@an</an_r>
+    <luna_r>@luna</luna_r>
+    <d_prof>0</d_prof>
+    <d_prof2>0</d_prof2>
+    <an_i>@an_i</an_i>
+    <d_succ>@d_succ</d_succ>
+    <d_alte>@d_alte</d_alte>
+    <Data_S>@Data_S</Data_S>
+    <Data_I>@Data_I</Data_I>
+    <d_reglem when="@d_reglem">@d_reglem</d_reglem>
+    <oblig1>@cod_obligatie</oblig1>
+  </subform1>
+  <subform2>
+    <cif>@cif</cif>
+    <text_judet>@adresa</text_judet>
+    <DENUMIRE>@denumire</DENUMIRE>
+    <RO>RO</RO>
+    <CAEN>@caen</CAEN>
+  </subform2>
+  <Table4>
+    <R01 when="@P1"><C1>@P1</C1></R01>
+    <R02 when="@P2"><C1>@P2</C1></R02>
+    <R03 when="@P3"><C1>@P3</C1></R03>
+    <R04 when="@P4"><C1>@P4</C1></R04>
+    <R05 when="@P5"><C1>@P5</C1></R05>
+    <R06 when="@P6"><C1>@P6</C1></R06>
+    <R07 when="@P7"><C1>@P7</C1></R07>
+    <R08 when="@P8"><C1>@P8</C1></R08>
+    <R081 when="@P081"><C1>@P081</C1></R081>
+    <R082 when="@P082"><C1>@P082</C1></R082>
+    <R083 when="@P083"><C1>@P083</C1></R083>
+    <R084 when="@P084"><C1>@P084</C1></R084>
+    <R09 when="@P9"><C1>@P9</C1></R09>
+    <R091 when="@P091"><C1>@P091</C1></R091>
+    <R10 when="@P10"><C1>@P10</C1></R10>
+    <R11 when="@P11"><C1>@P11</C1></R11>
+    <R111 when="@P111"><C1>@P111</C1></R111>
+    <R112 when="@P112"><C1>@P112</C1></R112>
+    <R113 when="@P113"><C1>@P113</C1></R113>
+    <R12 when="@P12"><C1>@P12</C1></R12>
+    <R121 when="@P121"><C1>@P121</C1></R121>
+    <R122 when="@P122"><C1>@P122</C1></R122>
+    <R13 when="@P13"><C1>@P13</C1></R13>
+    <R14 when="@P14"><C1>@P14</C1></R14>
+    <R15 when="@P15"><C1>@P15</C1></R15>
+    <R151 when="@P151"><C1>@P151</C1></R151>
+    <R16 when="@P16"><C1>@P16</C1></R16>
+    <R171 when="@P171"><C1>@P171</C1></R171>
+    <R172 when="@P172"><C1>@P172</C1></R172>
+    <R173 when="@P173"><C1>@P173</C1></R173>
+    <R17 when="@P17"><C1>@P17</C1></R17>
+    <R18 when="@P18"><C1>@P18</C1></R18>
+    <R19 when="@P19"><C1>@P19</C1></R19>
+    <R20 when="@P20"><C1>@P20</C1></R20>
+    <R21 when="@P21"><C1>@P21</C1></R21>
+    <R22 when="@P22"><C1>@P22</C1></R22>
+    <R23 when="@P23"><C1>@P23</C1></R23>
+    <R24 when="@P24"><C1>@P24</C1></R24>
+    <R25 when="@P25"><C1>@P25</C1></R25>
+    <R26 when="@P26"><C1>@P26</C1></R26>
+    <R27 when="@P27"><C1>@P27</C1></R27>
+    <R28 when="@P28"><C1>@P28</C1></R28>
+    <R29 when="@P29"><C1>@P29</C1></R29>
+    <R30 when="@P30"><C1>@P30</C1></R30>
+    <R31 when="@P31"><C1>@P31</C1></R31>
+    <R32 when="@P32"><C1>@P32</C1></R32>
+    <R33 when="@P33"><C1>@P33</C1></R33>
+    <R34 when="@P34"><C1>@P34</C1></R34>
+    <R35 when="@P35"><C1>@P35</C1></R35>
+    <R36 when="@P36"><C1>@P36</C1></R36>
+    <R37 when="@P37"><C1>@P37</C1></R37>
+    <R38><C1>@P38</C1></R38>
+    <R38a when="@P38a"><C1>@P38a</C1></R38a>
+    <R39><C1>@P39</C1></R39>
+    <R39a><C1>@P39a</C1></R39a>
+    <R40 when="@P40"><C1>@P40</C1></R40>
+    <R40a when="@P40a"><C1>@P40a</C1></R40a>
+    <R411 when="@P411"><C1>@P411</C1></R411>
+    <R412 when="@P412"><C1>@P412</C1></R412>
+    <R41 when="@P41"><C1>@P41</C1></R41>
+    <R421 when="@P421"><C1>@P421</C1></R421>
+    <R422 when="@P422"><C1>@P422</C1></R422>
+    <R4221 when="@P4221"><C1>@P4221</C1></R4221>
+    <R4222 when="@P4222"><C1>@P4222</C1></R4222>
+    <R423 when="@P423"><C1>@P423</C1></R423>
+    <R4231 when="@P4231"><C1>@P4231</C1></R4231>
+    <R42 when="@P42"><C1>@P42</C1></R42>
+    <R431 when="@P431"><C1>@P431</C1></R431>
+    <R432 when="@P432"><C1>@P432</C1></R432>
+    <R43 when="@P43"><C1>@P43</C1></R43>
+    <R43a when="@P43a"><C1>@P43a</C1></R43a>
+    <R44 when="@P44"><C1>@P44</C1></R44>
+    <R45 when="@P45"><C1>@P45</C1></R45>
+    <R46 when="@P46"><C1>@P46</C1></R46>
+    <R47 when="@P47"><C1>@P47</C1></R47>
+    <R481 when="@P481"><C1>@P481</C1></R481>
+    <R482 when="@P482"><C1>@P482</C1></R482>
+    <R48 when="@P48"><C1>@P48</C1></R48>
+    <R49 when="@P49"><C1>@P49</C1></R49>
+    <R50 when="@P50"><C1>@P50</C1></R50>
+    <R51 when="@P51"><C1>@P51</C1></R51>
+    <R52 when="@P52"><C1>@P52</C1></R52>
+    <R53 when="@P53"><C1>@P53</C1></R53>
+  </Table4>
+  <subform5>
+    <codbug>@cod_bug</codbug>
+    <totalPlata_A>@totalPlata_A</totalPlata_A>
+    <nume>@nume_declar</nume>
+    <prenume>@prenume_declar</prenume>
+    <functia>@functie_declar</functia>
+  </subform5>
+</form1>

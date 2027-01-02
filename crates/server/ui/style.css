@@ -504,6 +504,21 @@ dialog.secret-key { width: 760px; max-width: 96vw; }
 .conflicts .version th { padding-left: 16px; font-weight: 400; color: var(--muted); }
 .conflicts .none { color: var(--muted); font-style: italic; }
 .working { font-weight: 600; }
+/* The web edition of SAGA C: its part of the takeover window, and the window of the reading. */
+.from-web { display: flex; flex-direction: column; gap: 5px; margin-top: 6px; padding-top: 9px; border-top: 1px solid var(--edge); }
+.from-web :is(p, h2) { margin: 0; }
+.from-web p { max-width: 110ch; }
+.from-web .bar { align-items: center; }
+dialog.for-web { width: min(820px, 94vw); }
+.for-web .web-result { display: grid; gap: 6px; max-height: 46vh; overflow: auto; outline: none; }
+.for-web .web-result :is(p, h3, ul) { margin: 0; }
+.for-web .web-result h3 { font-size: 1em; }
+.for-web > [role="status"]:has(> button) { margin-bottom: 8px; }
+.for-web > .working:empty { display: none; }
+.came { border-collapse: collapse; }
+.came :is(th, td) { padding: 2px 12px 2px 0; text-align: left; font-weight: 400; border-bottom: 1px solid var(--box-edge); }
+.came thead th { font-weight: 600; }
+.came :is(td, thead th:not(:first-child)) { text-align: right; }
 .for-saga ol { margin: 4px 0 10px; padding-left: 22px; }
 .for-saga form.bar { justify-content: flex-start; align-items: flex-end; }
 .for-saga form.bar label { flex-direction: column; align-items: stretch; flex: 1 1 320px; }

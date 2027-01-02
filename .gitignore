@@ -47,10 +47,8 @@ LICENTE-BIBLIOTECI.txt
 .100x/
 .agents/
 .claude/
-.codespan/
 .codex/
 .serena/
-.zcode/
 
 # Editors.
 .idea/

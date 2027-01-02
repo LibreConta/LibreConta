@@ -1,0 +1,26 @@
+[
+ {
+  "file": "crates/core/src/saga/web_take.rs",
+  "find": "            less(&mut sums.1, line.prior);\n",
+  "replace": "",
+  "why": "an account with analytics gets their sums once more"
+ },
+ {
+  "file": "crates/core/src/saga/web_take.rs",
+  "find": "            if total.net() != closing.net() {",
+  "replace": "            if false && total.net() != closing.net() {",
+  "why": "a balance that does not add up is taken"
+ },
+ {
+  "file": "crates/core/src/saga/web_take.rs",
+  "find": "            } else if self.clashing.contains(&code) {",
+  "replace": "            } else if false && self.clashing.contains(&code) {",
+  "why": "the stock of one article lands on another"
+ },
+ {
+  "file": "crates/core/src/saga/web_take.rs",
+  "find": "            if progress(&self.ledger(code)?.conn)? != reached {",
+  "replace": "            if false && progress(&self.ledger(code)?.conn)? != reached {",
+  "why": "work of someone else in the books is lost"
+ }
+]

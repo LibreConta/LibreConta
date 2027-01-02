@@ -1,0 +1,90 @@
+<form1>
+  <body0>
+    <header>
+      <an_r>@an</an_r>
+      <luna_r>@luna</luna_r>
+      <mtn>@mijl_trans</mtn>
+      <d_rec>@d_rec</d_rec>
+      <d_recN>0</d_recN>
+    </header>
+    <sub1>
+      <cif>@cif</cif>
+      <text_denumire>@denumire</text_denumire>
+      <text_adresa>@adresa</text_adresa>
+      <text_telefon />
+      <text_fax />
+      <text_email />
+      <TIP_PERSOANA>@pers_inreg</TIP_PERSOANA>
+      <banca>@banca | else Fara banca</banca>
+      <cont>@cont | else Fara cont</cont>
+    </sub1>
+    <sub2>
+      <nume>@nume_declarant</nume>
+      <prenume>@prenume_declarant</prenume>
+      <functie>@functia_declarant</functie>
+    </sub2>
+    <rezumat />
+  </body0>
+  <body1>
+    <Table1>
+      <rx1 each="sectiune tip_operatie=1">
+        <TextField7>#</TextField7>
+        <NR_DOCUMENT>@nr_doc</NR_DOCUMENT>
+        <DATA_DOCUMENT>@data_doc | slashes</DATA_DOCUMENT>
+        <VALOARE_VALUTA>@val_valuta</VALOARE_VALUTA>
+        <TIP_VALUTA>@tip_valuta</TIP_VALUTA>
+        <CURS_VALUTAR>@curs_valutar</CURS_VALUTAR>
+        <BAZA_IMPOZITARE>@baza</BAZA_IMPOZITARE>
+        <TVA_DATORAT>@tva</TVA_DATORAT>
+      </rx1>
+    </Table1>
+    <Table2>
+      <rx2 each="sectiune tip_operatie=2">
+        <TextField7>#</TextField7>
+        <NR_DOCUMENT>@nr_doc</NR_DOCUMENT>
+        <DATA_DOCUMENT>@data_doc | slashes</DATA_DOCUMENT>
+        <VALOARE_VALUTA>@val_valuta</VALOARE_VALUTA>
+        <TIP_VALUTA>@tip_valuta</TIP_VALUTA>
+        <CURS_VALUTAR>@curs_valutar</CURS_VALUTAR>
+        <BAZA_IMPOZITARE>@baza</BAZA_IMPOZITARE>
+        <TVA_DATORAT>@tva</TVA_DATORAT>
+      </rx2>
+    </Table2>
+    <Table3>
+      <rx3 each="sectiune tip_operatie=3">
+        <TextField7>#</TextField7>
+        <NR_DOCUMENT>@nr_doc</NR_DOCUMENT>
+        <DATA_DOCUMENT>@data_doc | slashes</DATA_DOCUMENT>
+        <VALOARE_VALUTA>@val_valuta</VALOARE_VALUTA>
+        <TIP_VALUTA>@tip_valuta</TIP_VALUTA>
+        <CURS_VALUTAR>@curs_valutar</CURS_VALUTAR>
+        <BAZA_IMPOZITARE>@baza</BAZA_IMPOZITARE>
+        <TVA_DATORAT>@tva</TVA_DATORAT>
+      </rx3>
+    </Table3>
+    <Table4>
+      <rx4 each="sectiune tip_operatie=4">
+        <TextField7>#</TextField7>
+        <NR_DOCUMENT>@nr_doc</NR_DOCUMENT>
+        <DATA_DOCUMENT>@data_doc | slashes</DATA_DOCUMENT>
+        <VALOARE_VALUTA>@val_valuta</VALOARE_VALUTA>
+        <TIP_VALUTA>@tip_valuta</TIP_VALUTA>
+        <CURS_VALUTAR>@curs_valutar</CURS_VALUTAR>
+        <BAZA_IMPOZITARE>@baza</BAZA_IMPOZITARE>
+        <TVA_DATORAT>@tva</TVA_DATORAT>
+      </rx4>
+    </Table4>
+    <Table5>
+      <rx5 each="sectiune tip_operatie=5">
+        <TextField7>#</TextField7>
+        <NR_DOCUMENT>@nr_doc</NR_DOCUMENT>
+        <DATA_DOCUMENT>@data_doc | slashes</DATA_DOCUMENT>
+        <VALOARE_VALUTA>@val_valuta</VALOARE_VALUTA>
+        <TIP_VALUTA>@tip_valuta</TIP_VALUTA>
+        <CURS_VALUTAR>@curs_valutar</CURS_VALUTAR>
+        <BAZA_IMPOZITARE>@baza</BAZA_IMPOZITARE>
+        <TVA_DATORAT>@tva</TVA_DATORAT>
+      </rx5>
+    </Table5>
+  </body1>
+</form1>

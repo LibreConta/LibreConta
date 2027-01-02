@@ -5,7 +5,7 @@ use chrono::{Datelike, NaiveDate};
 
 use super::{EntityType, FormCode, ORDER, ORDER_YEAR, Statement};
 use crate::company::Company;
-use crate::declaration::{XmlFile, refuse_if};
+use crate::declaration::{Draft, XmlFile};
 use crate::fiscal::{county, digits};
 use crate::ledger::Ledger;
 use crate::xml::Writer;
@@ -28,6 +28,15 @@ impl Ledger {
         end: NaiveDate,
         entity: Option<EntityType>,
     ) -> Result<XmlFile> {
+        self.statement_draft(company, end, entity)?.finished()
+    }
+
+    pub(crate) fn statement_draft(
+        &self,
+        company: &Company,
+        end: NaiveDate,
+        entity: Option<EntityType>,
+    ) -> Result<Draft> {
         if end != NaiveDate::from_ymd_opt(ORDER_YEAR, 12, 31).ok_or(Error::InvalidPeriod)? {
             return Err(Error::Rule(format!(
                 "Fișierul pentru ANAF se face numai pentru 31.12.{ORDER_YEAR}, după {ORDER}. \
@@ -108,7 +117,6 @@ impl Ledger {
             "Codul LEI are 20 de caractere",
         );
         problems.dedup();
-        refuse_if(problems)?;
 
         let short = statement.entity != EntityType::Large;
         let (code, kind) = match statement.entity {
@@ -225,10 +233,11 @@ impl Ledger {
             }
         }
         xml.close();
-        Ok(XmlFile {
+        let file = XmlFile {
             name: format!("S{code}_{cui}_{}-12.xml", end.year()),
             xml: xml.finish(),
-        })
+        };
+        Ok(Draft { file, problems })
     }
 }
 

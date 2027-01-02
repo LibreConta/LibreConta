@@ -7,7 +7,7 @@ use serde::{Deserialize, Serialize};
 use crate::company::Company;
 use crate::d100::{Kind, due_of, kind_of};
 use crate::d205::declarant;
-use crate::declaration::payment_reference;
+use crate::declaration::{full_address, payment_reference};
 use crate::money::Money;
 use crate::payroll_setup::Representative;
 use crate::period::Month;
@@ -35,7 +35,18 @@ pub fn declaration_710_xml(
     month: Month,
     rows: &[Correction],
 ) -> Result<Vec<u8>> {
-    let (address, signer) = declarant(company, signer)?;
+    declarant(company, signer)?;
+    Ok(declaration_710_draft(company, signer, month, rows)?.into_bytes())
+}
+
+/// The correction also without an address and the names of who signs: they can be typed in
+/// ANAF's form.
+pub(crate) fn declaration_710_draft(
+    company: &Company,
+    signer: &Representative,
+    month: Month,
+    rows: &[Correction],
+) -> Result<String> {
     if rows.is_empty() {
         return Err(Error::Refused("Nu este completată nicio corecție"));
     }
@@ -92,7 +103,7 @@ pub fn declaration_710_xml(
             ("functie_declar", &signer.function),
             ("cui", &company.tax_code),
             ("den", &company.name),
-            ("adresa", &address),
+            ("adresa", &full_address(company)),
             ("totalPlata_A", &total),
         ],
     );
@@ -122,5 +133,5 @@ pub fn declaration_710_xml(
         }
         xml.empty("obligatie", &attributes);
     }
-    Ok(xml.finish().into_bytes())
+    Ok(xml.finish())
 }

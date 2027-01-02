@@ -1,0 +1,26 @@
+[
+ {
+  "file": "crates/core/src/saga/web.rs",
+  "find": "                    self.keys.push(new);\n",
+  "replace": "                    drop(new);\n",
+  "why": "the old key is sent after the new one came"
+ },
+ {
+  "file": "crates/server/src/api/saga_web.rs",
+  "find": "        let kept = things.keys.iter().find(|kept| kept.of.contains(&who));",
+  "replace": "        let kept = things.keys.iter().find(|kept| kept.of.contains(&who) || !kept.key.is_empty());",
+  "why": "a key is shown to another user"
+ },
+ {
+  "file": "crates/server/src/api/saga_web.rs",
+  "find": "        auth.record(&user.name, \"citire din SAGA WEB\", &code);",
+  "replace": "        auth.record(&user.name, \"citire din SAGA WEB\", &format!(\"{code} {}\", asked.key));",
+  "why": "the key goes into the access log"
+ },
+ {
+  "file": "crates/server/src/api/saga_web.rs",
+  "find": "        let kept = things.keys.iter().find(|kept| kept.has(typed));",
+  "replace": "        let kept = things.keys.iter().find(|kept| kept.key == typed);",
+  "why": "a key that was replaced is sent again"
+ }
+]

@@ -20,6 +20,10 @@ pub(crate) const TEXT: usize = 4_000;
 pub(crate) const COLUMNS: usize = 255;
 /// Cells of one file. Each takes many times the memory of its bytes in the file.
 pub(crate) const CELLS: usize = 1_000_000;
+/// All the fields that [`flat`] gives: a hundred thousand rows of thirty.
+const ALL: usize = 3_000_000;
+/// The longest text that [`flat`] looks at before it is cut, in bytes.
+const LONGEST: usize = 1024 * 1024;
 /// The longest name of a column, in characters.
 const NAME: usize = 64;
 /// The text of one file in memory. A small file can name one long text in many cells, and
@@ -157,8 +161,101 @@ impl Node {
     }
 }
 
+fn broken() -> Error {
+    bad("Fișierul XML nu este corect format")
+}
+
+/// The characters that an event of a text stands for.
+fn content(event: &Event<'_>) -> Result<String> {
+    Ok(match event {
+        Event::Text(part) => part.xml_content(XmlVersion::Implicit1_0).into_owned(),
+        Event::CData(part) => part.xml_content(XmlVersion::Implicit1_0).into_owned(),
+        Event::GeneralRef(entity) => match entity.resolve_char_ref().map_err(|_| broken())? {
+            Some(c) => c.to_string(),
+            None => resolve_xml_entity(entity)
+                .ok_or_else(|| {
+                    bad("Fișierul folosește entități XML proprii, care nu sunt acceptate")
+                })?
+                .to_owned(),
+        },
+        _ => String::new(),
+    })
+}
+
+fn no_dtd() -> Error {
+    bad("Fișierele XML cu DOCTYPE nu sunt acceptate")
+}
+
+/// The name of the root of an XML file and the records in it, one after the other, so that the
+/// file can be larger than one that [`read_import`] takes. What stands deeper than the fields of a
+/// record is left out, and a text that is too long is cut.
+pub(crate) fn flat(bytes: &[u8], most: usize) -> Result<(String, Vec<Fields>)> {
+    let text = decode(bytes);
+    let mut reader = Reader::from_str(&text);
+    let mut root = None;
+    let mut rows = Vec::new();
+    let mut row = Fields::new();
+    let mut cells = 0;
+    let (mut depth, mut name, mut value) = (0_usize, String::new(), String::new());
+    loop {
+        let event = reader.read_event().map_err(|_| broken())?;
+        match &event {
+            Event::Start(start) | Event::Empty(start) => {
+                if start.name().as_ref().len() > NAME || row.len() > COLUMNS {
+                    return Err(broken());
+                }
+                cells += usize::from(depth == 2);
+                if cells > ALL {
+                    return Err(bad("Fișierul are prea multe câmpuri"));
+                }
+                let own = field_name(start.name().as_ref());
+                match depth {
+                    0 if root.is_none() => root = Some(own),
+                    0 => return Err(broken()),
+                    1 => row.clear(),
+                    2 => (name, value) = (own, String::new()),
+                    _ => {}
+                }
+                if matches!(event, Event::Start(_)) {
+                    depth += 1;
+                } else if depth == 2 {
+                    row.insert(std::mem::take(&mut name), String::new());
+                }
+            }
+            Event::End(_) => {
+                depth = depth.checked_sub(1).ok_or_else(broken)?;
+                match depth {
+                    2 => {
+                        let value = cut(value.trim(), TEXT).to_owned();
+                        row.insert(std::mem::take(&mut name), value);
+                    }
+                    1 if rows.len() == most => {
+                        return Err(bad("Fișierul are prea multe înregistrări"));
+                    }
+                    1 => rows.push(std::mem::take(&mut row)),
+                    _ => {}
+                }
+            }
+            Event::Text(_) | Event::CData(_) | Event::GeneralRef(_) => {
+                if event.len() > LONGEST {
+                    return Err(bad("Un text din fișier este prea lung"));
+                }
+                if depth == 3 && value.len() <= 2 * TEXT {
+                    value.push_str(&content(&event)?);
+                }
+            }
+            Event::DocType(_) => return Err(no_dtd()),
+            Event::Eof => break,
+            Event::Comment(_) | Event::Decl(_) | Event::PI(_) => {}
+        }
+    }
+    if depth > 0 {
+        return Err(broken());
+    }
+    Ok((root.ok_or_else(broken)?, rows))
+}
+
 fn tree(text: &str) -> Result<Node> {
-    let broken = || bad("Fișierul XML nu este corect format");
     let mut reader = Reader::from_str(text);
     let mut open: Vec<Node> = vec![Node::default()];
     let mut count = 0;
@@ -189,27 +286,13 @@ fn tree(text: &str) -> Result<Node> {
                 let node = open.pop().ok_or_else(broken)?;
                 open.last_mut().ok_or_else(broken)?.children.push(node);
             }
-            Event::Text(part) => {
-                let part = part.xml_content(XmlVersion::Implicit1_0);
-                open.last_mut().ok_or_else(broken)?.push(&part)?;
-            }
-            Event::CData(part) => {
-                let part = part.xml_content(XmlVersion::Implicit1_0);
-                open.last_mut().ok_or_else(broken)?.push(&part)?;
-            }
-            Event::GeneralRef(entity) => {
-                let character = entity.resolve_char_ref().map_err(|_| broken())?;
-                let mut buffer = [0; 4];
-                let text = match character {
-                    Some(c) => &*c.encode_utf8(&mut buffer),
-                    None => resolve_xml_entity(&entity).ok_or_else(|| {
-                        bad("Fișierul folosește entități XML proprii, care nu sunt acceptate")
-                    })?,
-                };
-                open.last_mut().ok_or_else(broken)?.push(text)?;
+            Event::Text(_) | Event::CData(_) | Event::GeneralRef(_) => {
+                open.last_mut()
+                    .ok_or_else(broken)?
+                    .push(&content(&event)?)?;
             }
             Event::DocType(_) => {
-                return Err(bad("Fișierele XML cu DOCTYPE nu sunt acceptate"));
+                return Err(no_dtd());
             }
             Event::Eof => break,
             Event::Comment(_) | Event::Decl(_) | Event::PI(_) => {}

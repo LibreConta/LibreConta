@@ -10,6 +10,7 @@ use serde::Serialize;
 
 use crate::company::Company;
 use crate::d205::declarant;
+use crate::declaration::full_address;
 use crate::employee::PAY_LIMIT;
 use crate::ledger::{Actor, Ledger, log, put_setting};
 use crate::money::Money;
@@ -1122,26 +1123,41 @@ fn seldom(key: &str) -> bool {
     is_part(key) || ["P43a", "P46", "P47"].contains(&key)
 }
 
+/// The quarter in which the profit tax starts inside the year, after a change from the micro
+/// tax; `None` when it is that of the whole year.
+fn micro_quarter(d: &D101) -> Result<Option<String>> {
+    match (d.from.month0(), d.from.day()) {
+        (0, 1) => Ok(None),
+        (month, 1) if month % 3 == 0 => Ok(Some((month / 3 + 1).to_string())),
+        _ => Err(Error::Refused(
+            "Calculul impozitului trebuie să înceapă în prima zi a unui trimestru",
+        )),
+    }
+}
+
 /// The XML of declaration 101.
 pub fn declaration_101_xml(
     company: &Company,
     signer: &Representative,
     d: &D101,
 ) -> Result<Vec<u8>> {
-    let (address, signer) = declarant(company, signer)?;
+    declarant(company, signer)?;
     if company.caen.trim().len() != 4 {
         return Err(Error::MissingField("Cod CAEN (Configurare societăți)"));
     }
-    // A profit tax that starts inside the year follows a change from the micro tax.
-    let micro_quarter = match (d.from.month0(), d.from.day()) {
-        (0, 1) => None,
-        (month, 1) if month % 3 == 0 => Some((month / 3 + 1).to_string()),
-        _ => {
-            return Err(Error::Refused(
-                "Calculul impozitului trebuie să înceapă în prima zi a unui trimestru",
-            ));
-        }
-    };
+    micro_quarter(d)?;
+    Ok(declaration_101_draft(company, signer, d).into_bytes())
+}
+
+/// The return also with what its official file would refuse: ANAF's form takes it, and the rest
+/// can be typed there.
+pub(crate) fn declaration_101_draft(
+    company: &Company,
+    signer: &Representative,
+    d: &D101,
+) -> String {
+    let address = full_address(company);
+    let micro_quarter = micro_quarter(d).unwrap_or_default();
     let lei = |m: Money| (m.bani() / 100).to_string();
     let control: i64 = d
         .rows
@@ -1197,5 +1213,22 @@ pub fn declaration_101_xml(
     attributes.extend(values.iter().map(|(k, v)| (*k, v.as_str())));
     let mut xml = Writer::new();
     xml.empty("declaratie101", &attributes);
-    Ok(xml.finish().into_bytes())
+    xml.finish()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// A row that ANAF's form has no place for would be lost without a word.
+    #[test]
+    fn every_row_has_its_field_in_the_form() {
+        let layout = include_str!("../data/forms/D101.xml");
+        for (key, ..) in ROWS {
+            let number = &key[1..];
+            let zero = if number.len() == 1 { "0" } else { "" };
+            let field = format!("<C1>@{key}</C1></R{zero}{number}>");
+            assert!(layout.contains(&field), "{field}");
+        }
+    }
 }

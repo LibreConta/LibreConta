@@ -537,10 +537,31 @@ const COMPANY_ROUTES: &[(&str, &str, &str)] = &[
     ("POST", "/d300/2026-01/saved", "{}"),
     ("DELETE", "/d300/2026-01/saved", ""),
     ("GET", "/d300/2026-01/xml", ""),
+    ("POST", "/d300/2026-01/form", "{}"),
+    ("POST", "/d301/2026-01/form", r#"{}"#),
+    ("POST", "/d394/2026-01/form", r#"{}"#),
+    ("POST", "/d398/2026-01/form", r#"{}"#),
+    ("POST", "/payrolls/1/declaration/form", r#"{}"#),
+    ("POST", "/d100/form", r#"{"month":"2026-01","rows":[]}"#),
+    ("POST", "/d101/form", r#"{}"#),
+    ("POST", "/d710/form", r#"{"month":"2026-01","rows":[]}"#),
+    ("POST", "/d205/form", r#"{"year":2026}"#),
+    ("POST", "/d107/form", r#"{}"#),
+    ("POST", "/d177/form", r#"{}"#),
+    ("POST", "/tax/yearly/form", r#"{}"#),
+    ("POST", "/tax/yearly/form-700", r#"{}"#),
+    (
+        "POST",
+        "/fiscal-changes/1/d700/form",
+        r#"{"change":1,"reason":""}"#,
+    ),
+    ("POST", "/statements/form", r#"{"end":"2025-12-31"}"#),
     ("GET", "/d394/2026-01", ""),
     ("GET", "/d394/2026-01/xml", ""),
     ("GET", "/d390/2026-01", ""),
     ("GET", "/d390/2026-01/xml", ""),
+    ("POST", "/d390/2026-01/form", "{}"),
+    ("POST", "/form-open/D300/Ianuarie2026", "{}"),
     ("GET", "/d301/2026-01", ""),
     ("GET", "/d301/2026-01/xml", ""),
     ("GET", "/d398/2026-01", ""),
@@ -1094,6 +1115,15 @@ const ADMIN_ROUTES: &[(&str, &str, &str)] = &[
     ("POST", "/api/saga/link/0001/sync", r#"{"look":true}"#),
     ("POST", "/api/saga/link/0001/export", r#"{"empty":"x"}"#),
     ("GET", "/api/saga/link/0001/export/x.zip", ""),
+    ("GET", "/api/saga/web/0001", ""),
+    (
+        "POST",
+        "/api/saga/web/0001",
+        r#"{"key":"x","start":"2026-01"}"#,
+    ),
+    ("DELETE", "/api/saga/web/0001", ""),
+    ("POST", "/api/saga/web/0001/look", "{}"),
+    ("POST", "/api/saga/web/0001/take", "{}"),
     ("GET", "/api/maintenance/0001/mail", ""),
     ("POST", "/api/maintenance/0001/folder", "{}"),
     ("DELETE", "/api/maintenance/0001/mail", ""),
@@ -1239,6 +1269,12 @@ impl Server {
     /// The same server with another tool of Firebird, or without one.
     pub(super) fn with_tool(self, finder: crate::firebird_tool::Finder) -> Server {
         let app = self.app.clone().layer(axum::Extension(finder));
+        Server { app, ..self }
+    }
+
+    /// The same server with someone who answers for SAGA WEB.
+    pub(super) fn with_web(self, way: crate::saga_web::Way) -> Server {
+        let app = self.app.clone().layer(axum::Extension(way));
         Server { app, ..self }
     }
 
@@ -1848,6 +1884,23 @@ async fn every_route_has_its_rights() {
             "/d100/xml",
             "/declaration-check",
             "/declaration-sign",
+            "/d300/2026-01/form",
+            "/d301/2026-01/form",
+            "/d394/2026-01/form",
+            "/d398/2026-01/form",
+            "/payrolls/1/declaration/form",
+            "/d100/form",
+            "/d101/form",
+            "/d710/form",
+            "/d205/form",
+            "/d107/form",
+            "/d177/form",
+            "/tax/yearly/form",
+            "/tax/yearly/form-700",
+            "/fiscal-changes/1/d700/form",
+            "/statements/form",
+            "/d390/2026-01/form",
+            "/form-open/D300/Ianuarie2026",
             "/fiscal-changes/1/d700",
             "/dividends/split",
             "/per-diem/amounts",

@@ -1,0 +1,45 @@
+<form1>
+  <Antet>
+    <NumeDoc>
+      <perioada>
+        <an_r>@an</an_r>
+        <luna_r>@luna</luna_r>
+        <incA>@dataInceput</incA>
+        <sfA>@dataSfarsit</sfA>
+      </perioada>
+    </NumeDoc>
+  </Antet>
+  <contribuabil>
+    <cif>@cif</cif>
+    <denS>@denC</denS>
+    <adresa>
+      <judet>company.county_number</judet>
+      <loc>company.city</loc>
+      <linia1>company.address</linia1>
+    </adresa>
+  </contribuabil>
+  <dataSit>
+    <sumaMax>@sumaMax</sumaMax>
+    <sumaAnt>@sumaAnt</sumaAnt>
+    <sumaRest>@sumaRest</sumaRest>
+  </dataSit>
+  <date each="beneficiar">
+    <nrCrtAmef>
+      <nA>#</nA>
+    </nrCrtAmef>
+    <RB>@tipB</RB>
+    <beneficiar>
+      <denS>@denB</denS>
+      <cifBnf>@cuiB</cifBnf>
+      <adresa>
+        <linia1>@adresaB</linia1>
+      </adresa>
+      <contract>
+        <nrData>@contractB</nrData>
+        <iban>@ibanB</iban>
+        <suma>@sumaB</suma>
+      </contract>
+      <CheckBox2>@acord</CheckBox2>
+    </beneficiar>
+  </date>
+</form1>

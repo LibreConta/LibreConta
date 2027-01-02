@@ -87,6 +87,10 @@ fn every_route_is_an_operation_or_is_left_out_on_purpose() {
         "/spv/",
         // Signing and sending are acts of the person who holds the certificate.
         "/filings",
+        // An editable form opens before the eyes of a person; programs have the XML.
+        "/form",
+        "/form-open/",
+        "/form-700",
         "/online/services",
         "/vies",
         "/reges/connection",
@@ -174,6 +178,7 @@ async fn a_key_opens_only_what_it_was_given_and_never_the_settings_of_the_progra
         "/api/saga/places",
         "/api/saga/link/0001",
         "/api/saga/link/0001/export/x.zip",
+        "/api/saga/web/0001",
     ] {
         let reply = all.ask(&key, "GET", path, Value::Null).await;
         assert_eq!(reply.status, StatusCode::UNAUTHORIZED, "{path}");
@@ -188,11 +193,24 @@ async fn a_key_opens_only_what_it_was_given_and_never_the_settings_of_the_progra
         let reply = all.ask(&key, "POST", &path, body.clone()).await;
         assert_eq!(reply.status, StatusCode::UNAUTHORIZED, "{path}");
     }
+    for (method, path) in [
+        ("POST", ""),
+        ("POST", "/look"),
+        ("POST", "/take"),
+        ("DELETE", ""),
+    ] {
+        let path = format!("/api/saga/web/0001{path}");
+        let body = json!({ "key": "x", "start": "2026-01" });
+        let reply = all.ask(&key, method, &path, body).await;
+        assert_eq!(reply.status, StatusCode::UNAUTHORIZED, "{path}");
+    }
     for path in [
         "/spv/status",
         "/log",
         "/online/services",
         "/saga/link",
+        "/saga/web",
+        "/../../saga/web/0001",
         "/../../saga/link/0001",
         "/../../users",
         "/%2e%2e/%2e%2e/users",

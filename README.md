@@ -182,6 +182,10 @@ LibreConta citește singur fișierele bazei de date SAGA C 3.0 (Firebird 3), fă
 - Se iau și arhivele ZIP făcute de SAGA C: una, sau un dosar cu mai multe, din care alegeți după dată. O arhivă nu conține
   denumirea societății, așa că programul o cere.
 
+**Din SAGA WEB** (web.sagasoft.ro) sunt două căi. Cu o arhivă descărcată de acolo vine tot istoricul, ca mai sus. Cu o cheie de
+acces vin terții, articolele, gestiunile, soldurile și stocurile de la începutul unei luni, fără facturi, plăți și salarii.
+LibreConta numai citește din SAGA WEB: [docs/saga-web.md](docs/saga-web.md).
+
 LibreConta nu este făcut, avizat sau susținut de SAGA Software SRL, producătorul SAGA C.
 
 ## Legătura cu SAGA C
@@ -238,12 +242,30 @@ Semnarea și depunerea din program merg pe Windows, pe calculatorul cu LibreCont
 tokenului; LibreConta nu îl vede. În celelalte cazuri descărcați PDF-ul, îl semnați și îl depuneți pe site-ul ANAF, apoi scrieți ID-ul
 primit, iar programul urmărește starea. Depunerea nu a fost încercată încă cu un certificat real.
 
+**„Generare PDF” deschide formularul editabil al ANAF** (din versiunea 0.6.2), completat cu sumele declarației. În el puteți modifica
+sumele, apoi apăsați butonul lui de validare și îl salvați. Aveți nevoie de Adobe Acrobat Reader, pentru Windows sau macOS: alte
+programe și browserele nu deschid aceste formulare. Noi nu le-am încercat încă în Adobe Reader, numai într-un alt program, care nu
+rulează validarea.
+
+- Formularul vine de la ANAF la prima folosire, cel pentru perioada declarației, și este verificat cu o sumă de control.
+- O declarație cu lipsuri sau greșeli se deschide și ea. Programul arată înainte lista lor: completați-le în formular sau în program.
+- Ce modificați în formular nu ajunge în contabilitate. Corectați și în program, altfel cele două nu mai sunt la fel.
+- Un formular pe care l-ați modificat și salvat nu este suprascris la o nouă generare. Rămâne alături, cu „modificat” în nume.
+- De pe alt calculator primiți o arhivă cu două fișiere. Scoateți-le în același dosar și deschideți fișierul `.xdp`.
+- Un formular validat și salvat în dosarul lui apare în „Declarații ANAF”. Unul salvat pe alt calculator nu apare acolo.
+- Când formularul nu poate fi luat (fără internet, sau pentru o lună mai veche) ori nu aveți Adobe Reader, „Generare XML” este în
+  mesajul programului.
+- Pe Linux, pe telefon și pe tabletă nu există un Adobe Reader care să le deschidă. Acolo rămân „Generare XML” și PDF-ul făcut de
+  DUKIntegrator.
+
+Declarațiile 112, 205, 390, 394 și 406 au și „Generare XML”, pentru fișierele cu foarte multe rânduri.
+
 **DUKIntegrator se pregătește dintr-un buton** (din versiunea 0.6.1), la prima „Generare XML” sau în Administrare, „Întreținere BD”, pagina „General”.
 LibreConta îl aduce atunci de la ANAF, împreună cu un Java numai pentru el, cam 80 MB. Nu aveți nimic de instalat. De atunci:
 
 - „Generare XML” verifică declarația și, dacă nu are erori sau atenționări, deschide fereastra de semnare cu ea și dosarul în care
   apare PDF-ul semnat;
-- „Generare PDF” face formularul oficial;
+- PDF-ul făcut de el este încheiat: nu se mai poate modifica;
 - cel mult o dată pe zi, la o verificare, se caută versiuni noi la ANAF. Fără internet se folosesc cele descărcate.
 
 Fereastra de semnare se deschide numai pe calculatorul programului și nu când el rulează ca serviciu. În celelalte cazuri descărcați
@@ -272,7 +294,7 @@ Totul este într-un singur dosar: `%LOCALAPPDATA%\LibreConta` pe Windows, sau ce
 | `sterse/` | societățile șterse; nimic nu dispare pe loc |
 | `automatizari.db` | cheile pentru programe și asistenți (numai amprenta lor), mesajele către alte programe și lista „De aprobat” |
 | `retea.json`, `certificat/` | setările de rețea și certificatul HTTPS |
-| `programe/` | DUKIntegrator al ANAF și Java pentru el, dacă le-ați pregătit; se pot descărca din nou oricând |
+| `programe/` | formularele ANAF, DUKIntegrator și Java pentru el, dacă l-ați pregătit; se pot descărca din nou oricând |
 | `0001/punte.db`, `0001/punte/` | legătura cu SAGA C, copiile bazei de date de acolo și arhivele făcute pentru SAGA C |
 
 - **Copii de siguranță.** Faceți arhivele din program. O arhivă are contabilitatea unei societăți, nu și utilizatorii sau cheile.
@@ -303,7 +325,8 @@ Nimic, până când nu o cere cineva. Serviciile din listă le pornește un admi
 | DPD | cererea listei de borderouri |
 | BNR sau Banca Centrală Europeană | numai cererea cursurilor |
 | ANAF, din „Declarații ANAF” | declarațiile pe care le depuneți, după un da; pentru stare și recipisă, ID-ul și codul fiscal; pentru mesajele SPV, codul fiscal |
-| ANAF, pentru DUKIntegrator, și GitHub, pentru Java (Eclipse Temurin) | numai cererea fișierelor; declarațiile nu pleacă |
+| ANAF, pentru formulare și DUKIntegrator, și GitHub, pentru Java (Eclipse Temurin) | numai cererea fișierelor; declarațiile nu pleacă |
+| SAGA WEB, la o preluare cu cheia de acces | cheia, codul fiscal al societății și perioada cerută; nimic din contabilitate |
 | Let's Encrypt | numele serverului și, dacă îl scrieți, un e-mail |
 | Adresele puse de un Admin pentru mesaje | ce s-a întâmplat: documente, plăți, răspunsuri ANAF, închideri de lună |
 | Un asistent AI legat de un Admin | ce citește el; ajunge la firma care îl face |
@@ -331,6 +354,8 @@ Programul nu caută versiuni noi. Urmăriți locul de unde îl aveți.
 - Serverul MCP a fost încercat cu bibliotecile oficiale de client, nu cu Claude sau Codex.
 - Legătura cu SAGA C a fost încercată numai pe baze de test. Nimeni nu a restaurat încă în SAGA C o arhivă făcută de
   LibreConta: [docs/punte-saga.md](docs/punte-saga.md#limite).
+- Preluarea din SAGA WEB nu a fost încercată cu serviciul real și nici cu o arhivă de acolo, ci cu un înlocuitor făcut după
+  documentația lui publică: [docs/saga-web.md](docs/saga-web.md).
 - Fișierele fiscale din teste, inclusiv SAF-T și situațiile financiare, trec de validatoarele ANAF, rulate fără internet. Un
   fișier valid nu dovedește că sumele sunt corecte.
 - Fișierele de bancă, rapoartele platformelor și bonurile pentru casele de marcat urmează descrierile publice ale formatelor.
@@ -417,7 +442,7 @@ Codul, comentariile și mesajele din git sunt în engleză; ecranele și documen
 | `verify` | ce trebuie să fie adevărat mereu, cu verificarea fiecărei proprietăți și dovada că verificarea poate pica |
 | `installer` | cum se fac [versiunile](installer/README.md): instalatorul de Windows, arhivele de Linux și de macOS |
 | `docs/noutati` | ce este nou în fiecare versiune |
-| `docs` | lista de funcții, ce s-a observat, planul de conturi, imagini, ghidurile pentru [server](docs/server.md), [API](docs/api.md) și [legătura](docs/punte-saga.md) |
+| `docs` | lista de funcții, ce s-a observat, planul de conturi, imagini, ghidurile pentru [server](docs/server.md), [API](docs/api.md), [legătura](docs/punte-saga.md) și [SAGA WEB](docs/saga-web.md) |
 
 Nucleul nu știe nimic despre server. Serverul este făcut cu [axum](https://github.com/tokio-rs/axum) și răspunde ecranelor cu JSON.
 Datele sunt SQLite, compilat în program. Fereastra folosește [wry și tao](https://github.com/tauri-apps/wry). Banii se numără în
@@ -443,9 +468,13 @@ articolele contabile, jurnalele de TVA, decontul 300, sumele neachitate, adaosul
     cd e2e && npm ci && npx playwright-core install chromium && cd ..
     LIBRECONTA_URL=http://127.0.0.1:7340 node e2e/ui.mjs
 
-`PARTS=sales,theme` rulează numai aceste părți din cele 55, iar `SHOTS=<dosar>` salvează imagini.
+`PARTS=sales,theme` rulează numai aceste părți din cele 56, iar `SHOTS=<dosar>` salvează imagini.
 
-**Proprietăți.** `verify/ledger.tsv` are 26 de afirmații care trebuie să fie adevărate mereu, de exemplu „după o preluare, fiecare cont
+Partea `saga-web` rulează numai dacă și programul, și testul sunt pornite cu `LIBRECONTA_SAGA_WEB_PROBA=http://127.0.0.1:7341`.
+Acolo testul își deschide înlocuitorul lui SAGA WEB. Programul trebuie să fie cel de probă (`cargo run`), pentru că numai el
+ascultă de adresa aceasta.
+
+**Proprietăți.** `verify/ledger.tsv` are 28 de afirmații care trebuie să fie adevărate mereu, de exemplu „după o preluare, fiecare cont
 are același sold ca în datele vechi”, fiecare cu codul pe care îl acoperă.
 
 **Preluarea.** `saga_sample.rs` o încearcă pe o societate mică, făcută de noi. Testele din `saga_takeover.rs` au nevoie de baze de
@@ -466,6 +495,7 @@ Ce ajută acum cel mai mult nu este cod:
 - o încercare pe un Windows 10 sau 11 adevărat;
 - o conectare la ANAF cu un certificat real, și ce s-a văzut la fiecare pas;
 - cine are o licență SAGA C: restaurarea unei arhive făcute de LibreConta;
+- cine lucrează în SAGA WEB: o preluare cu o arhivă de acolo și una cu cheia de acces;
 - exemple de fișiere din „Ce nu merge”, fără nume și sume reale.
 
 Pentru cod sunt câteva reguli, iar cele mai multe au teste:

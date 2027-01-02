@@ -24,6 +24,22 @@ pub(crate) fn show(folder: &Path, Near(near): Near) -> Result<()> {
     }
 }
 
+/// Opens a file with the program that this computer has for its kind.
+pub(crate) fn open_file(file: &Path, Near(near): Near) -> Result<()> {
+    if !near || crate::service::runs() {
+        return Err(Error::Refused(
+            "Formularul se deschide singur numai pe calculatorul programului",
+        ));
+    }
+    let file = std::path::absolute(file)?;
+    open(&file).map_err(|_| {
+        Error::Invalid(format!(
+            "Formularul nu s-a putut deschide singur. Deschideți cu Adobe Reader fișierul {}",
+            file.display()
+        ))
+    })
+}
+
 #[cfg(not(test))]
 fn open(folder: &Path) -> Result<()> {
     use std::process::{Command, Stdio};
@@ -47,7 +63,7 @@ fn open(folder: &Path) -> Result<()> {
 /// The tests open nothing.
 #[cfg(test)]
 fn open(folder: &Path) -> Result<()> {
-    if folder.is_dir() {
+    if folder.exists() {
         Ok(())
     } else {
         Err(Error::Invalid("dosarul lipsește".to_owned()))

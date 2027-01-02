@@ -1,0 +1,36 @@
+<form1>
+  <sub1>
+    <formType>100</formType>
+    <tipD>1</tipD>
+    <luna_r>@luna</luna_r>
+    <an_r>@an</an_r>
+  </sub1>
+  <subA>
+    <RO1>RO</RO1>
+    <cif>@cui</cif>
+    <DENUMIRE>@den</DENUMIRE>
+    <ADRESA>@adresa</ADRESA>
+    <text_telefon />
+    <text_fax />
+    <text_email />
+  </subA>
+  <subB each="obligatie">
+    <COD_BUGETAR>@cod_bugetar</COD_BUGETAR>
+    <NR_JUSTIFICATIV>@nr_evid</NR_JUSTIFICATIV>
+    <COD_IMP>d100.obligation</COD_IMP>
+    <SUMA01I>@suma_dat</SUMA01I>
+    <SUMA02I>@suma_ded | else 0</SUMA02I>
+    <SUMA03I>@suma_plata</SUMA03I>
+    <SUMA04I>@suma_rest</SUMA04I>
+    <SUMA05I>@suma_redu | else 0</SUMA05I>
+    <SCADENTA>@scadenta</SCADENTA>
+    <SCADENTA2>@scadenta</SCADENTA2>
+  </subB>
+  <sub2>
+    <Nume>@nume_declar</Nume>
+    <Functia>@functie_declar</Functia>
+    <Prenume>@prenume_declar</Prenume>
+  </sub2>
+  <SUMA1 sum="obligatie cod_bugetar=5503XXXXXX">@suma_plata</SUMA1>
+  <SUMA2 sum="obligatie cod_bugetar!=5503XXXXXX cod_bugetar!=XXXXXXXXXX">@suma_plata</SUMA2>
+</form1>

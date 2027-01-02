@@ -63,5 +63,6 @@ LibreConta does not contain these programs. It downloads them when an Admin asks
 
 | Ce / What | De unde / From where | Termeni / Terms |
 |---|---|---|
+| Formularele PDF ale declarațiilor / the PDF forms of the returns | static.anaf.ro, fiecare după suma ei SHA-256 / each by its SHA-256 | Formulare publice ale ANAF. Nu numesc o licență, de aceea nu sunt livrate. / Public forms of ANAF. They name no licence, so they are not shipped. |
 | DUKIntegrator și validatoarele lui / and its validators | static.anaf.ro, după lista de versiuni a ANAF / by ANAF's list of versions | Program gratuit al ANAF. Nu numește o licență, de aceea nu este livrat. / Free program of ANAF. It names no licence, so it is not shipped. |
 | Java 8 (Eclipse Temurin); Java 17 pe Mac cu procesor Apple / on Macs with an Apple processor | github.com/adoptium, cu o sumă SHA-256 fixă / with a fixed SHA-256 sum | GPL-2.0 with Classpath Exception |

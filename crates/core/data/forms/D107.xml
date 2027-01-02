@@ -1,0 +1,51 @@
+<form1>
+  <subform1>
+    <d_rec>@d_rec</d_rec>
+    <luna_i>@luna_i</luna_i>
+    <an_r1>@an</an_r1>
+    <oblig1>@cod_oblig</oblig1>
+    <d_micro>0</d_micro>
+    <d_modif>0</d_modif>
+    <nrevid>@nr_evid</nrevid>
+    <scadenta>@scadenta | dmy</scadenta>
+    <an_r>@an</an_r>
+    <luna_r>@luna</luna_r>
+    <an_i>@an_i</an_i>
+    <Data_S>@Data_S</Data_S>
+    <Data_I>@Data_I</Data_I>
+    <d_succ>@d_succ</d_succ>
+    <d_alte when="@d_alte">@d_alte</d_alte>
+    <codbug>@cod_bug</codbug>
+    <totalPlata_A when="@totalPlata_A">@totalPlata_A</totalPlata_A>
+  </subform1>
+  <infP>
+    <cif>@cui</cif>
+    <denP>@denC</denP>
+    <judetP when="company.county_number">company.county_number | two</judetP>
+    <locP>company.city</locP>
+    <strP>company.street</strP>
+    <nrP>company.number</nrP>
+    <blocP>company.block</blocP>
+    <scaraP>company.staircase</scaraP>
+    <etajP>company.floor</etajP>
+    <aptP>company.apartment</aptP>
+  </infP>
+  <infS>
+    <denAdmin>@denS</denAdmin>
+  </infS>
+  <entitati each="entit">
+    <sub2>
+      <denE>@denE</denE>
+      <cifE>@cifE</cifE>
+      <adrE>@adrE</adrE>
+      <Val1>@Val1</Val1>
+      <Val2>@Val2</Val2>
+      <Val3>@Val3</Val3>
+    </sub2>
+  </entitati>
+  <Gap2>
+    <TVal1 when="@TVal1">@TVal1</TVal1>
+    <TVal2 when="@TVal2">@TVal2</TVal2>
+    <TVal3 when="@TVal3">@TVal3</TVal3>
+  </Gap2>
+</form1>

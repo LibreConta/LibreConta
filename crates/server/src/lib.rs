@@ -1,6 +1,7 @@
 //! The program: its screens, what they ask from the books, and the two ways to start it. The
 //! window of Windows and the console program are the same program with another face.
 
+mod anaf_forms;
 mod anaf_kit;
 mod anaf_tool;
 mod api;
@@ -21,6 +22,7 @@ mod net;
 mod online_http;
 mod rest_http;
 mod saga_places;
+mod saga_web;
 mod service;
 mod spv_http;
 mod start;

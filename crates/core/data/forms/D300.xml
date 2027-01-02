@@ -1,0 +1,289 @@
+<form1>
+  <Antet>
+    <nr_evid>@nr_evid</nr_evid>
+    <metaDate>
+      <an_r>@an</an_r>
+      <luna_r>@luna</luna_r>
+      <tipDecont>@tip_decont</tipDecont>
+      <d_rec>0</d_rec>
+    </metaDate>
+  </Antet>
+  <identifCntr>
+    <denumire>
+      <den>@den</den>
+      <cif>@cui</cif>
+    </denumire>
+    <adresa>
+      <str>company.street</str>
+      <nr>company.number</nr>
+      <loc>company.city</loc>
+      <judet>company.county_number</judet>
+      <sect />
+      <bloc>company.block</bloc>
+      <scara>company.staircase</scara>
+      <etaj>company.floor</etaj>
+      <apt>company.apartment</apt>
+      <codPst />
+    </adresa>
+    <contact>
+      <telefon>@telefon</telefon>
+      <fax>@fax</fax>
+      <email>@mail</email>
+    </contact>
+    <banca>
+      <den>@banca | else Fara banca</den>
+      <iban>@cont | else Fara cont</iban>
+    </banca>
+    <caen1>@caen</caen1>
+    <proRata>@pro_rata</proRata>
+  </identifCntr>
+  <date>
+    <comert>
+      <r1>
+        <c2>@R1_1 | else 0</c2>
+      </r1>
+      <r2>
+        <c2>@R2_1 | else 0</c2>
+      </r2>
+      <r3>
+        <c2>@R3_1 | else 0</c2>
+      </r3>
+      <r3_1>
+        <c2>@R3_1_1 | else 0</c2>
+      </r3_1>
+      <r4>
+        <c2>@R4_1 | else 0</c2>
+      </r4>
+      <r5>
+        <c2>@R5_1 | else 0</c2>
+        <c3>@R5_2 | else 0</c3>
+      </r5>
+      <r5_1>
+        <c2>@R5_1_1 | else 0</c2>
+        <c3>@R5_1_2 | else 0</c3>
+      </r5_1>
+      <r6>
+        <c2>@R6_1 | else 0</c2>
+        <c3>@R6_2 | else 0</c3>
+      </r6>
+      <r7>
+        <c2>@R7_1 | else 0</c2>
+        <c3>@R7_2 | else 0</c3>
+      </r7>
+      <r7_1>
+        <c2>@R7_1_1 | else 0</c2>
+        <c3>@R7_1_2 | else 0</c3>
+      </r7_1>
+      <r8>
+        <c2>@R8_1 | else 0</c2>
+        <c3>@R8_2 | else 0</c3>
+      </r8>
+    </comert>
+    <livrari>
+      <r9>
+        <c2>@R9_1 | else 0</c2>
+        <c3>@R9_2 | else 0</c3>
+      </r9>
+      <r10>
+        <c2>@R10_1 | else 0</c2>
+        <c3>@R10_2 | else 0</c3>
+      </r10>
+      <r11>
+        <c2>@R11_1 | else 0</c2>
+        <c3>@R11_2 | else 0</c3>
+      </r11>
+      <r12>
+        <c2>@R12_1 | else 0</c2>
+        <c3>@R12_2 | else 0</c3>
+      </r12>
+      <r12_1>
+        <c2>@R12_1_1 | else 0</c2>
+        <c3>@R12_1_2 | else 0</c3>
+      </r12_1>
+      <r12_2>
+        <c2>@R12_2_1 | else 0</c2>
+        <c3>@R12_2_2 | else 0</c3>
+      </r12_2>
+      <r13>
+        <c2>@R13_1 | else 0</c2>
+      </r13>
+      <r14>
+        <c2>@R14_1 | else 0</c2>
+      </r14>
+      <r15>
+        <c2>@R15_1 | else 0</c2>
+      </r15>
+      <r16>
+        <c2>@R16_1 | else 0</c2>
+        <c3>@R16_2 | else 0</c3>
+      </r16>
+      <r17>
+        <c2>@R64_1 | else 0</c2>
+        <c3>@R64_2 | else 0</c3>
+      </r17>
+      <r18>
+        <c2>@R65_1 | else 0</c2>
+        <c3>@R65_2 | else 0</c3>
+      </r18>
+      <r19>
+        <c2>@R17_1 | else 0</c2>
+        <c3>@R17_2 | else 0</c3>
+      </r19>
+    </livrari>
+    <achizitiiRO>
+      <r20>
+        <c2>@R18_1 | else 0</c2>
+        <c3>@R18_2 | else 0</c3>
+      </r20>
+      <r20_1>
+        <c2>@R18_1_1 | else 0</c2>
+        <c3>@R18_1_2 | else 0</c3>
+      </r20_1>
+      <r21>
+        <c2>@R19_1 | else 0</c2>
+        <c3>@R19_2 | else 0</c3>
+      </r21>
+      <r22>
+        <c2>@R20_1 | else 0</c2>
+        <c3>@R20_2 | else 0</c3>
+      </r22>
+      <r22_1>
+        <c2>@R20_1_1 | else 0</c2>
+        <c3>@R20_1_2 | else 0</c3>
+      </r22_1>
+      <r23>
+        <c2>@R21_1 | else 0</c2>
+        <c3>@R21_2 | else 0</c3>
+      </r23>
+    </achizitiiRO>
+    <achizitiiIMP>
+      <r24>
+        <c2>@R22_1 | else 0</c2>
+        <c3>@R22_2 | else 0</c3>
+      </r24>
+      <r25>
+        <c2>@R23_1 | else 0</c2>
+        <c3>@R23_2 | else 0</c3>
+      </r25>
+      <r27>
+        <c2>@R25_1 | else 0</c2>
+        <c3>@R25_2 | else 0</c3>
+      </r27>
+      <r27_1>
+        <c2>@R25_1_1 | else 0</c2>
+        <c3>@R25_1_2 | else 0</c3>
+      </r27_1>
+      <r27_2>
+        <c2>@R25_2_1 | else 0</c2>
+        <c3>@R25_2_2 | else 0</c3>
+      </r27_2>
+      <r28>
+        <c3>@R43_2 | else 0</c3>
+      </r28>
+      <r29>
+        <c3>@R44_2 | else 0</c3>
+      </r29>
+      <r30>
+        <c2>@R26_1 | else 0</c2>
+      </r30>
+      <r30_1>
+        <c2>@R26_1_1 | else 0</c2>
+      </r30_1>
+      <r31>
+        <c2>@R27_1 | else 0</c2>
+        <c3>@R27_2 | else 0</c3>
+      </r31>
+      <r32>
+        <c3>@R28_2 | else 0</c3>
+      </r32>
+      <r33>
+        <c3>@R29_2 | else 0</c3>
+      </r33>
+      <r34>
+        <c2>@R30_1 | else 0</c2>
+        <c3>@R30_2 | else 0</c3>
+      </r34>
+      <r35>
+        <c3>@R31_2 | else 0</c3>
+      </r35>
+      <r36>
+        <c3>@R32_2 | else 0</c3>
+      </r36>
+    </achizitiiIMP>
+    <regularizari>
+      <r37>
+        <c3>@R33_2 | else 0</c3>
+      </r37>
+      <r38>
+        <c3>@R34_2 | else 0</c3>
+      </r38>
+      <r39>
+        <c3>@R35_2 | else 0</c3>
+      </r39>
+      <r40>
+        <c3>@R36_2 | else 0</c3>
+      </r40>
+      <r41>
+        <c3>@R37_2 | else 0</c3>
+      </r41>
+      <r42>
+        <c3>@R38_2 | else 0</c3>
+      </r42>
+      <r43>
+        <c3>@R39_2 | else 0</c3>
+      </r43>
+      <r44>
+        <c3>@R40_2 | else 0</c3>
+      </r44>
+      <r45>
+        <c3>@R41_2 | else 0</c3>
+      </r45>
+      <r46>
+        <c3>@R42_2 | else 0</c3>
+      </r46>
+    </regularizari>
+    <bife>
+      <caption>
+        <bifa_cereale>@bifa_cereale</bifa_cereale>
+        <bifa_disp>@bifa_disp</bifa_disp>
+        <bifa_mob>@bifa_mob</bifa_mob>
+        <bifa_cons>@bifa_cons</bifa_cons>
+      </caption>
+    </bife>
+    <rambursare>
+      <bifa_rambursare>@solicit_ramb</bifa_rambursare>
+    </rambursare>
+    <r47>0</r47>
+    <r48>0</r48>
+    <r49>0</r49>
+    <nedeductibil>
+      <r50>
+        <c2>@valoare_a | else 0</c2>
+        <c3>@tva_a | else 0</c3>
+      </r50>
+      <r50_1>
+        <c2>@valoare_a1 | else 0</c2>
+        <c3>@tva_a1 | else 0</c3>
+      </r50_1>
+      <r60>
+        <c2>@valoare_b | else 0</c2>
+        <c3>@tva_b | else 0</c3>
+      </r60>
+      <r60_1>
+        <c2>@valoare_b1 | else 0</c2>
+        <c3>@tva_b1 | else 0</c3>
+      </r60_1>
+    </nedeductibil>
+    <alteInfo>
+      <r50>
+        <c1>@total_precedent | else 0</c1>
+        <c2>@total_curent | else 0</c2>
+      </r50>
+    </alteInfo>
+  </date>
+  <semnatura>
+    <nume>@nume_declar</nume>
+    <prenume>@prenume_declar</prenume>
+    <smnFnc>@functie_declar</smnFnc>
+  </semnatura>
+</form1>

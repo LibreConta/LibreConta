@@ -41,6 +41,8 @@ LICENTE-BIBLIOTECI.txt
 !/crates/core/tests/data/*.zip
 # What a version offers for download.
 !/release/*.exe
+!/release/*.zip
+!/release/*.tar.gz
 !/release/SHA256SUMS.txt
 
 # Notes of agents and local tools.

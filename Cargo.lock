@@ -1428,7 +1428,7 @@ checksum = "8cccbe505377e09edd634cc071be482879f2a2c6e8503a71693da34dba924308"
 
 [[package]]
 name = "libreconta-core"
-version = "0.6.1"
+version = "0.6.2"
 dependencies = [
  "argon2",
  "blake2",
@@ -1445,7 +1445,7 @@ dependencies = [
 
 [[package]]
 name = "libreconta-server"
-version = "0.6.1"
+version = "0.6.2"
 dependencies = [
  "axum",
  "blake2",

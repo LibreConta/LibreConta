@@ -8,7 +8,7 @@ mod common;
 use common::fiscal::{company, signed_books};
 use common::{day, draft, header, lei, line, post, supplier, user};
 use libreconta_core::document::{Deductibility, Direction, NewLine};
-use libreconta_core::ledger::Ledger;
+use libreconta_core::ledger::{Ledger, VatMode};
 use libreconta_core::partner::{Partner, PartnerKind};
 use libreconta_core::payroll_setup::Representative;
 use libreconta_core::rest_tax::BonusInput;
@@ -334,4 +334,223 @@ fn the_values_of_392_and_700_follow_the_journals_and_the_typing() {
     assert_eq!(value(&ledger, "turnover"), "1200");
     let wrong = [("alt".to_owned(), "1".to_owned())].into();
     assert!(ledger.save_year_values(&user(), None, &wrong).is_err());
+}
+
+/// ANAF's form takes what the official file refuses, so that it can be put right there, and has
+/// a block for each beneficiary.
+#[test]
+fn the_form_of_declaration_107_has_a_block_for_each_beneficiary() {
+    let mut ledger = december(2026);
+    let lines = [
+        Sponsored {
+            name: "Asociația Exemplu".into(),
+            tax_code: "RO 98765438".into(),
+            address: "Str. Lungă 3, Brașov".into(),
+            amount: lei("3000"),
+            reported: lei("10"),
+            deducted: lei("2500"),
+        },
+        Sponsored {
+            name: "Fundația Exemplu".into(),
+            tax_code: "11".into(),
+            amount: lei("500"),
+            ..Sponsored::default()
+        },
+    ];
+    ledger.save_declaration_107(&user(), None, &lines).unwrap();
+    let d = ledger.declaration_107(None).unwrap();
+    assert!(declaration_107_xml(&company(), &signer(), &d).is_err());
+
+    let filer = libreconta_core::company::Company {
+        county: "AB".into(),
+        city: "Alba Iulia".into(),
+        street: "Exemplului".into(),
+        number: "1".into(),
+        ..company()
+    };
+    let filled = ledger.form_107(&filer, None).unwrap();
+    dump("d107.xdp", filled.packet.as_bytes());
+    assert!(filled.form_name.ends_with("_2026_12.pdf"));
+    let packet = &filled.packet;
+    assert_eq!(packet.matches("<entitati>").count(), 2, "{packet}");
+    for field in [
+        "<oblig1>103</oblig1>",
+        "<scadenta>25.06.2027</scadenta>",
+        "<judetP>01</judetP><locP>Alba Iulia</locP><strP>Exemplului</strP><nrP>1</nrP>",
+        "<cifE>98765438</cifE><adrE>Str. Lungă 3, Brașov</adrE><Val1>3000</Val1><Val2>10</Val2><Val3>2500</Val3>",
+        "<denE>Fundația Exemplu</denE><cifE>11</cifE><adrE></adrE><Val1>500</Val1><Val2>0</Val2><Val3>0</Val3>",
+        "<TVal1>3500</TVal1><TVal2>10</TVal2><TVal3>2500</TVal3>",
+    ] {
+        assert!(packet.contains(field), "{field}\n{packet}");
+    }
+
+    // Who pays the yearly tax has an obligation and a due day of its own.
+    ledger.save_profit_payer(&user(), 104).unwrap();
+    let filled = ledger.form_107(&filer, None).unwrap();
+    for field in [
+        "<oblig1>104</oblig1>",
+        "<nrevid>10104011226250227000036</nrevid>",
+        "<scadenta>25.02.2027</scadenta>",
+    ] {
+        assert!(filled.packet.contains(field), "{field}\n{}", filled.packet);
+    }
+
+    let mut without = signed_books();
+    closed_until(&mut without, "2026-12");
+    let nothing = without.form_107(&filer, None).unwrap_err();
+    assert!(nothing.to_string().contains("sponsorizări"), "{nothing}");
+}
+
+/// ANAF's form takes what the official file refuses, so that it can be put right there.
+#[test]
+fn the_form_of_request_177_has_the_amounts_and_a_block_for_each_beneficiary() {
+    let mut ledger = december(2026);
+    // Without a sponsorship in the books the whole limit of 3 000 is free.
+    let tax = libreconta_core::tax::TaxInput {
+        sponsorship: Some(lei("0")),
+        ..Default::default()
+    };
+    ledger.save_tax_input(&user(), &tax).unwrap();
+    let nobody = ledger.form_177(&company(), None).unwrap_err();
+    assert!(nobody.to_string().contains("beneficiar"), "{nobody}");
+
+    let request = Request177 {
+        previous: lei("100"),
+        beneficiaries: vec![
+            Redirected {
+                kind: 1,
+                tax_code: "98765438".into(),
+                name: "Asociația Exemplu".into(),
+                address: "Str. Lungă 3, Brașov".into(),
+                contract: "1 / 10.11.2026".into(),
+                iban: "ro49 aaaa 1b31 0075 9384 0000".into(),
+                amount: lei("1000"),
+            },
+            // No contract, a wrong account, and more than is left to redirect.
+            Redirected {
+                kind: 3,
+                tax_code: "11".into(),
+                name: "Fundația Exemplu".into(),
+                iban: "RO00".into(),
+                amount: lei("5000"),
+                ..Redirected::default()
+            },
+        ],
+    };
+    ledger
+        .save_declaration_177(&user(), None, &request)
+        .unwrap();
+    let d = ledger.declaration_177(None).unwrap();
+    assert!(declaration_177_xml(&company(), &signer(), &d).is_err());
+
+    let filer = libreconta_core::company::Company {
+        county: "CJ".into(),
+        city: "Cluj-Napoca".into(),
+        address: "Str. Unu, nr. 1".into(),
+        ..company()
+    };
+    let filled = ledger.form_177(&filer, None).unwrap();
+    dump("d177.xdp", filled.packet.as_bytes());
+    assert!(filled.form_name.ends_with("_2026_12.pdf"));
+    let packet = &filled.packet;
+    assert_eq!(packet.matches("<date>").count(), 2, "{packet}");
+    for field in [
+        "<an_r>2026</an_r><luna_r>12</luna_r><incA>01.01.2026</incA><sfA>31.12.2026</sfA>",
+        "<judet>12</judet><loc>Cluj-Napoca</loc><linia1>Str. Unu, nr. 1</linia1>",
+        "<sumaMax>3000</sumaMax><sumaAnt>100</sumaAnt><sumaRest>2900</sumaRest>",
+        "<nA>1</nA></nrCrtAmef><RB>1</RB><beneficiar><denS>Asociația Exemplu</denS><cifBnf>98765438</cifBnf>",
+        "<nrData>1 / 10.11.2026</nrData><iban>RO49AAAA1B31007593840000</iban><suma>1000</suma></contract><CheckBox2>1</CheckBox2>",
+        "<nA>2</nA></nrCrtAmef><RB>3</RB><beneficiar><denS>Fundația Exemplu</denS>",
+        "<nrData></nrData><iban>RO00</iban><suma>5000</suma>",
+    ] {
+        assert!(packet.contains(field), "{field}\n{packet}");
+    }
+}
+
+/// ANAF's form takes the 392 with what is still missing, and each sum stands in its cell.
+#[test]
+fn the_form_of_392_opens_with_gaps() {
+    let mut ledger = signed_books();
+    let mut with =
+        |kind, name: &str, code: &str| common::fiscal::partner(&mut ledger, kind, name, code, "RO");
+    let payer = with(PartnerKind::Customer, "Plătitor SRL", "RO98765438");
+    let person = with(PartnerKind::Customer, "Persoană", "");
+    let supplier = with(PartnerKind::Supplier, "Furnizor SRL", "RO990000005");
+    let farmer = with(PartnerKind::Supplier, "Producător", "");
+    for (direction, number, partner, value, account) in [
+        (Direction::Out, "1", payer, "1000", "707"),
+        (Direction::Out, "2", person, "200", "707"),
+        (Direction::In, "3", supplier, "500", "628"),
+        (Direction::In, "4", farmer, "300", "628"),
+    ] {
+        let mut new = line("1", value, account);
+        if partner == farmer {
+            new.rate = Some("0".parse().unwrap());
+        }
+        let id = draft(
+            &mut ledger,
+            &header(direction, number, partner, "2026-02-10"),
+            &[new],
+        );
+        ledger.validate_documents(&user(), &[id]).unwrap();
+    }
+    ledger
+        .save_exchange_rate(&user(), "EUR", day("2026-12-31"), "5.0000".parse().unwrap())
+        .unwrap();
+
+    let early = ledger.form_392(&company(), Some(2026)).unwrap_err();
+    assert!(early.to_string().contains("decembrie"), "{early}");
+    closed_until(&mut ledger, "2026-12");
+
+    let mut lacking = company();
+    lacking.caen.clear();
+    let typed = [("out_others_base".to_owned(), "cam 200".to_owned())].into();
+    ledger.save_year_values(&user(), None, &typed).unwrap();
+    assert!(ledger.declaration_392_xml(&lacking, None).is_err());
+    let filled = ledger.form_392(&lacking, None).unwrap();
+    assert_eq!(filled.form_name, "D392_98765438_2026_12.pdf");
+    assert!(filled.form.url.ends_with("D392_XML_2019_230120.pdf"));
+    for part in [
+        "<tip392>1</tip392><an_r>2026</an_r><luna_r>12</luna_r><d_rec>0</d_rec>",
+        "<tel1>0264000000</tel1><fax1></fax1><email1>office@exemplu.ro</email1>",
+        "<cif>98765438</cif><CAEN></CAEN>",
+        "<cifra_afaceri>1200</cifra_afaceri>",
+        // What is not a number is shown as it was typed, to be put right there.
+        "<D392A><val1_L>1000</val1_L><val2_L>cam 200</val2_L>\
+         <coloana2><tva1_L>210</tva1_L><tva2_L>42</tva2_L></coloana2></D392A>",
+        "<D392B><val1_A>0</val1_A><val2_A>0</val2_A><tva1_A>0</tva1_A></D392B>",
+    ] {
+        assert!(filled.packet.contains(part), "{part} {}", filled.packet);
+    }
+
+    // A company that is not registered for VAT files B, with what it bought.
+    let mut settings = ledger.settings().unwrap();
+    settings.vat = VatMode::None;
+    ledger.save_settings(&user(), &settings).unwrap();
+    let filled = ledger.form_392(&company(), None).unwrap();
+    for part in [
+        "<tip392>2</tip392>",
+        "<D392B><val1_A>500</val1_A><val2_A>300</val2_A><tva1_A>105</tva1_A></D392B>",
+    ] {
+        assert!(filled.packet.contains(part), "{part} {}", filled.packet);
+    }
+}
+
+/// From the page of the yearly turnover, without a recorded change: the quarter stays.
+#[test]
+fn the_form_of_700_takes_the_turnover_of_the_year() {
+    let mut ledger = december(2026);
+    let typed = [("turnover".to_owned(), "123456".to_owned())];
+    ledger
+        .save_year_values(&user(), None, &typed.into_iter().collect())
+        .unwrap();
+    for (today, folder) in [("2026-12-31", "2027-01"), ("2027-02-03", "2027-02")] {
+        let filled = ledger
+            .form_700_of_year(&company(), None, day(today))
+            .unwrap();
+        assert_eq!(filled.month.to_string(), folder);
+        assert!(filled.packet.contains(
+            "<Bifa_2b118>1</Bifa_2b118><CifAf_2b1181>123456</CifAf_2b1181><Per_2b1182>02</Per_2b1182>"
+        ));
+    }
 }

@@ -40,6 +40,12 @@ const OF_TOOL: Limit = Limit {
     bytes: 60 * MEGABYTE,
     moves: false,
 };
+/// An editable form; its sum is known.
+pub(crate) const OF_FORM: Limit = Limit {
+    patience: Duration::from_secs(3 * 60),
+    bytes: 5 * MEGABYTE,
+    moves: false,
+};
 /// GitHub sends on to its store; the sum of the file is known.
 const OF_JAVA: Limit = Limit {
     patience: Duration::from_secs(30 * 60),
@@ -807,7 +813,7 @@ fn java_in(folder: &Path, depth: u8) -> Option<PathBuf> {
 }
 
 /// The network in the program, and nothing at all in its tests.
-fn network() -> Arc<dyn Source> {
+pub(crate) fn network() -> Arc<dyn Source> {
     #[cfg(not(test))]
     return Arc::new(Network::new());
     #[cfg(test)]

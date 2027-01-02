@@ -106,6 +106,17 @@ impl Ledger {
     }
 }
 
+/// The address of a header that takes it in one line: what is filled of the street, the city
+/// and the county.
+pub(crate) fn full_address(company: &Company) -> String {
+    [&company.address, &company.city, &company.county]
+        .into_iter()
+        .filter(|p| !p.trim().is_empty())
+        .cloned()
+        .collect::<Vec<_>>()
+        .join(", ")
+}
+
 /// The CAEN code of a header. ANAF takes the codes of both editions: `caen_old` asks for the
 /// one of Rev.2, which is typed in `caen_rev2`.
 pub(crate) fn header_caen(
@@ -152,6 +163,22 @@ pub(crate) fn payment_reference(obligation: &str, period: Month, due: NaiveDate)
     );
     let sum: u32 = body.chars().filter_map(|c| c.to_digit(10)).sum();
     format!("{body}{:02}", sum % 100)
+}
+
+/// A declaration as far as the books give it, and what is still missing or wrong in it. Its
+/// official XML waits until nothing is; the editable form of ANAF takes it as it is, because
+/// there the rest can be typed.
+pub(crate) struct Draft {
+    pub file: XmlFile,
+    pub problems: Vec<String>,
+}
+
+impl Draft {
+    /// The official XML, or all that stands in its way.
+    pub fn finished(self) -> Result<XmlFile> {
+        refuse_if(self.problems)?;
+        Ok(self.file)
+    }
 }
 
 /// Throws the problems found, if any.

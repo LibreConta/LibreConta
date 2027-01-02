@@ -15,7 +15,7 @@ use chrono::{Datelike, NaiveDate};
 
 use crate::Result;
 use crate::company::{Company, has_valid_control_digit};
-use crate::declaration::{Fields, XmlFile, refuse_if};
+use crate::declaration::{Draft, Fields, XmlFile};
 use crate::employee::{Conditions, Contract, Employee};
 use crate::fiscal::{county, digits};
 use crate::ledger::Ledger;
@@ -725,30 +725,31 @@ impl Ledger {
     }
 
     pub fn declaration_112_xml(&self, company: &Company, payroll: i64) -> Result<XmlFile> {
-        let (file, problems) = self.declaration_112_draft(company, payroll)?;
-        refuse_if(problems)?;
-        Ok(file)
+        let (draft, _) = self.declaration_112_draft(company, payroll)?;
+        draft.finished()
     }
 
-    /// The declaration as it stands, with what keeps it from being filed.
+    /// The declaration as it stands, with what keeps it from being filed; and of that, what
+    /// means that there is no declaration at all.
     pub(crate) fn declaration_112_draft(
         &self,
         company: &Company,
         payroll: i64,
-    ) -> Result<(XmlFile, Vec<String>)> {
+    ) -> Result<(Draft, Vec<String>)> {
         let payroll = self.payroll(payroll)?;
         let month = payroll.month;
-        let mut problems = Vec::new();
+        let mut none = Vec::new();
         if !payroll.validated {
-            problems.push("Validați întâi statul de salarii".to_owned());
+            none.push("Validați întâi statul de salarii".to_owned());
         }
         if !(Month::new(2025, 1)?..=Month::new(2026, 12)?).contains(&month) {
-            problems.push(
+            none.push(
                 "D112 se generează pentru lunile ianuarie 2025 – decembrie 2026: schema altor \
                  luni nu este construită"
                     .to_owned(),
             );
         }
+        let mut problems = none.clone();
         let payer = self.payer(company, &mut problems)?;
         let caen = company.caen.trim();
         if caen.len() != 4 || !caen.bytes().all(|b| b.is_ascii_digit()) {
@@ -767,7 +768,8 @@ impl Ledger {
             &mut problems,
         )?;
         if people.is_empty() {
-            problems.push("Statul nu are salariați".to_owned());
+            none.push("Statul nu are salariați".to_owned());
+            problems.extend(none.last().cloned());
         }
         let month_days = i64::try_from(self.working_days(month)?.len())
             .unwrap_or(1)
@@ -974,7 +976,7 @@ impl Ledger {
             name: format!("D112_{}_{month}.xml", payer.cui),
             xml: w.finish(),
         };
-        Ok((file, problems))
+        Ok((Draft { file, problems }, none))
     }
 }
 

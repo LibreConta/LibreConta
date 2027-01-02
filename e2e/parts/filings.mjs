@@ -4,7 +4,8 @@
 import assert from "node:assert/strict";
 import { unreadable } from "./theme.mjs";
 
-const YEAR = new Date().getFullYear();
+// The year of the books of this test, whatever year it runs in.
+const YEAR = 2026;
 const PDF = Buffer.from("%PDF-1.4").toString("base64");
 const DECLARATIONS = "https://www.anaf.ro/anaf/internet/ANAF/servicii_online/declaratii_electronice";
 
@@ -31,7 +32,8 @@ export default async ({ page, screen, go, title, click, said, settled, shot }) =
     declaration(9, "D710", `${YEAR}-01`, "xml", { conflict: true, document: "În dosar este și un PDF semnat cu alt conținut" }),
   ];
   const other = [declaration(1, "D300", `${YEAR}-03`, "valid", { name: "D300_98765438", rectifying: true })];
-  const flags = { folder: "C:\\LibreConta\\0001\\declaratii", extra: "C:\\TEMP", near: true, certificates: true, tool: true, window: true };
+  const flags = { folder: "C:\\LibreConta\\0001\\declaratii", extra: "C:\\TEMP", near: true, certificates: true, tool: true, window: true,
+    unread: [{ file: "D300_1234_2026_02.pdf", why: "PDF-ul este stricat sau neterminat" }] };
   const sent = [];
   /** The calls of this kind, as `[path, body]`. */
   const calls = (pattern) => sent.filter(([name]) => pattern.test(name));
@@ -126,6 +128,9 @@ export default async ({ page, screen, go, title, click, said, settled, shot }) =
   await go("Diverse", "Declarații ANAF");
   await title("Declarații ANAF");
   assert.equal(calls(/^POST 0001\/scan$/).length, 1, "the folders are looked into on opening");
+  await screen.getByText("D300_1234_2026_02.pdf: PDF-ul este stricat sau neterminat.").waitFor();
+  await readable("a file that cannot be read");
+  delete flags.unread;
   assert.deepEqual(await column("Declarația"), ["D300", "D394", "D100", "D112", "D390", "D406", "D710", "D101"], "the newest period first, then by kind");
   assert.deepEqual((await column("Perioada")).slice(0, 2), [`03.${YEAR}`, `03.${YEAR}`]);
   assert.equal(await screen.locator('.filters [name="year"]').inputValue(), String(YEAR));
@@ -304,6 +309,27 @@ export default async ({ page, screen, go, title, click, said, settled, shot }) =
   await sending.getByRole("button", { name: "Renunț" }).click();
   await closed();
   Object.assign(rows.find((r) => r.id === 2), { state: "signed", sent: "", receipt_id: "", document: "Semnată de Popescu Ana" });
+  await press("Actualizare");
+  await settled();
+
+  // --- Beside another one of the same period it goes only with its tick, as `again`.
+  rows.find((r) => r.id === 2).twin = "D394_1234_alta";
+  await press("Actualizare");
+  await settled();
+  await line("D394").locator("td").nth(2).click();
+  await press("Depun la ANAF");
+  await sending.getByText(`în listă mai este D394_1234_alta, pentru aceeași perioadă`).waitFor();
+  await readable("the dialog with a second declaration of the period");
+  const unticked = calls(/\/send$/).length;
+  await sending.getByRole("button", { name: "Depun o declarație" }).click();
+  await sending.locator(".fault", { hasText: "Bifați după ce ați verificat în listă" }).waitFor();
+  assert.equal(calls(/\/send$/).length, unticked, "nothing goes without the tick");
+  await sending.getByRole("checkbox", { name: /Am verificat care este declarația bună/ }).check();
+  await sending.getByRole("button", { name: "Depun o declarație" }).click();
+  await said(`D394 03.${YEAR} a fost depusă.`);
+  assert.equal(calls(/\/send$/).at(-1)[1].again, true);
+  await state("D394", "Depusă, validă");
+  Object.assign(rows.find((r) => r.id === 2), { twin: "", state: "signed", sent: "", receipt_id: "", receipt: false, document: "Semnată de Popescu Ana" });
   await press("Actualizare");
   await settled();
 

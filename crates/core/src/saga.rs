@@ -25,6 +25,8 @@ mod rows_tests;
 mod script;
 mod stock;
 mod versions;
+mod web;
+mod web_take;
 
 use std::collections::{BTreeMap, HashMap, HashSet};
 use std::fs;
@@ -48,6 +50,8 @@ pub use export::SagaExport;
 pub use link::{Conflict, Firebird, Keep, LinkMode, Moved, SagaLink, SagaSync};
 use read::Source;
 pub use versions::Version;
+pub use web::{Answer, Ask, WEB_ANSWER, WEB_SERVICE, Wanted, Web, WebReading, web_key};
+pub use web_take::{WebList, WebReport};
 
 /// The file of a company in its folder, and the one with the list of the companies.
 const BOOKS: &str = "cont_baza.fdb";
@@ -346,7 +350,11 @@ impl Companies {
         };
         let (folder, only) = match place.file_name() {
             Some(name) if place.is_file() => {
-                if !name.to_string_lossy().to_lowercase().ends_with(".fdb") {
+                let name = name.to_string_lossy().to_lowercase();
+                if name.ends_with(".zip") {
+                    return Err(archive::why_not(place));
+                }
+                if !name.ends_with(".fdb") {
                     return Err(Error::Refused(
                         "Alegeți dosarul programului SAGA C, un fișier cont_baza.fdb sau o arhivă \
                          (ZIP) făcută de SAGA C",
@@ -367,12 +375,14 @@ impl Companies {
             only => (folder, only),
         };
         let names = Source::list(&folder.join(LIST)).unwrap_or_default();
+        // A database that was brought from elsewhere can have another name.
+        let chosen = Some(place).filter(|place| place.is_file());
         let mut found = Vec::new();
         let entries = fs::read_dir(&folder)
             .map_err(|_| Error::Refused("Dosarul nu există sau nu poate fi citit"))?;
         for entry in entries.flatten() {
             let path = entry.path();
-            let file = path.join(BOOKS);
+            let file = chosen.map_or_else(|| path.join(BOOKS), Path::to_owned);
             if only.as_ref().is_some_and(|o| *o != path) || !file.is_file() {
                 continue;
             }

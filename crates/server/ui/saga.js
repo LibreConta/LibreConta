@@ -5,6 +5,7 @@ import { api } from "./auth.js";
 import { enter } from "./start.js";
 import { closeAll } from "./windows.js";
 import { panel } from "./common.js";
+import { fromWeb } from "./saga-web.js";
 import { allowed, app, ask, button, call, counted, el, field, grid, guarded, money, open, query, refresh, refused, roDate, saveFile, say, show, text, values, worded } from "./ui.js";
 
 const dayTime = (text) => `${roDate(text.slice(0, 10))} ${text.slice(11)}`;
@@ -278,7 +279,7 @@ async function saga(root) {
   const ticks = new Map(found.map((f) => [f.code, el("input", { type: "checkbox", "aria-label": `Preiau ${f.code}`, checked: !f.problem && !f.here, disabled: Boolean(f.problem) })]));
   const states = new Map(found.map((f) => [f.code, el("span", {}, f.problem ?? (f.taken ? `preluată la ${dayTime(f.taken)}` : f.here ? `același cod fiscal are ${f.here}` : ""))]));
   const form = el("form", { class: "bar" },
-    field("Dosarul programului SAGA C, un fișier cont_baza.fdb sau o arhivă ZIP a lui", "place", state.place, { list: "saga-places", size: "48" }),
+    field("Dosarul programului SAGA C, un fișier cont_baza.fdb sau o arhivă ZIP", "place", state.place, { list: "saga-places", size: "48" }),
     el("datalist", { id: "saga-places" }, ...places.map((p) => el("option", { value: p }))),
     button("Aleg dosarul...", async () => {
       const chosen = await chooseFolder(values(form).place);
@@ -304,7 +305,7 @@ async function saga(root) {
     all.addEventListener("dblclick", guarded(openIt));
     return show(root, "Preluare din SAGA C",
       el("p", { class: "note" }, `În dosar sunt ${archives.length} arhive făcute de SAGA C, cea mai nouă prima. Alegeți una; arhivele sunt numai citite.`),
-      form, all, el("div", { class: "bar" }, button("_Deschid arhiva selectată", openIt, { class: "main" })), reports, link);
+      form, all, el("div", { class: "bar" }, button("_Deschid arhiva selectată", openIt, { class: "main" })), reports, fromWeb(app.firm), link);
   }
   const table = grid([{ title: "✓", show: (f) => ticks.get(f.code) }, text("Cod", "code"), { title: "Denumirea societății", show: (f) => names.get(f.code) ?? f.name }, text("Cod fiscal", "tax_code"),
     { title: "Mărime", num: true, show: (f) => size(f.size), sort: (f) => f.size }, { title: "Stare", show: (f) => states.get(f.code) },
@@ -343,11 +344,11 @@ async function saga(root) {
     el("p", { class: "note" }, "Închideți întâi programul SAGA C. La preluare fișierele lui sunt numai citite, nu se schimbă nimic în ele. Parolele utilizatorilor nu se preiau, iar dintre declarațiile salvate vin numai cele 300."),
     form,
     problem ? el("p", { class: "bad pre" }, problem) : null,
-    names.size ? el("p", { class: "bad" }, /\.zip$/i.test(state.place) ? "O arhivă SAGA C nu conține denumirea societății. Scrieți-o în tabel, în coloana „Denumirea societății”."
+    names.size ? el("p", { class: "bad" }, /\.zip$/i.test(state.place) ? "O arhivă nu conține denumirea societății. Scrieți-o în tabel, în coloana „Denumirea societății”."
       : "Lista societăților din SAGA C (config.fdb) lipsește sau este deteriorată, așa că denumirile nu se știu. Scrieți-le în tabel.") : null,
     // Not a fault: most computers have no SAGA C.
     !state.place ? el("p", { class: "note" }, "Programul nu a găsit singur SAGA C pe calculatorul pe care rulează. Dacă îl aveți, apăsați „Aleg dosarul...” și arătați unde este, de exemplu C:\\SAGA C.3.0.") : null,
-    table, el("div", { class: "bar" }, take, work), reports, link);
+    table, el("div", { class: "bar" }, take, work), reports, fromWeb(app.firm), link);
 }
 
 /** On the first start the companies of SAGA are one click away, wherever the program is. */

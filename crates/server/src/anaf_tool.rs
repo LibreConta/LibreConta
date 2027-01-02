@@ -11,7 +11,7 @@ use std::sync::{Arc, Mutex, PoisonError};
 use std::time::{Duration, Instant};
 
 use libreconta_core::filing::der::holder;
-use libreconta_core::filing::read::{inside_pdf, is_signed, kind_of, plain_name, signer};
+use libreconta_core::filing::read::{inside_pdf, kind_of, may_hold_signature, plain_name, signer};
 use libreconta_core::filing::{SENT, SIGNING};
 use libreconta_core::tool_list::PROGRAM;
 use libreconta_core::{Error, Result};
@@ -396,8 +396,9 @@ fn was_sent(folder: &Path, pdf: &Path) -> bool {
     })
 }
 
+/// Is there a signature in it, of this content or of an older one? Neither is thrown away.
 fn signed_pdf(pdf: &Path) -> bool {
-    fs::read(pdf).is_ok_and(|pdf| is_signed(&pdf))
+    fs::read(pdf).is_ok_and(|pdf| may_hold_signature(&pdf))
 }
 
 /// Has this PDF exactly this declaration inside?

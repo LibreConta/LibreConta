@@ -1,0 +1,109 @@
+# The text by which ANAF's form of declaration 100 and 710 names an obligation, from the list in the
+# form D100_710_XML_0126_271126.pdf. The form reads the code from the characters 6 - 8 of this text.
+# <code> <due day as dd.mm, empty for any> <text>. The first line that fits counts.
+# Where the list splits a code of the program in two, the due day tells which one is meant. Code 455
+# has no line: the books do not say whether the contract is cost-volume (4551) or cost-volume-result
+# (4552), so the obligation is chosen in the form.
+102		001.(102)--Plati anticipate, in contul imp.pe profit anual, dat.de instit.de credit-PJ romane si de sucursale din Romania ale instit.de credit-PJ straine)
+103		002.(103)--Impozit pe profit/plati anticipate in contul imp.pe profit anual dat.de PJ romane sau cu sediul social in Romania (altele decat pct.1)
+105		003.(105)--Impozit pe profit/plati anticipate in contul imp.pe profit anual dat.de PJ straine (altele decat pct.1)
+150		004.(150)--Impozit pe dividende distribuite/ platite persoanelor juridice
+121		005.(121)--Impozit pe ven. microintreprinderilor cota 1% 
+604		006.(604)--Impozit pe ven. din dividende distribuite persoanelor fizice
+605		007.(605)--Impozit pe ven. din dobanzi
+606		008.(606)--Impozit pe ven. din lichidarea unei persoane juridice
+608		009.(608)--Impozit pe ven. din premii
+621		010.(621)--Impozit pe ven. din jocuri de noroc
+620		011.(620)--Impozit pe ven. din transferul proprietatilor imobiliare din patrimoniul personal
+690		012.(690)--Impozit pe ven. din alte surse
+631		013.(631)--Impozit pe ven. din dividende obtinute din Romania de persoane nerezidente
+632		014.(632)--Impozit pe ven. din dobanzi obtinute din Romania de persoane nerezidente
+633		015.(633)--Impozit pe ven. din redevente obtinute din Romania de persoane nerezidente
+634		016.(634)--Impozit pe ven. din comisioane obtinute din Romania de persoane nerezidente
+635		017.(635)--Impozit pe ven. obtinute din Romania de persoane nerezidente din activitati sportive si de divertisment
+640		018.(640)--Impozit pe ven. din remuneratii primite de PJ nerezid. - administrator, fondator sau membru al consil.de admin.al unei PJ romane
+636		019.(636)--Impozit pe ven. din servicii prestate de persoane nerezidente
+637		020.(637)--Impozit pe ven. obtinute de PF nerezidente din premii acordate la concursuri organizate in Romania
+639		022.(639)--Impozit pe ven. din lichidarea unei persoane juridice romane realizate de persoane nerezidente
+641		023.(641)--Impozit pe ven. realizate din transferul masei patrimoniale fiduciare de la fiduciar la beneficiarul nerezident 
+810		024.(810)--Varsaminte de la PJ, pt. persoanele cu handicap neincadrate
+750		025.(750)--Taxa pe activitatea de prospectiune, explorare, exploatare a resurselor minerale
+755		026.(755)--Redevente miniere
+756		027.(756)--Redevente  petroliere
+780		028.(780)--Varsaminte din profitul net al regiilor autonome
+781		029.(781)--Dividende de virat la bugetul de stat de catre autoritatile publice centrale
+211		030.(211)--Accize pt. bere
+216		031.(216)--Accize pt. vinuri linistite
+212		032.(212)--Accize pt. vinuri spumoase
+217		033.(217)--Accize pt. bauturi fermentate linistite, altele decat bere si vinuri
+213		034.(213)--Accize pt. bauturi fermentate spumoase, altele decat bere si vinuri
+214		035.(214)--Accize pt. produse intermediare
+215		036.(215)--Accize pt. alcool etilic
+221		037.(221)--Accize pt. tigarete
+222		038.(222)--Accize pt. tigari si tigari de foi
+224		039.(224)--Accize pt. tutun de fumat fin taiat, destinat rularii in tigarete
+225		040.(225)--Accize pt. alte tutunuri de fumat
+231		041.(231)--Accize pt. benzina cu plumb
+232		042.(232)--Accize pt. benzina fara plumb
+233		043.(233)--Accize pt. motorina
+238		044.(238)--Accize pt. kerosen
+235		045.(235)--Accize pt. gaz petrolier lichefiat
+236		046.(236)--Accize pt. gaz natural
+234		047.(234)--Accize pt. pacura
+237		048.(237)--Accize pt. carbune si cocs
+270		049.(270)--Accize pt. energie electrica
+226		050.(226)--Accize pentru produse care contin tutun, destinate inhalarii fara ardere
+227		051.(227)--Accize pentru lichide cu sau fara nicotina, destinate inhalarii fara ardere
+450		057.(450)--Contrib. trim.datorata pt. medicamentele suportate din Fondul national unic de asigurari sociale de sanatate si din bugetul Min.Sanatatii
+456		059.(456)--Contrib. datorata pt. volume de medicamente consumate care depasesc volumele stabilite prin contracte
+758		060.(758)--Redevente rezultate din contractele de concesiune, arenda si alte contracte de exploatare eficienta a terenurilor cu destin. agricola
+713		061.(713)--Impozit pe monopolul natural din sectorul energiei electrice si al gazului natural
+712		062.(712)--Impozit pe ven. din activitatile de exploatare a resurselor naturale, altele decat gazele naturale
+711		063.(711)--Impozit asupra ven. suplimentare obtinute ca urmare a dereglementarii preturilor din sectorul gazelor naturale
+504		065.(504)--Taxa anuala de autorizare a jocurilor de noroc, regularizata periodic, in functie de realizari
+536		066.(536)--Taxa pt. obtinerea licentei de organizare a jocurilor de noroc
+534		067.(534)--Taxa aferenta autorizatiei de exploatare a jocurilor de noroc - lunara
+535		068.(535)--Taxa de acces pt. jocurile de noroc
+825		069.(825)--Contrib. individuala la bugetul de stat (contributie pensie militari)
+539		070.(539)--Taxa de viciu
+538		071.(538)--Taxa pt. videoloterie
+128		074.(128)--Impozit asupra ven.suplimentare dat.de titularii de acorduri petroliere ref.la perimetrele offshore si onshore de adancime
+754	31.03	075.(7542)--Compensatii (anii urmatori) aferente dr. de trecere in schimbul limitarilor aduse dr. de folosinta
+754		075.(7541)--Compensatii (in I an) aferente dreptului de trecere in schimbul limitarilor aduse dreptului de folosinta
+759		076.(759)--Despagubiri acordate pt. toate pagubele cauzate prin exercitarea dr. de trecere
+541		077.(541)--Taxa lunara calculata la totalul taxelor de participare incasate lunar de organizatorii de jocuri de noroc online prev.in OUG 77/2009
+766		081.(766)--Redeventa obtinuta prin concesionare din activitati de exploatare a resurselor la suprafata ale statului si a apelor minerale naturale carbogazoase sau necarbogazoase
+767		082.(767)--Redeventa obtinuta prin concesionare din activitati de exploatare a resurselor la suprafata ale statului, reprezentand terenuri cu destinatie agricola
+108		083.(108)--Impozit pe profit datorat in conformitate cu preved.art.40^3 din Codul fiscal
+551		084.(551)--Taxa datorata Comitetului Olimpic si Sportiv Roman
+552		085.(552)--Taxa datorata Comitetului National Paralimpic
+553		086.(553)--Taxa de promovare a activitatilor de jocuri de noroc
+708		087.(708)--Contributie la Fondul de Tranzitie Energetica
+709		088.(709)--Contributia de solidaritate (OUG nr.186/2022)
+162		089.(162)--Impozit pe veniturile din instrainarea prin vanzare a terenurilor agricole situate in extravilan 
+642		090.(642)--Impozit pe veniturile din transferul titlurilor de valoare si din operatiuni cu instrumente financiare derivate
+115		091.(115)--Diferenta de impozit pe profit care a fost  redirectionata in plus
+125		092.(125)--Diferenta de impozit pe veniturile microintreprinderilor care a fost redirectionata in plus
+537		093.(537)--Taxa aferenta autorizatiei de exploatare a jocurilor de noroc - anuala si integrala
+117		094.(117)--Impozit specific pe cifra de afaceri datorat de institutiile de credit - PJ romane si sucursalele din Romania ale institutiilor de credit - PJ straine
+116		095.(116)--Impozit specific pe cifra de afaceri datorat de PJ care desfasoara activitati in sectoarele petrol si gaze naturale
+707		096.(707)--Plati anticipate in contul taxei speciale anuale, datorate trimestrial in conformitate cu prevederile art.XLIV din Legea nr.296/2023
+706		097.(706)--Taxa speciala anuala regularizata in conformitate cu prevederile art.XLIV din Legea nr.296/2023
+228		098.(228)--Accize pentru produse destinate inhalarii fara ardere, care contin inlocuitori de tutun, cu sau fara nicotina
+245		099.(245)--Accize pentru bauturi nealcoolice cu zahar adaugat pentru care nivelul total de zahar este cuprins între 5g - 8g/100 ml
+246		100.(246)--Accize pentru bauturi nealcoolice cu zahar adaugat pentru care nivelul total de zahar este peste 8g/100 ml
+628		101.(628)--Impozit pe ven. din cedarea folosintei bunurilor, altele decat cele din arendarea bunurilor agricole si din inchirierea in scop turistic a camerelor situate in locuinte proprietate pers.
+229		102.(229)--Accize pentru produse cu nicotina, care nu contin tutun, destinate consumului pe cale orala, comercializate in portii ambalate in pliculete
+714		103.(714)--Redeventa stabilita pt.perimetrul eolian offshore concesionat
+715		104.(715)--Taxa pt.supraf.concesionata a perim.eolian offshore construit si pt.supraf.ocupata de cablurile el.subacv.de legatura – pt.perim.situate in afara apelor maritime interioare si a marii teritoriale
+716		105.(716)--Taxa pt.supraf.concesionata a perim.eolian offshore construit – pt.perim.situate pe supraf.bunurilor admin.de A.N. 'Apele Romane'
+717		106.(7171)--Compensatii (in I an) acordate pentru limitarile aduse dreptului de proprietate
+719		108.(719)--Taxa pt.activitatea de exploatare a perimetrului eolian offshore
+629		111.(629)--Impozit pe ven. din transferul dezmembramintele dreptului de proprietate sub conditie suspensiva
+701	30.06	112.(7012)--Impozit pe constructii (L6 fara bonificatie)
+702		113.(702)--Taxa logistica pentru gestionarea fluxurilor de bunuri extracomunitare
+247		114.(247)--Accize pentru tutunuri pentru mestecat si tutunuri pentru uz nazal
+494		115.(494)--Contrib. trimestriala temporara de solidaritate
+703		116.(703)--Contributie de solidaritate (OUG nr.24/2026)
+704		117.(704)--Contributie pe venituri exceptionale (L162/2026)
+127		000.(127)--Impozit pe ven. microintreprinderilor scutit

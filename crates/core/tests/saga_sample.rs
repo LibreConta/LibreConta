@@ -910,3 +910,64 @@ fn a_cut_backup_is_refused_and_leaves_nothing() {
             .all(|name| !name.starts_with("arhiva-saga"))
     );
 }
+
+/// SAGA WEB makes archives too. How its database is called in them is not known here.
+#[test]
+fn an_archive_is_known_by_its_one_database_whatever_its_name() {
+    let (_saga, place) = unpacked();
+    let folder = tempfile::tempdir().unwrap();
+    let books = fs::read(place.join("0001/cont_baza.fdb")).unwrap();
+    let make = |name: &str, files: &[(&str, &[u8])]| {
+        let path = folder.path().join(name);
+        let mut zip = zip::ZipWriter::new(File::create(&path).unwrap());
+        for (name, bytes) in files {
+            let plain = zip::write::SimpleFileOptions::default();
+            zip.start_file(*name, plain).unwrap();
+            io::Write::write_all(&mut zip, bytes).unwrap();
+        }
+        zip.finish().unwrap();
+        path
+    };
+    let here = tempfile::tempdir().unwrap();
+    let mut companies = Companies::open(here.path()).unwrap();
+    let read_me: (&str, &[u8]) = ("citeste.txt", b"arhiva");
+    for (name, files) in [
+        ("web-1.zip", vec![("data/990000005.FDB", &*books), read_me]),
+        (
+            "web-2.zip",
+            vec![("Cont_Baza.fdb", &*books), ("vechi.fdb", b"x")],
+        ),
+        (
+            "web-3.zip",
+            vec![("societate.fdb", &*books), ("CONFIG.FDB", b"x")],
+        ),
+    ] {
+        let path = make(name, &files);
+        assert!(archive::is_archive(&path), "{name}");
+        let found = companies.saga_companies(&path).unwrap();
+        assert_eq!(found[0].problem, None, "{name}");
+        assert_eq!(found[0].tax_code, "990000005", "{name}");
+    }
+    let two: [(&str, &[u8]); 3] = [("a.fdb", &books), ("b.fdb", &books), read_me];
+    for (name, files, said) in [
+        ("doua.zip", &two[..], "a.fdb, b.fdb, citeste.txt"),
+        ("fara.zip", &two[2..], "citeste.txt"),
+    ] {
+        let path = make(name, files);
+        let error = companies.saga_companies(&path).unwrap_err().to_string();
+        assert!(error.ends_with(said), "{error}");
+    }
+    let broken = folder.path().join("stricata.ZIP");
+    fs::write(&broken, "PK nu este").unwrap();
+    let error = companies.saga_companies(&broken).unwrap_err().to_string();
+    assert!(error.contains("deteriorat"), "{error}");
+
+    // The database itself, as it was downloaded.
+    let own = folder.path().join("990000005 (1).fdb");
+    fs::write(&own, &books).unwrap();
+    let mut found = companies.saga_companies(&own).unwrap();
+    assert_eq!((found.len(), &found[0].file), (1, &own));
+    found[0].name = "Din SAGA WEB SRL".to_owned();
+    let report = companies.take_from_saga(&admin(), &found[0], None).unwrap();
+    assert!(report.accounts > 0 && books == fs::read(&own).unwrap());
+}

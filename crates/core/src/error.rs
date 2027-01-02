@@ -67,6 +67,9 @@ pub enum Error {
     MonthClosed(String),
     #[error("Doar utilizatorul de tip Admin poate face această operație")]
     AdminOnly,
+    /// An editable form that cannot be had; the official XML still can.
+    #[error("{0}")]
+    NoForm(String),
     #[error("ANAF nu a răspuns: {0}")]
     Unanswered(String),
     #[error("Operația este deja validată pentru luna {0}")]

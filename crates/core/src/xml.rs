@@ -15,8 +15,8 @@ use crate::{Error, Result};
 pub(crate) const XML_LIMIT: usize = 10 * 1024 * 1024;
 const DEPTH_LIMIT: usize = 40;
 const NODE_LIMIT: usize = 200_000;
-/// Declaration 112 has elements this wide: `angajatorC2`, with medical leave, has 63.
-const ATTRIBUTE_LIMIT: usize = 200;
+/// The widest elements are forms of the yearly statements: `F30` of a micro entity has up to 558.
+const ATTRIBUTE_LIMIT: usize = 1_000;
 
 pub(crate) const ZIP_LIMIT: usize = 20 * 1024 * 1024;
 const ZIP_ENTRIES: usize = 20;
@@ -331,6 +331,18 @@ mod tests {
         let root = parse(text.as_bytes()).unwrap();
         assert_eq!(root.value("b"), "x > y & 'z' next");
         assert_eq!(root.attribute("name"), "Tom & \"Jerry\" <1> ");
+    }
+
+    #[test]
+    fn takes_elements_as_wide_as_the_statements_and_no_wider() {
+        let element = |wide: usize| {
+            let attributes: String = (0..wide).map(|at| format!(" a{at}=\"1\"")).collect();
+            format!("<F30{attributes}/>")
+        };
+        let root = parse(element(ATTRIBUTE_LIMIT).as_bytes()).unwrap();
+        assert_eq!(root.attributes.len(), ATTRIBUTE_LIMIT);
+        assert!(root.attributes.len() >= 558);
+        assert!(parse(element(ATTRIBUTE_LIMIT + 1).as_bytes()).is_err());
     }
 
     #[test]

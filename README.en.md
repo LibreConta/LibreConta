@@ -185,6 +185,10 @@ LibreConta reads the database files of SAGA C 3.0 (Firebird 3) itself, without F
 - The ZIP backups from SAGA C are taken too: one, or a folder of them, from which you choose by date. A backup does not hold
   the name of the company, so the program asks for it.
 
+**From SAGA WEB** (web.sagasoft.ro) there are two ways. With a backup that you download there, the whole history comes over, as
+above. With an access key come the partners, items, warehouses, balances and stock at the start of a month, without invoices,
+payments and payrolls. LibreConta only reads from SAGA WEB. The guide is in Romanian: [docs/saga-web.md](docs/saga-web.md).
+
 LibreConta is not made, endorsed or supported by SAGA Software SRL, the maker of SAGA C.
 
 ## The link to the database of SAGA C
@@ -241,12 +245,28 @@ Signing and filing from the program work on Windows, on the computer that has Li
 program asks for the PIN; LibreConta does not see it. In all other cases download the PDF, sign it and file it on ANAF's site, then type
 the ID that you got, and the program follows its state. Filing was not tried yet with a real certificate.
 
+**"Generare PDF" opens the editable form of ANAF** (from version 0.6.2), filled with the amounts of the return. The amounts can be
+changed there; then press its own button for validation and save it. It needs Adobe Acrobat Reader, for Windows or macOS: other
+programs and the browsers do not open these forms. We have not tried them in Adobe Reader yet, only in another program that does not
+run the validation.
+
+- The form comes from ANAF at the first use, the one for the period of the return, and is held against a checksum.
+- A return with gaps or mistakes opens too. The program lists them first: settle them in the form or in the program.
+- What you change in the form does not reach the books. Correct it in the program too, or the two no longer agree.
+- A form that you changed and saved is not written over. It stays beside the new one, with "modificat" in its name.
+- From another computer you get an archive with two files. Put them in one folder and open the `.xdp` file.
+- A form that was validated and saved in its folder appears in "Declarații ANAF". One saved on another computer does not.
+- When the form cannot be had (no internet, or an older month), or without Adobe Reader, "Generare XML" is in the message of the program.
+- On Linux, phones and tablets there is no Adobe Reader that opens them. There "Generare XML" and the PDF made by DUKIntegrator stay.
+
+The returns 112, 205, 390, 394 and 406 also have "Generare XML", for files with very many lines.
+
 **One button gets DUKIntegrator ready** (from version 0.6.1), at the first "Generare XML" or in Administrare, "Întreținere BD", page "General".
 LibreConta then fetches it from ANAF, with a Java for it alone, about 80 MB. There is nothing to install. From then on:
 
 - "Generare XML" checks the return and, when it has no errors or remarks, opens the signing window with it, and the folder in which
   the signed PDF appears;
-- "Generare PDF" makes the official form;
+- the PDF that it makes is final: it cannot be changed any more;
 - at most once a day, at a check, new versions are looked for at ANAF. Without internet those that are there are used.
 
 The signing window opens only on the computer of the program, and not when it runs as a service. Otherwise download the file and sign
@@ -305,7 +325,8 @@ Nothing, until somebody asks for it. An administrator turns on the services in t
 | DPD | the request for the list of delivery slips |
 | BNR or the European Central Bank | only the request for the rates |
 | ANAF, from "Declarații ANAF" | the returns that you file, after a yes; for state and receipt, the ID and the tax code; for the SPV messages, the tax code |
-| ANAF, for DUKIntegrator, and GitHub, for Java (Eclipse Temurin) | only the request for the files; the returns do not leave |
+| ANAF, for its forms and DUKIntegrator, and GitHub, for Java (Eclipse Temurin) | only the request for the files; the returns do not leave |
+| SAGA WEB, for a takeover with the access key | the key, the tax code of the company and the period; nothing of the books |
 | Let's Encrypt | the name of the server and, if you write it, an e-mail |
 | Addresses that an Admin set for messages | what happened: documents, payments, answers of ANAF, closed months |
 | An AI assistant that an Admin connected | what it reads; it goes to the company that makes it |
@@ -333,6 +354,8 @@ The program does not look for new versions. Watch the place where you got it.
 - The MCP server was tried with the official client libraries, not with Claude or Codex.
 - The link was tried only on test databases. Nobody has yet used the restore button of SAGA C on a backup made by LibreConta:
   [limits of the link to the database of SAGA C](docs/punte-saga.md#limite).
+- The takeover from SAGA WEB was not tried with the real service or with a backup from there, but with a stand-in made after its
+  public documentation: [docs/saga-web.md](docs/saga-web.md).
 - The tax files of the tests, SAF-T and the financial statements included, pass the validators of ANAF, run without internet. A
   valid file does not prove that the sums are right.
 - The bank files, the reports of platforms and the receipts for cash registers follow the public descriptions of the formats. None
@@ -444,9 +467,13 @@ In another:
     cd e2e && npm ci && npx playwright-core install chromium && cd ..
     LIBRECONTA_URL=http://127.0.0.1:7340 node e2e/ui.mjs
 
-`PARTS=sales,theme` runs only these parts of the 55, and `SHOTS=<folder>` saves pictures.
+`PARTS=sales,theme` runs only these parts of the 56, and `SHOTS=<folder>` saves pictures.
 
-**Properties.** `verify/ledger.tsv` has 26 statements that must always be true, for example "after a takeover, each account has the
+The part `saga-web` needs a stand-in of SAGA WEB, which the test opens. Start both the program and the test with
+`LIBRECONTA_SAGA_WEB_PROBA=http://127.0.0.1:7341`, or the part is left out. The program must be a trial
+build (`cargo run`): only that one listens to this address.
+
+**Properties.** `verify/ledger.tsv` has 28 statements that must always be true, for example "after a takeover, each account has the
 same balance as in the old data", each with the code that it covers.
 
 **The takeover.** `saga_sample.rs` tries it on a small company of our own. The tests of `saga_takeover.rs` need databases
@@ -467,6 +494,7 @@ What helps most now is not code:
 - a try on a real Windows 10 or 11;
 - a connection to ANAF with a real certificate, and what was seen at each step;
 - somebody with a licence of SAGA C: restoring a backup made by LibreConta;
+- somebody who works in SAGA WEB: a takeover with a backup from there and one with the access key;
 - examples of files from "What does not work", without real names and sums.
 
 For code there are a few rules, and most have tests:

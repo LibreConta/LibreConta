@@ -3,6 +3,7 @@
 
 pub mod february;
 pub mod fiscal;
+pub mod forms;
 pub mod payroll;
 pub mod shop;
 

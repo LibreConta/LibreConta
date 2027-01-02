@@ -1,0 +1,39 @@
+<form1>
+  <sub1>
+    <formType>100</formType>
+    <tipD>2</tipD>
+    <luna_r>@luna</luna_r>
+    <an_r>@an</an_r>
+  </sub1>
+  <subA>
+    <RO1>RO</RO1>
+    <cif>@cui</cif>
+    <DENUMIRE>@den</DENUMIRE>
+    <ADRESA>@adresa</ADRESA>
+    <text_telefon />
+    <text_fax />
+    <text_email />
+  </subA>
+  <subB each="obligatie">
+    <COD_BUGETAR>@cod_bugetar</COD_BUGETAR>
+    <NR_JUSTIFICATIV>@nr_evid</NR_JUSTIFICATIV>
+    <COD_IMP>d100.obligation</COD_IMP>
+    <SUMA01I>@suma_dat_I</SUMA01I>
+    <SUMA02I>@suma_ded_I</SUMA02I>
+    <SUMA03I>@suma_plata_I</SUMA03I>
+    <SUMA04I when="@suma_rest_I">@suma_rest_I</SUMA04I>
+    <SUMA01C>@suma_dat_C</SUMA01C>
+    <SUMA02C>@suma_ded_C</SUMA02C>
+    <SUMA03C>@suma_plata_C</SUMA03C>
+    <SUMA04C when="@suma_rest_C">@suma_rest_C</SUMA04C>
+    <SCADENTA>@scadenta</SCADENTA>
+    <SCADENTA2>@scadenta</SCADENTA2>
+  </subB>
+  <sub2>
+    <Nume>@nume_declar</Nume>
+    <Functia>@functie_declar</Functia>
+    <Prenume>@prenume_declar</Prenume>
+  </sub2>
+  <SUMA1 sum="obligatie cod_bugetar=5503XXXXXX">@suma_plata_C</SUMA1>
+  <SUMA2 sum="obligatie cod_bugetar!=5503XXXXXX cod_bugetar!=XXXXXXXXXX">@suma_plata_C</SUMA2>
+</form1>

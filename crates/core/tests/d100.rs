@@ -403,3 +403,114 @@ fn declaration_710_takes_any_obligation() {
     let text = String::from_utf8(xml).unwrap();
     assert!(text.contains("suma_rest_C=\"200\""), "{text}");
 }
+
+/// ANAF's form takes a return without the address and the names of who signs, which are typed
+/// there. Each obligation has a row of its own, with what the official file holds.
+#[test]
+fn the_form_has_a_row_for_each_obligation() {
+    let ledger = books();
+    let mut lacking = company();
+    lacking.address.clear();
+    lacking.city.clear();
+    lacking.county.clear();
+    lacking.tax_code = "RO 1234567897".into();
+    let rows = [
+        row(604, "250"),
+        row(620, "100"),
+        Obligation {
+            deductible: lei("30"),
+            ..row(121, "100")
+        },
+    ];
+    let march = month("2026-03");
+    let refused = declaration_100_xml(&lacking, &Representative::default(), march, &rows);
+    assert!(refused.is_err());
+
+    let filled = ledger.form_100(&lacking, march, &rows).unwrap();
+    dump("d100.xdp", filled.packet.as_bytes());
+    assert_eq!(filled.form_name, "D100_1234567897_2026_03.pdf");
+    assert_eq!(filled.packet_name, "D100.xdp");
+    let packet = &filled.packet;
+    assert!(packet.contains("<cif>1234567897</cif>"), "{packet}");
+    assert!(packet.contains("<ADRESA></ADRESA>"), "{packet}");
+    assert_eq!(packet.matches("<subB>").count(), 3);
+    for amounts in [
+        "persoanelor fizice</COD_IMP><SUMA01I>250</SUMA01I><SUMA02I>0</SUMA02I><SUMA03I>250</SUMA03I><SUMA04I></SUMA04I>",
+        "patrimoniul personal</COD_IMP><SUMA01I>100</SUMA01I><SUMA02I>0</SUMA02I><SUMA03I>100</SUMA03I>",
+        "cota 1% </COD_IMP><SUMA01I>100</SUMA01I><SUMA02I>30</SUMA02I><SUMA03I>70</SUMA03I>",
+    ] {
+        assert!(packet.contains(amounts), "{amounts}\n{packet}");
+    }
+    // The single account takes 604 and 121; the transfer of property has one of its own.
+    assert!(
+        packet.contains("<SUMA1>320</SUMA1><SUMA2>100</SUMA2>"),
+        "{packet}"
+    );
+
+    let xml = declaration_100_xml(&company(), &signer(), march, &rows).unwrap();
+    let xml = String::from_utf8(xml).unwrap();
+    let references: Vec<&str> = xml
+        .split("nr_evid=\"")
+        .skip(1)
+        .map(|rest| &rest[..23])
+        .collect();
+    assert_eq!(references.len(), 3);
+    for reference in references {
+        let field = format!("<NR_JUSTIFICATIV>{reference}</NR_JUSTIFICATIV>");
+        assert!(packet.contains(&field), "{field}\n{packet}");
+    }
+
+    let nothing = ledger.form_100(&lacking, march, &[]).unwrap_err();
+    assert!(nothing.to_string().contains("obligație"), "{nothing}");
+    let early = ledger
+        .form_100(&lacking, month("2025-03"), &rows)
+        .unwrap_err();
+    assert!(early.to_string().contains("formular"), "{early}");
+}
+
+/// The correction fills the form of declaration 100: what was declared beside what is right.
+#[test]
+fn the_form_of_a_correction_has_the_old_and_the_new_amounts() {
+    let ledger = books();
+    let correction = |code: u32, before: &str, after: &str| Correction {
+        code,
+        due_initial: lei(before),
+        due: lei(after),
+        ..Correction::default()
+    };
+    let rows = [
+        correction(604, "1000", "1200"),
+        correction(620, "300", "100"),
+    ];
+    let lacking = Company {
+        address: String::new(),
+        city: String::new(),
+        county: String::new(),
+        ..company()
+    };
+    let march = month("2026-03");
+    assert!(declaration_710_xml(&lacking, &Representative::default(), march, &rows).is_err());
+
+    let filled = ledger.form_710(&lacking, march, &rows).unwrap();
+    dump("d710.xdp", filled.packet.as_bytes());
+    assert_eq!(filled.form_name, "D100_1234567897_2026_03.pdf");
+    assert_eq!(filled.packet_name, "D100.xdp");
+    assert!(filled.form.url.contains("/D100_710_XML_"));
+    let packet = &filled.packet;
+    assert!(packet.contains("<tipD>2</tipD>"), "{packet}");
+    assert_eq!(packet.matches("<subB>").count(), 2);
+    for amounts in [
+        "distribuite persoanelor fizice</COD_IMP><SUMA01I>1000</SUMA01I><SUMA02I>0</SUMA02I><SUMA03I>1000</SUMA03I><SUMA01C>1200</SUMA01C><SUMA02C>0</SUMA02C><SUMA03C>1200</SUMA03C>",
+        "patrimoniul personal</COD_IMP><SUMA01I>300</SUMA01I><SUMA02I>0</SUMA02I><SUMA03I>300</SUMA03I><SUMA01C>100</SUMA01C><SUMA02C>0</SUMA02C><SUMA03C>100</SUMA03C>",
+    ] {
+        assert!(packet.contains(amounts), "{amounts}\n{packet}");
+    }
+    // The totals are those of the right amounts.
+    assert!(
+        packet.contains("<SUMA1>1200</SUMA1><SUMA2>100</SUMA2>"),
+        "{packet}"
+    );
+
+    let nothing = ledger.form_710(&lacking, march, &[]).unwrap_err();
+    assert!(nothing.to_string().contains("corecție"), "{nothing}");
+}

@@ -10,7 +10,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::company::Company;
 use crate::d205::declarant;
-use crate::declaration::{due_date, payment_reference};
+use crate::declaration::{due_date, full_address, payment_reference};
 use crate::employee::PAY_LIMIT;
 use crate::ledger::{Actor, Ledger, log, put_setting};
 use crate::money::Money;
@@ -807,7 +807,18 @@ pub fn declaration_100_xml(
     month: Month,
     rows: &[Obligation],
 ) -> Result<Vec<u8>> {
-    let (address, signer) = declarant(company, signer)?;
+    declarant(company, signer)?;
+    Ok(declaration_100_draft(company, signer, month, rows)?.into_bytes())
+}
+
+/// The return also without an address and the names of who signs: they can be typed in ANAF's
+/// form.
+pub(crate) fn declaration_100_draft(
+    company: &Company,
+    signer: &Representative,
+    month: Month,
+    rows: &[Obligation],
+) -> Result<String> {
     let taken: Vec<Obligation> = rows.iter().filter(|r| r.taken).cloned().collect();
     if taken.is_empty() {
         return Err(Error::Refused("Nu este preluată nicio obligație"));
@@ -858,14 +869,14 @@ pub fn declaration_100_xml(
             ("functie_declar", signer.function.clone()),
             ("cui", company.tax_code.clone()),
             ("den", company.name.clone()),
-            ("adresa", address),
+            ("adresa", full_address(company)),
             ("totalPlata_A", lei(total)),
         ],
     );
     for attributes in &lines {
         xml.empty("obligatie", attributes);
     }
-    Ok(xml.finish().into_bytes())
+    Ok(xml.finish())
 }
 
 #[cfg(test)]

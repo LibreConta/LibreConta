@@ -1,6 +1,8 @@
 //! The backups of SAGA C: each is a ZIP with the whole database of one company in it, with a name
 //! such as `30-12-2026_11-38-49_CFB3.zip`, or `21-09-2020_1.ZIP` in earlier versions. The archive
-//! does not know the name of the company.
+//! does not know the name of the company. SAGA WEB works with the same database and makes archives
+//! too, which SAGA C restores. None of those was seen here, so the name of the database in them
+//! is not relied on.
 
 use std::collections::hash_map::DefaultHasher;
 use std::fs::{self, File};
@@ -12,13 +14,15 @@ use std::time::UNIX_EPOCH;
 use chrono::{DateTime, Local, NaiveDateTime};
 use serde::Serialize;
 
-use super::BOOKS;
+use super::{BOOKS, LIST};
 use crate::{Error, Result};
 
 /// The start of the names of the folders that hold an unpacked archive.
 const UNPACKED: &str = "arhiva-saga-";
 /// The largest database that an archive may unpack to.
 const LIMIT: u64 = 16 * 1024 * 1024 * 1024;
+/// How many names are shown of an archive that is not one of these.
+const SHOWN: usize = 8;
 /// How many archives are listed from one folder.
 const LISTED: usize = 2000;
 
@@ -39,17 +43,65 @@ fn named_zip(path: &Path) -> bool {
         .is_some_and(|e| e.eq_ignore_ascii_case("zip"))
 }
 
-/// The place of the database in an archive. A ZIP with anything else in it is not one of these.
-fn database_in(zip: &mut zip::ZipArchive<File>) -> Option<usize> {
-    let mut found = (0..zip.len()).filter(|&at| {
-        zip.by_index_raw(at).is_ok_and(|entry| {
-            let name = entry.name().unwrap_or_default();
-            let file = name.rsplit(['/', '\\']).next().unwrap_or_default();
-            file.eq_ignore_ascii_case(BOOKS)
-        })
+fn is_database(name: &str) -> bool {
+    Path::new(name)
+        .extension()
+        .is_some_and(|e| e.eq_ignore_ascii_case("fdb"))
+}
+
+/// The names of the files in an archive, without their folders; nothing for what is no ZIP.
+fn names_in(zip: &mut zip::ZipArchive<File>) -> Vec<String> {
+    let names = (0..zip.len()).map(|at| {
+        zip.by_index_raw(at).map_or_else(
+            |_| String::new(),
+            |entry| {
+                let name = entry.name().unwrap_or_default();
+                name.rsplit(['/', '\\'])
+                    .next()
+                    .unwrap_or_default()
+                    .to_owned()
+            },
+        )
     });
-    let first = found.next()?;
-    found.next().is_none().then_some(first)
+    names.collect()
+}
+
+/// The place of the database in an archive: the one with the name that SAGA C gives it, or else
+/// the only one there is. The list of the companies is not a company.
+fn database_in(zip: &mut zip::ZipArchive<File>) -> Option<usize> {
+    let names = names_in(zip);
+    let only = |pick: &dyn Fn(&str) -> bool| {
+        let mut found = (0..names.len()).filter(|&at| pick(&names[at]));
+        let first = found.next();
+        (first, found.next().is_some())
+    };
+    match only(&|name| name.eq_ignore_ascii_case(BOOKS)) {
+        (_, true) => None,
+        (Some(named), _) => Some(named),
+        (None, _) => match only(&|name| is_database(name) && !name.eq_ignore_ascii_case(LIST)) {
+            (one, false) => one,
+            _ => None,
+        },
+    }
+}
+
+/// Why a ZIP that was chosen is not an archive of a company, with what stands in it.
+pub(super) fn why_not(path: &Path) -> Error {
+    let zip = File::open(path)
+        .ok()
+        .and_then(|file| zip::ZipArchive::new(file).ok());
+    let Some(mut zip) = zip else {
+        return Error::Refused("Fișierul nu este o arhivă ZIP, sau este deteriorat");
+    };
+    let names = names_in(&mut zip);
+    let mut shown: Vec<&str> = names.iter().map(String::as_str).collect();
+    shown.retain(|name| !name.is_empty());
+    let more = if shown.len() > SHOWN { "…" } else { "" };
+    shown.truncate(SHOWN);
+    Error::Rule(format!(
+        "Arhiva nu conține exact o bază de date a unei societăți (un fișier .fdb). În ea sunt: {}{more}",
+        shown.join(", ")
+    ))
 }
 
 pub fn is_archive(path: &Path) -> bool {

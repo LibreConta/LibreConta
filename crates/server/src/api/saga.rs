@@ -83,7 +83,7 @@ impl Turn {
         self.0.lock().unwrap_or_else(PoisonError::into_inner)
     }
 
-    fn now(&self) -> Result<MutexGuard<'_, ()>, Error> {
+    pub(super) fn now(&self) -> Result<MutexGuard<'_, ()>, Error> {
         match self.0.try_lock() {
             Ok(turn) => Ok(turn),
             Err(TryLockError::Poisoned(turn)) => Ok(turn.into_inner()),
@@ -108,7 +108,7 @@ pub fn routes(auth: Arc<access::Auth>) -> Router<Shared> {
         .layer(Extension(auth))
 }
 
-fn admin(user: &Actor) -> Result<(), Error> {
+pub(super) fn admin(user: &Actor) -> Result<(), Error> {
     if user.admin {
         Ok(())
     } else {

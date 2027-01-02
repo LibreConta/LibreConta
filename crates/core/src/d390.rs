@@ -12,7 +12,7 @@ use serde::Serialize;
 use crate::company::Company;
 use crate::currency::Rate;
 use crate::decimal::{Percent, Price};
-use crate::declaration::{Fields, XmlFile, due_date, payment_reference, refuse_if};
+use crate::declaration::{Draft, Fields, XmlFile, due_date, payment_reference};
 use crate::document::{Direction, Document, DocumentFilter, Line};
 use crate::fiscal::digits;
 use crate::ledger::{Ledger, VatMode};
@@ -355,6 +355,10 @@ impl Ledger {
     }
 
     pub fn declaration_390_xml(&self, company: &Company, month: Month) -> Result<XmlFile> {
+        self.declaration_390_draft(company, month)?.finished()
+    }
+
+    pub(crate) fn declaration_390_draft(&self, company: &Company, month: Month) -> Result<Draft> {
         let data = self.declaration_390(month)?;
         let mut problems = Vec::new();
         let payer = self.payer(company, &mut problems)?;
@@ -368,7 +372,6 @@ impl Ledger {
                 problems.push(format!("{}: completați codul de TVA", operator.name));
             }
         }
-        refuse_if(problems)?;
         let total_of = |operation: &str| -> i64 {
             chosen
                 .iter()
@@ -422,10 +425,11 @@ impl Ledger {
             attributes.push(("baza", operator.amount.to_string()));
             w.empty("operatie", &attributes);
         }
-        Ok(XmlFile {
+        let file = XmlFile {
             name: format!("D390_{}_{month}.xml", payer.cui),
             xml: w.finish(),
-        })
+        };
+        Ok(Draft { file, problems })
     }
 
     pub fn declaration_301(&self, month: Month) -> Result<Declaration301> {
@@ -511,6 +515,10 @@ impl Ledger {
     }
 
     pub fn declaration_301_xml(&self, company: &Company, month: Month) -> Result<XmlFile> {
+        self.declaration_301_draft(company, month)?.finished()
+    }
+
+    pub(crate) fn declaration_301_draft(&self, company: &Company, month: Month) -> Result<Draft> {
         let data = self.declaration_301(month)?;
         let field = |name: &str| data.fields.get(name).map_or("", String::as_str);
         let mut problems = Vec::new();
@@ -523,7 +531,6 @@ impl Ledger {
         if data.acquisitions.is_empty() {
             problems.push("Nu există achiziții de declarat în această lună".to_owned());
         }
-        refuse_if(problems)?;
         // The code for intra-Community acquisitions, when it is not the tax code.
         let cif = match digits(field("aic_code")) {
             code if code.is_empty() => payer.cui.clone(),
@@ -602,9 +609,10 @@ impl Ledger {
                 ],
             );
         }
-        Ok(XmlFile {
+        let file = XmlFile {
             name: format!("D301_{}_{month}.xml", payer.cui),
             xml: w.finish(),
-        })
+        };
+        Ok(Draft { file, problems })
     }
 }

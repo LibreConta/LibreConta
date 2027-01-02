@@ -36,7 +36,7 @@ pub fn routes() -> Router<Shared> {
 }
 
 /// Where the company keeps its declarations.
-fn folder(shared: &Shared, code: &str) -> Result<PathBuf, Error> {
+pub(super) fn folder(shared: &Shared, code: &str) -> Result<PathBuf, Error> {
     let companies = shared
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);

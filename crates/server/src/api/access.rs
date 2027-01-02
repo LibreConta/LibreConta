@@ -1598,7 +1598,9 @@ fn company_needs(route: &str, asked: &Asked, ledger: &Ledger) -> Result<Option<V
         }
         "/per-diem/{id}/travel" => one("perDiem", Read),
         "/fiscal-changes" | "/fiscal-changes/{id}" => any(&["settings", "companyInfo"], op),
-        "/fiscal-changes/{id}/d700" => any(&["settings", "companyInfo"], Read),
+        "/fiscal-changes/{id}/d700" | "/fiscal-changes/{id}/d700/form" => {
+            any(&["settings", "companyInfo"], Read)
+        }
         "/attachments/{what}/{id}" | "/attachments/{what}/{id}/{file}" => {
             let Some(id) = asked.id("id") else {
                 return Ok(None);
@@ -2058,7 +2060,9 @@ fn company_needs(route: &str, asked: &Asked, ledger: &Ledger) -> Result<Option<V
         "/income-payrolls/{id}/payment" => one("incomes", if read { Read } else { Pay }),
         "/income-accounts/{kind}" => one("incomes", op),
         "/d205/refresh" => one("declarations", Operation::Modify),
-        "/d205/xml" | "/d101/xml" | "/d710/xml" => one("declarations", Read),
+        "/d205/xml" | "/d101/xml" | "/d710/xml" | "/d205/form" | "/d101/form" | "/d710/form" => {
+            one("declarations", Read)
+        }
         "/d101/formula" | "/d101/payer" => one("declarations", op),
         "/d101/formulas/reset" => one("declarations", Operation::Modify),
         "/d205" | "/d205/{id}" | "/d101" | "/treasury-accounts" | "/payment-orders" => {
@@ -2143,7 +2147,12 @@ fn company_needs(route: &str, asked: &Asked, ledger: &Ledger) -> Result<Option<V
         "/tax/extras" | "/tax/bonus" | "/tax/register" | "/tax/yearly" | "/tax/yearly/xml"
         | "/d107" | "/d177" | "/vat-adjustments" | "/tax/nondeductible" => one("closing", op),
         "/tax/yearly/refresh" | "/d100/refresh" => one("closing", Operation::Modify),
-        "/d107/xml" | "/d177/xml" => one("closing", Read),
+        "/d107/xml"
+        | "/d177/xml"
+        | "/d107/form"
+        | "/d177/form"
+        | "/tax/yearly/form"
+        | "/tax/yearly/form-700" => one("closing", Read),
         "/payment-orders/chosen" => match asked.body_text("source") {
             Some("100") => one("closing", Read),
             Some("112") => one("payroll", Read),
@@ -2209,6 +2218,17 @@ fn company_needs(route: &str, asked: &Asked, ledger: &Ledger) -> Result<Option<V
             _ => one("vat", op),
         },
         "/fiscal-codes" => read.then(member),
+        // A filled form shows what its declaration holds, salaries too, so it opens only for who
+        // may make it.
+        "/form-open/{kind}/{period}" => match asked.params.get("kind").map(String::as_str) {
+            Some("D112") => one("payroll", Read),
+            Some("D300" | "D301" | "D390" | "D394" | "D398") => one("vat", Read),
+            Some("D101" | "D205" | "D710") => one("declarations", Read),
+            Some("D100" | "D107" | "D177" | "D392") => one("closing", Read),
+            Some("D700") => any(&["closing", "settings", "companyInfo"], Read),
+            Some("S1002" | "S1003" | "S1005") => one("statements", Read),
+            _ => return Ok(None),
+        },
         // The user already has the file that these look at.
         "/declaration-check" | "/declaration-sign" => any(
             &[
@@ -2236,8 +2256,10 @@ fn company_needs(route: &str, asked: &Asked, ledger: &Ledger) -> Result<Option<V
         | "/filings/{id}/window"
         | "/filings/{id}/send"
         | "/filings/{id}/state" => one("filings", Operation::Modify),
-        "/payrolls/{id}/declaration/xml" => payroll_note(Read)?,
+        "/payrolls/{id}/declaration/xml" | "/payrolls/{id}/declaration/form" => payroll_note(Read)?,
         "/d300/{month}/saved" => one("vat", op),
+        "/d300/{month}/form" | "/d301/{month}/form" | "/d390/{month}/form"
+        | "/d394/{month}/form" | "/d398/{month}/form" => one("vat", Read),
         "/d300/{month}" | "/d300/{month}/xml" | "/d394/{month}" | "/d394/{month}/xml"
         | "/d390/{month}" | "/d390/{month}/xml" | "/d301/{month}" | "/d301/{month}/xml"
         | "/d398/{month}" | "/d398/{month}/xml" | "/vat-offers" => one("vat", Read),
@@ -2802,7 +2824,8 @@ fn company_needs(route: &str, asked: &Asked, ledger: &Ledger) -> Result<Option<V
             _ => any(SUPPLIER_NOTES, Read),
         },
         // The files are only written out, so reading is enough.
-        "/d100/xml" => one("closing", Read),
+        "/d100/xml" | "/d100/form" => one("closing", Read),
+        "/statements/form" => one("statements", Read),
         "/statements"
         | "/statements/value"
         | "/statements/formula"

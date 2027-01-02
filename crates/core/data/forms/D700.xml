@@ -1,0 +1,91 @@
+<Form1>
+  <SubA>
+    <w_dec>@dec_inreg</w_dec>
+  </SubA>
+  <cif>@cif</cif>
+  <den1>@den</den1>
+  <dec_inreg>@dec_inreg</dec_inreg>
+  <DM when="@felD=2">1</DM>
+  <DR>0</DR>
+  <inf4>
+    <Bifa_4>1</Bifa_4>
+    <DA>0</DA>
+    <NU>1</NU>
+  </inf4>
+  <inf1_B when="@Bifa_B1=1">
+    <Bifa_B1>@Bifa_B1</Bifa_B1>
+    <Bifa_1b2 when="@Bifa_1b=2">1</Bifa_1b2>
+    <Bifa_1b16 when="@Bifa1_1b=6">1</Bifa_1b16>
+    <Bifa_1b17 when="@Bifa1_1b=7">1</Bifa_1b17>
+    <data_1b>@data_1b</data_1b>
+    <CifAf_1b11>@CifAf1_1b</CifAf_1b11>
+    <d_modif_B1>@d_modif_B1</d_modif_B1>
+    <Per_1b116>@Per_1b</Per_1b116>
+  </inf1_B>
+  <inf2_B when="@Bifa_B2=1">
+    <Bifa_B2>@Bifa_B2</Bifa_B2>
+    <Bifa_2b117 when="@Bifa_2b=1">1</Bifa_2b117>
+    <Luna_2b1171 when="@Bifa_2b=1">@Luna1_2b</Luna_2b1171>
+    <An_2b1171 when="@Bifa_2b=1">@An1_2b</An_2b1171>
+    <Luna_2b1172 when="@Bifa_2b=1">@Luna2_2b</Luna_2b1172>
+    <An_2b1172 when="@Bifa_2b=1">@An2_2b</An_2b1172>
+    <Per_2b117 when="@Bifa_2b=1">@Per1_2b</Per_2b117>
+    <Bifa_2b118 when="@Bifa_2b=2">1</Bifa_2b118>
+    <CifAf_2b1181 when="@Bifa_2b=2">@CifAf_2b</CifAf_2b1181>
+    <Per_2b1182 when="@Bifa_2b=2">@Per2_2b</Per_2b1182>
+  </inf2_B>
+  <inf4_B when="@Bifa_B4=1">
+    <Bifa_B4>@Bifa_B4</Bifa_B4>
+    <Bifa_4b1201 when="@Bifa_4b=1">1</Bifa_4b1201>
+    <Bifa1_4b1201 when="@Bifa1_4b=1">1</Bifa1_4b1201>
+    <Data1_4b1201 when="@Bifa_4b=1">@Data1_4b | iso</Data1_4b1201>
+    <Data2_4b1201 when="@Bifa_4b=1">@Data2_4b | iso</Data2_4b1201>
+    <CifAf_4b1201 when="@Bifa_4b=1">@CifAf1_4b</CifAf_4b1201>
+    <Data3_4b1201 when="@Bifa_4b=1">@Data3_4b | iso</Data3_4b1201>
+    <Bifa_4b1202 when="@Bifa_4b=2">1</Bifa_4b1202>
+    <Bifa1_4b1202 when="@Bifa2_4b=1">1</Bifa1_4b1202>
+    <Bifa2_4b1202 when="@Bifa2_4b=2">1</Bifa2_4b1202>
+    <Data1_4b1202 when="@Bifa2_4b=1">@Data4_4b | iso</Data1_4b1202>
+    <Data2_4b1202 when="@Bifa2_4b=1">@Data5_4b | iso</Data2_4b1202>
+    <CifAf1_4b1202 when="@Bifa2_4b=1">@CifAf2_4b</CifAf1_4b1202>
+    <Data3_4b1202 when="@Bifa2_4b=1">@Data6_4b | iso</Data3_4b1202>
+    <Data4_4b1202 when="@Bifa2_4b=2">@Data7_4b | iso</Data4_4b1202>
+    <Data5_4b1202 when="@Bifa2_4b=2">@Data8_4b | iso</Data5_4b1202>
+    <CifAf2_4b1202 when="@Bifa2_4b=2">@CifAf3_4b</CifAf2_4b1202>
+    <Data6_4b1202 when="@Bifa2_4b=2">@Data9_4b | iso</Data6_4b1202>
+  </inf4_B>
+  <inf8_B when="@Bifa_B8=1">
+    <Bifa_B8>@Bifa_B8</Bifa_B8>
+    <Bifa_8b131 when="@Bifa_8b=1">1</Bifa_8b131>
+    <Bifa_8b132 when="@Bifa_8b=2">1</Bifa_8b132>
+    <Bifa_8b133 when="@Bifa_8b=3">1</Bifa_8b133>
+    <Bifa_8b134 when="@Bifa_8b=4">1</Bifa_8b134>
+    <Bifa_8b135 when="@Bifa_8b=5">1</Bifa_8b135>
+    <CifAf_8b1341 when="@Bifa_8b=4">@CifAf1_8b</CifAf_8b1341>
+    <CifAf_8b1342 when="@Bifa_8b=4">@CifAf2_8b</CifAf_8b1342>
+    <Data_8b137>@Data_8b | iso</Data_8b137>
+  </inf8_B>
+  <inf1_C when="@Bifa_C=1">
+    <Bifa_C>@Bifa_C</Bifa_C>
+    <Bifa_PM when="@Bifa_trecePM=1">1</Bifa_PM>
+    <Bifa_MP when="@Bifa_trecePM=2">1</Bifa_MP>
+    <Bifa_C1>@Bifa_C1</Bifa_C1>
+    <Bifa_1c13>@Bifa_1c13</Bifa_1c13>
+    <d_modif_C1>@d_modif_C1</d_modif_C1>
+    <d_dizolv_C1>@d_dizolv_C1</d_dizolv_C1>
+    <Data_1c11>@Data_1c11 | iso</Data_1c11>
+    <Data_1c12>@Data_1c12 | iso</Data_1c12>
+    <Per_1c13>@Per_1c13</Per_1c13>
+  </inf1_C>
+  <inf2_C when="@Bifa_C=1">
+    <Bifa_C2>@Bifa_C2</Bifa_C2>
+    <Data1_2c>@Data1_2c | iso</Data1_2c>
+    <Data2_2c>@Data2_2c | iso</Data2_2c>
+  </inf2_C>
+  <final>
+    <nume1>@nume_decl</nume1>
+    <pren1>@pren_decl</pren1>
+    <func1>@func_decl</func1>
+    <data1>@data1</data1>
+  </final>
+</Form1>

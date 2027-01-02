@@ -303,6 +303,7 @@ async function d205(content, root) {
   const chosen = (work) => () => (selected?.kind === kind ? work(selected) : say("Selectați o poziție", true));
   /** The positions that a rectifying return leaves out. */
   const left = new Set();
+  const wanted = () => ({ year, rectifying, rows: rectifying ? rows.filter((r) => !left.has(r.id)).map((r) => r.id) : null });
   const included = { title: "În fișier", show: (r) => el("input", { type: "checkbox", "aria-label": `În rectificativă: ${r.name}`, checked: !left.has(r.id),
     onchange: (e) => (e.target.checked ? left.delete(r.id) : left.add(r.id)) }) };
   const pair = [0, 1].map((at) => ({ ...amount("", (r) => r[pairOf(r.kind)[at]?.[0]] ?? "0"), class: "by-kind" }));
@@ -352,7 +353,7 @@ async function d205(content, root) {
       await book("DELETE", `/d205/${r.id}`);
       await again();
     })),
-    ...declarationButtons(() => made("/d205/xml", { year, rectifying, rows: rectifying ? rows.filter((r) => !left.has(r.id)).map((r) => r.id) : null })),
+    ...declarationButtons(() => made("/d205/xml", wanted()), { form: () => ["/d205/form", wanted()] }),
     button("Tipărire", printed)),
   heading, holder, persons);
 }

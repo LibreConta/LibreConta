@@ -10,7 +10,7 @@ use serde::Serialize;
 use crate::closing::Step;
 use crate::company::Company;
 use crate::decimal::Percent;
-use crate::declaration::{Fields, XmlFile, due_date, header_caen, payment_reference, refuse_if};
+use crate::declaration::{Draft, Fields, XmlFile, due_date, header_caen, payment_reference};
 use crate::document::{Direction, DocumentFilter};
 use crate::ledger::{Actor, Ledger, log};
 use crate::money::Money;
@@ -496,6 +496,10 @@ impl Ledger {
     }
 
     pub fn return_300_xml(&self, company: &Company, month: Month) -> Result<XmlFile> {
+        self.return_300_draft(company, month)?.finished()
+    }
+
+    pub(crate) fn return_300_draft(&self, company: &Company, month: Month) -> Result<Draft> {
         let data = self.return_300(month)?;
         let months = self.declaration_period(month)?.2;
         let mut problems = Vec::new();
@@ -521,7 +525,6 @@ impl Ledger {
         {
             problems.push(error.to_string());
         }
-        refuse_if(problems)?;
 
         let flag = |name: &str| if field(name) == "1" { "D" } else { "N" }.to_owned();
         let kind = if months == 1 { "L" } else { "T" };
@@ -589,9 +592,10 @@ impl Ledger {
         attributes.extend(cells.into_iter().map(|(k, v)| (k, v.to_string())));
         let mut w = Writer::new();
         w.empty("declaratie300", &attributes);
-        Ok(XmlFile {
+        let file = XmlFile {
             name: format!("D300_{}_{month}.xml", payer.cui),
             xml: w.finish(),
-        })
+        };
+        Ok(Draft { file, problems })
     }
 }

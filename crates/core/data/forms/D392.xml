@@ -1,0 +1,41 @@
+<form1>
+  <titlu>
+    <tip392>@tip_AB</tip392>
+    <an_r>@an</an_r>
+    <luna_r>@luna</luna_r>
+    <d_rec>@d_rec</d_rec>
+    <totalPlata_A>@totalPlata_A</totalPlata_A>
+  </titlu>
+  <cap1>
+    <nume1>@nume1</nume1>
+    <adresa1>@adresa1</adresa1>
+    <adresa>
+      <tel1>@telefon1</tel1>
+      <fax1 />
+      <email1>@email1</email1>
+    </adresa>
+    <cif>@cif</cif>
+    <CAEN>@cod_CAEN</CAEN>
+  </cap1>
+  <cap3>
+    <cifra_afaceri>@cifra_afaceri</cifra_afaceri>
+  </cap3>
+  <D392A>
+    <val1_L>@val1_L</val1_L>
+    <val2_L>@val2_L</val2_L>
+    <coloana2>
+      <tva1_L>@tva1_L | else 0</tva1_L>
+      <tva2_L>@tva2_L | else 0</tva2_L>
+    </coloana2>
+  </D392A>
+  <D392B>
+    <val1_A>@val1_A | else 0</val1_A>
+    <val2_A>@val2_A | else 0</val2_A>
+    <tva1_A>@tva1_A | else 0</tva1_A>
+  </D392B>
+  <final2>
+    <nume_declarant>@nume_declarant</nume_declarant>
+    <prenume_declarant>@prenume_declarant</prenume_declarant>
+    <functia_declarant>@functia_declarant</functia_declarant>
+  </final2>
+</form1>

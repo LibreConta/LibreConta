@@ -485,6 +485,20 @@ impl Network {
     }
 }
 
+/// Opens a port. Another program that is just being started holds a copy of every door of this one
+/// until it runs, so a port that was closed a moment ago can need a second to be free.
+pub(crate) async fn bind(place: SocketAddr) -> io::Result<TcpListener> {
+    for _ in 0..20 {
+        match TcpListener::bind(place).await {
+            Err(error) if error.kind() == io::ErrorKind::AddrInUse => {
+                sleep(Duration::from_millis(50)).await;
+            }
+            opened => return opened,
+        }
+    }
+    TcpListener::bind(place).await
+}
+
 fn refused(place: SocketAddr, error: &io::Error) -> Closed {
     let port = place.port();
     let text = match error.kind() {
@@ -524,9 +538,7 @@ impl Opener {
         place: SocketAddr,
         door: Door,
     ) -> std::result::Result<JoinHandle<()>, Closed> {
-        let listener = TcpListener::bind(place)
-            .await
-            .map_err(|error| refused(place, &error))?;
+        let listener = bind(place).await.map_err(|error| refused(place, &error))?;
         Ok(self.stand(listener, door))
     }
 

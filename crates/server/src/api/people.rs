@@ -38,6 +38,7 @@ use libreconta_core::users::Operation;
 
 use super::access::Identity;
 use super::documents::Nothing;
+use super::forms::{Desk, fill};
 use super::trade::resource;
 use super::{Answer, Input, Shared, User, ok, with_company, with_ledger};
 
@@ -350,13 +351,16 @@ fn declaration_routes() -> Router<Shared> {
         .route("/d205", get(d205).post(add_d205))
         .route("/d205/refresh", post(refresh_d205))
         .route("/d205/xml", post(export_d205))
+        .route("/d205/form", post(form_d205))
         .route("/d205/{id}", put(update_d205).delete(delete_d205))
         .route("/d101", get(d101).put(save_d101))
         .route("/d101/xml", post(export_d101))
+        .route("/d101/form", post(form_d101))
         .route("/d101/formula", put(save_formula))
         .route("/d101/formulas/reset", post(reset_formulas))
         .route("/d101/payer", put(save_payer))
         .route("/d710/xml", post(export_d710))
+        .route("/d710/form", post(form_d710))
         .route("/treasury-accounts", get(treasury).put(save_treasury))
         .route("/payment-orders", get(payment_orders))
         .route("/payment-orders/xml", post(export_orders))
@@ -412,6 +416,27 @@ async fn refresh_d205(
     Input(q): Input<Year>,
 ) -> Response {
     with_ledger(shared, code, move |l| ok(l.refresh_d205(&user, q.year)?)).await
+}
+
+async fn form_d205(desk: Desk, Path(code): Path<String>, Input(q): Input<D205File>) -> Response {
+    fill(desk, code, move |company, l| {
+        l.form_205(company, q.year, q.rectifying, q.rows.as_deref())
+    })
+    .await
+}
+
+async fn form_d101(desk: Desk, Path(code): Path<String>, Input(q): Input<D101File>) -> Response {
+    fill(desk, code, move |company, l| {
+        l.form_101(company, q.year, q.rectifying)
+    })
+    .await
+}
+
+async fn form_d710(desk: Desk, Path(code): Path<String>, Input(q): Input<Corrections>) -> Response {
+    fill(desk, code, move |company, l| {
+        l.form_710(company, q.month, &q.rows)
+    })
+    .await
 }
 
 async fn export_d205(

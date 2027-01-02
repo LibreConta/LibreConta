@@ -342,3 +342,59 @@ fn late_invoices_go_to_the_regularisation_rows() {
     let file = ledger.return_300_xml(&company(), month("2026-04")).unwrap();
     keep("d300-late", &file);
 }
+
+/// The form takes a return that still has gaps, because they can be filled in there.
+#[test]
+fn the_form_opens_with_gaps_but_not_without_a_declarant() {
+    let mut lacking = company();
+    lacking.caen.clear();
+    lacking.iban_1.clear();
+    let without = common::books();
+    let error = without.form_300(&lacking, month("2026-03")).unwrap_err();
+    assert!(error.to_string().contains("declarantului"), "{error}");
+
+    let mut ledger = signed_books();
+    march(&mut ledger);
+    assert!(ledger.return_300_xml(&lacking, month("2026-03")).is_err());
+    let filled = ledger.form_300(&lacking, month("2026-03")).unwrap();
+    assert!(filled.packet.contains("<iban>Fara cont</iban>"));
+    assert!(filled.packet.contains("<r9><c2>4050</c2><c3>851</c3></r9>"));
+    assert!(filled.packet.contains(&filled.form_name));
+    assert!(filled.form.url.ends_with("D300_v12.0.2_12022026.pdf"));
+    // What the official XML is refused for is said before the form opens.
+    let open = filled.open.join("\n");
+    assert!(
+        open.contains("banca și contul") && open.contains("CAEN"),
+        "{open}"
+    );
+    let whole = ledger.form_300(&company(), month("2026-03")).unwrap();
+    assert_eq!(whole.open, Vec::<String>::new());
+}
+
+#[test]
+fn the_form_has_the_mail_and_the_old_class_in_their_own_fields() {
+    let mut ledger = signed_books();
+    march(&mut ledger);
+    let mut declarant = ledger.declarant().unwrap();
+    declarant.email = "ana@exemplu.ro".into();
+    ledger.save_declarant(&user(), &declarant).unwrap();
+    let form = |ledger: &Ledger| {
+        ledger
+            .form_300(&company(), month("2026-03"))
+            .unwrap()
+            .packet
+    };
+    let new = form(&ledger);
+    assert!(new.contains("<email>ana@exemplu.ro</email>"));
+    assert!(new.contains("<caen1>") && !new.contains("<caen>"));
+    ledger
+        .save_declaration_fields(
+            &user(),
+            "300",
+            "2026-03",
+            &fields(&[("caen_old", "1"), ("caen_rev2", "4791")]),
+        )
+        .unwrap();
+    let old = form(&ledger);
+    assert!(old.contains("<caen>4791</caen>") && !old.contains("<caen1>"));
+}

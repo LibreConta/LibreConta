@@ -1,0 +1,15 @@
+# made by 100x verify mutate
+# command: verify/check.sh saga_web
+# defect: crates/core/src/saga/web_take.rs:1047 edit: an account with analytics gets their sums once more
+# exit: 1
+# digest: 2d57d3ff920b317d
+FAIL  web-equal-or-nothing. a planted defect made the check fail at crates/core/src/saga/web_take.rs:1047: edit: an account with analytics gets their sums once more (exit 1)
+thread 'a_company_begins_from_its_lists_its_balance_and_its_stock' (1695320) panicked at crates/core/tests/saga_web.rs:356:66:
+called `Result::unwrap()` on an `Err` value: Rule("Totalurile balanței din SAGA WEB nu sunt egale: debit 7160.00, credit 6610.00.\nNu s-a preluat nimic.")
+thread 'every_balance_that_saga_c_exported_begins_a_company_with_the_same_sums' (1695327) panicked at crates/core/tests/saga_web.rs:572:52:
+year-1-0001-2026-12.tsv: La începerea din ianuarie, sumele precedente sunt egale cu soldurile inițiale. Verificați contul 401
+thread 'work_in_the_books_meanwhile_stops_the_takeover_and_stays' (1695333) panicked at crates/core/tests/saga_web.rs:1043:5:
+Totalurile balanței din SAGA WEB nu sunt egale: debit 7160.00, credit 6610.00.
+test result: FAILED. 12 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 18.35s
+error: test failed, to rerun pass `-p libreconta-core --test saga_web`
+FAIL saga_web

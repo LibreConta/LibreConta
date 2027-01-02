@@ -32,6 +32,7 @@ use serde_json::json;
 use super::access::Identity;
 use super::documents::Nothing;
 use super::einvoice::{Spv, confirm_transport};
+use super::forms::{Desk, fill};
 use super::{Input, Shared, User, ok, with_company, with_ledger};
 
 /// SPV files are at most 10 MB; a ZIP holds the invoice and its signature.
@@ -91,6 +92,7 @@ pub fn routes() -> Router<Shared> {
         .route("/d398/{month}/xml", get(d398_xml))
         .route("/vat-offers", get(vat_offers))
         .route("/payrolls/{id}/declaration/xml", post(d112_xml))
+        .route("/payrolls/{id}/declaration/form", post(d112_form))
         .route("/transports", get(transports).post(add_transport))
         .route(
             "/transports/{id}",
@@ -511,6 +513,10 @@ async fn vat_offers(State(shared): State<Shared>, Path(code): Path<String>) -> R
 
 /// With what was typed on the screen of the declaration. It keeps the day of the initial
 /// declaration, so it is not a GET. Only who may modify the payroll writes that day.
+async fn d112_form(desk: Desk, Path((code, id)): Path<(String, i64)>) -> Response {
+    fill(desk, code, move |c, l| l.form_112(c, id)).await
+}
+
 async fn d112_xml(
     State(shared): State<Shared>,
     Path((code, id)): Path<(String, i64)>,

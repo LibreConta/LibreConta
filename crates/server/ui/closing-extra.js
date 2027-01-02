@@ -2,9 +2,9 @@
 // be deducted, the bonus of OUG 153/2020, the fiscal register, declarations
 // 107 and 177 and the values of declarations 392 and 700.
 import { preview } from "./printing.js";
-import { declarationButtons } from "./files.js";
+import { declarationButtons, formButton } from "./files.js";
 import { made } from "./tax.js";
-import { amount, app, book, button, cents, el, field, grid, money, open, query, roDate, say, short, text, typed, values } from "./ui.js";
+import { amount, app, ask, book, button, cents, el, field, grid, money, open, query, roDate, say, short, text, typed, values } from "./ui.js";
 
 const figure = (label, name, value, props = {}) => field(label, name, cents(value) ? short(value) : "", { inputmode: "decimal", ...props });
 const lei = (value) => typed(value ?? "");
@@ -106,9 +106,12 @@ export async function declaration107(slot, year = null) {
     ...(cents(d.unnamed) ? [el("p", { class: "bad" }, `Sponsorizări fără beneficiar în contabilitate: ${money(d.unnamed)} lei.`)] : []),
     lines.node, el("div", { class: "bar" },
       button("Salvez rândurile", async () => { await save(lines.read()); say("Salvat"); }),
-      button("Preiau din contabilitate", () => save([])),
-      ...declarationButtons(() => made("/d107/xml", { year: d.year }), { label: "Generare XML 107", pdf: "Generare PDF 107" })));
+      button("Preiau din contabilitate", () => save([]))));
 }
+
+const formOf = (kind, year) => declarationButtons(() => made(`/d${kind}/xml`, { year }), { label: `Generare XML ${kind}`, pdf: `Generare PDF ${kind}`, xml: false, form: () => [`/d${kind}/form`, { year }] });
+/** The two declarations on sponsorships, beside that of the profit tax as in the reference program. */
+export const yearForms = (year) => [...formOf("107", year), ...formOf("177", year)];
 
 const redirectKinds = [["1", "1 Asociație, fundație sau cult"], ["2", "2 Alte sponsorizări"], ["3", "3 Mecenat"], ["4", "4 Burse private"], ["5", "5 Organizație internațională"]];
 
@@ -124,15 +127,14 @@ export async function declaration177(slot, year = null) {
         await book("PUT", "/d177", { year: d.year, previous: lei(values(form).previous), beneficiaries: lines.read().map((l) => ({ ...l, kind: Number(l.kind) })) });
         await declaration177(slot, d.year);
         say("Salvat");
-      }),
-      ...declarationButtons(() => made("/d177/xml", { year: d.year }), { label: "Generare XML 177", pdf: "Generare PDF 177" })));
+      })));
 }
 
 /** The bonus and the two sponsorship declarations, under the tax figures. */
 export async function taxTools(content, target, locked, month) {
   const slot = el("div", { class: "sponsorships" });
   const year = Number(month.slice(0, 4));
-  if (month.endsWith("-12")) content.append(el("div", { class: "bar" }, button("Declarația 107", () => declaration107(slot, year)), button("Declarația 177", () => declaration177(slot, year))));
+  if (month.endsWith("-12")) content.append(el("div", { class: "bar" }, ...yearForms(year), button("Date pentru 107", () => declaration107(slot, year)), button("Date pentru 177", () => declaration177(slot, year))));
   content.append(slot);
   await bonus(content, target, locked, month);
 }
@@ -147,7 +149,11 @@ export async function yearPage(content, year) {
   content.append(el("p", { class: "note" }, `Anul ${data.year}. Valorile modificate se folosesc direct, fără o nouă actualizare.`),
     ...data.notices.map((n) => el("p", { class: "bad" }, n)),
     el("div", { class: "bar" }, button("Actualizare date", async () => { await book("POST", "/tax/yearly/refresh", { year }); await again(); say("Datele au fost preluate"); }),
-      ...declarationButtons(() => book("GET", `/tax/yearly/xml${ofYear(year)}`), { label: `Generare XML ${data.form}`, pdf: `Generare PDF ${data.form}` }),
+      ...declarationButtons(() => book("GET", `/tax/yearly/xml${ofYear(year)}`), { label: `Generare XML ${data.form}`, pdf: `Generare PDF ${data.form.slice(0, 3)}`, xml: false, form: () => ["/tax/yearly/form", { year }] }),
+      ...formButton("Generare PDF 700", async () => {
+        if (app.settings.vat !== "quarterly" && !(await ask("Declarația 700 din acest ecran se depune numai de plătitorii de TVA trimestrial. Sunteți sigur că doriți să continuați?"))) return null;
+        return ["/tax/yearly/form-700", { year }];
+      }),
       button("Salvez valorile", async () => { await book("PUT", "/tax/yearly", { year, values: values(form) }); await again(); say("Salvat"); })),
     form);
 }

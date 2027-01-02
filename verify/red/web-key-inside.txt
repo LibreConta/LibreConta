@@ -1,0 +1,23 @@
+# made by 100x verify mutate
+# command: verify/check.sh server saga_web
+# defect: crates/core/src/saga/web.rs:275 edit: the old key is sent after the new one came
+# exit: 1
+# digest: 663cbf25e861de0d
+FAIL  web-key-inside. a planted defect made the check fail at crates/core/src/saga/web.rs:275: edit: the old key is sent after the new one came (exit 1)
+thread '<unnamed>' (1871622) panicked at crates/server/src/api/saga_web_tests.rs:30:9:
+thread 'api::saga_web_tests::what_is_written_after_a_question_is_what_was_shown' (1870322) panicked at crates/server/src/api/saga_web_tests.rs:359:5:
+ right: 1
+thread 'api::saga_web_tests::a_replaced_key_is_known_everywhere_and_a_wrong_one_loses_nothing' (1870319) panicked at crates/server/src/api/saga_web_tests.rs:267:5:
+thread '<unnamed>' (1871624) panicked at crates/server/src/api/saga_web_tests.rs:30:9:
+thread 'api::saga_web_tests::a_reading_goes_on_by_itself_and_is_written_when_the_admin_says_so' (1870317) panicked at crates/server/src/api/saga_web_tests.rs:136:5:
+thread '<unnamed>' (1871625) panicked at crates/server/src/api/saga_web_tests.rs:30:9:
+thread '<unnamed>' (1871626) panicked at crates/server/src/api/saga_web_tests.rs:27:36:
+thread '<unnamed>' (1871629) panicked at crates/server/src/api/saga_web_tests.rs:27:36:
+thread 'api::saga_web_tests::another_admin_takes_no_key_and_no_work_that_goes_on' (1870320) panicked at crates/server/src/api/saga_web_tests.rs:332:5:
+  left: 422
+ right: 200
+thread '<unnamed>' (1871605) panicked at crates/server/src/api/saga_web_tests.rs:30:9:
+thread 'api::saga_web_tests::a_reading_that_waits_says_so_and_can_be_stopped_and_gone_on_with' (1870318) panicked at crates/server/src/api/saga_web_tests.rs:90:5:
+test result: FAILED. 4 passed; 5 failed; 0 ignored; 0 measured; 365 filtered out; finished in 42.25s
+error: test failed, to rerun pass `-p libreconta-server --lib`
+FAIL server saga_web

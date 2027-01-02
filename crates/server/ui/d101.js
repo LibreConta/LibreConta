@@ -1,6 +1,6 @@
 // Declaration 101: the rows with their formulas, as a page of the month closing and of the
 // yearly declarations.
-import { declaration107, declaration177 } from "./closing-extra.js";
+import { declaration107, declaration177, yearForms } from "./closing-extra.js";
 import { declarationButtons } from "./files.js";
 import { taxOrderWindow } from "./tax-orders.js";
 import { made } from "./tax.js";
@@ -67,7 +67,11 @@ export async function declaration101(content, year = null) {
     el("div", { class: "bar" }, ...declarationButtons(async () => {
       await save();
       return made("/d101/xml", { year: d.year, rectifying: rectifying.querySelector("input").checked });
-    }),
+    }, { pdf: "Generare PDF 101", xml: false, form: async () => {
+      await save();
+      return ["/d101/form", { year: d.year, rectifying: rectifying.querySelector("input").checked }];
+    } }),
+    ...yearForms(d.year),
     button("OP-FV...", async () => { await save(); await taxOrderWindow("101", `${d.year}-12`); }, { disabled: !d.rows.some((r) => r.key === "P52" && cents(r.value) > 0), title: "Ordinul de plată pentru diferența de impozit, rândul 52" }),
-    button("Declarația 107", () => declaration107(papers, d.year)), button("Declarația 177", () => declaration177(papers, d.year)), button("Tipărire", () => print())), papers);
+    button("Date pentru 107", () => declaration107(papers, d.year)), button("Date pentru 177", () => declaration177(papers, d.year)), button("Tipărire", () => print())), papers);
 }

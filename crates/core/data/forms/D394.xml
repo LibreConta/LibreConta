@@ -1,0 +1,1045 @@
+<form1>
+  <body1>
+    <HEADER />
+    <sub_per>
+      <an_r>@an</an_r>
+      <TIP_D394>@tip_D394</TIP_D394>
+      <luna_r>@luna</luna_r>
+      <sistem>@sistemTVA</sistem>
+      <operatiuni>@op_efectuate</operatiuni>
+      <prsAfiliat>@prsAfiliat</prsAfiliat>
+    </sub_per>
+    <sub_dateDeIdentificare>
+      <cif>@cui</cif>
+      <den>@den</den>
+      <adresa>@adresa</adresa>
+      <telefon>@telefon</telefon>
+      <fax>@fax</fax>
+      <mail>@mail</mail>
+      <d_rec>0</d_rec>
+      <caen1>@caen</caen1>
+    </sub_dateDeIdentificare>
+  </body1>
+  <body11>
+    <sub_dateDeIdentificare>
+      <cifR>@cifR</cifR>
+      <denR>@denR</denR>
+      <adresaR>@adresaR</adresaR>
+      <telefonR>@telefonR</telefonR>
+      <faxR>@faxR</faxR>
+      <mailR>@mailR</mailR>
+    </sub_dateDeIdentificare>
+  </body11>
+  <bodyC>
+    <nrCUI when="@informatii/nrCui1">@informatii/nrCui1</nrCUI>
+    <Crepet each="rezumat1 tip_partener=1">
+      <cota>@cota</cota>
+      <tabel>
+        <L>
+          <facturi>@facturiL</facturi>
+          <baza>@bazaL</baza>
+          <tva>@tvaL</tva>
+        </L>
+        <LS>
+          <facturi>@facturiLS</facturi>
+          <baza>@bazaLS</baza>
+        </LS>
+        <AN>
+          <facturi>@facturiA</facturi>
+          <baza>@bazaA</baza>
+          <tva>@tvaA</tva>
+        </AN>
+        <AI>
+          <facturi>@facturiAI</facturi>
+          <baza>@bazaAI</baza>
+          <tva>@tvaAI</tva>
+        </AI>
+        <ASN>
+          <facturi>@facturiAS</facturi>
+          <baza>@bazaAS</baza>
+        </ASN>
+        <V>
+          <facturi>@facturiV</facturi>
+          <baza>@bazaV</baza>
+        </V>
+        <C>
+          <facturi>@facturiC</facturi>
+          <baza>@bazaC</baza>
+          <tva>@tvaC</tva>
+        </C>
+        <Vcer each="detaliu bun=21" when="@nrLivV">
+          <facturi>@nrLivV</facturi>
+          <baza>@bazaLivV</baza>
+        </Vcer>
+        <Vdes each="detaliu bun=22" when="@nrLivV">
+          <facturi>@nrLivV</facturi>
+          <baza>@bazaLivV</baza>
+        </Vdes>
+        <Vmasa each="detaliu bun=23" when="@nrLivV">
+          <facturi>@nrLivV</facturi>
+          <baza>@bazaLivV</baza>
+        </Vmasa>
+        <Vcertif each="detaliu bun=24" when="@nrLivV">
+          <facturi>@nrLivV</facturi>
+          <baza>@bazaLivV</baza>
+        </Vcertif>
+        <Venerg each="detaliu bun=25" when="@nrLivV">
+          <facturi>@nrLivV</facturi>
+          <baza>@bazaLivV</baza>
+        </Venerg>
+        <Vcertif_verzi each="detaliu bun=26" when="@nrLivV">
+          <facturi>@nrLivV</facturi>
+          <baza>@bazaLivV</baza>
+        </Vcertif_verzi>
+        <Vteren each="detaliu bun=27" when="@nrLivV">
+          <facturi>@nrLivV</facturi>
+          <baza>@bazaLivV</baza>
+        </Vteren>
+        <Vaur each="detaliu bun=28" when="@nrLivV">
+          <facturi>@nrLivV</facturi>
+          <baza>@bazaLivV</baza>
+        </Vaur>
+        <Vtel each="detaliu bun=29" when="@nrLivV">
+          <facturi>@nrLivV</facturi>
+          <baza>@bazaLivV</baza>
+        </Vtel>
+        <Vmicro each="detaliu bun=30" when="@nrLivV">
+          <facturi>@nrLivV</facturi>
+          <baza>@bazaLivV</baza>
+        </Vmicro>
+        <Vcons each="detaliu bun=31" when="@nrLivV">
+          <facturi>@nrLivV</facturi>
+          <baza>@bazaLivV</baza>
+        </Vcons>
+        <Vgaze each="detaliu bun=36" when="@nrLivV">
+          <facturi>@nrLivV</facturi>
+          <baza>@bazaLivV</baza>
+        </Vgaze>
+        <Ccer each="detaliu bun=21" when="@nrAchizC">
+          <facturi>@nrAchizC</facturi>
+          <baza>@bazaAchizC</baza>
+          <tva>@tvaAchizC</tva>
+        </Ccer>
+        <Cdes each="detaliu bun=22" when="@nrAchizC">
+          <facturi>@nrAchizC</facturi>
+          <baza>@bazaAchizC</baza>
+          <tva>@tvaAchizC</tva>
+        </Cdes>
+        <Cmasa each="detaliu bun=23" when="@nrAchizC">
+          <facturi>@nrAchizC</facturi>
+          <baza>@bazaAchizC</baza>
+          <tva>@tvaAchizC</tva>
+        </Cmasa>
+        <Ccertif each="detaliu bun=24" when="@nrAchizC">
+          <facturi>@nrAchizC</facturi>
+          <baza>@bazaAchizC</baza>
+          <tva>@tvaAchizC</tva>
+        </Ccertif>
+        <Cenerg each="detaliu bun=25" when="@nrAchizC">
+          <facturi>@nrAchizC</facturi>
+          <baza>@bazaAchizC</baza>
+          <tva>@tvaAchizC</tva>
+        </Cenerg>
+        <Ccertif_verzi each="detaliu bun=26" when="@nrAchizC">
+          <facturi>@nrAchizC</facturi>
+          <baza>@bazaAchizC</baza>
+          <tva>@tvaAchizC</tva>
+        </Ccertif_verzi>
+        <Cteren each="detaliu bun=27" when="@nrAchizC">
+          <facturi>@nrAchizC</facturi>
+          <baza>@bazaAchizC</baza>
+          <tva>@tvaAchizC</tva>
+        </Cteren>
+        <Caur each="detaliu bun=28" when="@nrAchizC">
+          <facturi>@nrAchizC</facturi>
+          <baza>@bazaAchizC</baza>
+          <tva>@tvaAchizC</tva>
+        </Caur>
+        <Ctel each="detaliu bun=29" when="@nrAchizC">
+          <facturi>@nrAchizC</facturi>
+          <baza>@bazaAchizC</baza>
+          <tva>@tvaAchizC</tva>
+        </Ctel>
+        <Cmicro each="detaliu bun=30" when="@nrAchizC">
+          <facturi>@nrAchizC</facturi>
+          <baza>@bazaAchizC</baza>
+          <tva>@tvaAchizC</tva>
+        </Cmicro>
+        <Ccons each="detaliu bun=31" when="@nrAchizC">
+          <facturi>@nrAchizC</facturi>
+          <baza>@bazaAchizC</baza>
+          <tva>@tvaAchizC</tva>
+        </Ccons>
+        <Cgaze each="detaliu bun=36" when="@nrAchizC">
+          <facturi>@nrAchizC</facturi>
+          <baza>@bazaAchizC</baza>
+          <tva>@tvaAchizC</tva>
+        </Cgaze>
+      </tabel>
+    </Crepet>
+  </bodyC>
+  <bodyD>
+    <nrCUI when="@informatii/nrCui2">@informatii/nrCui2</nrCUI>
+    <Drepet each="rezumat1 tip_partener=2" when="@facturiL">
+      <cota>@cota</cota>
+      <tab1>
+        <L>
+          <facturi>@facturiL</facturi>
+          <baza>@bazaL</baza>
+          <tva>@tvaL</tva>
+        </L>
+      </tab1>
+    </Drepet>
+    <Drepet each="rezumat1 tip_partener=2" when="@facturiLS">
+      <cota>@cota</cota>
+      <tab1>
+        <LS>
+          <facturi>@facturiLS</facturi>
+          <baza>@bazaLS</baza>
+        </LS>
+      </tab1>
+    </Drepet>
+    <tab2>
+      <total>
+        <facturi>@/rezumat1[tip_partener=2 document_N=1]/facturiN</facturi>
+        <vfacturi>@/rezumat1[tip_partener=2 document_N=1]/bazaN</vfacturi>
+        <bord>@/rezumat1[tip_partener=2 document_N=2]/facturiN</bord>
+        <vbord>@/rezumat1[tip_partener=2 document_N=2]/bazaN</vbord>
+        <file>@/rezumat1[tip_partener=2 document_N=3]/facturiN</file>
+        <vfile>@/rezumat1[tip_partener=2 document_N=3]/bazaN</vfile>
+        <contracte>@/rezumat1[tip_partener=2 document_N=4]/facturiN</contracte>
+        <vcontracte>@/rezumat1[tip_partener=2 document_N=4]/bazaN</vcontracte>
+        <alted>@/rezumat1[tip_partener=2 document_N=5]/facturiN</alted>
+        <valted>@/rezumat1[tip_partener=2 document_N=5]/bazaN</valted>
+      </total>
+      <cereale>
+        <facturi>@/rezumat1[tip_partener=2 document_N=1]/detaliu[bun=21]/nrN</facturi>
+        <vfacturi>@/rezumat1[tip_partener=2 document_N=1]/detaliu[bun=21]/valN</vfacturi>
+        <bord>@/rezumat1[tip_partener=2 document_N=2]/detaliu[bun=21]/nrN</bord>
+        <vbord>@/rezumat1[tip_partener=2 document_N=2]/detaliu[bun=21]/valN</vbord>
+        <file>@/rezumat1[tip_partener=2 document_N=3]/detaliu[bun=21]/nrN</file>
+        <vfile>@/rezumat1[tip_partener=2 document_N=3]/detaliu[bun=21]/valN</vfile>
+        <contracte>@/rezumat1[tip_partener=2 document_N=4]/detaliu[bun=21]/nrN</contracte>
+        <vcontracte>@/rezumat1[tip_partener=2 document_N=4]/detaliu[bun=21]/valN</vcontracte>
+        <alted>@/rezumat1[tip_partener=2 document_N=5]/detaliu[bun=21]/nrN</alted>
+        <valted>@/rezumat1[tip_partener=2 document_N=5]/detaliu[bun=21]/valN</valted>
+      </cereale>
+      <deseuri>
+        <facturi>@/rezumat1[tip_partener=2 document_N=1]/detaliu[bun=22]/nrN</facturi>
+        <vfacturi>@/rezumat1[tip_partener=2 document_N=1]/detaliu[bun=22]/valN</vfacturi>
+        <bord>@/rezumat1[tip_partener=2 document_N=2]/detaliu[bun=22]/nrN</bord>
+        <vbord>@/rezumat1[tip_partener=2 document_N=2]/detaliu[bun=22]/valN</vbord>
+        <file>@/rezumat1[tip_partener=2 document_N=3]/detaliu[bun=22]/nrN</file>
+        <vfile>@/rezumat1[tip_partener=2 document_N=3]/detaliu[bun=22]/valN</vfile>
+        <contracte>@/rezumat1[tip_partener=2 document_N=4]/detaliu[bun=22]/nrN</contracte>
+        <vcontracte>@/rezumat1[tip_partener=2 document_N=4]/detaliu[bun=22]/valN</vcontracte>
+        <alted>@/rezumat1[tip_partener=2 document_N=5]/detaliu[bun=22]/nrN</alted>
+        <valted>@/rezumat1[tip_partener=2 document_N=5]/detaliu[bun=22]/valN</valted>
+      </deseuri>
+      <masa>
+        <facturi>@/rezumat1[tip_partener=2 document_N=1]/detaliu[bun=23]/nrN</facturi>
+        <vfacturi>@/rezumat1[tip_partener=2 document_N=1]/detaliu[bun=23]/valN</vfacturi>
+        <bord>@/rezumat1[tip_partener=2 document_N=2]/detaliu[bun=23]/nrN</bord>
+        <vbord>@/rezumat1[tip_partener=2 document_N=2]/detaliu[bun=23]/valN</vbord>
+        <file>@/rezumat1[tip_partener=2 document_N=3]/detaliu[bun=23]/nrN</file>
+        <vfile>@/rezumat1[tip_partener=2 document_N=3]/detaliu[bun=23]/valN</vfile>
+        <contracte>@/rezumat1[tip_partener=2 document_N=4]/detaliu[bun=23]/nrN</contracte>
+        <vcontracte>@/rezumat1[tip_partener=2 document_N=4]/detaliu[bun=23]/valN</vcontracte>
+        <alted>@/rezumat1[tip_partener=2 document_N=5]/detaliu[bun=23]/nrN</alted>
+        <valted>@/rezumat1[tip_partener=2 document_N=5]/detaliu[bun=23]/valN</valted>
+      </masa>
+      <terenuri>
+        <facturi>@/rezumat1[tip_partener=2 document_N=1]/detaliu[bun=32]/nrN</facturi>
+        <vfacturi>@/rezumat1[tip_partener=2 document_N=1]/detaliu[bun=32]/valN</vfacturi>
+        <bord>@/rezumat1[tip_partener=2 document_N=2]/detaliu[bun=32]/nrN</bord>
+        <vbord>@/rezumat1[tip_partener=2 document_N=2]/detaliu[bun=32]/valN</vbord>
+        <file>@/rezumat1[tip_partener=2 document_N=3]/detaliu[bun=32]/nrN</file>
+        <vfile>@/rezumat1[tip_partener=2 document_N=3]/detaliu[bun=32]/valN</vfile>
+        <contracte>@/rezumat1[tip_partener=2 document_N=4]/detaliu[bun=32]/nrN</contracte>
+        <vcontracte>@/rezumat1[tip_partener=2 document_N=4]/detaliu[bun=32]/valN</vcontracte>
+        <alted>@/rezumat1[tip_partener=2 document_N=5]/detaliu[bun=32]/nrN</alted>
+        <valted>@/rezumat1[tip_partener=2 document_N=5]/detaliu[bun=32]/valN</valted>
+      </terenuri>
+      <constructii>
+        <facturi>@/rezumat1[tip_partener=2 document_N=1]/detaliu[bun=33]/nrN</facturi>
+        <vfacturi>@/rezumat1[tip_partener=2 document_N=1]/detaliu[bun=33]/valN</vfacturi>
+        <bord>@/rezumat1[tip_partener=2 document_N=2]/detaliu[bun=33]/nrN</bord>
+        <vbord>@/rezumat1[tip_partener=2 document_N=2]/detaliu[bun=33]/valN</vbord>
+        <file>@/rezumat1[tip_partener=2 document_N=3]/detaliu[bun=33]/nrN</file>
+        <vfile>@/rezumat1[tip_partener=2 document_N=3]/detaliu[bun=33]/valN</vfile>
+        <contracte>@/rezumat1[tip_partener=2 document_N=4]/detaliu[bun=33]/nrN</contracte>
+        <vcontracte>@/rezumat1[tip_partener=2 document_N=4]/detaliu[bun=33]/valN</vcontracte>
+        <alted>@/rezumat1[tip_partener=2 document_N=5]/detaliu[bun=33]/nrN</alted>
+        <valted>@/rezumat1[tip_partener=2 document_N=5]/detaliu[bun=33]/valN</valted>
+      </constructii>
+      <alte>
+        <facturi>@/rezumat1[tip_partener=2 document_N=1]/detaliu[bun=34]/nrN</facturi>
+        <vfacturi>@/rezumat1[tip_partener=2 document_N=1]/detaliu[bun=34]/valN</vfacturi>
+        <bord>@/rezumat1[tip_partener=2 document_N=2]/detaliu[bun=34]/nrN</bord>
+        <vbord>@/rezumat1[tip_partener=2 document_N=2]/detaliu[bun=34]/valN</vbord>
+        <file>@/rezumat1[tip_partener=2 document_N=3]/detaliu[bun=34]/nrN</file>
+        <vfile>@/rezumat1[tip_partener=2 document_N=3]/detaliu[bun=34]/valN</vfile>
+        <contracte>@/rezumat1[tip_partener=2 document_N=4]/detaliu[bun=34]/nrN</contracte>
+        <vcontracte>@/rezumat1[tip_partener=2 document_N=4]/detaliu[bun=34]/valN</vcontracte>
+        <alted>@/rezumat1[tip_partener=2 document_N=5]/detaliu[bun=34]/nrN</alted>
+        <valted>@/rezumat1[tip_partener=2 document_N=5]/detaliu[bun=34]/valN</valted>
+      </alte>
+      <servicii>
+        <facturi>@/rezumat1[tip_partener=2 document_N=1]/detaliu[bun=35]/nrN</facturi>
+        <vfacturi>@/rezumat1[tip_partener=2 document_N=1]/detaliu[bun=35]/valN</vfacturi>
+        <bord>@/rezumat1[tip_partener=2 document_N=2]/detaliu[bun=35]/nrN</bord>
+        <vbord>@/rezumat1[tip_partener=2 document_N=2]/detaliu[bun=35]/valN</vbord>
+        <file>@/rezumat1[tip_partener=2 document_N=3]/detaliu[bun=35]/nrN</file>
+        <vfile>@/rezumat1[tip_partener=2 document_N=3]/detaliu[bun=35]/valN</vfile>
+        <contracte>@/rezumat1[tip_partener=2 document_N=4]/detaliu[bun=35]/nrN</contracte>
+        <vcontracte>@/rezumat1[tip_partener=2 document_N=4]/detaliu[bun=35]/valN</vcontracte>
+        <alted>@/rezumat1[tip_partener=2 document_N=5]/detaliu[bun=35]/nrN</alted>
+        <valted>@/rezumat1[tip_partener=2 document_N=5]/detaliu[bun=35]/valN</valted>
+      </servicii>
+    </tab2>
+  </bodyD>
+  <bodyE>
+    <nrCUI when="@informatii/nrCui3">@informatii/nrCui3</nrCUI>
+    <Erepet each="rezumat1 tip_partener=3">
+      <cota>@cota</cota>
+      <tab1>
+        <L>
+          <facturi>@facturiL</facturi>
+          <baza>@bazaL</baza>
+          <tva>@tvaL</tva>
+        </L>
+        <LS>
+          <facturi>@facturiLS</facturi>
+          <baza>@bazaLS</baza>
+        </LS>
+        <C>
+          <facturi>@facturiC</facturi>
+          <baza>@bazaC</baza>
+          <tva>@tvaC</tva>
+        </C>
+      </tab1>
+    </Erepet>
+  </bodyE>
+  <bodyF>
+    <nrCUI when="@informatii/nrCui4">@informatii/nrCui4</nrCUI>
+    <Frepet each="rezumat1 tip_partener=4">
+      <cota>@cota</cota>
+      <tab1>
+        <L>
+          <facturi>@facturiL</facturi>
+          <baza>@bazaL</baza>
+          <tva>@tvaL</tva>
+        </L>
+        <LS>
+          <facturi>@facturiLS</facturi>
+          <baza>@bazaLS</baza>
+        </LS>
+        <C>
+          <facturi>@facturiC</facturi>
+          <baza>@bazaC</baza>
+          <tva>@tvaC</tva>
+        </C>
+      </tab1>
+    </Frepet>
+  </bodyF>
+  <bodyG>
+    <totalbonuri>@informatii/nr_BF_i1</totalbonuri>
+    <incasari1>@informatii/incasari_i1</incasari1>
+    <incasari2>@informatii/incasari_i2</incasari2>
+    <incas>
+      <i121 each="rezumat2 cota=21">
+        <baza when="@baza_incasari_i1">@baza_incasari_i1</baza>
+        <tva when="@tva_incasari_i1">@tva_incasari_i1</tva>
+      </i121>
+      <i120 each="rezumat2 cota=20">
+        <baza when="@baza_incasari_i1">@baza_incasari_i1</baza>
+        <tva when="@tva_incasari_i1">@tva_incasari_i1</tva>
+      </i120>
+      <i119 each="rezumat2 cota=19">
+        <baza when="@baza_incasari_i1">@baza_incasari_i1</baza>
+        <tva when="@tva_incasari_i1">@tva_incasari_i1</tva>
+      </i119>
+      <i111 each="rezumat2 cota=11">
+        <baza when="@baza_incasari_i1">@baza_incasari_i1</baza>
+        <tva when="@tva_incasari_i1">@tva_incasari_i1</tva>
+      </i111>
+      <i19 each="rezumat2 cota=9">
+        <baza when="@baza_incasari_i1">@baza_incasari_i1</baza>
+        <tva when="@tva_incasari_i1">@tva_incasari_i1</tva>
+      </i19>
+      <i15 each="rezumat2 cota=5">
+        <baza when="@baza_incasari_i1">@baza_incasari_i1</baza>
+        <tva when="@tva_incasari_i1">@tva_incasari_i1</tva>
+      </i15>
+      <i221 each="rezumat2 cota=21">
+        <baza when="@baza_incasari_i2">@baza_incasari_i2</baza>
+        <tva when="@tva_incasari_i2">@tva_incasari_i2</tva>
+      </i221>
+      <i220 each="rezumat2 cota=20">
+        <baza when="@baza_incasari_i2">@baza_incasari_i2</baza>
+        <tva when="@tva_incasari_i2">@tva_incasari_i2</tva>
+      </i220>
+      <i219 each="rezumat2 cota=19">
+        <baza when="@baza_incasari_i2">@baza_incasari_i2</baza>
+        <tva when="@tva_incasari_i2">@tva_incasari_i2</tva>
+      </i219>
+      <i211 each="rezumat2 cota=11">
+        <baza when="@baza_incasari_i2">@baza_incasari_i2</baza>
+        <tva when="@tva_incasari_i2">@tva_incasari_i2</tva>
+      </i211>
+      <i29 each="rezumat2 cota=9">
+        <baza when="@baza_incasari_i2">@baza_incasari_i2</baza>
+        <tva when="@tva_incasari_i2">@tva_incasari_i2</tva>
+      </i29>
+      <i25 each="rezumat2 cota=5">
+        <baza when="@baza_incasari_i2">@baza_incasari_i2</baza>
+        <tva when="@tva_incasari_i2">@tva_incasari_i2</tva>
+      </i25>
+    </incas>
+  </bodyG>
+  <bodyH>
+    <H>
+      <totalPlata_A>@totalPlata_A</totalPlata_A>
+      <c24 each="rezumat2 cota=24">
+        <LV>
+          <facturi>@nrFacturiL</facturi>
+          <baza>@bazaL</baza>
+          <tva>@tvaL</tva>
+        </LV>
+        <AC>
+          <facturi>@nrFacturiA</facturi>
+          <baza>@bazaA</baza>
+          <tva>@tvaA</tva>
+        </AC>
+        <AI>
+          <facturi>@nrFacturiAI</facturi>
+          <baza>@bazaAI</baza>
+          <tva>@tvaAI</tva>
+        </AI>
+      </c24>
+      <c20 each="rezumat2 cota=20">
+        <LV>
+          <facturi>@nrFacturiL</facturi>
+          <baza>@bazaL</baza>
+          <tva>@tvaL</tva>
+        </LV>
+        <AC>
+          <facturi>@nrFacturiA</facturi>
+          <baza>@bazaA</baza>
+          <tva>@tvaA</tva>
+        </AC>
+        <AI>
+          <facturi>@nrFacturiAI</facturi>
+          <baza>@bazaAI</baza>
+          <tva>@tvaAI</tva>
+        </AI>
+      </c20>
+      <c19 each="rezumat2 cota=19">
+        <LV>
+          <facturi>@nrFacturiL</facturi>
+          <baza>@bazaL</baza>
+          <tva>@tvaL</tva>
+        </LV>
+        <AC>
+          <facturi>@nrFacturiA</facturi>
+          <baza>@bazaA</baza>
+          <tva>@tvaA</tva>
+        </AC>
+        <AI>
+          <facturi>@nrFacturiAI</facturi>
+          <baza>@bazaAI</baza>
+          <tva>@tvaAI</tva>
+        </AI>
+      </c19>
+      <c9 each="rezumat2 cota=9">
+        <LV>
+          <facturi>@nrFacturiL</facturi>
+          <baza>@bazaL</baza>
+          <tva>@tvaL</tva>
+        </LV>
+        <AC>
+          <facturi>@nrFacturiA</facturi>
+          <baza>@bazaA</baza>
+          <tva>@tvaA</tva>
+        </AC>
+        <AI>
+          <facturi>@nrFacturiAI</facturi>
+          <baza>@bazaAI</baza>
+          <tva>@tvaAI</tva>
+        </AI>
+      </c9>
+      <c5 each="rezumat2 cota=5">
+        <LV>
+          <facturi>@nrFacturiL</facturi>
+          <baza>@bazaL</baza>
+          <tva>@tvaL</tva>
+        </LV>
+        <AC>
+          <facturi>@nrFacturiA</facturi>
+          <baza>@bazaA</baza>
+          <tva>@tvaA</tva>
+        </AC>
+        <AI>
+          <facturi>@nrFacturiAI</facturi>
+          <baza>@bazaAI</baza>
+          <tva>@tvaAI</tva>
+        </AI>
+      </c5>
+      <c21 each="rezumat2 cota=21">
+        <LV>
+          <facturi>@nrFacturiL</facturi>
+          <baza>@bazaL</baza>
+          <tva>@tvaL</tva>
+        </LV>
+        <AC>
+          <facturi>@nrFacturiA</facturi>
+          <baza>@bazaA</baza>
+          <tva>@tvaA</tva>
+        </AC>
+        <AI>
+          <facturi>@nrFacturiAI</facturi>
+          <baza>@bazaAI</baza>
+          <tva>@tvaAI</tva>
+        </AI>
+      </c21>
+      <c11 each="rezumat2 cota=11">
+        <LV>
+          <facturi>@nrFacturiL</facturi>
+          <baza>@bazaL</baza>
+          <tva>@tvaL</tva>
+        </LV>
+        <AC>
+          <facturi>@nrFacturiA</facturi>
+          <baza>@bazaA</baza>
+          <tva>@tvaA</tva>
+        </AC>
+        <AI>
+          <facturi>@nrFacturiAI</facturi>
+          <baza>@bazaAI</baza>
+          <tva>@tvaAI</tva>
+        </AI>
+      </c11>
+    </H>
+  </bodyH>
+  <rezI>
+    <I1>
+      <info1>
+        <L24 each="rezumat2 cota=24">
+          <baza when="@bazaFSLcod">@bazaFSLcod</baza>
+          <tva when="@TVAFSLcod">@TVAFSLcod</tva>
+        </L24>
+        <L21 each="rezumat2 cota=21">
+          <baza when="@bazaFSLcod">@bazaFSLcod</baza>
+          <tva when="@TVAFSLcod">@TVAFSLcod</tva>
+        </L21>
+        <L20 each="rezumat2 cota=20">
+          <baza when="@bazaFSLcod">@bazaFSLcod</baza>
+          <tva when="@TVAFSLcod">@TVAFSLcod</tva>
+        </L20>
+        <L19 each="rezumat2 cota=19">
+          <baza when="@bazaFSLcod">@bazaFSLcod</baza>
+          <tva when="@TVAFSLcod">@TVAFSLcod</tva>
+        </L19>
+        <L11 each="rezumat2 cota=11">
+          <baza when="@bazaFSLcod">@bazaFSLcod</baza>
+          <tva when="@TVAFSLcod">@TVAFSLcod</tva>
+        </L11>
+        <L9 each="rezumat2 cota=9">
+          <baza when="@bazaFSLcod">@bazaFSLcod</baza>
+          <tva when="@TVAFSLcod">@TVAFSLcod</tva>
+        </L9>
+        <L5 each="rezumat2 cota=5">
+          <baza when="@bazaFSLcod">@bazaFSLcod</baza>
+          <tva when="@TVAFSLcod">@TVAFSLcod</tva>
+        </L5>
+        <LI24 each="rezumat2 cota=24">
+          <baza when="@bazaFSL">@bazaFSL</baza>
+          <tva when="@TVAFSL">@TVAFSL</tva>
+        </LI24>
+        <LI21 each="rezumat2 cota=21">
+          <baza when="@bazaFSL">@bazaFSL</baza>
+          <tva when="@TVAFSL">@TVAFSL</tva>
+        </LI21>
+        <LI20 each="rezumat2 cota=20">
+          <baza when="@bazaFSL">@bazaFSL</baza>
+          <tva when="@TVAFSL">@TVAFSL</tva>
+        </LI20>
+        <LI19 each="rezumat2 cota=19">
+          <baza when="@bazaFSL">@bazaFSL</baza>
+          <tva when="@TVAFSL">@TVAFSL</tva>
+        </LI19>
+        <LI11 each="rezumat2 cota=11">
+          <baza when="@bazaFSL">@bazaFSL</baza>
+          <tva when="@TVAFSL">@TVAFSL</tva>
+        </LI11>
+        <LI9 each="rezumat2 cota=9">
+          <baza when="@bazaFSL">@bazaFSL</baza>
+          <tva when="@TVAFSL">@TVAFSL</tva>
+        </LI9>
+        <LI5 each="rezumat2 cota=5">
+          <baza when="@bazaFSL">@bazaFSL</baza>
+          <tva when="@TVAFSL">@TVAFSL</tva>
+        </LI5>
+        <A24 each="rezumat2 cota=24">
+          <baza when="@bazaFSA">@bazaFSA</baza>
+          <tva when="@TVAFSA">@TVAFSA</tva>
+        </A24>
+        <A21 each="rezumat2 cota=21">
+          <baza when="@bazaFSA">@bazaFSA</baza>
+          <tva when="@TVAFSA">@TVAFSA</tva>
+        </A21>
+        <A20 each="rezumat2 cota=20">
+          <baza when="@bazaFSA">@bazaFSA</baza>
+          <tva when="@TVAFSA">@TVAFSA</tva>
+        </A20>
+        <A19 each="rezumat2 cota=19">
+          <baza when="@bazaFSA">@bazaFSA</baza>
+          <tva when="@TVAFSA">@TVAFSA</tva>
+        </A19>
+        <A11 each="rezumat2 cota=11">
+          <baza when="@bazaFSA">@bazaFSA</baza>
+          <tva when="@TVAFSA">@TVAFSA</tva>
+        </A11>
+        <A9 each="rezumat2 cota=9">
+          <baza when="@bazaFSA">@bazaFSA</baza>
+          <tva when="@TVAFSA">@TVAFSA</tva>
+        </A9>
+        <A5 each="rezumat2 cota=5">
+          <baza when="@bazaFSA">@bazaFSA</baza>
+          <tva when="@TVAFSA">@TVAFSA</tva>
+        </A5>
+        <AI24 each="rezumat2 cota=24">
+          <baza when="@bazaFSAI">@bazaFSAI</baza>
+          <tva when="@TVAFSAI">@TVAFSAI</tva>
+        </AI24>
+        <AI21 each="rezumat2 cota=21">
+          <baza when="@bazaFSAI">@bazaFSAI</baza>
+          <tva when="@TVAFSAI">@TVAFSAI</tva>
+        </AI21>
+        <AI20 each="rezumat2 cota=20">
+          <baza when="@bazaFSAI">@bazaFSAI</baza>
+          <tva when="@TVAFSAI">@TVAFSAI</tva>
+        </AI20>
+        <AI19 each="rezumat2 cota=19">
+          <baza when="@bazaFSAI">@bazaFSAI</baza>
+          <tva when="@TVAFSAI">@TVAFSAI</tva>
+        </AI19>
+        <AI11 each="rezumat2 cota=11">
+          <baza when="@bazaFSAI">@bazaFSAI</baza>
+          <tva when="@TVAFSAI">@TVAFSAI</tva>
+        </AI11>
+        <AI9 each="rezumat2 cota=9">
+          <baza when="@bazaFSAI">@bazaFSAI</baza>
+          <tva when="@TVAFSAI">@TVAFSAI</tva>
+        </AI9>
+        <AI5 each="rezumat2 cota=5">
+          <baza when="@bazaFSAI">@bazaFSAI</baza>
+          <tva when="@TVAFSAI">@TVAFSAI</tva>
+        </AI5>
+        <AB24 each="rezumat2 cota=24">
+          <baza when="@bazaBFAI">@bazaBFAI</baza>
+          <tva when="@TVABFAI">@TVABFAI</tva>
+        </AB24>
+        <AB21 each="rezumat2 cota=21">
+          <baza when="@bazaBFAI">@bazaBFAI</baza>
+          <tva when="@TVABFAI">@TVABFAI</tva>
+        </AB21>
+        <AB20 each="rezumat2 cota=20">
+          <baza when="@bazaBFAI">@bazaBFAI</baza>
+          <tva when="@TVABFAI">@TVABFAI</tva>
+        </AB20>
+        <AB19 each="rezumat2 cota=19">
+          <baza when="@bazaBFAI">@bazaBFAI</baza>
+          <tva when="@TVABFAI">@TVABFAI</tva>
+        </AB19>
+        <AB11 each="rezumat2 cota=11">
+          <baza when="@bazaBFAI">@bazaBFAI</baza>
+          <tva when="@TVABFAI">@TVABFAI</tva>
+        </AB11>
+        <AB9 each="rezumat2 cota=9">
+          <baza when="@bazaBFAI">@bazaBFAI</baza>
+          <tva when="@TVABFAI">@TVABFAI</tva>
+        </AB9>
+        <AB5 each="rezumat2 cota=5">
+          <baza when="@bazaBFAI">@bazaBFAI</baza>
+          <tva when="@TVABFAI">@TVABFAI</tva>
+        </AB5>
+      </info1>
+    </I1>
+    <i2>
+      <plaja1 each="serieFacturi tip=1">
+        <serie_i>@serieI | else -</serie_i>
+        <nr_i>@nrI</nr_i>
+        <serie_f>@serieI | else -</serie_f>
+        <nr_f>@nrF</nr_f>
+      </plaja1>
+      <facturi2>
+        <fact_emise>@informatii/nrFacturi</fact_emise>
+        <plaja each="serieFacturi tip=2">
+          <serie_i>@serieI | else -</serie_i>
+          <nr_i>@nrI</nr_i>
+          <serie_f>@serieI | else -</serie_f>
+          <nr_f>@nrF</nr_f>
+        </plaja>
+        <detaliu_fact each="facturi">
+          <tip_fact>@tip_factura</tip_fact>
+          <serie>@serie</serie>
+          <nr>@nr</nr>
+          <autofacturare>
+            <baza24>@baza24</baza24>
+            <tva24>@tva24</tva24>
+            <baza21>@baza21</baza21>
+            <tva21>@tva21</tva21>
+            <baza20>@baza20</baza20>
+            <tva20>@tva20</tva20>
+            <baza19>@baza19</baza19>
+            <tva19>@tva19</tva19>
+            <baza11>@baza11</baza11>
+            <tva11>@tva11</tva11>
+            <baza9>@baza9</baza9>
+            <tva9>@tva9</tva9>
+            <baza5>@baza5</baza5>
+            <tva5>@tva5</tva5>
+          </autofacturare>
+        </detaliu_fact>
+      </facturi2>
+      <facturi3>
+        <fact_emise when="@informatii/nrFacturi_benef">@informatii/nrFacturi_benef</fact_emise>
+        <plaja each="serieFacturi tip=3">
+          <serie_i>@serieI | else -</serie_i>
+          <nr_i>@nrI</nr_i>
+          <serie_f>@serieI | else -</serie_f>
+          <nr_f>@nrF</nr_f>
+          <den>@den</den>
+          <cui>@cui</cui>
+        </plaja>
+      </facturi3>
+    </i2>
+  </rezI>
+  <sold_neg>
+    <solicit when="@informatii/solicit">@informatii/solicit</solicit>
+    <tab>
+      <tab1>
+        <r2>
+          <da when="@informatii/achizitiiPE">1</da>
+        </r2>
+        <r3>
+          <da when="@informatii/achizitiiCR">1</da>
+        </r3>
+        <r4>
+          <da when="@informatii/achizitiiCB">1</da>
+        </r4>
+        <r5>
+          <da when="@informatii/achizitiiCI">1</da>
+        </r5>
+        <r6>
+          <da when="@informatii/achizitiiA">1</da>
+        </r6>
+        <r8>
+          <da when="@informatii/achizitiiB24">1</da>
+        </r8>
+        <r1_1>
+          <da when="@informatii/achizitiiB21">1</da>
+        </r1_1>
+        <r2_1>
+          <da when="@informatii/achizitiiB11">1</da>
+        </r2_1>
+        <r9>
+          <da when="@informatii/achizitiiB20">1</da>
+        </r9>
+        <r10>
+          <da when="@informatii/achizitiiB19">1</da>
+        </r10>
+        <r11>
+          <da when="@informatii/achizitiiB9">1</da>
+        </r11>
+        <r12>
+          <da when="@informatii/achizitiiB5">1</da>
+        </r12>
+        <r14>
+          <da when="@informatii/achizitiiS24">1</da>
+        </r14>
+        <r3_1>
+          <da when="@informatii/achizitiiS21">1</da>
+        </r3_1>
+        <r4_1>
+          <da when="@informatii/achizitiiS11">1</da>
+        </r4_1>
+        <r15>
+          <da when="@informatii/achizitiiS20">1</da>
+        </r15>
+        <r16>
+          <da when="@informatii/achizitiiS19">1</da>
+        </r16>
+        <r17>
+          <da when="@informatii/achizitiiS9">1</da>
+        </r17>
+        <r18>
+          <da when="@informatii/achizitiiS5">1</da>
+        </r18>
+        <r19>
+          <da when="@informatii/importB">1</da>
+        </r19>
+        <r20>
+          <da when="@informatii/acINecorp">1</da>
+        </r20>
+      </tab1>
+      <tab2>
+        <r1>
+          <da when="@informatii/livrariBI">1</da>
+        </r1>
+        <r2>
+          <da when="@informatii/BUN24">1</da>
+        </r2>
+        <r1_1>
+          <da when="@informatii/BUN21">1</da>
+        </r1_1>
+        <r2_1>
+          <da when="@informatii/BUN11">1</da>
+        </r2_1>
+        <r3>
+          <da when="@informatii/BUN20">1</da>
+        </r3>
+        <r4>
+          <da when="@informatii/BUN19">1</da>
+        </r4>
+        <r5>
+          <da when="@informatii/BUN9">1</da>
+        </r5>
+        <r6>
+          <da when="@informatii/BUN5">1</da>
+        </r6>
+        <r7>
+          <da when="@informatii/valoareScutit">1</da>
+        </r7>
+        <r8>
+          <da when="@informatii/BunTI">1</da>
+        </r8>
+        <r10>
+          <da when="@informatii/Prest24">1</da>
+        </r10>
+        <r3_1>
+          <da when="@informatii/Prest21">1</da>
+        </r3_1>
+        <r4_1>
+          <da when="@informatii/Prest11">1</da>
+        </r4_1>
+        <r11>
+          <da when="@informatii/Prest20">1</da>
+        </r11>
+        <r12>
+          <da when="@informatii/Prest19">1</da>
+        </r12>
+        <r13>
+          <da when="@informatii/Prest9">1</da>
+        </r13>
+        <r14>
+          <da when="@informatii/Prest5">1</da>
+        </r14>
+        <r15>
+          <da when="@informatii/PrestScutit">1</da>
+        </r15>
+        <r16>
+          <da when="@informatii/LIntra">1</da>
+        </r16>
+        <r17>
+          <da when="@informatii/PrestIntra">1</da>
+        </r17>
+        <r18>
+          <da when="@informatii/Export">1</da>
+        </r18>
+        <r19>
+          <da when="@informatii/livINecorp">1</da>
+        </r19>
+        <r20>
+          <da when="@informatii/solicit">@informatii/efectuat</da>
+        </r20>
+      </tab2>
+    </tab>
+  </sold_neg>
+  <date_deduc>
+    <deduc24 when="@informatii/tvaDedAI24">@informatii/tvaDedAI24</deduc24>
+    <deduc20 when="@informatii/tvaDedAI20">@informatii/tvaDedAI20</deduc20>
+    <deduc19 when="@informatii/tvaDedAI19">@informatii/tvaDedAI19</deduc19>
+    <deduc21 when="@informatii/tvaDedAI21">@informatii/tvaDedAI21</deduc21>
+    <deduc11 when="@informatii/tvaDedAI11">@informatii/tvaDedAI11</deduc11>
+    <deduc9 when="@informatii/tvaDedAI9">@informatii/tvaDedAI9</deduc9>
+    <deduc5 when="@informatii/tvaDedAI5">@informatii/tvaDedAI5</deduc5>
+  </date_deduc>
+  <date_deduc_TVAi>
+    <date51 when="@/sistemTVA">
+      <deduc24 when="@informatii/tvaCol24">@informatii/tvaCol24</deduc24>
+      <deduc20 when="@informatii/tvaCol20">@informatii/tvaCol20</deduc20>
+      <deduc19 when="@informatii/tvaCol19">@informatii/tvaCol19</deduc19>
+      <deduc21 when="@informatii/tvaCol21">@informatii/tvaCol21</deduc21>
+      <deduc11 when="@informatii/tvaCol11">@informatii/tvaCol11</deduc11>
+      <deduc9 when="@informatii/tvaCol9">@informatii/tvaCol9</deduc9>
+      <deduc5 when="@informatii/tvaCol5">@informatii/tvaCol5</deduc5>
+    </date51>
+    <date52 when="@/sistemTVA">
+      <deduc24 when="@informatii/tvaDed24">@informatii/tvaDed24</deduc24>
+      <deduc20 when="@informatii/tvaDed20">@informatii/tvaDed20</deduc20>
+      <deduc19 when="@informatii/tvaDed19">@informatii/tvaDed19</deduc19>
+      <deduc21 when="@informatii/tvaDed21">@informatii/tvaDed21</deduc21>
+      <deduc11 when="@informatii/tvaDed11">@informatii/tvaDed11</deduc11>
+      <deduc9 when="@informatii/tvaDed9">@informatii/tvaDed9</deduc9>
+      <deduc5 when="@informatii/tvaDed5">@informatii/tvaDed5</deduc5>
+    </date52>
+    <date53 when="@/sistemTVA">
+      <deduc24 when="@informatii/tvaDedAI24">@informatii/tvaDedAI24</deduc24>
+      <deduc20 when="@informatii/tvaDedAI20">@informatii/tvaDedAI20</deduc20>
+      <deduc19 when="@informatii/tvaDedAI19">@informatii/tvaDedAI19</deduc19>
+      <deduc21 when="@informatii/tvaDedAI21">@informatii/tvaDedAI21</deduc21>
+      <deduc11 when="@informatii/tvaDedAI11">@informatii/tvaDedAI11</deduc11>
+      <deduc9 when="@informatii/tvaDedAI9">@informatii/tvaDedAI9</deduc9>
+      <deduc5 when="@informatii/tvaDedAI5">@informatii/tvaDedAI5</deduc5>
+    </date53>
+  </date_deduc_TVAi>
+  <intocmit>
+    <reprezentant />
+    <tip_reprez>@functie_reprez</tip_reprez>
+    <tip_intocmit>@tip_intocmit</tip_intocmit>
+    <den_intocmit>@den_intocmit</den_intocmit>
+    <functie>@functie_intocmit</functie>
+    <calitate>@calitate_intocmit</calitate>
+    <cui_intocmit>@cif_intocmit</cui_intocmit>
+    <schim_opt>@schimb_optiune</schim_opt>
+    <optiune>@optiune</optiune>
+  </intocmit>
+  <body12 />
+  <tip1>
+    <tip_partener when="@/op1[tip_partener=1]/tip">1</tip_partener>
+    <sub1 each="op1 tip_partener=1">
+      <sub2>
+        <seq2>#</seq2>
+        <Tip>@tip</Tip>
+        <cota>@cota</cota>
+        <cuiP>@cuiP</cuiP>
+        <denP>@denP</denP>
+        <nrfact>@nrFact</nrfact>
+        <baza>@baza</baza>
+        <tva>@tva</tva>
+      </sub2>
+      <sub3 each="op11">
+        <codPR>@codPR</codPR>
+        <nrFacturi>@nrFactPR</nrFacturi>
+        <baza>@bazaPR</baza>
+        <tva>@tvaPR</tva>
+        <seq3>#</seq3>
+      </sub3>
+    </sub1>
+  </tip1>
+  <tip1>
+    <tip_partener when="@/op1[tip_partener=2]/tip">2</tip_partener>
+    <sub1 each="op1 tip_partener=2">
+      <sub2>
+        <seq2>#</seq2>
+        <Tip>@tip</Tip>
+        <cota>@cota</cota>
+        <cuiP>@cuiP</cuiP>
+        <denP>@denP</denP>
+        <adresa>
+          <tara>@taraP</tara>
+          <localitate>@locP</localitate>
+          <judet>@judP</judet>
+          <strada>@strP</strada>
+        </adresa>
+        <tip_document>@tip_document</tip_document>
+        <nrfact>@nrFact</nrfact>
+        <baza>@baza</baza>
+        <tva>@tva</tva>
+      </sub2>
+      <sub3 each="op11">
+        <codPR>@codPR</codPR>
+        <nrFacturi>@nrFactPR</nrFacturi>
+        <baza>@bazaPR</baza>
+        <tva>@tvaPR</tva>
+        <seq3>#</seq3>
+      </sub3>
+    </sub1>
+  </tip1>
+  <tip1>
+    <tip_partener when="@/op1[tip_partener=3]/tip">3</tip_partener>
+    <sub1 each="op1 tip_partener=3">
+      <sub2>
+        <seq2>#</seq2>
+        <Tip>@tip</Tip>
+        <cota>@cota</cota>
+        <cuiP>@cuiP</cuiP>
+        <denP>@denP</denP>
+        <nrfact>@nrFact</nrfact>
+        <baza>@baza</baza>
+        <tva>@tva</tva>
+      </sub2>
+      <sub3 each="op11">
+        <codPR>@codPR</codPR>
+        <nrFacturi>@nrFactPR</nrFacturi>
+        <baza>@bazaPR</baza>
+        <tva>@tvaPR</tva>
+        <seq3>#</seq3>
+      </sub3>
+    </sub1>
+  </tip1>
+  <tip1>
+    <tip_partener when="@/op1[tip_partener=4]/tip">4</tip_partener>
+    <sub1 each="op1 tip_partener=4">
+      <sub2>
+        <seq2>#</seq2>
+        <Tip>@tip</Tip>
+        <cota>@cota</cota>
+        <cuiP>@cuiP</cuiP>
+        <denP>@denP</denP>
+        <nrfact>@nrFact</nrfact>
+        <baza>@baza</baza>
+        <tva>@tva</tva>
+      </sub2>
+      <sub3 each="op11">
+        <codPR>@codPR</codPR>
+        <nrFacturi>@nrFactPR</nrFacturi>
+        <baza>@bazaPR</baza>
+        <tva>@tvaPR</tva>
+        <seq3>#</seq3>
+      </sub3>
+    </sub1>
+  </tip1>
+  <tip2>
+    <amef each="op2">
+      <tip>1</tip>
+      <luna>@luna</luna>
+      <nrAMEF>@nrAMEF</nrAMEF>
+      <nrbonuri>@nrBF</nrbonuri>
+      <incasari>@total</incasari>
+      <detaliu_amef>
+        <cota>5</cota>
+        <baza>@baza5</baza>
+        <tva>@TVA5</tva>
+      </detaliu_amef>
+      <detaliu_amef>
+        <cota>9</cota>
+        <baza>@baza9</baza>
+        <tva>@TVA9</tva>
+      </detaliu_amef>
+      <detaliu_amef>
+        <cota>11</cota>
+        <baza>@baza11</baza>
+        <tva>@TVA11</tva>
+      </detaliu_amef>
+      <detaliu_amef>
+        <cota>19</cota>
+        <baza>@baza19</baza>
+        <tva>@TVA19</tva>
+      </detaliu_amef>
+      <detaliu_amef>
+        <cota>20</cota>
+        <baza>@baza20</baza>
+        <tva>@TVA20</tva>
+      </detaliu_amef>
+      <detaliu_amef>
+        <cota>21</cota>
+        <baza>@baza21</baza>
+        <tva>@TVA21</tva>
+      </detaliu_amef>
+    </amef>
+    <ianuarie />
+  </tip2>
+</form1>

@@ -1,0 +1,1029 @@
+<form1>
+  <date_identificare>
+    <DENI>@den</DENI>
+    <TipBIL>@tipBIL</TipBIL>
+    <AP_LOCALITATE>company.city</AP_LOCALITATE>
+    <AP_BLOC>company.block</AP_BLOC>
+    <AP_APART>company.apartment</AP_APART>
+    <TELEFON>@telefon</TELEFON>
+    <AP_SCARA>company.staircase</AP_SCARA>
+    <AP_NR>company.number</AP_NR>
+    <AP_STRADA>company.seat_street</AP_STRADA>
+    <AP_JUDET>company.county_number | two</AP_JUDET>
+    <AP_SECTOR>company.sector</AP_SECTOR>
+    <REG_COM>@regCom</REG_COM>
+    <cif>@cui</cif>
+    <checkJJ>@bifaMC</checkJJ>
+    <checkDD>@bifaDD</checkDD>
+    <NUME2>@nume_intocmit</NUME2>
+    <NUME1>@nume_admin</NUME1>
+    <CALITATEA>@calit_intocmit</CALITATEA>
+    <tipAS>1</tipAS>
+    <rbl>@tipBIL | as BL=1 BS=2 UU=3</rbl>
+    <luna_r>@luna</luna_r>
+    <NUME4>@den_audi</NUME4>
+    <NUME5>@nr_audi</NUME5>
+    <NUME6>@cif_audi</NUME6>
+    <NUME3>@nri_intocmit</NUME3>
+    <NUME7>@cif_intocmit</NUME7>
+    <FPROP>@codPP</FPROP>
+    <interes_public when="@interes_public">@interes_public</interes_public>
+    <audit>@d_audit | as 1=D | else N</audit>
+    <audit1>@d_audit_intern | as 1=D | else N</audit1>
+    <audit2>@d_audit | as 2=D | else N</audit2>
+    <audit4>@d_audit | as 3=D | else N</audit4>
+    <checkGIE when="@bifaGG">@bifaGG</checkGIE>
+    <checkANet when="@bifaAA">@bifaAA</checkANet>
+    <audit3>1</audit3>
+    <codLEI when="@codLEI">@codLEI</codLEI>
+    <CAEN>@caen</CAEN>
+    <CAENe>@caenE</CAENe>
+    <d_caen when="@AN_CAEN | as 2024=2">@AN_CAEN | as 2024=2</d_caen>
+  </date_identificare>
+  <F10L>
+    <F10_info>
+      <F10_data />
+      <Table1>
+        <F10_r1><C1>Sold la:</C1></F10_r1>
+      </Table1>
+    </F10_info>
+    <Table1>
+      <F10_r1><C1 /><C2 /></F10_r1>
+      <R01><C1>@F10/F10_0011 | if tipBIL BL</C1><C2>@F10/F10_0012 | if tipBIL BL</C2></R01>
+      <R02><C1>@F10/F10_0021 | if tipBIL BL</C1><C2>@F10/F10_0022 | if tipBIL BL</C2></R02>
+      <R03><C1>@F10/F10_0031 | if tipBIL BL</C1><C2>@F10/F10_0032 | if tipBIL BL</C2></R03>
+      <R04><C1>@F10/F10_0041 | if tipBIL BL</C1><C2>@F10/F10_0042 | if tipBIL BL</C2></R04>
+      <R05><C1>@F10/F10_0051 | if tipBIL BL</C1><C2>@F10/F10_0052 | if tipBIL BL</C2></R05>
+      <R06><C1>@F10/F10_0061 | if tipBIL BL</C1><C2>@F10/F10_0062 | if tipBIL BL</C2></R06>
+      <R07><C1>@F10/F10_0071 | if tipBIL BL</C1><C2>@F10/F10_0072 | if tipBIL BL</C2></R07>
+      <R08><C1>@F10/F10_0081 | if tipBIL BL</C1><C2>@F10/F10_0082 | if tipBIL BL</C2></R08>
+      <R09><C1>@F10/F10_0091 | if tipBIL BL</C1><C2>@F10/F10_0092 | if tipBIL BL</C2></R09>
+      <R10><C1>@F10/F10_0101 | if tipBIL BL</C1><C2>@F10/F10_0102 | if tipBIL BL</C2></R10>
+      <R11><C1>@F10/F10_0111 | if tipBIL BL</C1><C2>@F10/F10_0112 | if tipBIL BL</C2></R11>
+      <R12><C1>@F10/F10_0121 | if tipBIL BL</C1><C2>@F10/F10_0122 | if tipBIL BL</C2></R12>
+      <R13><C1>@F10/F10_0131 | if tipBIL BL</C1><C2>@F10/F10_0132 | if tipBIL BL</C2></R13>
+      <R14><C1>@F10/F10_0141 | if tipBIL BL</C1><C2>@F10/F10_0142 | if tipBIL BL</C2></R14>
+      <R15><C1>@F10/F10_0151 | if tipBIL BL</C1><C2>@F10/F10_0152 | if tipBIL BL</C2></R15>
+      <R16><C1>@F10/F10_0161 | if tipBIL BL</C1><C2>@F10/F10_0162 | if tipBIL BL</C2></R16>
+      <R17><C1>@F10/F10_0171 | if tipBIL BL</C1><C2>@F10/F10_0172 | if tipBIL BL</C2></R17>
+      <R18><C1>@F10/F10_0181 | if tipBIL BL</C1><C2>@F10/F10_0182 | if tipBIL BL</C2></R18>
+      <R19><C1>@F10/F10_0191 | if tipBIL BL</C1><C2>@F10/F10_0192 | if tipBIL BL</C2></R19>
+      <R20><C1>@F10/F10_0201 | if tipBIL BL</C1><C2>@F10/F10_0202 | if tipBIL BL</C2></R20>
+      <R21><C1>@F10/F10_0211 | if tipBIL BL</C1><C2>@F10/F10_0212 | if tipBIL BL</C2></R21>
+      <R22><C1>@F10/F10_0221 | if tipBIL BL</C1><C2>@F10/F10_0222 | if tipBIL BL</C2></R22>
+      <R23><C1>@F10/F10_0231 | if tipBIL BL</C1><C2>@F10/F10_0232 | if tipBIL BL</C2></R23>
+      <R24><C1>@F10/F10_0241 | if tipBIL BL</C1><C2>@F10/F10_0242 | if tipBIL BL</C2></R24>
+      <R25><C1>@F10/F10_0251 | if tipBIL BL</C1><C2>@F10/F10_0252 | if tipBIL BL</C2></R25>
+      <R26><C1>@F10/F10_0261 | if tipBIL BL</C1><C2>@F10/F10_0262 | if tipBIL BL</C2></R26>
+      <R27><C1>@F10/F10_0271 | if tipBIL BL</C1><C2>@F10/F10_0272 | if tipBIL BL</C2></R27>
+      <R28><C1>@F10/F10_0281 | if tipBIL BL</C1><C2>@F10/F10_0282 | if tipBIL BL</C2></R28>
+      <R29><C1>@F10/F10_0291 | if tipBIL BL</C1><C2>@F10/F10_0292 | if tipBIL BL</C2></R29>
+      <R30><C1>@F10/F10_0301 | if tipBIL BL</C1><C2>@F10/F10_0302 | if tipBIL BL</C2></R30>
+      <R31><C1>@F10/F10_0311 | if tipBIL BL</C1><C2>@F10/F10_0312 | if tipBIL BL</C2></R31>
+      <R32><C1>@F10/F10_0321 | if tipBIL BL</C1><C2>@F10/F10_0322 | if tipBIL BL</C2></R32>
+      <R33><C1>@F10/F10_0331 | if tipBIL BL</C1><C2>@F10/F10_0332 | if tipBIL BL</C2></R33>
+      <R34><C1>@F10/F10_0341 | if tipBIL BL</C1><C2>@F10/F10_0342 | if tipBIL BL</C2></R34>
+      <R35><C1>@F10/F10_0351 | if tipBIL BL</C1><C2>@F10/F10_0352 | if tipBIL BL</C2></R35>
+      <R301><C1>@F10/F10_3011 | if tipBIL BL</C1><C2>@F10/F10_3012 | if tipBIL BL</C2></R301>
+      <R36><C1>@F10/F10_0361 | if tipBIL BL</C1><C2>@F10/F10_0362 | if tipBIL BL</C2></R36>
+      <R37><C1>@F10/F10_0371 | if tipBIL BL</C1><C2>@F10/F10_0372 | if tipBIL BL</C2></R37>
+      <R38><C1>@F10/F10_0381 | if tipBIL BL</C1><C2>@F10/F10_0382 | if tipBIL BL</C2></R38>
+      <R39><C1>@F10/F10_0391 | if tipBIL BL</C1><C2>@F10/F10_0392 | if tipBIL BL</C2></R39>
+      <R40><C1>@F10/F10_0401 | if tipBIL BL</C1><C2>@F10/F10_0402 | if tipBIL BL</C2></R40>
+      <R41><C1>@F10/F10_0411 | if tipBIL BL</C1><C2>@F10/F10_0412 | if tipBIL BL</C2></R41>
+      <R42><C1>@F10/F10_0421 | if tipBIL BL</C1><C2>@F10/F10_0422 | if tipBIL BL</C2></R42>
+      <R43><C1>@F10/F10_0431 | if tipBIL BL</C1><C2>@F10/F10_0432 | if tipBIL BL</C2></R43>
+      <R44><C1>@F10/F10_0441 | if tipBIL BL</C1><C2>@F10/F10_0442 | if tipBIL BL</C2></R44>
+      <R45><C1>@F10/F10_0451 | if tipBIL BL</C1><C2>@F10/F10_0452 | if tipBIL BL</C2></R45>
+      <R46><C1>@F10/F10_0461 | if tipBIL BL</C1><C2>@F10/F10_0462 | if tipBIL BL</C2></R46>
+      <R47><C1>@F10/F10_0471 | if tipBIL BL</C1><C2>@F10/F10_0472 | if tipBIL BL</C2></R47>
+      <R48><C1>@F10/F10_0481 | if tipBIL BL</C1><C2>@F10/F10_0482 | if tipBIL BL</C2></R48>
+      <R49><C1>@F10/F10_0491 | if tipBIL BL</C1><C2>@F10/F10_0492 | if tipBIL BL</C2></R49>
+      <R50><C1>@F10/F10_0501 | if tipBIL BL</C1><C2>@F10/F10_0502 | if tipBIL BL</C2></R50>
+      <R51><C1>@F10/F10_0511 | if tipBIL BL</C1><C2>@F10/F10_0512 | if tipBIL BL</C2></R51>
+      <R52><C1>@F10/F10_0521 | if tipBIL BL</C1><C2>@F10/F10_0522 | if tipBIL BL</C2></R52>
+      <R53><C1>@F10/F10_0531 | if tipBIL BL</C1><C2>@F10/F10_0532 | if tipBIL BL</C2></R53>
+      <R54><C1>@F10/F10_0541 | if tipBIL BL</C1><C2>@F10/F10_0542 | if tipBIL BL</C2></R54>
+      <R55><C1>@F10/F10_0551 | if tipBIL BL</C1><C2>@F10/F10_0552 | if tipBIL BL</C2></R55>
+      <R56><C1>@F10/F10_0561 | if tipBIL BL</C1><C2>@F10/F10_0562 | if tipBIL BL</C2></R56>
+      <R57><C1>@F10/F10_0571 | if tipBIL BL</C1><C2>@F10/F10_0572 | if tipBIL BL</C2></R57>
+      <R58><C1>@F10/F10_0581 | if tipBIL BL</C1><C2>@F10/F10_0582 | if tipBIL BL</C2></R58>
+      <R59><C1>@F10/F10_0591 | if tipBIL BL</C1><C2>@F10/F10_0592 | if tipBIL BL</C2></R59>
+      <R60><C1>@F10/F10_0601 | if tipBIL BL</C1><C2>@F10/F10_0602 | if tipBIL BL</C2></R60>
+      <R61><C1>@F10/F10_0611 | if tipBIL BL</C1><C2>@F10/F10_0612 | if tipBIL BL</C2></R61>
+      <R62><C1>@F10/F10_0621 | if tipBIL BL</C1><C2>@F10/F10_0622 | if tipBIL BL</C2></R62>
+      <R63><C1>@F10/F10_0631 | if tipBIL BL</C1><C2>@F10/F10_0632 | if tipBIL BL</C2></R63>
+      <R64><C1>@F10/F10_0641 | if tipBIL BL</C1><C2>@F10/F10_0642 | if tipBIL BL</C2></R64>
+      <R65><C1>@F10/F10_0651 | if tipBIL BL</C1><C2>@F10/F10_0652 | if tipBIL BL</C2></R65>
+      <R66><C1>@F10/F10_0661 | if tipBIL BL</C1><C2>@F10/F10_0662 | if tipBIL BL</C2></R66>
+      <R67><C1>@F10/F10_0671 | if tipBIL BL</C1><C2>@F10/F10_0672 | if tipBIL BL</C2></R67>
+      <R68><C1>@F10/F10_0681 | if tipBIL BL</C1><C2>@F10/F10_0682 | if tipBIL BL</C2></R68>
+      <R69><C1>@F10/F10_0691 | if tipBIL BL</C1><C2>@F10/F10_0692 | if tipBIL BL</C2></R69>
+      <R70><C1>@F10/F10_0701 | if tipBIL BL</C1><C2>@F10/F10_0702 | if tipBIL BL</C2></R70>
+      <R71><C1>@F10/F10_0711 | if tipBIL BL</C1><C2>@F10/F10_0712 | if tipBIL BL</C2></R71>
+      <R72><C1>@F10/F10_0721 | if tipBIL BL</C1><C2>@F10/F10_0722 | if tipBIL BL</C2></R72>
+      <R73><C1>@F10/F10_0731 | if tipBIL BL</C1><C2>@F10/F10_0732 | if tipBIL BL</C2></R73>
+      <R74><C1>@F10/F10_0741 | if tipBIL BL</C1><C2>@F10/F10_0742 | if tipBIL BL</C2></R74>
+      <R75><C1>@F10/F10_0751 | if tipBIL BL</C1><C2>@F10/F10_0752 | if tipBIL BL</C2></R75>
+      <R76><C1>@F10/F10_0761 | if tipBIL BL</C1><C2>@F10/F10_0762 | if tipBIL BL</C2></R76>
+      <R77><C1>@F10/F10_0771 | if tipBIL BL</C1><C2>@F10/F10_0772 | if tipBIL BL</C2></R77>
+      <R78><C1>@F10/F10_0781 | if tipBIL BL</C1><C2>@F10/F10_0782 | if tipBIL BL</C2></R78>
+      <R79><C1>@F10/F10_0791 | if tipBIL BL</C1><C2>@F10/F10_0792 | if tipBIL BL</C2></R79>
+      <R80><C1>@F10/F10_0801 | if tipBIL BL</C1><C2>@F10/F10_0802 | if tipBIL BL</C2></R80>
+      <R81><C1>@F10/F10_0811 | if tipBIL BL</C1><C2>@F10/F10_0812 | if tipBIL BL</C2></R81>
+      <R82><C1>@F10/F10_0821 | if tipBIL BL</C1><C2>@F10/F10_0822 | if tipBIL BL</C2></R82>
+      <R83><C1>@F10/F10_0831 | if tipBIL BL</C1><C2>@F10/F10_0832 | if tipBIL BL</C2></R83>
+      <R84><C1>@F10/F10_0841 | if tipBIL BL</C1><C2>@F10/F10_0842 | if tipBIL BL</C2></R84>
+      <R85><C1>@F10/F10_0851 | if tipBIL BL</C1><C2>@F10/F10_0852 | if tipBIL BL</C2></R85>
+      <R86><C1>@F10/F10_0861 | if tipBIL BL</C1><C2>@F10/F10_0862 | if tipBIL BL</C2></R86>
+      <R87><C1>@F10/F10_0871 | if tipBIL BL</C1><C2>@F10/F10_0872 | if tipBIL BL</C2></R87>
+      <R88><C1>@F10/F10_0881 | if tipBIL BL</C1><C2>@F10/F10_0882 | if tipBIL BL</C2></R88>
+      <R89><C1>@F10/F10_0891 | if tipBIL BL</C1><C2>@F10/F10_0892 | if tipBIL BL</C2></R89>
+      <R90><C1>@F10/F10_0901 | if tipBIL BL</C1><C2>@F10/F10_0902 | if tipBIL BL</C2></R90>
+      <R91><C1>@F10/F10_0911 | if tipBIL BL</C1><C2>@F10/F10_0912 | if tipBIL BL</C2></R91>
+      <R92><C1>@F10/F10_0921 | if tipBIL BL</C1><C2>@F10/F10_0922 | if tipBIL BL</C2></R92>
+      <R93><C1>@F10/F10_0931 | if tipBIL BL</C1><C2>@F10/F10_0932 | if tipBIL BL</C2></R93>
+      <R94><C1>@F10/F10_0941 | if tipBIL BL</C1><C2>@F10/F10_0942 | if tipBIL BL</C2></R94>
+      <R95><C1>@F10/F10_0951 | if tipBIL BL</C1><C2>@F10/F10_0952 | if tipBIL BL</C2></R95>
+      <R96><C1>@F10/F10_0961 | if tipBIL BL</C1><C2>@F10/F10_0962 | if tipBIL BL</C2></R96>
+      <R97><C1>@F10/F10_0971 | if tipBIL BL</C1><C2>@F10/F10_0972 | if tipBIL BL</C2></R97>
+      <R98><C1>@F10/F10_0981 | if tipBIL BL</C1><C2>@F10/F10_0982 | if tipBIL BL</C2></R98>
+      <R99><C1>@F10/F10_0991 | if tipBIL BL</C1><C2>@F10/F10_0992 | if tipBIL BL</C2></R99>
+      <R100><C1>@F10/F10_1001 | if tipBIL BL</C1><C2>@F10/F10_1002 | if tipBIL BL</C2></R100>
+      <R101><C1>@F10/F10_1011 | if tipBIL BL</C1><C2>@F10/F10_1012 | if tipBIL BL</C2></R101>
+      <R102><C1>@F10/F10_1021 | if tipBIL BL</C1><C2>@F10/F10_1022 | if tipBIL BL</C2></R102>
+      <R103><C1>@F10/F10_1031 | if tipBIL BL</C1><C2>@F10/F10_1032 | if tipBIL BL</C2></R103>
+    </Table1>
+    <SEMNATURI><NUME1>@nume_admin</NUME1><NUME2>@nume_intocmit</NUME2><NUME3>@nri_intocmit</NUME3><CALIT /></SEMNATURI>
+  </F10L>
+  <F10S>
+    <F10_info>
+      <F10_data />
+      <Table1><F10_r1 /></Table1>
+    </F10_info>
+    <C1 /><C2 />
+    <C1>@F10/F10_0011 | if tipBIL BS UU</C1><C2>@F10/F10_0012 | if tipBIL BS UU</C2>
+    <C1>@F10/F10_0021 | if tipBIL BS UU</C1><C2>@F10/F10_0022 | if tipBIL BS UU</C2>
+    <C1>@F10/F10_0031 | if tipBIL BS UU</C1><C2>@F10/F10_0032 | if tipBIL BS UU</C2>
+    <C1>@F10/F10_0041 | if tipBIL BS UU</C1><C2>@F10/F10_0042 | if tipBIL BS UU</C2>
+    <C1>@F10/F10_0051 | if tipBIL BS UU</C1><C2>@F10/F10_0052 | if tipBIL BS UU</C2>
+    <C1>@F10/F10_3011 | if tipBIL BS UU</C1><C2>@F10/F10_3012 | if tipBIL BS UU</C2>
+    <C1>@F10/F10_3021 | if tipBIL BS UU</C1><C2>@F10/F10_3022 | if tipBIL BS UU</C2>
+    <C1>@F10/F10_0061 | if tipBIL BS UU</C1><C2>@F10/F10_0062 | if tipBIL BS UU</C2>
+    <C1>@F10/F10_0071 | if tipBIL BS UU</C1><C2>@F10/F10_0072 | if tipBIL BS UU</C2>
+    <C1>@F10/F10_0081 | if tipBIL BS UU</C1><C2>@F10/F10_0082 | if tipBIL BS UU</C2>
+    <C1>@F10/F10_0091 | if tipBIL BS UU</C1><C2>@F10/F10_0092 | if tipBIL BS UU</C2>
+    <C1>@F10/F10_0101 | if tipBIL BS UU</C1><C2>@F10/F10_0102 | if tipBIL BS UU</C2>
+    <R11><C1>@F10/F10_0111 | if tipBIL BS UU</C1><C2>@F10/F10_0112 | if tipBIL BS UU</C2></R11>
+    <R12><C1>@F10/F10_0121 | if tipBIL BS UU</C1><C2>@F10/F10_0122 | if tipBIL BS UU</C2></R12>
+    <C1>@F10/F10_0131 | if tipBIL BS UU</C1><C2>@F10/F10_0132 | if tipBIL BS UU</C2>
+    <C1>@F10/F10_0141 | if tipBIL BS UU</C1><C2>@F10/F10_0142 | if tipBIL BS UU</C2>
+    <C1>@F10/F10_0151 | if tipBIL BS UU</C1><C2>@F10/F10_0152 | if tipBIL BS UU</C2>
+    <C1>@F10/F10_0161 | if tipBIL BS UU</C1><C2>@F10/F10_0162 | if tipBIL BS UU</C2>
+    <C1>@F10/F10_0171 | if tipBIL BS UU</C1><C2>@F10/F10_0172 | if tipBIL BS UU</C2>
+    <C1>@F10/F10_0181 | if tipBIL BS UU</C1><C2>@F10/F10_0182 | if tipBIL BS UU</C2>
+    <C1>@F10/F10_0191 | if tipBIL BS UU</C1><C2>@F10/F10_0192 | if tipBIL BS UU</C2>
+    <C1>@F10/F10_0201 | if tipBIL BS UU</C1><C2>@F10/F10_0202 | if tipBIL BS UU</C2>
+    <C1>@F10/F10_0211 | if tipBIL BS UU</C1><C2>@F10/F10_0212 | if tipBIL BS UU</C2>
+    <C1>@F10/F10_0221 | if tipBIL BS UU</C1><C2>@F10/F10_0222 | if tipBIL BS UU</C2>
+    <C1>@F10/F10_0231 | if tipBIL BS UU</C1><C2>@F10/F10_0232 | if tipBIL BS UU</C2>
+    <C1>@F10/F10_0241 | if tipBIL BS UU</C1><C2>@F10/F10_0242 | if tipBIL BS UU</C2>
+    <C1>@F10/F10_0251 | if tipBIL BS UU</C1><C2>@F10/F10_0252 | if tipBIL BS UU</C2>
+    <R26><C1>@F10/F10_0261 | if tipBIL BS UU</C1><C2>@F10/F10_0262 | if tipBIL BS UU</C2></R26>
+    <R27><C1>@F10/F10_0271 | if tipBIL BS UU</C1><C2>@F10/F10_0272 | if tipBIL BS UU</C2></R27>
+    <R28><C1>@F10/F10_0281 | if tipBIL BS UU</C1><C2>@F10/F10_0282 | if tipBIL BS UU</C2></R28>
+    <C1>@F10/F10_0291 | if tipBIL BS UU</C1><C2>@F10/F10_0292 | if tipBIL BS UU</C2>
+    <C1>@F10/F10_0301 | if tipBIL BS UU</C1><C2>@F10/F10_0302 | if tipBIL BS UU</C2>
+    <C1>@F10/F10_0311 | if tipBIL BS UU</C1><C2>@F10/F10_0312 | if tipBIL BS UU</C2>
+    <C1>@F10/F10_0321 | if tipBIL BS UU</C1><C2>@F10/F10_0322 | if tipBIL BS UU</C2>
+    <R33><C1>@F10/F10_0331 | if tipBIL BS UU</C1><C2>@F10/F10_0332 | if tipBIL BS UU</C2></R33>
+    <C1>@F10/F10_0341 | if tipBIL BS UU</C1><C2>@F10/F10_0342 | if tipBIL BS UU</C2>
+    <C1>@F10/F10_0351 | if tipBIL BS UU</C1><C2>@F10/F10_0352 | if tipBIL BS UU</C2>
+    <C1>@F10/F10_0361 | if tipBIL BS UU</C1><C2>@F10/F10_0362 | if tipBIL BS UU</C2>
+    <C1>@F10/F10_0371 | if tipBIL BS UU</C1><C2>@F10/F10_0372 | if tipBIL BS UU</C2>
+    <C1>@F10/F10_0381 | if tipBIL BS UU</C1><C2>@F10/F10_0382 | if tipBIL BS UU</C2>
+    <C1>@F10/F10_0391 | if tipBIL BS UU</C1><C2>@F10/F10_0392 | if tipBIL BS UU</C2>
+    <C1>@F10/F10_0401 | if tipBIL BS UU</C1><C2>@F10/F10_0402 | if tipBIL BS UU</C2>
+    <C1>@F10/F10_0411 | if tipBIL BS UU</C1><C2>@F10/F10_0412 | if tipBIL BS UU</C2>
+    <C1>@F10/F10_0421 | if tipBIL BS UU</C1><C2>@F10/F10_0422 | if tipBIL BS UU</C2>
+    <C1>@F10/F10_0431 | if tipBIL BS UU</C1><C2>@F10/F10_0432 | if tipBIL BS UU</C2>
+    <C1>@F10/F10_0441 | if tipBIL BS UU</C1><C2>@F10/F10_0442 | if tipBIL BS UU</C2>
+    <C1>@F10/F10_0451 | if tipBIL BS UU</C1><C2>@F10/F10_0452 | if tipBIL BS UU</C2>
+    <C1>@F10/F10_0461 | if tipBIL BS UU</C1><C2>@F10/F10_0462 | if tipBIL BS UU</C2>
+    <C1>@F10/F10_0471 | if tipBIL BS UU</C1><C2>@F10/F10_0472 | if tipBIL BS UU</C2>
+    <C1>@F10/F10_0481 | if tipBIL BS UU</C1><C2>@F10/F10_0482 | if tipBIL BS UU</C2>
+    <C1>@F10/F10_0491 | if tipBIL BS UU</C1><C2>@F10/F10_0492 | if tipBIL BS UU</C2>
+    <SEMNATURI><NUME1>@nume_admin</NUME1><NUME2>@nume_intocmit</NUME2><CALIT /><NUME3>@nri_intocmit</NUME3></SEMNATURI>
+  </F10S>
+  <F20_data />
+  <Table1>
+    <F20_r1><C1>Exerciţiul financiar</C1></F20_r1>
+  </Table1>
+  <F20_r1><C1>Precedent</C1><C2>Curent</C2></F20_r1>
+  <R01><C1>@F20/F20_0011 | if tipBIL BL BS</C1><C2>@F20/F20_0012 | if tipBIL BL BS</C2></R01>
+  <C1>@F20/F20_3011 | if tipBIL BL BS</C1><C2>@F20/F20_3012 | if tipBIL BL BS</C2>
+  <C1>@F20/F20_3181 | if tipBIL BL BS</C1><C2>@F20/F20_3182 | if tipBIL BL BS</C2>
+  <C1>@F20/F20_0021 | if tipBIL BL BS</C1><C2>@F20/F20_0022 | if tipBIL BL BS</C2>
+  <C1>@F20/F20_0031 | if tipBIL BL BS</C1><C2>@F20/F20_0032 | if tipBIL BL BS</C2>
+  <R04><C1>@F20/F20_0041 | if tipBIL BL BS</C1><C2>@F20/F20_0042 | if tipBIL BL BS</C2></R04>
+  <C1>@F20/F20_0051 | if tipBIL BL BS</C1><C2>@F20/F20_0052 | if tipBIL BL BS</C2>
+  <C1>@F20/F20_0061 | if tipBIL BL BS</C1><C2>@F20/F20_0062 | if tipBIL BL BS</C2>
+  <C1>@F20/F20_0071 | if tipBIL BL BS</C1><C2>@F20/F20_0072 | if tipBIL BL BS</C2>
+  <C1>@F20/F20_0081 | if tipBIL BL BS</C1><C2>@F20/F20_0082 | if tipBIL BL BS</C2>
+  <R09><C1>@F20/F20_0091 | if tipBIL BL BS</C1><C2>@F20/F20_0092 | if tipBIL BL BS</C2></R09>
+  <C1>@F20/F20_0101 | if tipBIL BL BS</C1><C2>@F20/F20_0102 | if tipBIL BL BS</C2>
+  <C1>@F20/F20_0111 | if tipBIL BL BS</C1><C2>@F20/F20_0112 | if tipBIL BL BS</C2>
+  <R12><C1>@F20/F20_0121 | if tipBIL BL BS</C1><C2>@F20/F20_0122 | if tipBIL BL BS</C2></R12>
+  <C1>@F20/F20_0131 | if tipBIL BL BS</C1><C2>@F20/F20_0132 | if tipBIL BL BS</C2>
+  <R14><C1>@F20/F20_0141 | if tipBIL BL BS</C1><C2>@F20/F20_0142 | if tipBIL BL BS</C2></R14>
+  <R15><C1>@F20/F20_0151 | if tipBIL BL BS</C1><C2>@F20/F20_0152 | if tipBIL BL BS</C2></R15>
+  <R16><C1>@F20/F20_0161 | if tipBIL BL BS</C1><C2>@F20/F20_0162 | if tipBIL BL BS</C2></R16>
+  <R17><C1>@F20/F20_0171 | if tipBIL BL BS</C1><C2>@F20/F20_0172 | if tipBIL BL BS</C2></R17>
+  <R18><C1>@F20/F20_0181 | if tipBIL BL BS</C1><C2>@F20/F20_0182 | if tipBIL BL BS</C2></R18>
+  <C1>@F20/F20_0191 | if tipBIL BL BS</C1><C2>@F20/F20_0192 | if tipBIL BL BS</C2>
+  <C1>@F20/F20_3021 | if tipBIL BL BS</C1><C2>@F20/F20_3022 | if tipBIL BL BS</C2>
+  <C1>@F20/F20_3031 | if tipBIL BL BS</C1><C2>@F20/F20_3032 | if tipBIL BL BS</C2>
+  <R20><C1>@F20/F20_0201 | if tipBIL BL BS</C1><C2>@F20/F20_0202 | if tipBIL BL BS</C2></R20>
+  <R21><C1>@F20/F20_0211 | if tipBIL BL BS</C1><C2>@F20/F20_0212 | if tipBIL BL BS</C2></R21>
+  <C1>@F20/F20_0221 | if tipBIL BL BS</C1><C2>@F20/F20_0222 | if tipBIL BL BS</C2>
+  <R23><C1>@F20/F20_0231 | if tipBIL BL BS</C1><C2>@F20/F20_0232 | if tipBIL BL BS</C2></R23>
+  <R24><C1>@F20/F20_0241 | if tipBIL BL BS</C1><C2>@F20/F20_0242 | if tipBIL BL BS</C2></R24>
+  <R25><C1>@F20/F20_0251 | if tipBIL BL BS</C1><C2>@F20/F20_0252 | if tipBIL BL BS</C2></R25>
+  <R306><C1>@F20/F20_3061 | if tipBIL BL BS</C1><C2>@F20/F20_3062 | if tipBIL BL BS</C2></R306>
+  <R26><C1>@F20/F20_0261 | if tipBIL BL BS</C1><C2>@F20/F20_0262 | if tipBIL BL BS</C2></R26>
+  <R27><C1>@F20/F20_0271 | if tipBIL BL BS</C1><C2>@F20/F20_0272 | if tipBIL BL BS</C2></R27>
+  <C1>@F20/F20_0281 | if tipBIL BL BS</C1><C2>@F20/F20_0282 | if tipBIL BL BS</C2>
+  <R29><C1>@F20/F20_0291 | if tipBIL BL BS</C1><C2>@F20/F20_0292 | if tipBIL BL BS</C2></R29>
+  <R30><C1>@F20/F20_0301 | if tipBIL BL BS</C1><C2>@F20/F20_0302 | if tipBIL BL BS</C2></R30>
+  <R31><C1>@F20/F20_0311 | if tipBIL BL BS</C1><C2>@F20/F20_0312 | if tipBIL BL BS</C2></R31>
+  <R32><C1>@F20/F20_0321 | if tipBIL BL BS</C1><C2>@F20/F20_0322 | if tipBIL BL BS</C2></R32>
+  <R33><C1>@F20/F20_0331 | if tipBIL BL BS</C1><C2>@F20/F20_0332 | if tipBIL BL BS</C2></R33>
+  <R307><C1>@F20/F20_3071 | if tipBIL BL BS</C1><C2>@F20/F20_3072 | if tipBIL BL BS</C2></R307>
+  <R308><C1>@F20/F20_3081 | if tipBIL BL BS</C1><C2>@F20/F20_3082 | if tipBIL BL BS</C2></R308>
+  <R309><C1>@F20/F20_3091 | if tipBIL BL BS</C1><C2>@F20/F20_3092 | if tipBIL BL BS</C2></R309>
+  <R310><C1>@F20/F20_3101 | if tipBIL BL BS</C1><C2>@F20/F20_3102 | if tipBIL BL BS</C2></R310>
+  <R311><C1>@F20/F20_3111 | if tipBIL BL BS</C1><C2>@F20/F20_3112 | if tipBIL BL BS</C2></R311>
+  <R312><C1>@F20/F20_3121 | if tipBIL BL BS</C1><C2>@F20/F20_3122 | if tipBIL BL BS</C2></R312>
+  <R313><C1>@F20/F20_3131 | if tipBIL BL BS</C1><C2>@F20/F20_3132 | if tipBIL BL BS</C2></R313>
+  <R314><C1>@F20/F20_3141 | if tipBIL BL BS</C1><C2>@F20/F20_3142 | if tipBIL BL BS</C2></R314>
+  <R315><C1>@F20/F20_3151 | if tipBIL BL BS</C1><C2>@F20/F20_3152 | if tipBIL BL BS</C2></R315>
+  <R316><C1>@F20/F20_3161 | if tipBIL BL BS</C1><C2>@F20/F20_3162 | if tipBIL BL BS</C2></R316>
+  <R34><C1>@F20/F20_0341 | if tipBIL BL BS</C1><C2>@F20/F20_0342 | if tipBIL BL BS</C2></R34>
+  <R35><C1>@F20/F20_0351 | if tipBIL BL BS</C1><C2>@F20/F20_0352 | if tipBIL BL BS</C2></R35>
+  <R36><C1>@F20/F20_0361 | if tipBIL BL BS</C1><C2>@F20/F20_0362 | if tipBIL BL BS</C2></R36>
+  <R37><C1>@F20/F20_0371 | if tipBIL BL BS</C1><C2>@F20/F20_0372 | if tipBIL BL BS</C2></R37>
+  <R38><C1>@F20/F20_0381 | if tipBIL BL BS</C1><C2>@F20/F20_0382 | if tipBIL BL BS</C2></R38>
+  <R39><C1>@F20/F20_0391 | if tipBIL BL BS</C1><C2>@F20/F20_0392 | if tipBIL BL BS</C2></R39>
+  <R40><C1>@F20/F20_0401 | if tipBIL BL BS</C1><C2>@F20/F20_0402 | if tipBIL BL BS</C2></R40>
+  <R41><C1>@F20/F20_0411 | if tipBIL BL BS</C1><C2>@F20/F20_0412 | if tipBIL BL BS</C2></R41>
+  <R42><C1>@F20/F20_0421 | if tipBIL BL BS</C1><C2>@F20/F20_0422 | if tipBIL BL BS</C2></R42>
+  <R43><C1>@F20/F20_0431 | if tipBIL BL BS</C1><C2>@F20/F20_0432 | if tipBIL BL BS</C2></R43>
+  <R44><C1>@F20/F20_0441 | if tipBIL BL BS</C1><C2>@F20/F20_0442 | if tipBIL BL BS</C2></R44>
+  <R45><C1>@F20/F20_0451 | if tipBIL BL BS</C1><C2>@F20/F20_0452 | if tipBIL BL BS</C2></R45>
+  <R46><C1>@F20/F20_0461 | if tipBIL BL BS</C1><C2>@F20/F20_0462 | if tipBIL BL BS</C2></R46>
+  <R47><C1>@F20/F20_0471 | if tipBIL BL BS</C1><C2>@F20/F20_0472 | if tipBIL BL BS</C2></R47>
+  <R48><C1>@F20/F20_0481 | if tipBIL BL BS</C1><C2>@F20/F20_0482 | if tipBIL BL BS</C2></R48>
+  <R49><C1>@F20/F20_0491 | if tipBIL BL BS</C1><C2>@F20/F20_0492 | if tipBIL BL BS</C2></R49>
+  <R50><C1>@F20/F20_0501 | if tipBIL BL BS</C1><C2>@F20/F20_0502 | if tipBIL BL BS</C2></R50>
+  <R51><C1>@F20/F20_0511 | if tipBIL BL BS</C1><C2>@F20/F20_0512 | if tipBIL BL BS</C2></R51>
+  <R52><C1>@F20/F20_0521 | if tipBIL BL BS</C1><C2>@F20/F20_0522 | if tipBIL BL BS</C2></R52>
+  <R53><C1>@F20/F20_0531 | if tipBIL BL BS</C1><C2>@F20/F20_0532 | if tipBIL BL BS</C2></R53>
+  <R54><C1>@F20/F20_0541 | if tipBIL BL BS</C1><C2>@F20/F20_0542 | if tipBIL BL BS</C2></R54>
+  <R55><C1>@F20/F20_0551 | if tipBIL BL BS</C1><C2>@F20/F20_0552 | if tipBIL BL BS</C2></R55>
+  <R56><C1>@F20/F20_0561 | if tipBIL BL BS</C1><C2>@F20/F20_0562 | if tipBIL BL BS</C2></R56>
+  <R57><C1>@F20/F20_0571 | if tipBIL BL BS</C1><C2>@F20/F20_0572 | if tipBIL BL BS</C2></R57>
+  <R58><C1>@F20/F20_0581 | if tipBIL BL BS</C1><C2>@F20/F20_0582 | if tipBIL BL BS</C2></R58>
+  <R59><C1>@F20/F20_0591 | if tipBIL BL BS</C1><C2>@F20/F20_0592 | if tipBIL BL BS</C2></R59>
+  <R60><C1>@F20/F20_0601 | if tipBIL BL BS</C1><C2>@F20/F20_0602 | if tipBIL BL BS</C2></R60>
+  <R61><C1>@F20/F20_0611 | if tipBIL BL BS</C1><C2>@F20/F20_0612 | if tipBIL BL BS</C2></R61>
+  <R62><C1>@F20/F20_0621 | if tipBIL BL BS</C1><C2>@F20/F20_0622 | if tipBIL BL BS</C2></R62>
+  <R63><C1>@F20/F20_0631 | if tipBIL BL BS</C1><C2>@F20/F20_0632 | if tipBIL BL BS</C2></R63>
+  <R64><C1>@F20/F20_0641 | if tipBIL BL BS</C1><C2>@F20/F20_0642 | if tipBIL BL BS</C2></R64>
+  <R65><C1>@F20/F20_0651 | if tipBIL BL BS</C1><C2>@F20/F20_0652 | if tipBIL BL BS</C2></R65>
+  <R66><C1>@F20/F20_0661 | if tipBIL BL BS</C1><C2>@F20/F20_0662 | if tipBIL BL BS</C2></R66>
+  <R304><C1>@F20/F20_3041 | if tipBIL BL BS</C1><C2>@F20/F20_3042 | if tipBIL BL BS</C2></R304>
+  <R305><C1>@F20/F20_3051 | if tipBIL BL BS</C1><C2>@F20/F20_3052 | if tipBIL BL BS</C2></R305>
+  <R67><C1>@F20/F20_0671 | if tipBIL BL BS</C1><C2>@F20/F20_0672 | if tipBIL BL BS</C2></R67>
+  <R317><C1>@F20/F20_3171 | if tipBIL BL BS</C1><C2>@F20/F20_3172 | if tipBIL BL BS</C2></R317>
+  <R68><C1>@F20/F20_0681 | if tipBIL BL BS</C1><C2>@F20/F20_0682 | if tipBIL BL BS</C2></R68>
+  <R69><C1>@F20/F20_0691 | if tipBIL BL BS</C1><C2>@F20/F20_0692 | if tipBIL BL BS</C2></R69>
+  <R70><C1>@F20/F20_0701 | if tipBIL BL BS</C1><C2>@F20/F20_0702 | if tipBIL BL BS</C2></R70>
+  <SEMNATURI><NUME1>@nume_admin</NUME1><NUME2>@nume_intocmit</NUME2><NUME3>@nri_intocmit</NUME3><CALIT /></SEMNATURI>
+  <F20_data />
+  <Table1>
+    <F20_r1><C1>Exercitiul financiar</C1></F20_r1>
+  </Table1>
+  <F20_r1><C1>Precedent</C1><C2>Curent</C2></F20_r1>
+  <R01><C1>@F20/F20_0011 | if tipBIL UU</C1><C2>@F20/F20_0012 | if tipBIL UU</C2></R01>
+  <R301><C1>@F20/F20_3011 | if tipBIL UU</C1><C2>@F20/F20_3012 | if tipBIL UU</C2></R301>
+  <R305><C1>@F20/F20_3051 | if tipBIL UU</C1><C2>@F20/F20_3052 | if tipBIL UU</C2></R305>
+  <R02><C1>@F20/F20_0021 | if tipBIL UU</C1><C2>@F20/F20_0022 | if tipBIL UU</C2></R02>
+  <R03><C1>@F20/F20_0031 | if tipBIL UU</C1><C2>@F20/F20_0032 | if tipBIL UU</C2></R03>
+  <R04><C1>@F20/F20_0041 | if tipBIL UU</C1><C2>@F20/F20_0042 | if tipBIL UU</C2></R04>
+  <R05><C1>@F20/F20_0051 | if tipBIL UU</C1><C2>@F20/F20_0052 | if tipBIL UU</C2></R05>
+  <R06><C1>@F20/F20_0061 | if tipBIL UU</C1><C2>@F20/F20_0062 | if tipBIL UU</C2></R06>
+  <R302><C1>@F20/F20_3021 | if tipBIL UU</C1><C2>@F20/F20_3022 | if tipBIL UU</C2></R302>
+  <R303><C1>@F20/F20_3031 | if tipBIL UU</C1><C2>@F20/F20_3032 | if tipBIL UU</C2></R303>
+  <R07><C1>@F20/F20_0071 | if tipBIL UU</C1><C2>@F20/F20_0072 | if tipBIL UU</C2></R07>
+  <R304><C1>@F20/F20_3041 | if tipBIL UU</C1><C2>@F20/F20_3042 | if tipBIL UU</C2></R304>
+  <R08><C1>@F20/F20_0081 | if tipBIL UU</C1><C2>@F20/F20_0082 | if tipBIL UU</C2></R08>
+  <R09><C1>@F20/F20_0091 | if tipBIL UU</C1><C2>@F20/F20_0092 | if tipBIL UU</C2></R09>
+  <SEMNATURI><NUME1>@nume_admin</NUME1><NUME2>@nume_intocmit</NUME2><NUME3>@nri_intocmit</NUME3><CALIT /></SEMNATURI>
+  <F30_data />
+  <Table1>
+    <R01><C1>@F30/F30_0011</C1><C2>@F30/F30_0012</C2></R01>
+    <R02><C1>@F30/F30_0021</C1><C2>@F30/F30_0022</C2></R02>
+    <R03><C1>@F30/F30_0031</C1><C2>@F30/F30_0032</C2></R03>
+  </Table1>
+  <Table2>
+    <R04><C1>@F30/F30_0041</C1><C2>@F30/F30_0042</C2><C3>@F30/F30_0043</C3></R04>
+    <R05><C1>@F30/F30_0051</C1><C2>@F30/F30_0052</C2><C3>@F30/F30_0053</C3></R05>
+    <R06><C1>@F30/F30_0061</C1><C2>@F30/F30_0062</C2><C3>@F30/F30_0063</C3></R06>
+    <R07><C1>@F30/F30_0071</C1><C2>@F30/F30_0072</C2><C3>@F30/F30_0073</C3></R07>
+    <R08><C1>@F30/F30_0081</C1><C2>@F30/F30_0082</C2><C3>@F30/F30_0083</C3></R08>
+    <R09><C1>@F30/F30_0091</C1><C2>@F30/F30_0092</C2><C3>@F30/F30_0093</C3></R09>
+    <R10><C1>@F30/F30_0101</C1><C2>@F30/F30_0102</C2><C3>@F30/F30_0103</C3></R10>
+    <R11><C1>@F30/F30_0111</C1><C2>@F30/F30_0112</C2><C3>@F30/F30_0113</C3></R11>
+    <R12><C1>@F30/F30_0121</C1><C2>@F30/F30_0122</C2><C3>@F30/F30_0123</C3></R12>
+    <R13><C1>@F30/F30_0131</C1><C2>@F30/F30_0132</C2><C3>@F30/F30_0133</C3></R13>
+    <R14><C1>@F30/F30_0141</C1><C2>@F30/F30_0142</C2><C3>@F30/F30_0143</C3></R14>
+    <R15><C1>@F30/F30_0151</C1><C2>@F30/F30_0152</C2><C3>@F30/F30_0153</C3></R15>
+    <R16><C1>@F30/F30_0161</C1><C2>@F30/F30_0162</C2><C3>@F30/F30_0163</C3></R16>
+    <R17><C1>@F30/F30_0171</C1><C2>@F30/F30_0172</C2><C3>@F30/F30_0173</C3></R17>
+    <R301><C1>@F30/F30_3011</C1><C2>@F30/F30_3012</C2><C3>@F30/F30_3013</C3></R301>
+    <R18><C1>@F30/F30_0181</C1><C2>@F30/F30_0182</C2><C3>@F30/F30_0183</C3></R18>
+  </Table2>
+  <Table3>
+    <F30_r1><C1 /><C2 /></F30_r1>
+    <R19><C1>@F30/F30_0191</C1><C2>@F30/F30_0192</C2></R19>
+    <R20><C1>@F30/F30_0201</C1><C2>@F30/F30_0202</C2></R20>
+  </Table3>
+  <Table4>
+    <R21><C1>@F30/F30_0211</C1></R21>
+    <R22><C1>@F30/F30_0221</C1></R22>
+    <R23><C1>@F30/F30_0231</C1></R23>
+    <R24><C1>@F30/F30_0241</C1></R24>
+    <R25><C1>@F30/F30_0251</C1></R25>
+    <R26><C1>@F30/F30_0261</C1></R26>
+    <R27><C1>@F30/F30_0271</C1></R27>
+    <R28><C1>@F30/F30_0281</C1></R28>
+    <R29><C1>@F30/F30_0291</C1></R29>
+    <R30><C1>@F30/F30_0301</C1></R30>
+    <R31><C1>@F30/F30_0311</C1></R31>
+    <R32><C1>@F30/F30_0321</C1></R32>
+    <R33><C1>@F30/F30_0331</C1></R33>
+    <R316><C1>@F30/F30_3161</C1></R316>
+    <R317><C1>@F30/F30_3171</C1></R317>
+    <R34><C1>@F30/F30_0341</C1></R34>
+    <R35><C1>@F30/F30_0351</C1></R35>
+    <R36><C1>@F30/F30_0361</C1></R36>
+    <R37><C1>@F30/F30_0371</C1></R37>
+    <R302><C1>@F30/F30_3021</C1></R302>
+  </Table4>
+  <Table5_MM>
+    <F30_r2><C1 /><C2 /></F30_r2>
+    <R38><C1>@F30/F30_0381 | if tipBIL BL BS</C1><C2>@F30/F30_0382 | if tipBIL BL BS</C2></R38>
+    <R318><C1>@F30/F30_3181 | if tipBIL BL BS</C1><C2>@F30/F30_3182 | if tipBIL BL BS</C2></R318>
+    <R39><C1>@F30/F30_0391 | if tipBIL BL BS</C1><C2>@F30/F30_0392 | if tipBIL BL BS</C2></R39>
+    <R40><C1>@F30/F30_0401 | if tipBIL BL BS</C1><C2>@F30/F30_0402 | if tipBIL BL BS</C2></R40>
+    <R41><C1>@F30/F30_0411 | if tipBIL BL BS</C1><C2>@F30/F30_0412 | if tipBIL BL BS</C2></R41>
+    <R42><C1>@F30/F30_0421 | if tipBIL BL BS</C1><C2>@F30/F30_0422 | if tipBIL BL BS</C2></R42>
+    <R43><C1>@F30/F30_0431 | if tipBIL BL BS</C1><C2>@F30/F30_0432 | if tipBIL BL BS</C2></R43>
+    <R44><C1>@F30/F30_0441 | if tipBIL BL BS</C1><C2>@F30/F30_0442 | if tipBIL BL BS</C2></R44>
+    <RGOL><C1 /><C2 /></RGOL>
+    <R45><C1>@F30/F30_0451 | if tipBIL BL BS</C1><C2>@F30/F30_0452 | if tipBIL BL BS</C2></R45>
+    <R319><C1>@F30/F30_3191 | if tipBIL BL BS</C1><C2>@F30/F30_3192 | if tipBIL BL BS</C2></R319>
+    <RGOL><C1 /><C2 /></RGOL>
+    <R46><C1>@F30/F30_0461 | if tipBIL BL BS</C1><C2>@F30/F30_0462 | if tipBIL BL BS</C2></R46>
+    <R303><C1>@F30/F30_3031 | if tipBIL BL BS</C1><C2>@F30/F30_3032 | if tipBIL BL BS</C2></R303>
+    <R304><C1>@F30/F30_3041 | if tipBIL BL BS</C1><C2>@F30/F30_3042 | if tipBIL BL BS</C2></R304>
+    <R47><C1>@F30/F30_0471 | if tipBIL BL BS</C1><C2>@F30/F30_0472 | if tipBIL BL BS</C2></R47>
+    <R305><C1>@F30/F30_3051 | if tipBIL BL BS</C1><C2>@F30/F30_3052 | if tipBIL BL BS</C2></R305>
+    <R306><C1>@F30/F30_3061 | if tipBIL BL BS</C1><C2>@F30/F30_3062 | if tipBIL BL BS</C2></R306>
+    <R48><C1>@F30/F30_0481 | if tipBIL BL BS</C1><C2>@F30/F30_0482 | if tipBIL BL BS</C2></R48>
+    <R49><C1>@F30/F30_0491 | if tipBIL BL BS</C1><C2>@F30/F30_0492 | if tipBIL BL BS</C2></R49>
+    <R50><C1>@F30/F30_0501 | if tipBIL BL BS</C1><C2>@F30/F30_0502 | if tipBIL BL BS</C2></R50>
+    <R51><C1>@F30/F30_0511 | if tipBIL BL BS</C1><C2>@F30/F30_0512 | if tipBIL BL BS</C2></R51>
+    <R52><C1>@F30/F30_0521 | if tipBIL BL BS</C1><C2>@F30/F30_0522 | if tipBIL BL BS</C2></R52>
+    <R307><C1>@F30/F30_3071 | if tipBIL BL BS</C1><C2>@F30/F30_3072 | if tipBIL BL BS</C2></R307>
+    <R53><C1>@F30/F30_0531 | if tipBIL BL BS</C1><C2>@F30/F30_0532 | if tipBIL BL BS</C2></R53>
+    <R54><C1>@F30/F30_0541 | if tipBIL BL BS</C1><C2>@F30/F30_0542 | if tipBIL BL BS</C2></R54>
+    <R55><C1>@F30/F30_0551 | if tipBIL BL BS</C1><C2>@F30/F30_0552 | if tipBIL BL BS</C2></R55>
+    <R56><C1>@F30/F30_0561 | if tipBIL BL BS</C1><C2>@F30/F30_0562 | if tipBIL BL BS</C2></R56>
+    <R57><C1>@F30/F30_0571 | if tipBIL BL BS</C1><C2>@F30/F30_0572 | if tipBIL BL BS</C2></R57>
+    <R58><C1>@F30/F30_0581 | if tipBIL BL BS</C1><C2>@F30/F30_0582 | if tipBIL BL BS</C2></R58>
+    <R308><C1>@F30/F30_3081 | if tipBIL BL BS</C1><C2>@F30/F30_3082 | if tipBIL BL BS</C2></R308>
+    <R59><C1>@F30/F30_0591 | if tipBIL BL BS</C1><C2>@F30/F30_0592 | if tipBIL BL BS</C2></R59>
+    <R60><C1>@F30/F30_0601 | if tipBIL BL BS</C1><C2>@F30/F30_0602 | if tipBIL BL BS</C2></R60>
+    <R61><C1>@F30/F30_0611 | if tipBIL BL BS</C1><C2>@F30/F30_0612 | if tipBIL BL BS</C2></R61>
+    <R62><C1>@F30/F30_0621 | if tipBIL BL BS</C1><C2>@F30/F30_0622 | if tipBIL BL BS</C2></R62>
+    <R63><C1>@F30/F30_0631 | if tipBIL BL BS</C1><C2>@F30/F30_0632 | if tipBIL BL BS</C2></R63>
+    <R64><C1>@F30/F30_0641 | if tipBIL BL BS</C1><C2>@F30/F30_0642 | if tipBIL BL BS</C2></R64>
+    <R65><C1>@F30/F30_0651 | if tipBIL BL BS</C1><C2>@F30/F30_0652 | if tipBIL BL BS</C2></R65>
+    <R66><C1>@F30/F30_0661 | if tipBIL BL BS</C1><C2>@F30/F30_0662 | if tipBIL BL BS</C2></R66>
+    <R67><C1>@F30/F30_0671 | if tipBIL BL BS</C1><C2>@F30/F30_0672 | if tipBIL BL BS</C2></R67>
+    <R68><C1>@F30/F30_0681 | if tipBIL BL BS</C1><C2>@F30/F30_0682 | if tipBIL BL BS</C2></R68>
+    <R69><C1>@F30/F30_0691 | if tipBIL BL BS</C1><C2>@F30/F30_0692 | if tipBIL BL BS</C2></R69>
+    <R70><C1>@F30/F30_0701 | if tipBIL BL BS</C1><C2>@F30/F30_0702 | if tipBIL BL BS</C2></R70>
+    <R71><C1>@F30/F30_0711 | if tipBIL BL BS</C1><C2>@F30/F30_0712 | if tipBIL BL BS</C2></R71>
+    <R72><C1>@F30/F30_0721 | if tipBIL BL BS</C1><C2>@F30/F30_0722 | if tipBIL BL BS</C2></R72>
+    <R73><C1>@F30/F30_0731 | if tipBIL BL BS</C1><C2>@F30/F30_0732 | if tipBIL BL BS</C2></R73>
+    <R74><C1>@F30/F30_0741 | if tipBIL BL BS</C1><C2>@F30/F30_0742 | if tipBIL BL BS</C2></R74>
+    <R75><C1>@F30/F30_0751 | if tipBIL BL BS</C1><C2>@F30/F30_0752 | if tipBIL BL BS</C2></R75>
+    <R76><C1>@F30/F30_0761 | if tipBIL BL BS</C1><C2>@F30/F30_0762 | if tipBIL BL BS</C2></R76>
+    <R313><C1>@F30/F30_3131 | if tipBIL BL BS</C1><C2>@F30/F30_3132 | if tipBIL BL BS</C2></R313>
+    <R77><C1>@F30/F30_0771 | if tipBIL BL BS</C1><C2>@F30/F30_0772 | if tipBIL BL BS</C2></R77>
+    <R78><C1>@F30/F30_0781 | if tipBIL BL BS</C1><C2>@F30/F30_0782 | if tipBIL BL BS</C2></R78>
+    <R79><C1>@F30/F30_0791 | if tipBIL BL BS</C1><C2>@F30/F30_0792 | if tipBIL BL BS</C2></R79>
+    <R80><C1>@F30/F30_0801 | if tipBIL BL BS</C1><C2>@F30/F30_0802 | if tipBIL BL BS</C2></R80>
+    <R81><C1>@F30/F30_0811 | if tipBIL BL BS</C1><C2>@F30/F30_0812 | if tipBIL BL BS</C2></R81>
+    <R82><C1>@F30/F30_0821 | if tipBIL BL BS</C1><C2>@F30/F30_0822 | if tipBIL BL BS</C2></R82>
+    <R320><C1>@F30/F30_3201 | if tipBIL BL BS</C1><C2>@F30/F30_3202 | if tipBIL BL BS</C2></R320>
+    <R83><C1>@F30/F30_0831 | if tipBIL BL BS</C1><C2>@F30/F30_0832 | if tipBIL BL BS</C2></R83>
+    <R84><C1>@F30/F30_0841 | if tipBIL BL BS</C1><C2>@F30/F30_0842 | if tipBIL BL BS</C2></R84>
+    <R85><C1>@F30/F30_0851 | if tipBIL BL BS</C1><C2>@F30/F30_0852 | if tipBIL BL BS</C2></R85>
+    <R86><C1>@F30/F30_0861 | if tipBIL BL BS</C1><C2>@F30/F30_0862 | if tipBIL BL BS</C2></R86>
+    <R87><C1>@F30/F30_0871 | if tipBIL BL BS</C1><C2>@F30/F30_0872 | if tipBIL BL BS</C2></R87>
+    <R88><C1>@F30/F30_0881 | if tipBIL BL BS</C1><C2>@F30/F30_0882 | if tipBIL BL BS</C2></R88>
+    <R89><C1>@F30/F30_0891 | if tipBIL BL BS</C1><C2>@F30/F30_0892 | if tipBIL BL BS</C2></R89>
+    <R90><C1>@F30/F30_0901 | if tipBIL BL BS</C1><C2>@F30/F30_0902 | if tipBIL BL BS</C2></R90>
+    <R91><C1>@F30/F30_0911 | if tipBIL BL BS</C1><C2>@F30/F30_0912 | if tipBIL BL BS</C2></R91>
+    <R92><C1>@F30/F30_0921 | if tipBIL BL BS</C1><C2>@F30/F30_0922 | if tipBIL BL BS</C2></R92>
+    <R93><C1>@F30/F30_0931 | if tipBIL BL BS</C1><C2>@F30/F30_0932 | if tipBIL BL BS</C2></R93>
+    <R94><C1>@F30/F30_0941 | if tipBIL BL BS</C1><C2>@F30/F30_0942 | if tipBIL BL BS</C2></R94>
+    <R95><C1>@F30/F30_0951 | if tipBIL BL BS</C1><C2>@F30/F30_0952 | if tipBIL BL BS</C2></R95>
+    <R96><C1>@F30/F30_0961 | if tipBIL BL BS</C1><C2>@F30/F30_0962 | if tipBIL BL BS</C2></R96>
+    <R97><C1>@F30/F30_0971 | if tipBIL BL BS</C1><C2>@F30/F30_0972 | if tipBIL BL BS</C2></R97>
+    <R98><C1>@F30/F30_0981 | if tipBIL BL BS</C1><C2>@F30/F30_0982 | if tipBIL BL BS</C2></R98>
+    <R99><C1>@F30/F30_0991 | if tipBIL BL BS</C1><C2>@F30/F30_0992 | if tipBIL BL BS</C2></R99>
+    <R100><C1>@F30/F30_1001 | if tipBIL BL BS</C1><C2>@F30/F30_1002 | if tipBIL BL BS</C2></R100>
+    <R101><C1>@F30/F30_1011 | if tipBIL BL BS</C1><C2>@F30/F30_1012 | if tipBIL BL BS</C2></R101>
+    <R102><C1>@F30/F30_1021 | if tipBIL BL BS</C1><C2>@F30/F30_1022 | if tipBIL BL BS</C2></R102>
+    <R103><C1>@F30/F30_1031 | if tipBIL BL BS</C1><C2>@F30/F30_1032 | if tipBIL BL BS</C2></R103>
+    <R104><C1>@F30/F30_1041 | if tipBIL BL BS</C1><C2>@F30/F30_1042 | if tipBIL BL BS</C2></R104>
+    <R105><C1>@F30/F30_1051 | if tipBIL BL BS</C1><C2>@F30/F30_1052 | if tipBIL BL BS</C2></R105>
+    <R106><C1>@F30/F30_1061 | if tipBIL BL BS</C1><C2>@F30/F30_1062 | if tipBIL BL BS</C2></R106>
+    <R107><C1>@F30/F30_1071 | if tipBIL BL BS</C1><C2>@F30/F30_1072 | if tipBIL BL BS</C2></R107>
+    <R321><C1>@F30/F30_3211 | if tipBIL BL BS</C1><C2>@F30/F30_3212 | if tipBIL BL BS</C2></R321>
+    <R108><C1>@F30/F30_1081 | if tipBIL BL BS</C1><C2>@F30/F30_1082 | if tipBIL BL BS</C2></R108>
+    <R109><C1>@F30/F30_1091 | if tipBIL BL BS</C1><C2>@F30/F30_1092 | if tipBIL BL BS</C2></R109>
+    <R309><C1>@F30/F30_3091 | if tipBIL BL BS</C1><C2>@F30/F30_3092 | if tipBIL BL BS</C2></R309>
+    <R110><C1>@F30/F30_1101 | if tipBIL BL BS</C1><C2>@F30/F30_1102 | if tipBIL BL BS</C2></R110>
+    <R111><C1>@F30/F30_1111 | if tipBIL BL BS</C1><C2>@F30/F30_1112 | if tipBIL BL BS</C2></R111>
+    <R112><C1>@F30/F30_1121 | if tipBIL BL BS</C1><C2>@F30/F30_1122 | if tipBIL BL BS</C2></R112>
+    <R113><C1>@F30/F30_1131 | if tipBIL BL BS</C1><C2>@F30/F30_1132 | if tipBIL BL BS</C2></R113>
+    <R114><C1>@F30/F30_1141 | if tipBIL BL BS</C1><C2>@F30/F30_1142 | if tipBIL BL BS</C2></R114>
+    <R115><C1>@F30/F30_1151 | if tipBIL BL BS</C1><C2>@F30/F30_1152 | if tipBIL BL BS</C2></R115>
+    <R116><C1>@F30/F30_1161 | if tipBIL BL BS</C1><C2>@F30/F30_1162 | if tipBIL BL BS</C2></R116>
+    <R117><C1>@F30/F30_1171 | if tipBIL BL BS</C1><C2>@F30/F30_1172 | if tipBIL BL BS</C2></R117>
+    <R118><C1>@F30/F30_1181 | if tipBIL BL BS</C1><C2>@F30/F30_1182 | if tipBIL BL BS</C2></R118>
+    <R310><C1>@F30/F30_3101 | if tipBIL BL BS</C1><C2>@F30/F30_3102 | if tipBIL BL BS</C2></R310>
+    <R119><C1>@F30/F30_1191 | if tipBIL BL BS</C1><C2>@F30/F30_1192 | if tipBIL BL BS</C2></R119>
+    <R120><C1>@F30/F30_1201 | if tipBIL BL BS</C1><C2>@F30/F30_1202 | if tipBIL BL BS</C2></R120>
+    <R121><C1>@F30/F30_1211 | if tipBIL BL BS</C1><C2>@F30/F30_1212 | if tipBIL BL BS</C2></R121>
+    <R122><C1>@F30/F30_1221 | if tipBIL BL BS</C1><C2>@F30/F30_1222 | if tipBIL BL BS</C2></R122>
+    <R123><C1>@F30/F30_1231 | if tipBIL BL BS</C1><C2>@F30/F30_1232 | if tipBIL BL BS</C2></R123>
+    <R124><C1>@F30/F30_1241 | if tipBIL BL BS</C1><C2>@F30/F30_1242 | if tipBIL BL BS</C2></R124>
+    <R125><C1>@F30/F30_1251 | if tipBIL BL BS</C1><C2>@F30/F30_1252 | if tipBIL BL BS</C2></R125>
+    <R126><C1>@F30/F30_1261 | if tipBIL BL BS</C1><C2>@F30/F30_1262 | if tipBIL BL BS</C2></R126>
+    <R127><C1>@F30/F30_1271 | if tipBIL BL BS</C1><C2>@F30/F30_1272 | if tipBIL BL BS</C2></R127>
+    <R128><C1>@F30/F30_1281 | if tipBIL BL BS</C1><C2>@F30/F30_1282 | if tipBIL BL BS</C2></R128>
+    <R311><C1>@F30/F30_3111 | if tipBIL BL BS</C1><C2>@F30/F30_3112 | if tipBIL BL BS</C2></R311>
+    <R314><C1>@F30/F30_3141 | if tipBIL BL BS</C1><C2>@F30/F30_3142 | if tipBIL BL BS</C2></R314>
+    <R129><C1>@F30/F30_1291 | if tipBIL BL BS</C1><C2>@F30/F30_1292 | if tipBIL BL BS</C2></R129>
+    <R130><C1>@F30/F30_1301 | if tipBIL BL BS</C1><C2>@F30/F30_1302 | if tipBIL BL BS</C2></R130>
+    <R131><C1>@F30/F30_1311 | if tipBIL BL BS</C1><C2>@F30/F30_1312 | if tipBIL BL BS</C2></R131>
+    <R132><C1>@F30/F30_1321 | if tipBIL BL BS</C1><C2>@F30/F30_1322 | if tipBIL BL BS</C2></R132>
+    <R133><C1>@F30/F30_1331 | if tipBIL BL BS</C1><C2>@F30/F30_1332 | if tipBIL BL BS</C2></R133>
+    <R134><C1>@F30/F30_1341 | if tipBIL BL BS</C1><C2>@F30/F30_1342 | if tipBIL BL BS</C2></R134>
+    <R135><C1>@F30/F30_1351 | if tipBIL BL BS</C1><C2>@F30/F30_1352 | if tipBIL BL BS</C2></R135>
+    <RGOL><C1 /><C2 /></RGOL>
+    <R136><C1>@F30/F30_1361 | if tipBIL BL BS</C1><C2>@F30/F30_1362 | if tipBIL BL BS</C2></R136>
+    <RGOL><C1 /><C2 /></RGOL>
+    <R137><C1>@F30/F30_1371 | if tipBIL BL BS</C1><C2>@F30/F30_1372 | if tipBIL BL BS</C2></R137>
+    <R138><C1>@F30/F30_1381 | if tipBIL BL BS</C1><C2>@F30/F30_1382 | if tipBIL BL BS</C2></R138>
+    <R139><C1>@F30/F30_1391 | if tipBIL BL BS</C1><C2>@F30/F30_1392 | if tipBIL BL BS</C2></R139>
+    <RGOL><C1 /><C2 /></RGOL>
+    <R140><C1>@F30/F30_1401 | if tipBIL BL BS</C1><C2>@F30/F30_1402 | if tipBIL BL BS</C2></R140>
+  </Table5_MM>
+  <Table6_MM>
+    <F30_r3><Cc /><Ccc /></F30_r3>
+    <R141><C1>@F30/F30_1411 | if tipBIL BL BS</C1><C3>@F30/F30_1413 | if tipBIL BL BS</C3></R141>
+    <R142><C1>@F30/F30_1421 | if tipBIL BL BS</C1><C2>@F30/F30_1422 | if tipBIL BL BS</C2><C3>@F30/F30_1423 | if tipBIL BL BS</C3><C4>@F30/F30_1424 | if tipBIL BL BS</C4></R142>
+    <R143><C1>@F30/F30_1431 | if tipBIL BL BS</C1><C2>@F30/F30_1432 | if tipBIL BL BS</C2><C3>@F30/F30_1433 | if tipBIL BL BS</C3><C4>@F30/F30_1434 | if tipBIL BL BS</C4></R143>
+    <R144><C1>@F30/F30_1441 | if tipBIL BL BS</C1><C2>@F30/F30_1442 | if tipBIL BL BS</C2><C3>@F30/F30_1443 | if tipBIL BL BS</C3><C4>@F30/F30_1444 | if tipBIL BL BS</C4></R144>
+    <R145><C1>@F30/F30_1451 | if tipBIL BL BS</C1><C2>@F30/F30_1452 | if tipBIL BL BS</C2><C3>@F30/F30_1453 | if tipBIL BL BS</C3><C4>@F30/F30_1454 | if tipBIL BL BS</C4></R145>
+    <R146><C1>@F30/F30_1461 | if tipBIL BL BS</C1><C2>@F30/F30_1462 | if tipBIL BL BS</C2><C3>@F30/F30_1463 | if tipBIL BL BS</C3><C4>@F30/F30_1464 | if tipBIL BL BS</C4></R146>
+    <R147><C1>@F30/F30_1471 | if tipBIL BL BS</C1><C2>@F30/F30_1472 | if tipBIL BL BS</C2><C3>@F30/F30_1473 | if tipBIL BL BS</C3><C4>@F30/F30_1474 | if tipBIL BL BS</C4></R147>
+    <R148><C1>@F30/F30_1481 | if tipBIL BL BS</C1><C2>@F30/F30_1482 | if tipBIL BL BS</C2><C3>@F30/F30_1483 | if tipBIL BL BS</C3><C4>@F30/F30_1484 | if tipBIL BL BS</C4></R148>
+    <R149><C1>@F30/F30_1491 | if tipBIL BL BS</C1><C2>@F30/F30_1492 | if tipBIL BL BS</C2><C3>@F30/F30_1493 | if tipBIL BL BS</C3><C4>@F30/F30_1494 | if tipBIL BL BS</C4></R149>
+    <R150><C1>@F30/F30_1501 | if tipBIL BL BS</C1><C2>@F30/F30_1502 | if tipBIL BL BS</C2><C3>@F30/F30_1503 | if tipBIL BL BS</C3><C4>@F30/F30_1504 | if tipBIL BL BS</C4></R150>
+    <R151><C1>@F30/F30_1511 | if tipBIL BL BS</C1><C2>@F30/F30_1512 | if tipBIL BL BS</C2><C3>@F30/F30_1513 | if tipBIL BL BS</C3><C4>@F30/F30_1514 | if tipBIL BL BS</C4></R151>
+    <R152><C1>@F30/F30_1521 | if tipBIL BL BS</C1><C2>@F30/F30_1522 | if tipBIL BL BS</C2><C3>@F30/F30_1523 | if tipBIL BL BS</C3><C4>@F30/F30_1524 | if tipBIL BL BS</C4></R152>
+  </Table6_MM>
+  <Table7_MM_sem>
+    <RGOL><Cc /><Ccc /></RGOL>
+    <R312><C1 /><C2 /></R312>
+    <RGOL><Cc /><Ccc /></RGOL>
+    <R315><C1 /><C2 /></R315>
+    <RGOL><Cc /><Ccc /></RGOL>
+    <R153><C1 /><C2 /></R153>
+    <R154><C1 /><C2 /></R154>
+    <R155><C1 /><C2 /></R155>
+    <R156><C1 /><C2 /></R156>
+    <RGOL><Cc /><Ccc /></RGOL>
+    <R157><C1 /><C2 /></R157>
+    <R322><C1 /><C2 /></R322>
+    <R323><C1 /><C2 /></R323>
+    <R324><C1 /><C2 /></R324>
+    <R325><C1 /><C2 /></R325>
+  </Table7_MM_sem>
+  <Table71_MM_an>
+    <RGOL><Cc /><Ccc /></RGOL>
+    <R153><C1>@F30/F30_1531 | if tipBIL BL BS</C1><C2>@F30/F30_1532 | if tipBIL BL BS</C2></R153>
+    <R154><C1>@F30/F30_1541 | if tipBIL BL BS</C1><C2>@F30/F30_1542 | if tipBIL BL BS</C2></R154>
+    <R155><C1>@F30/F30_1551 | if tipBIL BL BS</C1><C2>@F30/F30_1552 | if tipBIL BL BS</C2></R155>
+    <R156><C1>@F30/F30_1561 | if tipBIL BL BS</C1><C2>@F30/F30_1562 | if tipBIL BL BS</C2></R156>
+    <RGOL><Cc /><Ccc /></RGOL>
+    <R157><C1>@F30/F30_1571 | if tipBIL BL BS</C1><C2>@F30/F30_1572 | if tipBIL BL BS</C2></R157>
+    <R158><C1>@F30/F30_1581 | if tipBIL BL BS</C1><C2>@F30/F30_1582 | if tipBIL BL BS</C2></R158>
+    <R159><C1>@F30/F30_1591 | if tipBIL BL BS</C1><C2>@F30/F30_1592 | if tipBIL BL BS</C2></R159>
+    <R160><C1>@F30/F30_1601 | if tipBIL BL BS</C1><C2>@F30/F30_1602 | if tipBIL BL BS</C2></R160>
+    <R161><C1>@F30/F30_1611 | if tipBIL BL BS</C1><C2>@F30/F30_1612 | if tipBIL BL BS</C2></R161>
+    <R162><C1>@F30/F30_1621 | if tipBIL BL BS</C1><C2>@F30/F30_1622 | if tipBIL BL BS</C2></R162>
+    <R163><C1>@F30/F30_1631 | if tipBIL BL BS</C1><C2>@F30/F30_1632 | if tipBIL BL BS</C2></R163>
+    <R164><C1>@F30/F30_1641 | if tipBIL BL BS</C1><C2>@F30/F30_1642 | if tipBIL BL BS</C2></R164>
+    <R165><C1>@F30/F30_1651 | if tipBIL BL BS</C1><C2>@F30/F30_1652 | if tipBIL BL BS</C2></R165>
+  </Table71_MM_an>
+  <Table7_MM_an>
+    <RGOL><Cc /><Ccc /></RGOL>
+    <R312><C1>@F30/F30_3121 | if tipBIL BL BS</C1><C2>@F30/F30_3122 | if tipBIL BL BS</C2></R312>
+    <RGOL><Cc /><Ccc /></RGOL>
+    <R315><C1>@F30/F30_3151 | if tipBIL BL BS</C1><C2>@F30/F30_3152 | if tipBIL BL BS</C2></R315>
+    <RGOL><Cc /><Ccc /></RGOL>
+    <R166><C1>@F30/F30_1661 | if tipBIL BL BS</C1><C2>@F30/F30_1662 | if tipBIL BL BS</C2></R166>
+    <R167><C1>@F30/F30_1671 | if tipBIL BL BS</C1><C2>@F30/F30_1672 | if tipBIL BL BS</C2></R167>
+    <R168><C1>@F30/F30_1681 | if tipBIL BL BS</C1><C2>@F30/F30_1682 | if tipBIL BL BS</C2></R168>
+    <R169><C1>@F30/F30_1691 | if tipBIL BL BS</C1><C2>@F30/F30_1692 | if tipBIL BL BS</C2></R169>
+    <RGOL><Cc /><Ccc /></RGOL>
+    <R170><C1>@F30/F30_1701 | if tipBIL BL BS</C1><C2>@F30/F30_1702 | if tipBIL BL BS</C2></R170>
+    <R322><C1>@F30/F30_3221 | if tipBIL BL BS</C1><C2>@F30/F30_3222 | if tipBIL BL BS</C2></R322>
+    <R323><C1>@F30/F30_3231 | if tipBIL BL BS</C1><C2>@F30/F30_3232 | if tipBIL BL BS</C2></R323>
+    <R324><C1>@F30/F30_3241 | if tipBIL BL BS</C1><C2>@F30/F30_3242 | if tipBIL BL BS</C2></R324>
+    <R325><C1>@F30/F30_3251 | if tipBIL BL BS</C1><C2>@F30/F30_3252 | if tipBIL BL BS</C2></R325>
+    <R326><C1>@F30/F30_3261 | if tipBIL BL BS</C1><C2>@F30/F30_3262 | if tipBIL BL BS</C2></R326>
+    <R327><C1>@F30/F30_3271 | if tipBIL BL BS</C1><C2>@F30/F30_3272 | if tipBIL BL BS</C2></R327>
+  </Table7_MM_an>
+  <Table5>
+    <F30_r2><C1 /><C2 /></F30_r2>
+    <R38><C1>@F30/F30_0381 | if tipBIL UU</C1><C2>@F30/F30_0382 | if tipBIL UU</C2></R38>
+    <R318><C1>@F30/F30_3181 | if tipBIL UU</C1><C2>@F30/F30_3182 | if tipBIL UU</C2></R318>
+    <R39><C1>@F30/F30_0391 | if tipBIL UU</C1><C2>@F30/F30_0392 | if tipBIL UU</C2></R39>
+    <R40><C1>@F30/F30_0401 | if tipBIL UU</C1><C2>@F30/F30_0402 | if tipBIL UU</C2></R40>
+    <R41><C1>@F30/F30_0411 | if tipBIL UU</C1><C2>@F30/F30_0412 | if tipBIL UU</C2></R41>
+    <R42><C1>@F30/F30_0421 | if tipBIL UU</C1><C2>@F30/F30_0422 | if tipBIL UU</C2></R42>
+    <R43><C1>@F30/F30_0431 | if tipBIL UU</C1><C2>@F30/F30_0432 | if tipBIL UU</C2></R43>
+    <R44><C1>@F30/F30_0441 | if tipBIL UU</C1><C2>@F30/F30_0442 | if tipBIL UU</C2></R44>
+    <RGOL><C1 /><C2 /></RGOL>
+    <R45><C1>@F30/F30_0451 | if tipBIL UU</C1><C2>@F30/F30_0452 | if tipBIL UU</C2></R45>
+    <R319><C1>@F30/F30_3191 | if tipBIL UU</C1><C2>@F30/F30_3192 | if tipBIL UU</C2></R319>
+    <RGOL><C1 /><C2 /></RGOL>
+    <R46><C1>@F30/F30_0461 | if tipBIL UU</C1><C2>@F30/F30_0462 | if tipBIL UU</C2></R46>
+    <R47><C1>@F30/F30_0471 | if tipBIL UU</C1><C2>@F30/F30_0472 | if tipBIL UU</C2></R47>
+    <R48><C1>@F30/F30_0481 | if tipBIL UU</C1><C2>@F30/F30_0482 | if tipBIL UU</C2></R48>
+    <R49><C1>@F30/F30_0491 | if tipBIL UU</C1><C2>@F30/F30_0492 | if tipBIL UU</C2></R49>
+    <R50><C1>@F30/F30_0501 | if tipBIL UU</C1><C2>@F30/F30_0502 | if tipBIL UU</C2></R50>
+    <R51><C1>@F30/F30_0511 | if tipBIL UU</C1><C2>@F30/F30_0512 | if tipBIL UU</C2></R51>
+    <R52><C1>@F30/F30_0521 | if tipBIL UU</C1><C2>@F30/F30_0522 | if tipBIL UU</C2></R52>
+    <R303><C1>@F30/F30_3031 | if tipBIL UU</C1><C2>@F30/F30_3032 | if tipBIL UU</C2></R303>
+    <R53><C1>@F30/F30_0531 | if tipBIL UU</C1><C2>@F30/F30_0532 | if tipBIL UU</C2></R53>
+    <R54><C1>@F30/F30_0541 | if tipBIL UU</C1><C2>@F30/F30_0542 | if tipBIL UU</C2></R54>
+    <R55><C1>@F30/F30_0551 | if tipBIL UU</C1><C2>@F30/F30_0552 | if tipBIL UU</C2></R55>
+    <R56><C1>@F30/F30_0561 | if tipBIL UU</C1><C2>@F30/F30_0562 | if tipBIL UU</C2></R56>
+    <R57><C1>@F30/F30_0571 | if tipBIL UU</C1><C2>@F30/F30_0572 | if tipBIL UU</C2></R57>
+    <R58><C1>@F30/F30_0581 | if tipBIL UU</C1><C2>@F30/F30_0582 | if tipBIL UU</C2></R58>
+    <R59><C1>@F30/F30_0591 | if tipBIL UU</C1><C2>@F30/F30_0592 | if tipBIL UU</C2></R59>
+    <R60><C1>@F30/F30_0601 | if tipBIL UU</C1><C2>@F30/F30_0602 | if tipBIL UU</C2></R60>
+    <R61><C1>@F30/F30_0611 | if tipBIL UU</C1><C2>@F30/F30_0612 | if tipBIL UU</C2></R61>
+    <R62><C1>@F30/F30_0621 | if tipBIL UU</C1><C2>@F30/F30_0622 | if tipBIL UU</C2></R62>
+    <R63><C1>@F30/F30_0631 | if tipBIL UU</C1><C2>@F30/F30_0632 | if tipBIL UU</C2></R63>
+    <R64><C1>@F30/F30_0641 | if tipBIL UU</C1><C2>@F30/F30_0642 | if tipBIL UU</C2></R64>
+    <R65><C1>@F30/F30_0651 | if tipBIL UU</C1><C2>@F30/F30_0652 | if tipBIL UU</C2></R65>
+    <R66><C1>@F30/F30_0661 | if tipBIL UU</C1><C2>@F30/F30_0662 | if tipBIL UU</C2></R66>
+    <R67><C1>@F30/F30_0671 | if tipBIL UU</C1><C2>@F30/F30_0672 | if tipBIL UU</C2></R67>
+    <R68><C1>@F30/F30_0681 | if tipBIL UU</C1><C2>@F30/F30_0682 | if tipBIL UU</C2></R68>
+    <R69><C1>@F30/F30_0691 | if tipBIL UU</C1><C2>@F30/F30_0692 | if tipBIL UU</C2></R69>
+    <R70><C1>@F30/F30_0701 | if tipBIL UU</C1><C2>@F30/F30_0702 | if tipBIL UU</C2></R70>
+    <R71><C1>@F30/F30_0711 | if tipBIL UU</C1><C2>@F30/F30_0712 | if tipBIL UU</C2></R71>
+    <R72><C1>@F30/F30_0721 | if tipBIL UU</C1><C2>@F30/F30_0722 | if tipBIL UU</C2></R72>
+    <R73><C1>@F30/F30_0731 | if tipBIL UU</C1><C2>@F30/F30_0732 | if tipBIL UU</C2></R73>
+    <R74><C1>@F30/F30_0741 | if tipBIL UU</C1><C2>@F30/F30_0742 | if tipBIL UU</C2></R74>
+    <R305><C1>@F30/F30_3051 | if tipBIL UU</C1><C2>@F30/F30_3052 | if tipBIL UU</C2></R305>
+    <R75><C1>@F30/F30_0751 | if tipBIL UU</C1><C2>@F30/F30_0752 | if tipBIL UU</C2></R75>
+    <R76><C1>@F30/F30_0761 | if tipBIL UU</C1><C2>@F30/F30_0762 | if tipBIL UU</C2></R76>
+    <R77><C1>@F30/F30_0771 | if tipBIL UU</C1><C2>@F30/F30_0772 | if tipBIL UU</C2></R77>
+    <R78><C1>@F30/F30_0781 | if tipBIL UU</C1><C2>@F30/F30_0782 | if tipBIL UU</C2></R78>
+    <R79><C1>@F30/F30_0791 | if tipBIL UU</C1><C2>@F30/F30_0792 | if tipBIL UU</C2></R79>
+    <R80><C1>@F30/F30_0801 | if tipBIL UU</C1><C2>@F30/F30_0802 | if tipBIL UU</C2></R80>
+    <R320><C1>@F30/F30_3201 | if tipBIL UU</C1><C2>@F30/F30_3202 | if tipBIL UU</C2></R320>
+    <R81><C1>@F30/F30_0811 | if tipBIL UU</C1><C2>@F30/F30_0812 | if tipBIL UU</C2></R81>
+    <R82><C1>@F30/F30_0821 | if tipBIL UU</C1><C2>@F30/F30_0822 | if tipBIL UU</C2></R82>
+    <R83><C1>@F30/F30_0831 | if tipBIL UU</C1><C2>@F30/F30_0832 | if tipBIL UU</C2></R83>
+    <R84><C1>@F30/F30_0841 | if tipBIL UU</C1><C2>@F30/F30_0842 | if tipBIL UU</C2></R84>
+    <R85><C1>@F30/F30_0851 | if tipBIL UU</C1><C2>@F30/F30_0852 | if tipBIL UU</C2></R85>
+    <R86><C1>@F30/F30_0861 | if tipBIL UU</C1><C2>@F30/F30_0862 | if tipBIL UU</C2></R86>
+    <R87><C1>@F30/F30_0871 | if tipBIL UU</C1><C2>@F30/F30_0872 | if tipBIL UU</C2></R87>
+    <R88><C1>@F30/F30_0881 | if tipBIL UU</C1><C2>@F30/F30_0882 | if tipBIL UU</C2></R88>
+    <R89><C1>@F30/F30_0891 | if tipBIL UU</C1><C2>@F30/F30_0892 | if tipBIL UU</C2></R89>
+    <R90><C1>@F30/F30_0901 | if tipBIL UU</C1><C2>@F30/F30_0902 | if tipBIL UU</C2></R90>
+    <R91><C1>@F30/F30_0911 | if tipBIL UU</C1><C2>@F30/F30_0912 | if tipBIL UU</C2></R91>
+    <R92><C1>@F30/F30_0921 | if tipBIL UU</C1><C2>@F30/F30_0922 | if tipBIL UU</C2></R92>
+    <R93><C1>@F30/F30_0931 | if tipBIL UU</C1><C2>@F30/F30_0932 | if tipBIL UU</C2></R93>
+    <R94><C1>@F30/F30_0941 | if tipBIL UU</C1><C2>@F30/F30_0942 | if tipBIL UU</C2></R94>
+    <R95><C1>@F30/F30_0951 | if tipBIL UU</C1><C2>@F30/F30_0952 | if tipBIL UU</C2></R95>
+    <R96><C1>@F30/F30_0961 | if tipBIL UU</C1><C2>@F30/F30_0962 | if tipBIL UU</C2></R96>
+    <R97><C1>@F30/F30_0971 | if tipBIL UU</C1><C2>@F30/F30_0972 | if tipBIL UU</C2></R97>
+    <R98><C1>@F30/F30_0981 | if tipBIL UU</C1><C2>@F30/F30_0982 | if tipBIL UU</C2></R98>
+    <R99><C1>@F30/F30_0991 | if tipBIL UU</C1><C2>@F30/F30_0992 | if tipBIL UU</C2></R99>
+    <R100><C1>@F30/F30_1001 | if tipBIL UU</C1><C2>@F30/F30_1002 | if tipBIL UU</C2></R100>
+    <R101><C1>@F30/F30_1011 | if tipBIL UU</C1><C2>@F30/F30_1012 | if tipBIL UU</C2></R101>
+    <R102><C1>@F30/F30_1021 | if tipBIL UU</C1><C2>@F30/F30_1022 | if tipBIL UU</C2></R102>
+    <R103><C1>@F30/F30_1031 | if tipBIL UU</C1><C2>@F30/F30_1032 | if tipBIL UU</C2></R103>
+    <R104><C1>@F30/F30_1041 | if tipBIL UU</C1><C2>@F30/F30_1042 | if tipBIL UU</C2></R104>
+    <R105><C1>@F30/F30_1051 | if tipBIL UU</C1><C2>@F30/F30_1052 | if tipBIL UU</C2></R105>
+    <R321><C1>@F30/F30_3211 | if tipBIL UU</C1><C2>@F30/F30_3212 | if tipBIL UU</C2></R321>
+    <R106><C1>@F30/F30_1061 | if tipBIL UU</C1><C2>@F30/F30_1062 | if tipBIL UU</C2></R106>
+    <R107><C1>@F30/F30_1071 | if tipBIL UU</C1><C2>@F30/F30_1072 | if tipBIL UU</C2></R107>
+    <R108><C1>@F30/F30_1081 | if tipBIL UU</C1><C2>@F30/F30_1082 | if tipBIL UU</C2></R108>
+    <R109><C1>@F30/F30_1091 | if tipBIL UU</C1><C2>@F30/F30_1092 | if tipBIL UU</C2></R109>
+    <R110><C1>@F30/F30_1101 | if tipBIL UU</C1><C2>@F30/F30_1102 | if tipBIL UU</C2></R110>
+    <R111><C1>@F30/F30_1111 | if tipBIL UU</C1><C2>@F30/F30_1112 | if tipBIL UU</C2></R111>
+    <R112><C1>@F30/F30_1121 | if tipBIL UU</C1><C2>@F30/F30_1122 | if tipBIL UU</C2></R112>
+    <R113><C1>@F30/F30_1131 | if tipBIL UU</C1><C2>@F30/F30_1132 | if tipBIL UU</C2></R113>
+    <R114><C1>@F30/F30_1141 | if tipBIL UU</C1><C2>@F30/F30_1142 | if tipBIL UU</C2></R114>
+    <R115><C1>@F30/F30_1151 | if tipBIL UU</C1><C2>@F30/F30_1152 | if tipBIL UU</C2></R115>
+    <R116><C1>@F30/F30_1161 | if tipBIL UU</C1><C2>@F30/F30_1162 | if tipBIL UU</C2></R116>
+    <R117><C1>@F30/F30_1171 | if tipBIL UU</C1><C2>@F30/F30_1172 | if tipBIL UU</C2></R117>
+    <R118><C1>@F30/F30_1181 | if tipBIL UU</C1><C2>@F30/F30_1182 | if tipBIL UU</C2></R118>
+    <R119><C1>@F30/F30_1191 | if tipBIL UU</C1><C2>@F30/F30_1192 | if tipBIL UU</C2></R119>
+    <R120><C1>@F30/F30_1201 | if tipBIL UU</C1><C2>@F30/F30_1202 | if tipBIL UU</C2></R120>
+    <R121><C1>@F30/F30_1211 | if tipBIL UU</C1><C2>@F30/F30_1212 | if tipBIL UU</C2></R121>
+    <R122><C1>@F30/F30_1221 | if tipBIL UU</C1><C2>@F30/F30_1222 | if tipBIL UU</C2></R122>
+    <R123><C1>@F30/F30_1231 | if tipBIL UU</C1><C2>@F30/F30_1232 | if tipBIL UU</C2></R123>
+    <R124><C1>@F30/F30_1241 | if tipBIL UU</C1><C2>@F30/F30_1242 | if tipBIL UU</C2></R124>
+    <R306><C1>@F30/F30_3061 | if tipBIL UU</C1><C2>@F30/F30_3062 | if tipBIL UU</C2></R306>
+    <R125><C1>@F30/F30_1251 | if tipBIL UU</C1><C2>@F30/F30_1252 | if tipBIL UU</C2></R125>
+    <R126><C1>@F30/F30_1261 | if tipBIL UU</C1><C2>@F30/F30_1262 | if tipBIL UU</C2></R126>
+    <R127><C1>@F30/F30_1271 | if tipBIL UU</C1><C2>@F30/F30_1272 | if tipBIL UU</C2></R127>
+    <R128><C1>@F30/F30_1281 | if tipBIL UU</C1><C2>@F30/F30_1282 | if tipBIL UU</C2></R128>
+    <R129><C1>@F30/F30_1291 | if tipBIL UU</C1><C2>@F30/F30_1292 | if tipBIL UU</C2></R129>
+    <R130><C1>@F30/F30_1301 | if tipBIL UU</C1><C2>@F30/F30_1302 | if tipBIL UU</C2></R130>
+    <R131><C1>@F30/F30_1311 | if tipBIL UU</C1><C2>@F30/F30_1312 | if tipBIL UU</C2></R131>
+    <RGOL><C1 /><C2 /></RGOL>
+    <R132><C1>@F30/F30_1321 | if tipBIL UU</C1><C2>@F30/F30_1322 | if tipBIL UU</C2></R132>
+    <RGOL><C1 /><C2 /></RGOL>
+    <R133><C1>@F30/F30_1331 | if tipBIL UU</C1><C2>@F30/F30_1332 | if tipBIL UU</C2></R133>
+    <R134><C1>@F30/F30_1341 | if tipBIL UU</C1><C2>@F30/F30_1342 | if tipBIL UU</C2></R134>
+    <R135><C1>@F30/F30_1351 | if tipBIL UU</C1><C2>@F30/F30_1352 | if tipBIL UU</C2></R135>
+    <RGOL><C1 /><C2 /></RGOL>
+    <R136><C1>@F30/F30_1361 | if tipBIL UU</C1><C2>@F30/F30_1362 | if tipBIL UU</C2></R136>
+  </Table5>
+  <Table6>
+    <F30_r3><Cc /><Ccc /></F30_r3>
+    <R137><C1>@F30/F30_1371 | if tipBIL UU</C1><C3>@F30/F30_1373 | if tipBIL UU</C3></R137>
+    <R138><C1>@F30/F30_1381 | if tipBIL UU</C1><C2>@F30/F30_1382 | if tipBIL UU</C2><C3>@F30/F30_1383 | if tipBIL UU</C3><C4>@F30/F30_1384 | if tipBIL UU</C4></R138>
+    <R139><C1>@F30/F30_1391 | if tipBIL UU</C1><C2>@F30/F30_1392 | if tipBIL UU</C2><C3>@F30/F30_1393 | if tipBIL UU</C3><C4>@F30/F30_1394 | if tipBIL UU</C4></R139>
+    <R140><C1>@F30/F30_1401 | if tipBIL UU</C1><C2>@F30/F30_1402 | if tipBIL UU</C2><C3>@F30/F30_1403 | if tipBIL UU</C3><C4>@F30/F30_1404 | if tipBIL UU</C4></R140>
+    <R141><C1>@F30/F30_1411 | if tipBIL UU</C1><C2>@F30/F30_1412 | if tipBIL UU</C2><C3>@F30/F30_1413 | if tipBIL UU</C3><C4>@F30/F30_1414 | if tipBIL UU</C4></R141>
+    <R142><C1>@F30/F30_1421 | if tipBIL UU</C1><C2>@F30/F30_1422 | if tipBIL UU</C2><C3>@F30/F30_1423 | if tipBIL UU</C3><C4>@F30/F30_1424 | if tipBIL UU</C4></R142>
+    <R143><C1>@F30/F30_1431 | if tipBIL UU</C1><C2>@F30/F30_1432 | if tipBIL UU</C2><C3>@F30/F30_1433 | if tipBIL UU</C3><C4>@F30/F30_1434 | if tipBIL UU</C4></R143>
+    <R144><C1>@F30/F30_1441 | if tipBIL UU</C1><C2>@F30/F30_1442 | if tipBIL UU</C2><C3>@F30/F30_1443 | if tipBIL UU</C3><C4>@F30/F30_1444 | if tipBIL UU</C4></R144>
+    <R145><C1>@F30/F30_1451 | if tipBIL UU</C1><C2>@F30/F30_1452 | if tipBIL UU</C2><C3>@F30/F30_1453 | if tipBIL UU</C3><C4>@F30/F30_1454 | if tipBIL UU</C4></R145>
+    <R146><C1>@F30/F30_1461 | if tipBIL UU</C1><C2>@F30/F30_1462 | if tipBIL UU</C2><C3>@F30/F30_1463 | if tipBIL UU</C3><C4>@F30/F30_1464 | if tipBIL UU</C4></R146>
+    <R147><C1>@F30/F30_1471 | if tipBIL UU</C1><C2>@F30/F30_1472 | if tipBIL UU</C2><C3>@F30/F30_1473 | if tipBIL UU</C3><C4>@F30/F30_1474 | if tipBIL UU</C4></R147>
+    <R148><C1>@F30/F30_1481 | if tipBIL UU</C1><C2>@F30/F30_1482 | if tipBIL UU</C2><C3>@F30/F30_1483 | if tipBIL UU</C3><C4>@F30/F30_1484 | if tipBIL UU</C4></R148>
+  </Table6>
+  <Table71_an>
+    <R149><C1>@F30/F30_1491 | if tipBIL UU</C1><C2>@F30/F30_1492 | if tipBIL UU</C2></R149>
+    <R150><C1>@F30/F30_1501 | if tipBIL UU</C1><C2>@F30/F30_1502 | if tipBIL UU</C2></R150>
+    <R151><C1>@F30/F30_1511 | if tipBIL UU</C1><C2>@F30/F30_1512 | if tipBIL UU</C2></R151>
+    <R152><C1>@F30/F30_1521 | if tipBIL UU</C1><C2>@F30/F30_1522 | if tipBIL UU</C2></R152>
+    <RGOL><Cc /><Ccc /></RGOL>
+    <R153><C1>@F30/F30_1531 | if tipBIL UU</C1><C2>@F30/F30_1532 | if tipBIL UU</C2></R153>
+    <R154><C1>@F30/F30_1541 | if tipBIL UU</C1><C2>@F30/F30_1542 | if tipBIL UU</C2></R154>
+    <R155><C1>@F30/F30_1551 | if tipBIL UU</C1><C2>@F30/F30_1552 | if tipBIL UU</C2></R155>
+    <R156><C1>@F30/F30_1561 | if tipBIL UU</C1><C2>@F30/F30_1562 | if tipBIL UU</C2></R156>
+    <R157><C1>@F30/F30_1571 | if tipBIL UU</C1><C2>@F30/F30_1572 | if tipBIL UU</C2></R157>
+    <R158><C1>@F30/F30_1581 | if tipBIL UU</C1><C2>@F30/F30_1582 | if tipBIL UU</C2></R158>
+    <R159><C1>@F30/F30_1591 | if tipBIL UU</C1><C2>@F30/F30_1592 | if tipBIL UU</C2></R159>
+    <R160><C1>@F30/F30_1601 | if tipBIL UU</C1><C2>@F30/F30_1602 | if tipBIL UU</C2></R160>
+    <R161><C1>@F30/F30_1611 | if tipBIL UU</C1><C2>@F30/F30_1612 | if tipBIL UU</C2></R161>
+    <RGOL><Cc /><Ccc /></RGOL>
+    <R304><C1>@F30/F30_3041 | if tipBIL UU</C1><C2>@F30/F30_3042 | if tipBIL UU</C2></R304>
+    <RGOL><Cc /><Ccc /></RGOL>
+    <R307><C1>@F30/F30_3071 | if tipBIL UU</C1><C2>@F30/F30_3072 | if tipBIL UU</C2></R307>
+  </Table71_an>
+  <Table7_an>
+    <RGOL><Cc /><Ccc /></RGOL>
+    <R162><C1>@F30/F30_1621 | if tipBIL UU</C1><C2>@F30/F30_1622 | if tipBIL UU</C2></R162>
+    <R163><C1>@F30/F30_1631 | if tipBIL UU</C1><C2>@F30/F30_1632 | if tipBIL UU</C2></R163>
+    <R164><C1>@F30/F30_1641 | if tipBIL UU</C1><C2>@F30/F30_1642 | if tipBIL UU</C2></R164>
+    <R165><C1>@F30/F30_1651 | if tipBIL UU</C1><C2>@F30/F30_1652 | if tipBIL UU</C2></R165>
+    <RGOL><Cc /><Ccc /></RGOL>
+    <R166><C1>@F30/F30_1661 | if tipBIL UU</C1><C2>@F30/F30_1662 | if tipBIL UU</C2></R166>
+  </Table7_an>
+  <Table8_an_micro>
+    <RGOL><Cc /><Ccc /></RGOL>
+    <R167><C1>@F30/F30_1671 | if tipBIL UU</C1><C2>@F30/F30_1672 | if tipBIL UU</C2></R167>
+    <C1>@F30/F30_3251 | if tipBIL UU</C1>
+    <C2>@F30/F30_3252 | if tipBIL UU</C2>
+    <C1>@F30/F30_3421 | if tipBIL UU</C1>
+    <C2>@F30/F30_3422 | if tipBIL UU</C2>
+    <C1>@F30/F30_1681 | if tipBIL UU</C1>
+    <C2>@F30/F30_1682 | if tipBIL UU</C2>
+    <C1>@F30/F30_1691 | if tipBIL UU</C1>
+    <C2>@F30/F30_1692 | if tipBIL UU</C2>
+    <R170><C1>@F30/F30_1701 | if tipBIL UU</C1><C2>@F30/F30_1702 | if tipBIL UU</C2></R170>
+    <C1>@F30/F30_1711 | if tipBIL UU</C1>
+    <C2>@F30/F30_1712 | if tipBIL UU</C2>
+    <C1>@F30/F30_1721 | if tipBIL UU</C1>
+    <C2>@F30/F30_1722 | if tipBIL UU</C2>
+    <C1>@F30/F30_1731 | if tipBIL UU</C1>
+    <C2>@F30/F30_1732 | if tipBIL UU</C2>
+    <C1>@F30/F30_1741 | if tipBIL UU</C1>
+    <C2>@F30/F30_1742 | if tipBIL UU</C2>
+    <R175><C1>@F30/F30_1751 | if tipBIL UU</C1><C2>@F30/F30_1752 | if tipBIL UU</C2></R175>
+    <R176><C1>@F30/F30_1761 | if tipBIL UU</C1><C2>@F30/F30_1762 | if tipBIL UU</C2></R176>
+    <R177><C1>@F30/F30_1771 | if tipBIL UU</C1><C2>@F30/F30_1772 | if tipBIL UU</C2></R177>
+    <R178><C1>@F30/F30_1781 | if tipBIL UU</C1><C2>@F30/F30_1782 | if tipBIL UU</C2></R178>
+    <C1>@F30/F30_1791 | if tipBIL UU</C1>
+    <C2>@F30/F30_1792 | if tipBIL UU</C2>
+    <R180><C1>@F30/F30_1801 | if tipBIL UU</C1><C2>@F30/F30_1802 | if tipBIL UU</C2></R180>
+    <R181><C1>@F30/F30_1811 | if tipBIL UU</C1><C2>@F30/F30_1812 | if tipBIL UU</C2></R181>
+    <R182><C1>@F30/F30_1821 | if tipBIL UU</C1><C2>@F30/F30_1822 | if tipBIL UU</C2></R182>
+    <R183><C1>@F30/F30_1831 | if tipBIL UU</C1><C2>@F30/F30_1832 | if tipBIL UU</C2></R183>
+    <R184><C1>@F30/F30_1841 | if tipBIL UU</C1><C2>@F30/F30_1842 | if tipBIL UU</C2></R184>
+    <C1>@F30/F30_1851 | if tipBIL UU</C1>
+    <C2>@F30/F30_1852 | if tipBIL UU</C2>
+    <C1>@F30/F30_3261 | if tipBIL UU</C1>
+    <C2>@F30/F30_3262 | if tipBIL UU</C2>
+    <C1>@F30/F30_3271 | if tipBIL UU</C1>
+    <C2>@F30/F30_3272 | if tipBIL UU</C2>
+    <R186><C1>@F30/F30_1861 | if tipBIL UU</C1><C2>@F30/F30_1862 | if tipBIL UU</C2></R186>
+    <R187><C1>@F30/F30_1871 | if tipBIL UU</C1><C2>@F30/F30_1872 | if tipBIL UU</C2></R187>
+    <C1>@F30/F30_1881 | if tipBIL UU</C1>
+    <C2>@F30/F30_1882 | if tipBIL UU</C2>
+    <R189><C1>@F30/F30_1891 | if tipBIL UU</C1><C2>@F30/F30_1892 | if tipBIL UU</C2></R189>
+    <R190><C1>@F30/F30_1901 | if tipBIL UU</C1><C2>@F30/F30_1902 | if tipBIL UU</C2></R190>
+    <R191><C1>@F30/F30_1911 | if tipBIL UU</C1><C2>@F30/F30_1912 | if tipBIL UU</C2></R191>
+    <R330><C1>@F30/F30_3301 | if tipBIL UU</C1><C2>@F30/F30_3302 | if tipBIL UU</C2></R330>
+    <R192><C1>@F30/F30_1921 | if tipBIL UU</C1><C2>@F30/F30_1922 | if tipBIL UU</C2></R192>
+    <R193><C1>@F30/F30_1931 | if tipBIL UU</C1><C2>@F30/F30_1932 | if tipBIL UU</C2></R193>
+    <C1>@F30/F30_1941 | if tipBIL UU</C1>
+    <C2>@F30/F30_1942 | if tipBIL UU</C2>
+    <R195><C1>@F30/F30_1951 | if tipBIL UU</C1><C2>@F30/F30_1952 | if tipBIL UU</C2></R195>
+    <R196><C1>@F30/F30_1961 | if tipBIL UU</C1><C2>@F30/F30_1962 | if tipBIL UU</C2></R196>
+    <R197><C1>@F30/F30_1971 | if tipBIL UU</C1><C2>@F30/F30_1972 | if tipBIL UU</C2></R197>
+    <R198><C1>@F30/F30_1981 | if tipBIL UU</C1><C2>@F30/F30_1982 | if tipBIL UU</C2></R198>
+    <R331><C1>@F30/F30_3311 | if tipBIL UU</C1><C2>@F30/F30_3312 | if tipBIL UU</C2></R331>
+    <R332><C1>@F30/F30_3321 | if tipBIL UU</C1><C2>@F30/F30_3322 | if tipBIL UU</C2></R332>
+    <R333><C1>@F30/F30_3331 | if tipBIL UU</C1><C2>@F30/F30_3332 | if tipBIL UU</C2></R333>
+    <R334><C1>@F30/F30_3341 | if tipBIL UU</C1><C2>@F30/F30_3342 | if tipBIL UU</C2></R334>
+    <R335><C1>@F30/F30_3351 | if tipBIL UU</C1><C2>@F30/F30_3352 | if tipBIL UU</C2></R335>
+    <R336><C1>@F30/F30_3361 | if tipBIL UU</C1><C2>@F30/F30_3362 | if tipBIL UU</C2></R336>
+    <R337><C1>@F30/F30_3371 | if tipBIL UU</C1><C2>@F30/F30_3372 | if tipBIL UU</C2></R337>
+    <R338><C1>@F30/F30_3381 | if tipBIL UU</C1><C2>@F30/F30_3382 | if tipBIL UU</C2></R338>
+    <R339><C1>@F30/F30_3391 | if tipBIL UU</C1><C2>@F30/F30_3392 | if tipBIL UU</C2></R339>
+    <R340><C1>@F30/F30_3401 | if tipBIL UU</C1><C2>@F30/F30_3402 | if tipBIL UU</C2></R340>
+    <R199><C1>@F30/F30_1991 | if tipBIL UU</C1><C2>@F30/F30_1992 | if tipBIL UU</C2></R199>
+    <R200><C1>@F30/F30_2001 | if tipBIL UU</C1><C2>@F30/F30_2002 | if tipBIL UU</C2></R200>
+    <R201><C1>@F30/F30_2011 | if tipBIL UU</C1><C2>@F30/F30_2012 | if tipBIL UU</C2></R201>
+    <R202><C1>@F30/F30_2021 | if tipBIL UU</C1><C2>@F30/F30_2022 | if tipBIL UU</C2></R202>
+    <R322><C1>@F30/F30_3221 | if tipBIL UU</C1><C2>@F30/F30_3222 | if tipBIL UU</C2></R322>
+    <R323><C1>@F30/F30_3231 | if tipBIL UU</C1><C2>@F30/F30_3232 | if tipBIL UU</C2></R323>
+    <R324><C1>@F30/F30_3241 | if tipBIL UU</C1><C2>@F30/F30_3242 | if tipBIL UU</C2></R324>
+    <R203><C1>@F30/F30_2031 | if tipBIL UU</C1><C2>@F30/F30_2032 | if tipBIL UU</C2></R203>
+    <R204><C1>@F30/F30_2041 | if tipBIL UU</C1><C2>@F30/F30_2042 | if tipBIL UU</C2></R204>
+    <R205><C1>@F30/F30_2051 | if tipBIL UU</C1><C2>@F30/F30_2052 | if tipBIL UU</C2></R205>
+    <R206><C1>@F30/F30_2061 | if tipBIL UU</C1><C2>@F30/F30_2062 | if tipBIL UU</C2></R206>
+    <R207><C1>@F30/F30_2071 | if tipBIL UU</C1><C2>@F30/F30_2072 | if tipBIL UU</C2></R207>
+    <R208><C1>@F30/F30_2081 | if tipBIL UU</C1><C2>@F30/F30_2082 | if tipBIL UU</C2></R208>
+    <R209><C1>@F30/F30_2091 | if tipBIL UU</C1><C2>@F30/F30_2092 | if tipBIL UU</C2></R209>
+    <R210><C1>@F30/F30_2101 | if tipBIL UU</C1><C2>@F30/F30_2102 | if tipBIL UU</C2></R210>
+    <R211><C1>@F30/F30_2111 | if tipBIL UU</C1><C2>@F30/F30_2112 | if tipBIL UU</C2></R211>
+    <R212><C1>@F30/F30_2121 | if tipBIL UU</C1><C2>@F30/F30_2122 | if tipBIL UU</C2></R212>
+    <R213><C1>@F30/F30_2131 | if tipBIL UU</C1><C2>@F30/F30_2132 | if tipBIL UU</C2></R213>
+    <R214><C1>@F30/F30_2141 | if tipBIL UU</C1><C2>@F30/F30_2142 | if tipBIL UU</C2></R214>
+    <R215><C1>@F30/F30_2151 | if tipBIL UU</C1><C2>@F30/F30_2152 | if tipBIL UU</C2></R215>
+    <R216><C1>@F30/F30_2161 | if tipBIL UU</C1><C2>@F30/F30_2162 | if tipBIL UU</C2></R216>
+    <R217><C1>@F30/F30_2171 | if tipBIL UU</C1><C2>@F30/F30_2172 | if tipBIL UU</C2></R217>
+    <R218><C1>@F30/F30_2181 | if tipBIL UU</C1><C2>@F30/F30_2182 | if tipBIL UU</C2></R218>
+    <R219><C1>@F30/F30_2191 | if tipBIL UU</C1><C2>@F30/F30_2192 | if tipBIL UU</C2></R219>
+    <R220><C1>@F30/F30_2201 | if tipBIL UU</C1><C2>@F30/F30_2202 | if tipBIL UU</C2></R220>
+    <R221><C1>@F30/F30_2211 | if tipBIL UU</C1><C2>@F30/F30_2212 | if tipBIL UU</C2></R221>
+    <R222><C1>@F30/F30_2221 | if tipBIL UU</C1><C2>@F30/F30_2222 | if tipBIL UU</C2></R222>
+    <R223><C1>@F30/F30_2231 | if tipBIL UU</C1><C2>@F30/F30_2232 | if tipBIL UU</C2></R223>
+    <R224><C1>@F30/F30_2241 | if tipBIL UU</C1><C2>@F30/F30_2242 | if tipBIL UU</C2></R224>
+    <R225><C1>@F30/F30_2251 | if tipBIL UU</C1><C2>@F30/F30_2252 | if tipBIL UU</C2></R225>
+    <R226><C1>@F30/F30_2261 | if tipBIL UU</C1><C2>@F30/F30_2262 | if tipBIL UU</C2></R226>
+    <R227><C1>@F30/F30_2271 | if tipBIL UU</C1><C2>@F30/F30_2272 | if tipBIL UU</C2></R227>
+    <R228><C1>@F30/F30_2281 | if tipBIL UU</C1><C2>@F30/F30_2282 | if tipBIL UU</C2></R228>
+    <R229><C1>@F30/F30_2291 | if tipBIL UU</C1><C2>@F30/F30_2292 | if tipBIL UU</C2></R229>
+    <R230><C1>@F30/F30_2301 | if tipBIL UU</C1><C2>@F30/F30_2302 | if tipBIL UU</C2></R230>
+    <R231><C1>@F30/F30_2311 | if tipBIL UU</C1><C2>@F30/F30_2312 | if tipBIL UU</C2></R231>
+    <R232><C1>@F30/F30_2321 | if tipBIL UU</C1><C2>@F30/F30_2322 | if tipBIL UU</C2></R232>
+    <R328><C1>@F30/F30_3281 | if tipBIL UU</C1><C2>@F30/F30_3282 | if tipBIL UU</C2></R328>
+    <R329><C1>@F30/F30_3291 | if tipBIL UU</C1><C2>@F30/F30_3292 | if tipBIL UU</C2></R329>
+    <R233><C1>@F30/F30_2331 | if tipBIL UU</C1><C2>@F30/F30_2332 | if tipBIL UU</C2></R233>
+    <R341><C1>@F30/F30_3411 | if tipBIL UU</C1><C2>@F30/F30_3412 | if tipBIL UU</C2></R341>
+    <R234><C1>@F30/F30_2341 | if tipBIL UU</C1><C2>@F30/F30_2342 | if tipBIL UU</C2></R234>
+    <R235><C1>@F30/F30_2351 | if tipBIL UU</C1><C2>@F30/F30_2352 | if tipBIL UU</C2></R235>
+    <R236><C1>@F30/F30_2361 | if tipBIL UU</C1><C2>@F30/F30_2362 | if tipBIL UU</C2></R236>
+  </Table8_an_micro>
+  <Table7_sem>
+    <RGOL><Cc /><Ccc /></RGOL>
+    <R304><C1 /><C2 /></R304>
+    <RGOL><Cc /><Ccc /></RGOL>
+    <R307><C1 /><C2 /></R307>
+    <RGOL><Cc /><Ccc /></RGOL>
+    <R149><C1 /><C2 /></R149>
+    <R150><C1 /><C2 /></R150>
+    <R151><C1 /><C2 /></R151>
+    <R152><C1 /><C2 /></R152>
+    <RGOL><Cc /><Ccc /></RGOL>
+    <R153><C1 /><C2 /></R153>
+  </Table7_sem>
+  <Table8_sem_micro>
+    <RGOL><Cc /><Ccc /></RGOL>
+    <R154><C1 /><C2 /></R154>
+    <C1 />
+    <C2 />
+    <C1 />
+    <C2 />
+    <C1 />
+    <C2 />
+    <C1 />
+    <C2 />
+    <R157><C1 /><C2 /></R157>
+    <C1 />
+    <C2 />
+    <C1 />
+    <C2 />
+    <C1 />
+    <C2 />
+    <C1 />
+    <C2 />
+    <R162><C1 /><C2 /></R162>
+    <R163><C1 /><C2 /></R163>
+    <R164><C1 /><C2 /></R164>
+    <R165><C1 /><C2 /></R165>
+    <C1 />
+    <C2 />
+    <R167><C1 /><C2 /></R167>
+    <R168><C1 /><C2 /></R168>
+    <R169><C1 /><C2 /></R169>
+    <R170><C1 /><C2 /></R170>
+    <R171><C1 /><C2 /></R171>
+    <C1 />
+    <C2 />
+    <C1 />
+    <C2 />
+    <C1 />
+    <C2 />
+    <R173><C1 /><C2 /></R173>
+    <R174><C1 /><C2 /></R174>
+    <C1 />
+    <C2 />
+    <R176><C1 /><C2 /></R176>
+    <R177><C1 /><C2 /></R177>
+    <R178><C1 /><C2 /></R178>
+    <R330><C1 /><C2 /></R330>
+    <R179><C1 /><C2 /></R179>
+    <R180><C1 /><C2 /></R180>
+    <C1 />
+    <C2 />
+    <R182><C1 /><C2 /></R182>
+    <R183><C1 /><C2 /></R183>
+    <R184><C1 /><C2 /></R184>
+    <R185><C1 /><C2 /></R185>
+    <R331><C1 /><C2 /></R331>
+    <R332><C1 /><C2 /></R332>
+    <R333><C1 /><C2 /></R333>
+    <R334><C1 /><C2 /></R334>
+    <R335><C1 /><C2 /></R335>
+    <R336><C1 /><C2 /></R336>
+    <R337><C1 /><C2 /></R337>
+    <R338><C1 /><C2 /></R338>
+    <R339><C1 /><C2 /></R339>
+    <R340><C1 /><C2 /></R340>
+    <R186><C1 /><C2 /></R186>
+    <R187><C1 /><C2 /></R187>
+    <R188><C1 /><C2 /></R188>
+    <R189><C1 /><C2 /></R189>
+    <R322><C1 /><C2 /></R322>
+    <R323><C1 /><C2 /></R323>
+    <R324><C1 /><C2 /></R324>
+    <R190><C1 /><C2 /></R190>
+    <R191><C1 /><C2 /></R191>
+    <R192><C1 /><C2 /></R192>
+    <R193><C1 /><C2 /></R193>
+    <R194><C1 /><C2 /></R194>
+    <R195><C1 /><C2 /></R195>
+    <R196><C1 /><C2 /></R196>
+    <R197><C1 /><C2 /></R197>
+    <R198><C1 /><C2 /></R198>
+    <R199><C1 /><C2 /></R199>
+    <R200><C1 /><C2 /></R200>
+    <R201><C1 /><C2 /></R201>
+    <R202><C1 /><C2 /></R202>
+    <R203><C1 /><C2 /></R203>
+    <R204><C1 /><C2 /></R204>
+    <R205><C1 /><C2 /></R205>
+    <R206><C1 /><C2 /></R206>
+    <R207><C1 /><C2 /></R207>
+    <R208><C1 /><C2 /></R208>
+    <R209><C1 /><C2 /></R209>
+    <R210><C1 /><C2 /></R210>
+    <R211><C1 /><C2 /></R211>
+    <R212><C1 /><C2 /></R212>
+    <R213><C1 /><C2 /></R213>
+    <R214><C1 /><C2 /></R214>
+    <R215><C1 /><C2 /></R215>
+    <R216><C1 /><C2 /></R216>
+    <R217><C1 /><C2 /></R217>
+    <R218><C1 /><C2 /></R218>
+    <R219><C1 /><C2 /></R219>
+    <R328><C1 /><C2 /></R328>
+    <R329><C1 /><C2 /></R329>
+    <R220><C1 /><C2 /></R220>
+    <R341><C1 /><C2 /></R341>
+    <R221><C1 /><C2 /></R221>
+    <R222><C1 /><C2 /></R222>
+    <R223><C1 /><C2 /></R223>
+  </Table8_sem_micro>
+  <SEMNATURI><NUME3>@nri_intocmit</NUME3><NUME2>@nume_intocmit</NUME2><NUME1>@nume_admin</NUME1><CALIT /><Pag_F30 /></SEMNATURI>
+  <Nota_F30 />
+  <F40>
+    <F40_info><F40_data /></F40_info>
+    <Table6>
+      <R01><C1>@F40/F40_0011</C1><C2>@F40/F40_0012</C2><C3>@F40/F40_0013</C3><C5>@F40/F40_0015</C5></R01>
+      <R02><C1>@F40/F40_0021</C1><C2>@F40/F40_0022</C2><C3>@F40/F40_0023</C3><C5>@F40/F40_0025</C5></R02>
+      <R03><C1>@F40/F40_0031</C1><C2>@F40/F40_0032</C2><C3>@F40/F40_0033</C3><C5>@F40/F40_0035</C5></R03>
+      <R04><C1>@F40/F40_0041</C1><C2>@F40/F40_0042</C2><C3>@F40/F40_0043</C3><C5>@F40/F40_0045</C5></R04>
+      <R05><C1>@F40/F40_0051</C1><C2>@F40/F40_0052</C2><C3>@F40/F40_0053</C3><C5>@F40/F40_0055</C5></R05>
+      <R06><C1>@F40/F40_0061</C1><C2>@F40/F40_0062</C2><C3>@F40/F40_0063</C3><C5>@F40/F40_0065</C5></R06>
+      <R07><C1>@F40/F40_0071</C1><C2>@F40/F40_0072</C2><C3>@F40/F40_0073</C3><C5>@F40/F40_0075</C5></R07>
+      <R08><C1>@F40/F40_0081</C1><C2>@F40/F40_0082</C2><C3>@F40/F40_0083</C3><C5>@F40/F40_0085</C5></R08>
+      <R09><C1>@F40/F40_0091</C1><C2>@F40/F40_0092</C2><C3>@F40/F40_0093</C3><C4>@F40/F40_0094</C4><C5>@F40/F40_0095</C5></R09>
+      <R10><C1>@F40/F40_0101</C1><C2>@F40/F40_0102</C2><C3>@F40/F40_0103</C3><C4>@F40/F40_0104</C4><C5>@F40/F40_0105</C5></R10>
+      <R11><C1>@F40/F40_0111</C1><C2>@F40/F40_0112</C2><C3>@F40/F40_0113</C3><C4>@F40/F40_0114</C4><C5>@F40/F40_0115</C5></R11>
+      <R12><C1>@F40/F40_0121</C1><C2>@F40/F40_0122</C2><C3>@F40/F40_0123</C3><C4>@F40/F40_0124</C4><C5>@F40/F40_0125</C5></R12>
+      <R13><C1>@F40/F40_0131</C1><C2>@F40/F40_0132</C2><C3>@F40/F40_0133</C3><C4>@F40/F40_0134</C4><C5>@F40/F40_0135</C5></R13>
+      <R14><C1>@F40/F40_0141</C1><C2>@F40/F40_0142</C2><C3>@F40/F40_0143</C3><C4>@F40/F40_0144</C4><C5>@F40/F40_0145</C5></R14>
+      <R15><C1>@F40/F40_0151</C1><C2>@F40/F40_0152</C2><C3>@F40/F40_0153</C3><C4>@F40/F40_0154</C4><C5>@F40/F40_0155</C5></R15>
+      <R16><C1>@F40/F40_0161</C1><C2>@F40/F40_0162</C2><C3>@F40/F40_0163</C3><C4>@F40/F40_0164</C4><C5>@F40/F40_0165</C5></R16>
+      <R17><C1>@F40/F40_0171</C1><C2>@F40/F40_0172</C2><C3>@F40/F40_0173</C3><C4>@F40/F40_0174</C4><C5>@F40/F40_0175</C5></R17>
+      <R18><C1>@F40/F40_0181</C1><C2>@F40/F40_0182</C2><C3>@F40/F40_0183</C3><C4>@F40/F40_0184</C4><C5>@F40/F40_0185</C5></R18>
+      <R19><C1>@F40/F40_0191</C1><C2>@F40/F40_0192</C2><C3>@F40/F40_0193</C3><C5>@F40/F40_0195</C5></R19>
+      <R20><C1>@F40/F40_0201</C1><C2>@F40/F40_0202</C2><C3>@F40/F40_0203</C3><C4>@F40/F40_0204</C4><C5>@F40/F40_0205</C5></R20>
+    </Table6>
+    <Table7>
+      <R21><C6>@F40/F40_0211</C6><C7>@F40/F40_0212</C7><C8>@F40/F40_0213</C8><C9>@F40/F40_0214</C9></R21>
+      <R22><C6>@F40/F40_0221</C6><C7>@F40/F40_0222</C7><C8>@F40/F40_0223</C8><C9>@F40/F40_0224</C9></R22>
+      <R23><C6>@F40/F40_0231</C6><C7>@F40/F40_0232</C7><C8>@F40/F40_0233</C8><C9>@F40/F40_0234</C9></R23>
+      <R24><C6>@F40/F40_0241</C6><C7>@F40/F40_0242</C7><C8>@F40/F40_0243</C8><C9>@F40/F40_0244</C9></R24>
+      <R25><C6>@F40/F40_0251</C6><C7>@F40/F40_0252</C7><C8>@F40/F40_0253</C8><C9>@F40/F40_0254</C9></R25>
+      <R26><C6>@F40/F40_0261</C6><C7>@F40/F40_0262</C7><C8>@F40/F40_0263</C8><C9>@F40/F40_0264</C9></R26>
+      <R27><C6>@F40/F40_0271</C6><C7>@F40/F40_0272</C7><C8>@F40/F40_0273</C8><C9>@F40/F40_0274</C9></R27>
+      <R28><C6>@F40/F40_0281</C6><C7>@F40/F40_0282</C7><C8>@F40/F40_0283</C8><C9>@F40/F40_0284</C9></R28>
+      <R29><C6>@F40/F40_0291</C6><C7>@F40/F40_0292</C7><C8>@F40/F40_0293</C8><C9>@F40/F40_0294</C9></R29>
+      <R30><C6>@F40/F40_0301</C6><C7>@F40/F40_0302</C7><C8>@F40/F40_0303</C8><C9>@F40/F40_0304</C9></R30>
+      <R31><C6>@F40/F40_0311</C6><C7>@F40/F40_0312</C7><C8>@F40/F40_0313</C8><C9>@F40/F40_0314</C9></R31>
+      <R32><C6>@F40/F40_0321</C6><C7>@F40/F40_0322</C7><C8>@F40/F40_0323</C8><C9>@F40/F40_0324</C9></R32>
+      <R33><C6>@F40/F40_0331</C6><C7>@F40/F40_0332</C7><C8>@F40/F40_0333</C8><C9>@F40/F40_0334</C9></R33>
+      <R34><C6>@F40/F40_0341</C6><C7>@F40/F40_0342</C7><C8>@F40/F40_0343</C8><C9>@F40/F40_0344</C9></R34>
+      <R35><C6>@F40/F40_0351</C6><C7>@F40/F40_0352</C7><C8>@F40/F40_0353</C8><C9>@F40/F40_0354</C9></R35>
+    </Table7>
+    <Table8>
+      <R36><C10>@F40/F40_0361</C10><C11>@F40/F40_0362</C11><C12>@F40/F40_0363</C12><C13>@F40/F40_0364</C13></R36>
+      <R37><C10>@F40/F40_0371</C10><C11>@F40/F40_0372</C11><C12>@F40/F40_0373</C12><C13>@F40/F40_0374</C13></R37>
+      <R38><C10>@F40/F40_0381</C10><C11>@F40/F40_0382</C11><C12>@F40/F40_0383</C12><C13>@F40/F40_0384</C13></R38>
+      <R39><C10>@F40/F40_0391</C10><C11>@F40/F40_0392</C11><C12>@F40/F40_0393</C12><C13>@F40/F40_0394</C13></R39>
+      <R40><C10>@F40/F40_0401</C10><C11>@F40/F40_0402</C11><C12>@F40/F40_0403</C12><C13>@F40/F40_0404</C13></R40>
+      <R41><C10>@F40/F40_0411</C10><C11>@F40/F40_0412</C11><C12>@F40/F40_0413</C12><C13>@F40/F40_0414</C13></R41>
+      <R42><C10>@F40/F40_0421</C10><C11>@F40/F40_0422</C11><C12>@F40/F40_0423</C12><C13>@F40/F40_0424</C13></R42>
+      <R43><C10>@F40/F40_0431</C10><C11>@F40/F40_0432</C11><C12>@F40/F40_0433</C12><C13>@F40/F40_0434</C13></R43>
+      <R44><C10>@F40/F40_0441</C10><C11>@F40/F40_0442</C11><C12>@F40/F40_0443</C12><C13>@F40/F40_0444</C13></R44>
+      <R45><C10>@F40/F40_0451</C10><C11>@F40/F40_0452</C11><C12>@F40/F40_0453</C12><C13>@F40/F40_0454</C13></R45>
+      <R46><C10>@F40/F40_0461</C10><C11>@F40/F40_0462</C11><C12>@F40/F40_0463</C12><C13>@F40/F40_0464</C13></R46>
+      <R47><C10>@F40/F40_0471</C10><C11>@F40/F40_0472</C11><C12>@F40/F40_0473</C12><C13>@F40/F40_0474</C13></R47>
+      <R48><C10>@F40/F40_0481</C10><C11>@F40/F40_0482</C11><C12>@F40/F40_0483</C12><C13>@F40/F40_0484</C13></R48>
+      <R49><C10>@F40/F40_0491</C10><C11>@F40/F40_0492</C11><C12>@F40/F40_0493</C12><C13>@F40/F40_0494</C13></R49>
+      <R50><C10>@F40/F40_0501</C10><C11>@F40/F40_0502</C11><C12>@F40/F40_0503</C12><C13>@F40/F40_0504</C13></R50>
+      <R51><C10>@F40/F40_0511</C10><C11>@F40/F40_0512</C11><C12>@F40/F40_0513</C12><C13>@F40/F40_0514</C13></R51>
+      <R52><C10>@F40/F40_0521</C10><C11>@F40/F40_0522</C11><C12>@F40/F40_0523</C12><C13>@F40/F40_0524</C13></R52>
+      <R53><C10>@F40/F40_0531</C10><C11>@F40/F40_0532</C11><C12>@F40/F40_0533</C12><C13>@F40/F40_0534</C13></R53>
+    </Table8>
+    <SEMNATURI><NUME1>@nume_admin</NUME1><NUME2>@nume_intocmit</NUME2><NUME3>@nri_intocmit</NUME3><CALIT /></SEMNATURI>
+  </F40>
+</form1>

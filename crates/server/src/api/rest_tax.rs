@@ -25,6 +25,7 @@ use serde::Deserialize;
 use serde_json::json;
 
 use super::documents::Nothing;
+use super::forms::{Desk, fill};
 use super::{Input, Period, Shared, User, ok, with_company, with_ledger};
 
 #[derive(Deserialize)]
@@ -92,10 +93,14 @@ pub fn routes() -> Router<Shared> {
         .route("/tax/yearly", get(yearly).put(save_yearly))
         .route("/tax/yearly/refresh", post(refresh_yearly))
         .route("/tax/yearly/xml", get(yearly_file))
+        .route("/tax/yearly/form", post(yearly_form))
+        .route("/tax/yearly/form-700", post(quarter_form))
         .route("/d107", get(sponsorships).put(save_sponsorships))
         .route("/d107/xml", post(sponsorship_file))
+        .route("/d107/form", post(sponsorship_form))
         .route("/d177", get(redirection).put(save_redirection))
         .route("/d177/xml", post(redirection_file))
+        .route("/d177/form", post(redirection_form))
         .route("/vat-adjustments", get(vat_adjustments))
         .route("/payment-orders/chosen", post(orders))
         .route(
@@ -261,6 +266,34 @@ async fn save_sponsorships(
         ok(l.save_declaration_107(&user, lines.year, &lines.lines)?)
     })
     .await
+}
+
+async fn yearly_form(desk: Desk, Path(code): Path<String>, Input(q): Input<OfYear>) -> Response {
+    fill(desk, code, move |company, l| l.form_392(company, q.year)).await
+}
+
+async fn quarter_form(desk: Desk, Path(code): Path<String>, Input(q): Input<OfYear>) -> Response {
+    let today = chrono::Local::now().date_naive();
+    fill(desk, code, move |company, l| {
+        l.form_700_of_year(company, q.year, today)
+    })
+    .await
+}
+
+async fn sponsorship_form(
+    desk: Desk,
+    Path(code): Path<String>,
+    Input(q): Input<OfYear>,
+) -> Response {
+    fill(desk, code, move |company, l| l.form_107(company, q.year)).await
+}
+
+async fn redirection_form(
+    desk: Desk,
+    Path(code): Path<String>,
+    Input(q): Input<OfYear>,
+) -> Response {
+    fill(desk, code, move |company, l| l.form_177(company, q.year)).await
 }
 
 async fn yearly_file(

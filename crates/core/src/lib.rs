@@ -6,6 +6,7 @@
 
 pub mod account;
 pub mod advanced;
+pub mod anaf_form;
 pub mod anaf_register;
 pub mod asset;
 pub mod asset_ops;

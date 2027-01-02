@@ -12,7 +12,9 @@ use serde::{Deserialize, Serialize};
 use crate::account::Symbol;
 use crate::company::{Company, has_valid_control_digit};
 use crate::credit_transfer::iban;
+use crate::d100::YEARLY_PROFIT;
 use crate::d205::declarant;
+use crate::declaration::{full_address, payment_reference};
 use crate::document::Direction;
 use crate::employee::PAY_LIMIT;
 use crate::fiscal::digits;
@@ -482,6 +484,30 @@ impl Ledger {
         tx.commit()?;
         Ok(())
     }
+
+    /// What ANAF's form of declaration 107 is filled from. It names the obligation of the
+    /// company: the official file says 103 for every profit tax, while the yearly payer of 104
+    /// has its own, due on 25 February.
+    pub(crate) fn declaration_107_for_form(
+        &self,
+        company: &Company,
+        signer: &Representative,
+        year: Option<i32>,
+    ) -> Result<String> {
+        let d = self.declaration_107(year)?;
+        let code = match d.regime {
+            Regime::Profit => self.profit_code()?,
+            Regime::Micro => 121,
+        };
+        let due = due_after(d.year, if code == YEARLY_PROFIT { 2 } else { 6 })?;
+        let december = Month::new(d.year, 12)?;
+        let owed = Owed {
+            code,
+            due,
+            reference: Some(payment_reference(&code.to_string(), december, due)),
+        };
+        declaration_107_draft(company, signer, &d, &owed)
+    }
 }
 
 fn cut(text: &str, limit: usize) -> String {
@@ -492,16 +518,34 @@ fn whole(amount: Money) -> String {
     (amount.bani() / 100).to_string()
 }
 
+fn any_sponsorship(d: &Declaration107) -> Result<()> {
+    if d.lines.is_empty() {
+        return Err(Error::Refused("Nu există sponsorizări de declarat"));
+    }
+    Ok(())
+}
+
+/// The day of `year` + 1 on which what follows from `year` is due.
+fn due_after(year: i32, month: u32) -> Result<NaiveDate> {
+    NaiveDate::from_ymd_opt(year + 1, month, 25).ok_or(Error::InvalidPeriod)
+}
+
+/// The obligation that declaration 107 names, with its due day.
+struct Owed {
+    code: u32,
+    due: NaiveDate,
+    /// The payment reference, which the official file does not carry.
+    reference: Option<String>,
+}
+
 /// The XML of declaration 107.
 pub fn declaration_107_xml(
     company: &Company,
     signer: &Representative,
     d: &Declaration107,
 ) -> Result<Vec<u8>> {
-    let (address, signer) = declarant(company, signer)?;
-    if d.lines.is_empty() {
-        return Err(Error::Refused("Nu există sponsorizări de declarat"));
-    }
+    declarant(company, signer)?;
+    any_sponsorship(d)?;
     for line in &d.lines {
         if line.name.trim().is_empty() || line.address.trim().is_empty() {
             return Err(Error::MissingField("Denumirea și adresa beneficiarului"));
@@ -515,10 +559,29 @@ pub fn declaration_107_xml(
         }
     }
     // The due day of the yearly profit tax; the micro tax of the last quarter.
-    let due = NaiveDate::from_ymd_opt(d.year + 1, 6, 25).ok_or(Error::InvalidPeriod)?;
-    let (code, payer) = match d.regime {
-        Regime::Profit => (103, "1"),
-        Regime::Micro => (121, "2"),
+    let owed = Owed {
+        code: match d.regime {
+            Regime::Profit => 103,
+            Regime::Micro => 121,
+        },
+        due: due_after(d.year, 6)?,
+        reference: None,
+    };
+    Ok(declaration_107_draft(company, signer, d, &owed)?.into_bytes())
+}
+
+/// The declaration also with what its official file would refuse, except that there is nothing
+/// to declare.
+fn declaration_107_draft(
+    company: &Company,
+    signer: &Representative,
+    d: &Declaration107,
+    owed: &Owed,
+) -> Result<String> {
+    any_sponsorship(d)?;
+    let payer = match d.regime {
+        Regime::Profit => "1",
+        Regime::Micro => "2",
     };
     let sum = |pick: fn(&Sponsored) -> Money| -> Money { d.lines.iter().map(pick).sum() };
     let totals = [sum(|l| l.amount), sum(|l| l.reported), sum(|l| l.deducted)];
@@ -527,7 +590,7 @@ pub fn declaration_107_xml(
     let attributes = [
         ("xmlns", "mfp:anaf:dgti:d107:declaratie:v1".to_owned()),
         ("d_rec", "0".to_owned()),
-        ("cod_oblig", code.to_string()),
+        ("cod_oblig", owed.code.to_string()),
         ("luna_i", "1".to_owned()),
         ("an_i", year.clone()),
         ("luna", "12".to_owned()),
@@ -536,12 +599,12 @@ pub fn declaration_107_xml(
         ("d_alte", "0".to_owned()),
         ("Data_I", format!("01.01.{}", d.year)),
         ("Data_S", format!("31.12.{}", d.year)),
-        ("scadenta", due.format("%d%m%y").to_string()),
+        ("scadenta", owed.due.format("%d%m%y").to_string()),
         ("cod_bug", "5503XXXXXX".to_owned()),
         ("d_succ", "0".to_owned()),
         ("cui", company.tax_code.clone()),
         ("denC", cut(&company.name, 200)),
-        ("adresaC", cut(&address, 1000)),
+        ("adresaC", cut(&full_address(company), 1000)),
         (
             "denS",
             cut(&format!("{} {}", signer.name, signer.first_name), 75),
@@ -553,6 +616,10 @@ pub fn declaration_107_xml(
         ("TVal2", whole(totals[1])),
         ("TVal3", whole(totals[2])),
     ];
+    let mut attributes = attributes.to_vec();
+    if let Some(reference) = &owed.reference {
+        attributes.push(("nr_evid", reference.clone()));
+    }
     let mut xml = Writer::new();
     xml.open("d107", &attributes);
     for line in &d.lines {
@@ -569,7 +636,19 @@ pub fn declaration_107_xml(
         );
     }
     xml.close();
-    Ok(xml.finish().into_bytes())
+    Ok(xml.finish())
+}
+
+fn any_beneficiary(d: &Declaration177) -> Result<()> {
+    if d.request.beneficiaries.is_empty() {
+        return Err(Error::Refused("Adăugați cel puțin un beneficiar"));
+    }
+    Ok(())
+}
+
+/// A Romanian account as it is written in the file, or nothing when the typed one is wrong.
+fn romanian_iban(typed: &str) -> Option<String> {
+    iban(typed).filter(|a| a.starts_with("RO"))
 }
 
 /// The XML of request 177.
@@ -578,11 +657,9 @@ pub fn declaration_177_xml(
     signer: &Representative,
     d: &Declaration177,
 ) -> Result<Vec<u8>> {
-    let (address, _) = declarant(company, signer)?;
+    declarant(company, signer)?;
+    any_beneficiary(d)?;
     let chosen = &d.request.beneficiaries;
-    if chosen.is_empty() {
-        return Err(Error::Refused("Adăugați cel puțin un beneficiar"));
-    }
     let total: Money = chosen.iter().map(|b| b.amount).sum();
     if total.is_zero() || total > d.remaining {
         return Err(Error::Invalid(format!(
@@ -590,23 +667,26 @@ pub fn declaration_177_xml(
             whole(d.remaining)
         )));
     }
-    let mut beneficiaries = Vec::new();
     for b in chosen {
-        let code = digits(&b.tax_code);
         if !(1..=5).contains(&b.kind) || b.name.trim().is_empty() {
             return Err(Error::MissingField("Tipul și denumirea beneficiarului"));
         }
-        if !has_valid_control_digit(&code) {
+        if !has_valid_control_digit(&digits(&b.tax_code)) {
             return Err(Error::Invalid(format!("{}: cod fiscal greșit", b.name)));
         }
-        let account = iban(&b.iban)
-            .filter(|a| a.starts_with("RO"))
-            .ok_or_else(|| Error::Invalid(format!("{}: IBAN românesc greșit", b.name)))?;
+        if romanian_iban(&b.iban).is_none() {
+            return Err(Error::Invalid(format!("{}: IBAN românesc greșit", b.name)));
+        }
         if b.kind < 5 && b.contract.trim().is_empty() {
             return Err(Error::MissingField("Numărul și data contractului"));
         }
-        beneficiaries.push((b, code, account));
     }
+    Ok(declaration_177_draft(company, d)?.into_bytes())
+}
+
+/// The request also with what its official file would refuse, except that it names nobody.
+pub(crate) fn declaration_177_draft(company: &Company, d: &Declaration177) -> Result<String> {
+    any_beneficiary(d)?;
     let year = d.year.to_string();
     let attributes = [
         ("xmlns", "mfp:anaf:dgti:d177:declaratie:v1".to_owned()),
@@ -622,15 +702,16 @@ pub fn declaration_177_xml(
         ("sumaMax", whole(d.maximum)),
         ("sumaAnt", whole(d.request.previous)),
         ("sumaRest", whole(d.remaining)),
-        ("adresaC", cut(&address, 500)),
+        ("adresaC", cut(&full_address(company), 500)),
     ];
     let mut xml = Writer::new();
     xml.open("D177", &attributes);
-    for (b, code, account) in beneficiaries {
+    for b in &d.request.beneficiaries {
+        let account = romanian_iban(&b.iban).unwrap_or_else(|| b.iban.trim().to_owned());
         let mut fields = vec![
             ("acord", "1".to_owned()),
             ("tipB", b.kind.to_string()),
-            ("cuiB", code),
+            ("cuiB", digits(&b.tax_code)),
             ("denB", cut(&b.name, 250)),
             ("ibanB", account),
             ("sumaB", whole(b.amount)),
@@ -644,7 +725,7 @@ pub fn declaration_177_xml(
         xml.empty("beneficiar", &fields);
     }
     xml.close();
-    Ok(xml.finish().into_bytes())
+    Ok(xml.finish())
 }
 
 /// Key, section, label, guidance and source of each value of the page.

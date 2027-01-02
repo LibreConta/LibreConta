@@ -1,0 +1,444 @@
+<frmMAIN>
+  <sbfrmPage1Ang>
+    <sfmIdentif>
+      <d_rec>@d_rec</d_rec>
+      <tip_rec>@tip_rec</tip_rec>
+      <luna_r>@luna_r | two</luna_r>
+      <an_r>@an_r</an_r>
+      <den>@angajator/den</den>
+      <adrFisc>@angajator/adrSoc</adrFisc>
+      <tRisc>0.000</tRisc>
+      <caen>@angajator/caen</caen>
+      <cif>@angajator/cif</cif>
+      <Bifa_FdGar>1</Bifa_FdGar>
+      <datCAM>@angajator/datCAM</datCAM>
+    </sfmIdentif>
+    <sfmSectAVal each="angajator/angajatorA">
+      <nrcrt>#</nrcrt>
+      <A_codOblig>@A_codOblig</A_codOblig>
+      <codbuget>@A_codBugetar</codbuget>
+      <a_datorat>@A_datorat</a_datorat>
+      <a_deductibil>@A_deductibil</a_deductibil>
+      <a_scutit>@A_scutit</a_scutit>
+      <a_plata>@A_plata</a_plata>
+    </sfmSectAVal>
+    <sfmSectATotal>
+      <totalPlata_A>@angajator/totalPlata_A</totalPlata_A>
+    </sfmSectATotal>
+    <sbfrmFooter>
+      <nume_declar>@nume_declar</nume_declar>
+      <functie_declar>@functie_declar</functie_declar>
+      <prenume_declar>@prenume_declar</prenume_declar>
+    </sbfrmFooter>
+    <sfmIdentif2>
+      <rgCom>@angajator/rgCom</rgCom>
+      <adrSoc>@angajator/adrSoc</adrSoc>
+      <casaAng>@angajator/casaAng</casaAng>
+      <tRisc>0.000</tRisc>
+      <datCAM>@angajator/datCAM</datCAM>
+    </sfmIdentif2>
+    <sfmSectB>
+      <B_cnp>@angajator/angajatorB/B_cnp</B_cnp>
+      <B_sanatate>@angajator/angajatorB/B_sanatate</B_sanatate>
+      <B_pensie>@angajator/angajatorB/B_pensie</B_pensie>
+      <B1_brut_salarii>@angajator/angajatorB/B_brutSalarii</B1_brut_salarii>
+      <B_sal>@angajator/angajatorB/B_sal</B_sal>
+    </sfmSectB>
+    <sbfrmSectiuneaC>
+      <sfmSectC1>
+        <c1_11>@angajator/angajatorC1/C1_11 | else 0</c1_11>
+        <c1_21>@angajator/angajatorC1/C1_21 | else 0</c1_21>
+        <c1_31>@angajator/angajatorC1/C1_31 | else 0</c1_31>
+        <c1_T1>@angajator/angajatorC1/C1_T1 | else 0</c1_T1>
+        <c1_12>@angajator/angajatorC1/C1_12 | else 0</c1_12>
+        <c1_22>@angajator/angajatorC1/C1_22 | else 0</c1_22>
+        <c1_32>@angajator/angajatorC1/C1_32 | else 0</c1_32>
+        <c1_T2>@angajator/angajatorC1/C1_T2 | else 0</c1_T2>
+        <c1_7>@angajator/angajatorC1/C1_7 | else 0</c1_7>
+        <c1_T>@angajator/angajatorC1/C1_T | else 0</c1_T>
+        <c1_T3>@angajator/angajatorC1/C1_T3 | else 0</c1_T3>
+      </sfmSectC1>
+      <sfmSectC2>
+        <c2_11>@angajator/angajatorC2/C2_11 | else 0</c2_11>
+        <c2_12>@angajator/angajatorC2/C2_12 | else 0</c2_12>
+        <c2_13>@angajator/angajatorC2/C2_13 | else 0</c2_13>
+        <c2_14>@angajator/angajatorC2/C2_14 | else 0</c2_14>
+        <c2_15>@angajator/angajatorC2/C2_15 | else 0</c2_15>
+        <c2_16>@angajator/angajatorC2/C2_16 | else 0</c2_16>
+        <c2_111>@angajator/angajatorC2/C2_111 | else 0</c2_111>
+        <c2_112>@angajator/angajatorC2/C2_112 | else 0</c2_112>
+        <c2_113>@angajator/angajatorC2/C2_113 | else 0</c2_113>
+        <c2_114>@angajator/angajatorC2/C2_114 | else 0</c2_114>
+        <c2_115>@angajator/angajatorC2/C2_115 | else 0</c2_115>
+        <c2_116>@angajator/angajatorC2/C2_116 | else 0</c2_116>
+        <c2_121>@angajator/angajatorC2/C2_121 | else 0</c2_121>
+        <c2_122>@angajator/angajatorC2/C2_122 | else 0</c2_122>
+        <c2_123>@angajator/angajatorC2/C2_123 | else 0</c2_123>
+        <c2_124>@angajator/angajatorC2/C2_124 | else 0</c2_124>
+        <c2_125>@angajator/angajatorC2/C2_125 | else 0</c2_125>
+        <c2_126>@angajator/angajatorC2/C2_126 | else 0</c2_126>
+        <c2_131>@angajator/angajatorC2/C2_131 | else 0</c2_131>
+        <c2_132>@angajator/angajatorC2/C2_132 | else 0</c2_132>
+        <c2_133>@angajator/angajatorC2/C2_133 | else 0</c2_133>
+        <c2_134>@angajator/angajatorC2/C2_134 | else 0</c2_134>
+        <c2_135>@angajator/angajatorC2/C2_135 | else 0</c2_135>
+        <c2_136>@angajator/angajatorC2/C2_136 | else 0</c2_136>
+        <c2_141>@angajator/angajatorC2/C2_141 | else 0</c2_141>
+        <c2_142>@angajator/angajatorC2/C2_142 | else 0</c2_142>
+        <c2_143>@angajator/angajatorC2/C2_143 | else 0</c2_143>
+        <c2_144>@angajator/angajatorC2/C2_144 | else 0</c2_144>
+        <c2_145>@angajator/angajatorC2/C2_145 | else 0</c2_145>
+        <c2_146>@angajator/angajatorC2/C2_146 | else 0</c2_146>
+        <c2_21>@angajator/angajatorC2/C2_21 | else 0</c2_21>
+        <c2_22>@angajator/angajatorC2/C2_22 | else 0</c2_22>
+        <c2_23>@angajator/angajatorC2/C2_23 | else 0</c2_23>
+        <c2_24>@angajator/angajatorC2/C2_24 | else 0</c2_24>
+        <c2_25>@angajator/angajatorC2/C2_25 | else 0</c2_25>
+        <c2_26>@angajator/angajatorC2/C2_26 | else 0</c2_26>
+        <c2_211>@angajator/angajatorC2/C2_211 | else 0</c2_211>
+        <c2_212>@angajator/angajatorC2/C2_212 | else 0</c2_212>
+        <c2_213>@angajator/angajatorC2/C2_213 | else 0</c2_213>
+        <c2_214>@angajator/angajatorC2/C2_214 | else 0</c2_214>
+        <c2_215>@angajator/angajatorC2/C2_215 | else 0</c2_215>
+        <c2_216>@angajator/angajatorC2/C2_216 | else 0</c2_216>
+        <c2_31>@angajator/angajatorC2/C2_31 | else 0</c2_31>
+        <c2_32>@angajator/angajatorC2/C2_32 | else 0</c2_32>
+        <c2_34>@angajator/angajatorC2/C2_34 | else 0</c2_34>
+        <c2_36>@angajator/angajatorC2/C2_36 | else 0</c2_36>
+        <c2_41>@angajator/angajatorC2/C2_41 | else 0</c2_41>
+        <c2_42>@angajator/angajatorC2/C2_42 | else 0</c2_42>
+        <c2_44>@angajator/angajatorC2/C2_44 | else 0</c2_44>
+        <c2_46>@angajator/angajatorC2/C2_46 | else 0</c2_46>
+        <c2_51>@angajator/angajatorC2/C2_51 | else 0</c2_51>
+        <c2_52>@angajator/angajatorC2/C2_52 | else 0</c2_52>
+        <c2_54>@angajator/angajatorC2/C2_54 | else 0</c2_54>
+        <c2_56>@angajator/angajatorC2/C2_56 | else 0</c2_56>
+        <c2_41a>@angajator/angajatorC2/C2_41a | else 0</c2_41a>
+        <c2_42a>@angajator/angajatorC2/C2_42a | else 0</c2_42a>
+        <c2_44a>@angajator/angajatorC2/C2_44a | else 0</c2_44a>
+        <c2_46a>@angajator/angajatorC2/C2_46a | else 0</c2_46a>
+        <c2_T6>@angajator/angajatorC2/C2_T6 | else 0</c2_T6>
+        <c2_10>@angajator/angajatorC2/C2_10 | else 0</c2_10>
+        <c2_140>@angajator/angajatorC2/C2_140 | else 0</c2_140>
+        <c2_155 when="@angajator/angajatorC2/C2_155" from="2026-01">@angajator/angajatorC2/C2_155</c2_155>
+        <c2_156 when="@angajator/angajatorC2/C2_156" from="2026-01">@angajator/angajatorC2/C2_156</c2_156>
+      </sfmSectC2>
+      <sbfrmC345>
+        <c3_Suma>@angajator/angajatorC3/C3_suma | else 0</c3_Suma>
+        <c3_Total>@angajator/angajatorC3/C3_total | else 0</c3_Total>
+        <c3_11>@angajator/angajatorC3/C3_11 | else 0</c3_11>
+        <c3_12>@angajator/angajatorC3/C3_12 | else 0</c3_12>
+        <c3_13>@angajator/angajatorC3/C3_13 | else 0</c3_13>
+        <c3_14>@angajator/angajatorC3/C3_14 | else 0</c3_14>
+        <c3_21>@angajator/angajatorC3/C3_21 | else 0</c3_21>
+        <c3_22>@angajator/angajatorC3/C3_22 | else 0</c3_22>
+        <c3_23>@angajator/angajatorC3/C3_23 | else 0</c3_23>
+        <c3_24>@angajator/angajatorC3/C3_24 | else 0</c3_24>
+        <c3_31>@angajator/angajatorC3/C3_31 | else 0</c3_31>
+        <c3_32>@angajator/angajatorC3/C3_32 | else 0</c3_32>
+        <c3_33>@angajator/angajatorC3/C3_33 | else 0</c3_33>
+        <c3_34>@angajator/angajatorC3/C3_34 | else 0</c3_34>
+        <c3_41>@angajator/angajatorC3/C3_41 | else 0</c3_41>
+        <c3_42>@angajator/angajatorC3/C3_42 | else 0</c3_42>
+        <c3_43>@angajator/angajatorC3/C3_43 | else 0</c3_43>
+        <c3_44>@angajator/angajatorC3/C3_44 | else 0</c3_44>
+        <C4_baza>@angajator/angajatorC4/C4_baza | else 0</C4_baza>
+        <C4_ct>@angajator/angajatorC4/C4_ct | else 0</C4_ct>
+      </sbfrmC345>
+    </sbfrmSectiuneaC>
+    <sbfrmSectiuneaD>
+      <D2>@angajator/angajatorD/D2 | else 0</D2>
+      <D3>@angajator/angajatorD/D3 | else 0</D3>
+    </sbfrmSectiuneaD>
+    <sbfrmSectiuneaE>
+      <E1_venit>@angajator/angajatorE1/E1_venit | else 0</E1_venit>
+      <E1_baza>@angajator/angajatorE1/E1_baza | else 0</E1_baza>
+    </sbfrmSectiuneaE>
+    <sbfrmSectiuneaF>
+      <sbfrmF1>
+        <F1_suma>@angajator/angajatorF1/F1_suma</F1_suma>
+        <F1_suma_ded>@angajator/angajatorF1/F1_suma_ded</F1_suma_ded>
+        <F1_suma_scut>@angajator/angajatorF1/F1_suma_scut</F1_suma_scut>
+        <F1_deplata>@angajator/angajatorF1/F1_deplata</F1_deplata>
+      </sbfrmF1>
+      <sbfrmF2rep each="angajator/angajatorF2">
+        <F2_1>@F2_id</F2_1>
+        <F2_cif>@F2_cif</F2_cif>
+        <F2_suma>@F2_suma</F2_suma>
+        <F2_suma_ded>@F2_suma_ded</F2_suma_ded>
+        <F2_suma_scut>@F2_suma_scut</F2_suma_scut>
+        <F2_deplata>@F2_deplata</F2_deplata>
+      </sbfrmF2rep>
+    </sbfrmSectiuneaF>
+  </sbfrmPage1Ang>
+  <sbfrmPage1Asig each="asigurat">
+    <sfmDateIdentif>
+      <cnp_asig>@cnpAsig</cnp_asig>
+      <Nume_asig>@numeAsig</Nume_asig>
+      <Pren_asig>@prenAsig</Pren_asig>
+      <Data_ang>@dataAng | iso</Data_ang>
+      <Casa_sn>@casaSn</Casa_sn>
+      <Data_sf>@dataSf | iso</Data_sf>
+      <idAsig>@idAsig</idAsig>
+      <Asig_ci>@asigCI</Asig_ci>
+      <Asig_so>@asigSO</Asig_so>
+      <asigScu>@asigScu | else 0</asigScu>
+      <asigExc>@asigExc | else 0</asigExc>
+      <motivExc>@motivExc</motivExc>
+      <an_r>@/an_r</an_r>
+      <luna_r>@/luna_r | two</luna_r>
+    </sfmDateIdentif>
+    <sfmButoane>
+      <rbl>1</rbl>
+      <rbl2>
+        <rbC>@asiguratC/C_1 | then 3 | else 0</rbC>
+        <rbB>@asiguratB1/B1_1 | then 2 | else 0</rbB>
+        <rbA>@asiguratA/A_1 | then 1 | else 0</rbA>
+      </rbl2>
+    </sfmButoane>
+    <sbfrmSectiuneaA when="@asiguratA/A_1">
+      <A_1>@asiguratA/A_1</A_1>
+      <A_sal1>@asiguratA/A_sal1</A_sal1>
+      <A_sal2>@asiguratA/A_sal2</A_sal2>
+      <A_2>@asiguratA/A_2</A_2>
+      <A_3>@asiguratA/A_3</A_3>
+      <A_4>@asiguratA/A_4</A_4>
+      <A_5>@asiguratA/A_5</A_5>
+      <A_6>@asiguratA/A_6</A_6>
+      <A_7>@asiguratA/A_7</A_7>
+      <A_8>@asiguratA/A_8</A_8>
+      <A_9>@asiguratA/A_9</A_9>
+      <A_11>@asiguratA/A_11</A_11>
+      <A_12>@asiguratA/A_12</A_12>
+      <A_13>@asiguratA/A_13</A_13>
+      <A_14>@asiguratA/A_14</A_14>
+      <A_13S when="@asiguratA/A_13S">@asiguratA/A_13S</A_13S>
+      <A_13C when="@asiguratA/A_13C">@asiguratA/A_13C</A_13C>
+      <A_13P when="@asiguratA/A_13P">@asiguratA/A_13P</A_13P>
+      <A_14P when="@asiguratA/A_14P">@asiguratA/A_14P</A_14P>
+      <A_11P when="@asiguratA/A_11P">@asiguratA/A_11P</A_11P>
+      <A_12P when="@asiguratA/A_12P">@asiguratA/A_12P</A_12P>
+      <A_14D when="@asiguratA/A_14D">@asiguratA/A_14D</A_14D>
+      <A_12D when="@asiguratA/A_12D">@asiguratA/A_12D</A_12D>
+      <calc_aut>0</calc_aut>
+      <VB_A>@asiguratE3/E3_8</VB_A>
+      <tichete1_A>@asiguratE3/E3_8 | less @asiguratA/A_13</tichete1_A>
+      <tichete2_A>@asiguratE3/E3_8 | less @asiguratA/A_11</tichete2_A>
+      <tichete3_A>@asiguratE3/E3_10 | else 0</tichete3_A>
+    </sbfrmSectiuneaA>
+    <sbfrmSectiuneaB>
+      <sbfrmSectiuneaB1rep each="asiguratB1">
+        <sbfrmSectiuneaB1>
+          <B1_1>@B1_1</B1_1>
+          <B1_2>@B1_2</B1_2>
+          <B1_3>@B1_3</B1_3>
+          <B1_4>@B1_4</B1_4>
+          <B1_5>@B1_5</B1_5>
+          <B1_6>@B1_6</B1_6>
+          <B1_7>@B1_7</B1_7>
+          <B1_8>@B1_8</B1_8>
+          <B1_9>@B1_9</B1_9>
+          <B1_10>@B1_10</B1_10>
+          <B1_15>@B1_15</B1_15>
+          <B1_16>@B1_16</B1_16>
+          <B1_17>@B1_17</B1_17>
+          <B1_sal1>@B1_sal1</B1_sal1>
+          <B1_sal2>@B1_sal2</B1_sal2>
+          <VB_B>@#asiguratE3/E3_8</VB_B>
+          <tichete3_B>@#asiguratE3/E3_10 | else 0</tichete3_B>
+        </sbfrmSectiuneaB1>
+      </sbfrmSectiuneaB1rep>
+      <SbfrmSectiuneaB2>
+        <B2_1>@asiguratB2/B2_1 | else 0</B2_1>
+        <B2_2>@asiguratB2/B2_2 | else 0</B2_2>
+        <B2_3>@asiguratB2/B2_3 | else 0</B2_3>
+        <B2_4>@asiguratB2/B2_4 | else 0</B2_4>
+        <B2_5>@asiguratB2/B2_5 | else 0</B2_5>
+        <B2_6>@asiguratB2/B2_6 | else 0</B2_6>
+        <B2_7>@asiguratB2/B2_7 | else 0</B2_7>
+        <B2_5P when="@asiguratB2/B2_5P">@asiguratB2/B2_5P</B2_5P>
+        <B2_6P when="@asiguratB2/B2_6P">@asiguratB2/B2_6P</B2_6P>
+        <B2_7P when="@asiguratB2/B2_7P">@asiguratB2/B2_7P</B2_7P>
+        <B2_5S when="@asiguratB2/B2_5S">@asiguratB2/B2_5S</B2_5S>
+        <B2_5C when="@asiguratB2/B2_5C">@asiguratB2/B2_5C</B2_5C>
+        <B2_6S when="@asiguratB2/B2_6S">@asiguratB2/B2_6S</B2_6S>
+        <B2_6C when="@asiguratB2/B2_6C">@asiguratB2/B2_6C</B2_6C>
+        <B2_7S when="@asiguratB2/B2_7S">@asiguratB2/B2_7S</B2_7S>
+        <B2_7C when="@asiguratB2/B2_7C">@asiguratB2/B2_7C</B2_7C>
+      </SbfrmSectiuneaB2>
+      <sbfrmSectiuneaB3>
+        <B3_1>@asiguratB3/B3_1 | else 0</B3_1>
+        <B3_2>@asiguratB3/B3_2 | else 0</B3_2>
+        <B3_3>@asiguratB3/B3_3 | else 0</B3_3>
+        <B3_4>@asiguratB3/B3_4 | else 0</B3_4>
+        <B3_5>@asiguratB3/B3_5 | else 0</B3_5>
+        <B3_6>@asiguratB3/B3_6 | else 0</B3_6>
+        <B3_7>@asiguratB3/B3_7 | else 0</B3_7>
+        <B3_8>@asiguratB3/B3_8 | else 0</B3_8>
+        <B3_9>@asiguratB3/B3_9 | else 0</B3_9>
+        <B3_10>@asiguratB3/B3_10 | else 0</B3_10>
+        <B3_11>@asiguratB3/B3_11 | else 0</B3_11>
+        <B3_12>@asiguratB3/B3_12 | else 0</B3_12>
+        <B3_13>@asiguratB3/B3_13 | else 0</B3_13>
+        <B3_7C when="@asiguratB3/B3_7C">@asiguratB3/B3_7C</B3_7C>
+      </sbfrmSectiuneaB3>
+      <sbfrmSectiuneaB4>
+        <B4_1>@asiguratB4/B4_1 | else 0</B4_1>
+        <B4_2>@asiguratB4/B4_2 | else 0</B4_2>
+        <B4_3>@asiguratB4/B4_3 | else 0</B4_3>
+        <B4_5>@asiguratB4/B4_5 | else 0</B4_5>
+        <B4_6>@asiguratB4/B4_6 | else 0</B4_6>
+        <B4_7>@asiguratB4/B4_7 | else 0</B4_7>
+        <B4_8>@asiguratB4/B4_8 | else 0</B4_8>
+        <B4_14>@asiguratB4/B4_14 | else 0</B4_14>
+        <B4_18>@asiguratB4/B4_18 | else 0</B4_18>
+        <B4_20>@asiguratB4/B4_20 | else 0</B4_20>
+        <B4_21>@asiguratB4/B4_21 | else 0</B4_21>
+        <B4_23>@asiguratB4/B4_23 | else 0</B4_23>
+        <B4_25>@asiguratB4/B4_25 | else 0</B4_25>
+        <B4_27>@asiguratB4/B4_27 | else 0</B4_27>
+        <B4_29>@asiguratB4/B4_29 | else 0</B4_29>
+        <B4_30>@asiguratB4/B4_30 | else 0</B4_30>
+        <B4_5P when="@asiguratB4/B4_5P">@asiguratB4/B4_5P</B4_5P>
+        <B4_6P when="@asiguratB4/B4_6P">@asiguratB4/B4_6P</B4_6P>
+        <B4_7P when="@asiguratB4/B4_7P">@asiguratB4/B4_7P</B4_7P>
+        <B4_8P when="@asiguratB4/B4_8P">@asiguratB4/B4_8P</B4_8P>
+        <B4_6D when="@asiguratB4/B4_6D">@asiguratB4/B4_6D</B4_6D>
+        <B4_8D when="@asiguratB4/B4_8D">@asiguratB4/B4_8D</B4_8D>
+        <B4_7S when="@asiguratB4/B4_7S">@asiguratB4/B4_7S</B4_7S>
+        <B4_7C when="@asiguratB4/B4_7C">@asiguratB4/B4_7C</B4_7C>
+      </sbfrmSectiuneaB4>
+      <calc_aut>0</calc_aut>
+    </sbfrmSectiuneaB>
+    <sbfrmSectiuneaC>
+      <SectiuneaC each="asiguratC" always="1">
+        <C_1>@C_1 | else 0</C_1>
+        <C_2>@C_2 | else 0</C_2>
+        <C_3>@C_3 | else 0</C_3>
+        <C_4>@C_4 | else 0</C_4>
+        <C_5>@C_5 | else 0</C_5>
+        <C_8>@C_8 | else 0</C_8>
+        <C_9>@C_9 | else 0</C_9>
+        <C_10>@C_10 | else 0</C_10>
+        <C_11>@C_11 | else 0</C_11>
+        <C_17>@C_17 | else 0</C_17>
+        <C_18>@C_18 | else 0</C_18>
+        <C_19>@C_19 | else 0</C_19>
+      </SectiuneaC>
+    </sbfrmSectiuneaC>
+    <sbfrmSectiuneaD>
+      <sbfrmSectiuneaDrep each="asiguratD">
+        <D_1>@D_1</D_1>
+        <D_2>@D_2</D_2>
+        <D_3>@D_3</D_3>
+        <D_4>@D_4</D_4>
+        <Data_CMI>@Data_CMI | iso</Data_CMI>
+        <D_5>@D_5 | iso</D_5>
+        <D_6>@D_6 | iso</D_6>
+        <D_7>@D_7 | iso</D_7>
+        <D_8>@D_8</D_8>
+        <D_8a>@D_8a</D_8a>
+        <D_9>@D_9</D_9>
+        <D_9a when="@D_9a" from="2026-01">@D_9a</D_9a>
+        <D_9b when="@D_9b" from="2026-07">@D_9b</D_9b>
+        <D_10>@D_10</D_10>
+        <D_11>@D_11</D_11>
+        <D_12>@D_12</D_12>
+        <D_13>@D_13</D_13>
+        <D_14a from="2026-07">@D_14a</D_14a>
+        <D_15a from="2026-07">@D_15a</D_15a>
+        <D_16a from="2026-07">@D_16a</D_16a>
+        <D_14>@D_14</D_14>
+        <D_15>@D_15</D_15>
+        <D_16>@D_16</D_16>
+        <D_17>@D_17</D_17>
+        <D_18>@D_18</D_18>
+        <D_19>@D_19</D_19>
+        <D_20>@D_20</D_20>
+        <D_21>@D_21</D_21>
+        <D_20a from="2026-01">@D_20a</D_20a>
+        <D_21a from="2026-01">@D_21a</D_21a>
+        <D_23>@D_23</D_23>
+        <D_28>@D_28</D_28>
+      </sbfrmSectiuneaDrep>
+    </sbfrmSectiuneaD>
+    <sbfrmSectiuneaE>
+      <E1_1>@asiguratE1/E1_1 | else 0</E1_1>
+      <E1_2>@asiguratE1/E1_2 | else 0</E1_2>
+      <E1_3>@asiguratE1/E1_3 | else 0</E1_3>
+      <E1_4>@asiguratE1/E1_4 | else 0</E1_4>
+      <E1_41>@asiguratE1/E1_41 | else 0</E1_41>
+      <E1_42>@asiguratE1/E1_42 | else 0</E1_42>
+      <E1_421>@asiguratE1/E1_421 | else 0</E1_421>
+      <E1_422>@asiguratE1/E1_422 | else 0</E1_422>
+      <E1_5>@asiguratE1/E1_5 | else 0</E1_5>
+      <E1_6>@asiguratE1/E1_6 | else 0</E1_6>
+      <E1_7>@asiguratE1/E1_7 | else 0</E1_7>
+      <E2_1>@asiguratE2/E2_1 | else 0</E2_1>
+      <E2_2>@asiguratE2/E2_2 | else 0</E2_2>
+      <E2_3>@asiguratE2/E2_3 | else 0</E2_3>
+      <E2_4>@asiguratE2/E2_4 | else 0</E2_4>
+      <sbfrmSectiuneaE3 each="asiguratE3">
+        <E3_1>@E3_1</E3_1>
+        <E3_2>@E3_2</E3_2>
+        <E3_3>@E3_3</E3_3>
+        <E3_4>@E3_4</E3_4>
+        <E3_8>@E3_8</E3_8>
+        <E3_9>@E3_9</E3_9>
+        <E3_14>@E3_14</E3_14>
+        <E3_15>@E3_15</E3_15>
+        <E3_16>@E3_16</E3_16>
+        <E3_11>@E3_11 | else 0</E3_11>
+        <E3_12>@E3_12 | else 0</E3_12>
+        <E3_121>@E3_121 | else 0</E3_121>
+        <E3_122>@E3_122 | else 0</E3_122>
+        <E3_1221>@E3_1221 | else 0</E3_1221>
+        <E3_1222>@E3_1222 | else 0</E3_1222>
+        <E3_13>@E3_13 | else 0</E3_13>
+        <E3_19>@E3_19 | else 0</E3_19>
+        <E3_52>@E3_52 | else 0</E3_52>
+        <E3_54>@E3_54 | else 0</E3_54>
+        <E3_58>@E3_58 | else 0</E3_58>
+        <E3_59>@E3_59 | else 0</E3_59>
+        <E3_60>@E3_60 | else 0</E3_60>
+        <E3_61>@E3_61 | else 0</E3_61>
+        <E3_62>@E3_62 | else 0</E3_62>
+        <E3_64>@E3_64 | else 0</E3_64>
+        <E3_67>@E3_67 | else 0</E3_67>
+        <E3_69>@E3_69 | else 0</E3_69>
+        <E3_71>@E3_71 | else 0</E3_71>
+        <E3_90>@E3_90 | else 0</E3_90>
+        <E3_10 when="@E3_10">@E3_10</E3_10>
+        <E3_23 when="@E3_23">@E3_23</E3_23>
+        <E3_24 when="@E3_24">@E3_24</E3_24>
+        <E3_27 when="@E3_27">@E3_27</E3_27>
+        <E3_28 when="@E3_28">@E3_28</E3_28>
+        <E3_44 when="@E3_44">@E3_44</E3_44>
+        <E3_63 when="@E3_63">@E3_63</E3_63>
+        <E3_68 when="@E3_68">@E3_68</E3_68>
+        <E3_72 when="@E3_72">@E3_72</E3_72>
+        <E3_73 when="@E3_73">@E3_73</E3_73>
+        <E3_74 when="@E3_74">@E3_74</E3_74>
+        <E3_75 when="@E3_75">@E3_75</E3_75>
+        <E3_77 when="@E3_77">@E3_77</E3_77>
+        <E3_78 when="@E3_78">@E3_78</E3_78>
+        <E3_79 when="@E3_79">@E3_79</E3_79>
+        <E3_86 when="@E3_86">@E3_86</E3_86>
+        <E3_87 when="@E3_87">@E3_87</E3_87>
+        <E3_91 when="@E3_91">@E3_91</E3_91>
+        <E3_94 when="@E3_94">@E3_94</E3_94>
+      </sbfrmSectiuneaE3>
+      <sbfrmSectiuneaE4_ab each="asiguratE4">
+        <den>@den</den>
+        <cui>@cui</cui>
+        <cota>@cota</cota>
+        <suma>@suma</suma>
+      </sbfrmSectiuneaE4_ab>
+      <sbfrmSectiuneaE4_c>
+        <Tcota>@Tcota_E4 | else 0.00</Tcota>
+        <Tsuma>@Tsuma_E4 | else 0</Tsuma>
+        <Timp>@Timp_E3</Timp>
+      </sbfrmSectiuneaE4_c>
+    </sbfrmSectiuneaE>
+  </sbfrmPage1Asig>
+</frmMAIN>

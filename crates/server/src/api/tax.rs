@@ -10,6 +10,7 @@ use libreconta_core::period::Month;
 use libreconta_core::tax::{TaxInput, TaxSettings};
 use serde::Deserialize;
 
+use super::forms::{Desk, fill};
 use super::rest_tax::OfMonth;
 use super::{Input, Shared, User, ok, with_company, with_ledger};
 
@@ -35,6 +36,7 @@ pub fn routes() -> Router<Shared> {
         .route("/d100", get(declaration).put(save_declaration))
         .route("/d100/refresh", post(refresh_declaration))
         .route("/d100/xml", post(export))
+        .route("/d100/form", post(form))
 }
 
 async fn statement(
@@ -129,6 +131,13 @@ async fn refresh_declaration(
 }
 
 /// The XML file. The declarant is the representative of the payroll settings.
+async fn form(desk: Desk, Path(code): Path<String>, Input(request): Input<Export>) -> Response {
+    fill(desk, code, move |company, l| {
+        l.form_100(company, request.month, &request.rows)
+    })
+    .await
+}
+
 async fn export(
     State(shared): State<Shared>,
     Path(code): Path<String>,

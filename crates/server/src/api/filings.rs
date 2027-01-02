@@ -15,8 +15,10 @@ use axum::response::Response;
 use axum::routing::{get, post};
 use libreconta_core::company::Company;
 use libreconta_core::filing::anaf::{self, Door, Mailbox, Sent};
-use libreconta_core::filing::read::{Shelf, digest, inside_pdf, is_signed};
-use libreconta_core::filing::{Filing, SENT, State as Stage};
+use libreconta_core::filing::read::{
+    Shelf, Unreadable, archive_in, declaration_in, digest, is_signed,
+};
+use libreconta_core::filing::{Filing, SENT, State as Stage, twin_of};
 use libreconta_core::fiscal::digits;
 use libreconta_core::ledger::{Actor, Ledger};
 use libreconta_core::users::Operation;
@@ -125,16 +127,16 @@ struct Desk {
 }
 
 impl Desk {
-    fn sees(&self, filing: &Filing) -> bool {
+    fn sees(&self, kind: &str) -> bool {
         let code = Some(self.company.code.as_str());
-        let screen = [screen(&filing.kind)];
+        let screen = [screen(kind)];
         self.user.check(code, &screen, Operation::Read).is_ok()
     }
 
     fn filing(&self, id: i64) -> Result<Filing> {
         let filing = self.ledger.filing(id)?;
         // As if it were not there.
-        if self.sees(&filing) {
+        if self.sees(&filing.kind) {
             Ok(filing)
         } else {
             Err(Error::UnknownRecord("Declarația"))
@@ -147,8 +149,9 @@ impl Desk {
 
     /// The same declaration goes once, also when it stands in two folders, or in the books of two
     /// companies with one tax code: a company and its copy. Where nobody knows, a person who has
-    /// looked in SPV decides.
-    fn went_elsewhere(&self, filing: &Filing) -> Result<()> {
+    /// looked in SPV decides. Another content of the same kind and period that went from such
+    /// books is a question, unless the user has said `again`.
+    fn went_elsewhere(&self, filing: &Filing, again: bool) -> Result<()> {
         const LOOKED: &str =
             "Ați verificat în SPV că declarația nu a ajuns? Cu „Da” o depuneți de aici";
         let digest = &filing.digest;
@@ -205,6 +208,19 @@ impl Desk {
                     twin.at
                 ))?;
             }
+            if again {
+                continue;
+            }
+            for (sent, at) in books.filing_sent_of(&filing.kind, &filing.period)? {
+                // Not the content that is asked about above, and no sending that these books hold.
+                if sent != *digest && self.ledger.filing_known(&sent, &at)?.is_none() {
+                    self.actor.confirm(format!(
+                        "Din {place} a fost depusă o declarație {} pentru {}, la {at}, cu alt conținut. O depuneți și pe aceasta?",
+                        filing.kind, filing.period
+                    ))?;
+                    break;
+                }
+            }
         }
         Ok(())
     }
@@ -239,8 +255,18 @@ impl Desk {
     }
 
     fn listing(&self) -> Result<Value> {
-        let rows: Vec<Filing> = self.ledger.filings()?;
-        let rows: Vec<Filing> = rows.into_iter().filter(|f| self.sees(f)).collect();
+        let all = self.ledger.filings()?;
+        let rows: Vec<Value> = all
+            .iter()
+            .filter(|f| self.sees(&f.kind))
+            .map(|filing| {
+                let mut row = serde_json::to_value(filing).unwrap_or_default();
+                // The screen asks before the server refuses.
+                let twin = twin_of(&all, filing).map(|other| other.name.clone());
+                row["twin"] = twin.unwrap_or_default().into();
+                row
+            })
+            .collect();
         // Paths of the computer of the program are for who sits there, or runs it.
         let shown = |path: String| {
             if self.near || self.user.admin {
@@ -251,6 +277,7 @@ impl Desk {
         };
         Ok(json!({
             "rows": rows,
+            "unread": self.unread(),
             "folder": shown(self.folder.to_string_lossy().into_owned()),
             "extra": shown(self.filings.extra()),
             "near": self.near,
@@ -260,8 +287,51 @@ impl Desk {
         }))
     }
 
+    /// The PDF files that the last look could not read.
+    fn unread(&self) -> Vec<Value> {
+        let shelf = &self.filings.shelf;
+        let shelf = shelf.lock().unwrap_or_else(PoisonError::into_inner);
+        let mut unread = shelf.unread(&self.folder);
+        let extra = self.filings.extra();
+        // Nobody knows whose such a file is, and the other folder holds those of many.
+        if !extra.is_empty() && self.user.admin {
+            unread.extend(shelf.unread(FilePath::new(&extra)));
+        }
+        let said = unread.into_iter().filter(|file| self.sees(&file.kind));
+        // A form that is only not validated is no news: it is not listed.
+        said.filter_map(|file| {
+            let why = file.why?.to_string();
+            let name = file.path.file_name()?.to_string_lossy().into_owned();
+            Some(json!({ "file": name, "why": why }))
+        })
+        .collect()
+    }
+
+    /// A form that was changed after the row was made, and that says nothing that could be
+    /// sent, holds back what was made of it before: somebody is at work on it.
+    fn form_in_the_way(&self, filing: &Filing) -> Result<()> {
+        let shelf = &self.filings.shelf;
+        let shelf = shelf.lock().unwrap_or_else(PoisonError::into_inner);
+        let mut forms = shelf.unread(&self.folder).into_iter();
+        // By what it declares, not by a name: the row can have that of the XML.
+        let Some(form) = forms.find(|u| {
+            u.form && u.kind == filing.kind && u.period == filing.period && u.made >= filing.made
+        }) else {
+            return Ok(());
+        };
+        let file = form.path.file_name().unwrap_or_default().to_string_lossy();
+        let why = match form.why {
+            None => "nu este validat. Apăsați „Validare” în formular și salvați-l".to_owned(),
+            Some(why) => format!("nu poate fi citit: {why}"),
+        };
+        Err(Error::Rule(format!(
+            "Formularul {file} s-a schimbat între timp și {why}. Sau ștergeți formularul din dosar"
+        )))
+    }
+
     /// Lets DUKIntegrator work on a declaration and keeps what it said.
     fn checked(&mut self, filing: &Filing, sign: Option<&Certificate>) -> Result<Verdict> {
+        self.form_in_the_way(filing)?;
         let xml = content(filing)?;
         let archive = archive(filing)?;
         let wish = match sign {
@@ -314,7 +384,9 @@ impl Desk {
             filing.may_go(*again)
         };
         known(&filing)?;
-        self.went_elsewhere(&filing)?;
+        self.went_elsewhere(&filing, *again)?;
+        self.ledger.filing_alone(&filing, *again)?;
+        self.form_in_the_way(&filing)?;
         if self.tool.folder().is_none() {
             return Err(Error::Halts(
                 "O declarație se validează înainte de depunere: pregătiți întâi DUKIntegrator"
@@ -344,7 +416,8 @@ impl Desk {
             return Err(changed());
         }
         let pdf = fs::read(&filing.pdf_path)?;
-        let same = inside_pdf(&pdf).is_some_and(|(xml, _)| digest(&xml) == filing.digest);
+        let found = declaration_in(&pdf).map_err(unreadable)?;
+        let same = found.is_some_and(|(xml, _)| digest(&xml) == filing.digest);
         if !is_signed(&pdf) || !same {
             return Err(Error::Refused(
                 "Fișierul s-a schimbat între timp. Apăsați Actualizare și reluați",
@@ -356,7 +429,7 @@ impl Desk {
             .inside(&user, &certificate.id, Door::Sending, |inside| {
                 // Only one is here at a time, so nobody sends it between these questions and the note.
                 known(&self.filing(id)?)?;
-                self.went_elsewhere(&filing)?;
+                self.went_elsewhere(&filing, *again)?;
                 // Written down before it goes: whatever happens now, nobody sends it twice unasked.
                 let name = &certificate.name;
                 let digest = &filing.digest;
@@ -481,8 +554,19 @@ fn first_line(remarks: &str) -> &str {
     remarks.lines().next().unwrap_or_default()
 }
 
-/// The ZIP that goes with some declarations, beside the XML.
+fn unreadable(why: Unreadable) -> Error {
+    Error::Invalid(why.to_string())
+}
+
+/// The ZIP that goes with some declarations: in the PDF from which the XML is taken, as in a
+/// form of ANAF, or beside the XML.
 fn archive(filing: &Filing) -> Result<Option<Vec<u8>>> {
+    if !filing.xml
+        && filing.pdf
+        && let Some(zip) = archive_in(&fs::read(&filing.pdf_path)?).map_err(unreadable)?
+    {
+        return Ok(Some(zip));
+    }
     match fs::read(filing.xml_path().with_extension("zip")) {
         Err(error) if error.kind() == std::io::ErrorKind::NotFound => Ok(None),
         read => Ok(Some(read?)),
@@ -495,7 +579,8 @@ fn content(filing: &Filing) -> Result<String> {
         fs::read(filing.xml_path())?
     } else if filing.pdf {
         let pdf = fs::read(&filing.pdf_path)?;
-        inside_pdf(&pdf).map(|(xml, _)| xml).unwrap_or_default()
+        let found = declaration_in(&pdf).map_err(unreadable)?;
+        found.map(|(xml, _)| xml).unwrap_or_default()
     } else {
         return Err(Error::Refused(
             "Fișierul declarației nu mai este în dosar. Generați-l din nou",
@@ -706,6 +791,7 @@ async fn window(
         }
         desk.scan()?;
         let filing = desk.filing(id)?;
+        desk.form_in_the_way(&filing)?;
         let xml = content(&filing)?;
         let archive = archive(&filing)?;
         let tool = &desk.tool;

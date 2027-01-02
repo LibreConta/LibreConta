@@ -546,3 +546,27 @@ Coloanele și butoanele a 60 de ecrane au fost scrise la 27 decembrie 2026.
      programul aduce recipisa), tipărirea lor direct din program (se salvează ca PDF), transferul în FGO, pentru care nu există un
      document public, asistența la distanță a producătorului și ce este în „Operații speciale”, pe care manualul nu îl descrie.
      Numele semnatarului este citit din PDF; semnătura o verifică ANAF, nu programul.
+139. SAGA WEB: programul de referință lucrează direct pe baza de date din SAGA WEB și nu ține o copie. LibreConta nu folosește acea
+     legătură, care este a producătorului și nu are o descriere publică. Citește o arhivă, sau listele, balanța și stocurile pe care serviciul
+     public al SAGA WEB le dă unui utilizator cu cheie. Serviciul nu a fost întrebat de noi: purtarea lui este cea din documentația
+     publică (30 decembrie 2026). Diferă intenționat: lunile de dinainte vin numai ca solduri, iar societatea începe validată și
+     comparată.
+140. Formularele editabile ale ANAF: ca în programul de referință, „Generare PDF” pune formularul într-un dosar, scrie lângă el un
+     fișier `.xdp` cu datele, arată un mesaj și îl deschide în Adobe Reader. Diferă intenționat:
+     - formularele vin de la ANAF la prima folosire și se verifică cu o sumă de control; pentru lunile mai vechi decât cele din
+       `crates/core/data/forms/forms.tsv` nu există formular și se propune fișierul XML;
+     - mesajul arată și ce ar opri fișierul XML oficial; programul de referință tace;
+     - unde ecranul nu are „Generare XML”, mesajul o are, pentru cine nu are Adobe Reader;
+     - un formular modificat și salvat nu este suprascris; dosarul este cel al societății, cu `D112` și `D710` în loc de `D112_202606`
+       și `D100`; nu se scrie și un fișier `_IMPORT.XML`;
+     - fără județ, câmpul rămâne gol, pe când programul de referință alege primul din listă; adresa de e-mail și codul CAEN ajung în
+       câmpurile lor;
+     - la 710 se completează și rândurile corectate; „Generare PDF 710” deschide întâi pagina lor;
+     - declarația 112 cere un stat validat, 301 o societate neplătitoare de TVA, 107 și 177 cel puțin un beneficiar;
+     - pagina declarației 101 are și „Date pentru 107”, „Date pentru 177” și „Tipărire”;
+     - declarația 398 din programul de referință nu a fost văzută; are numai „Generare PDF”, ca în manualul lui;
+     - de pe alt calculator se primește o arhivă; pe Linux, telefon și tabletă rămân „Generare XML” și PDF-ul făcut de DUKIntegrator.
+
+     La 112 formularul calculează singur două valori pe care fișierul oficial le scrie altfel: suma indemnizațiilor de concediu medical
+     (`B3_7C`) și impozitul arendei în totalul pe an (`Timp_E3`). Validatorul ANAF
+     (DUKIntegrator, 2 ianuarie 2027) acceptă valorile din fișierul oficial. Programul spune despre ele înainte de deschidere.

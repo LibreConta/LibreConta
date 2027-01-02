@@ -122,9 +122,9 @@ A test keeps the table of [README.md](README.md) equal to the list. Where LibreC
 
 ## Installation on Windows
 
-The installer of each version is at https://gitlab.com/LibreConta/libreconta/-/releases. The programs for Linux (x86_64 and aarch64)
-and for macOS, not yet tried on a Mac, are not there yet: [installer/unix/build.sh](installer/README.md) builds them. Their steps are
-in `CITESTE-MA.txt` in the archive, also in English; the screens open in the browser.
+The installer of each version is at https://gitlab.com/LibreConta/libreconta/-/releases. From version 0.6.2 the programs for Linux
+(x86_64 and aarch64) and for macOS, not yet tried on a Mac, are there too. Their steps are in `CITESTE-MA.txt` in the archive, also in
+English; the screens open in the browser.
 
 You need Windows 10 or later, 64-bit. No administrator rights are asked for.
 

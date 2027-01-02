@@ -119,9 +119,9 @@ spune cum și de ce.
 
 ## Instalare pe Windows
 
-Instalatorul fiecărei versiuni este la https://gitlab.com/LibreConta/libreconta/-/releases. Programele pentru Linux (x86_64 și
-aarch64) și pentru macOS, neîncercat încă pe un Mac, nu stau încă acolo: se construiesc cu
-[installer/unix/build.sh](installer/README.md). Pașii lor sunt în `CITESTE-MA.txt` din arhivă; ecranele se deschid în browser.
+Instalatorul fiecărei versiuni este la https://gitlab.com/LibreConta/libreconta/-/releases. Din versiunea 0.6.2 stau acolo și
+programele pentru Linux (x86_64 și aarch64) și pentru macOS, neîncercat încă pe un Mac. Pașii lor sunt în `CITESTE-MA.txt` din
+arhivă; ecranele se deschid în browser.
 
 Aveți nevoie de Windows 10 sau mai nou, pe 64 de biți. Nu se cer drepturi de administrator.
 
